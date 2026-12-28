@@ -4401,7 +4401,8 @@ function p72Answer(q) {
   const loaded = STATE.data && STATE.data.date;
   const wanted = STATE.activeDate;
   if (!ms.length) return p72card(q, "暂无数据", "这一天还没有比赛数据。", ["等开盘后再问，或换一个有数据的日期。"], "");
-  if (wanted && loaded && wanted !== loaded) {
+  const todayIso = (typeof bjNow === "function") ? bjNow().dateIso : wanted;
+  if (wanted && loaded && wanted !== loaded && wanted !== todayIso) {
     return p72card(q, "日期未载入", "你选的是 <b>" + wanted + "</b>，但这一天的盘口还没载入。当前页面仍是 <b>" + loaded + "</b> 的数据，所以不能把它当成 " + wanted + " 的答案。",
       ["<b>赔率值不值：</b>所选日期没有独立盘口时，不沿用前一天的推荐。",
        "<b>资金与避雷：</b>等这一天开盘、数据载入后再问。",
