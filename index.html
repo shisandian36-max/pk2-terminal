@@ -4074,7 +4074,8 @@ renderAll = function() {
         const tmp = document.createElement("div");
         tmp.innerHTML = pk71ClvRobust();
         const row = host.querySelector(".card-title-row");
-        if (row && row.nextSibling) host.insertBefore(tmp.firstChild, row.nextSibling); else host.appendChild(tmp.firstChild);
+        const anchor = row && row.nextSibling ? row.nextSibling : null;
+        while (tmp.firstChild) { if (anchor) host.insertBefore(tmp.firstChild, anchor); else host.appendChild(tmp.firstChild); }
       }
     }
   } catch (e) { console.warn(e); }
@@ -4378,9 +4379,35 @@ function p72goalsBest(m, maxO) {
 function p72plainMoney(s) {
   return String(s || "暂无").replace(/Pinnacle/g, "平博").replace(/([+\-]?\d+(?:\.\d+)?)pp/g, "$1%").replace(/去水/g, "去掉抽水后");
 }
+function p72OddsOnly(q, ms) {
+  const rows = ms.map(m => {
+    const o = m.nspf || {};
+    const cands = [["胜", o["3"]], ["平", o["1"]], ["负", o["0"]]].filter(x => Number(x[1]) > 1);
+    if (!cands.length) return null;
+    cands.sort((a, b) => Number(a[1]) - Number(b[1]));
+    return { m, pick: cands[0][0], O: Number(cands[0][1]) };
+  }).filter(Boolean).sort((a, b) => a.O - b.O);
+  const lead = rows[0];
+  const verdict = lead
+    ? "这一天还没有平博估值和避雷结果，只能按体彩赔率看：赔率最低的是 <b>" + p72name(lead.m) + "</b> 的「" + lead.pick + "」@" + lead.O.toFixed(2) + "，相对更稳，但不等于划算。"
+    : "这一天有比赛名单，但还没有可用赔率。";
+  const pts = rows.slice(0, 3).map(x => "<b>体彩赔率：</b>" + p72name(x.m) + " 最低赔率方向「" + x.pick + "」@" + x.O.toFixed(2));
+  while (pts.length < 2) pts.push("<b>资金与避雷：</b>平博资金和避雷结果要等完整盘口算出来后再看。");
+  pts.push("<b>风险与实操：</b>低赔率只代表市场更看好，不代表买了能赚钱；完整估值出来前不要按这里重仓。");
+  return p72card(q, "仅有体彩赔率", verdict, pts.slice(0, 2).concat(pts.slice(-1)), rows.map(x => "<div>" + p72name(x.m) + " 「" + x.pick + "」@" + x.O.toFixed(2) + "</div>").join(""));
+}
 function p72Answer(q) {
   const ms = (STATE.data && STATE.data.matches) || [];
+  const loaded = STATE.data && STATE.data.date;
+  const wanted = STATE.activeDate;
   if (!ms.length) return p72card(q, "暂无数据", "这一天还没有比赛数据。", ["等开盘后再问，或换一个有数据的日期。"], "");
+  if (wanted && loaded && wanted !== loaded) {
+    return p72card(q, "日期未载入", "你选的是 <b>" + wanted + "</b>，但这一天的盘口还没载入。当前页面仍是 <b>" + loaded + "</b> 的数据，所以不能把它当成 " + wanted + " 的答案。",
+      ["<b>赔率值不值：</b>所选日期没有独立盘口时，不沿用前一天的推荐。",
+       "<b>资金与避雷：</b>等这一天开盘、数据载入后再问。",
+       "<b>风险与实操：</b>如果要看已载入那天，把日期切回 " + loaded + "。"], "");
+  }
+  if (!ms.some(m => m.mainline_4opt && m.mainline_4opt.top_pick)) return p72OddsOnly(q, ms);
   const hits = p72FindMatches(q);
   const ranked = p72ranked();
   const budget = askBudgetOf(q);
