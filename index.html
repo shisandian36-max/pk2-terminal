@@ -1171,6 +1171,7 @@ async function refreshLiveData() {
   renderAll();
   fetchEspnScores();
   fetchEspnFundamentals();
+  if (typeof pk73AfterRefresh === "function") { try { await pk73AfterRefresh(); } catch (e) { console.warn("pk73", e); } }
 }
 
 // ================= RENDERERS =================
@@ -4653,6 +4654,863 @@ else renderAll();
 refreshLiveData();
 setInterval(refreshLiveData, LIVE_CFG.pollLiveMs);
 setInterval(fetchEspnScores, LIVE_CFG.pollScoreMs);
+
+
+// ===== PK-73: browser-side recompute from live radar frames (port of engine_v2.py Day 2+ path; rules unchanged) =====
+const PK73_ALIAS = {"首尔FC": ["FC Seoul"], "江原FC": ["Gangwon FC"], "仁川联": ["Incheon United", "Incheon United FC"], "济州SK": ["Jeju SK", "Jeju SK FC"], "神户胜利": ["Vissel Kobe"], "町田泽维": ["FC Machida Zelvia", "Machida Zelvia"], "鹿岛鹿角": ["Kashima Antlers"], "柏太阳神": ["Kashiwa Reysol"], "墨尔本胜利": ["Melbourne Victory FC"], "墨尔本城": ["Melbourne City", "Melbourne City FC"], "阿斯顿维拉": ["Aston Villa"], "曼城": ["Manchester City"], "巴列卡诺": ["Rayo Vallecano"], "埃尔切": ["Elche", "Elche CF"], "科莫": ["Como", "Como 1907"], "萨索洛": ["Sassuolo", "US Sassuolo"], "卡利亚里": ["Cagliari", "Cagliari Calcio"], "博洛尼亚": ["Bologna", "Bologna FC 1909"], "莱比锡红牛": ["RB Leipzig"], "埃弗斯堡": ["SV 07 Elversberg"], "美因茨": ["1. FSV Mainz 05", "Mainz 05"], "云达不莱梅": ["SV Werder Bremen"], "帕德博恩": ["Paderborn", "SC Paderborn 07"], "汉堡": ["Hamburger SV"], "科隆": ["1. FC Köln", "FC Koln"], "沙尔克04": ["FC Schalke 04", "Schalke 04"], "奥格斯堡": ["Augsburg", "FC Augsburg"], "柏林联合": ["1. FC Union Berlin", "Union Berlin"], "阿森纳": ["Arsenal"], "埃弗顿": ["Everton"], "考文垂": ["Coventry City", "Coventry"], "富勒姆": ["Fulham"], "桑坦德竞技": ["Real Racing Club de Santander"], "西班牙人": ["Espanyol", "RCD Espanyol de Barcelona"], "乌德勒支": ["FC Utrecht"], "兹沃勒": ["PEC Zwolle"], "阿马多拉": ["CF Estrela da Amadora", "Estrela da Amadora"], "卡萨皮亚": ["Casa Pia", "Casa Pia AC"], "那不勒斯": ["Napoli", "SSC Napoli"], "罗马": ["AS Roma", "Roma"], "切尔西": ["Chelsea"], "热刺": ["Tottenham Hotspur"], "多特蒙德": ["Borussia Dortmund"], "法兰克福": ["Eintracht Frankfurt"], "巴伦西亚": ["Valencia", "Valencia CF"], "比利亚雷亚尔": ["Villarreal", "Villarreal CF"], "拉齐奥": ["Lazio", "SS Lazio"], "帕尔马": ["Parma", "Parma Calcio 1913"], "朗斯": ["Lens", "RC Lens"], "巴黎FC": ["Paris FC"], "马德里竞技": ["Atletico Madrid", "Atlético Madrid", "Atlético de Madrid"], "拉科鲁尼亚": ["RC Deportivo de La Coruña"], "吉尔维森特": ["Gil Vicente", "Gil Vicente FC"], "波尔图": ["FC Porto", "Porto"], "广岛三箭": ["Sanfrecce Hiroshima"], "清水心跳": ["Shimizu S-Pulse"], "金浦市民": ["Gimpo FC"], "金海": ["Gimhae FC"], "海登海姆": ["1. FC Heidenheim 1846", "Heidenheim"], "科特布斯": ["Energie Cottbus", "FC Energie Cottbus"], "柏林赫塔": ["Hertha BSC"], "比勒费尔德": ["Arminia Bielefeld"], "马格德堡": ["1. FC Magdeburg", "FC Magdeburg"], "卡尔斯鲁厄": ["Karlsruher SC"], "厄斯特松德": ["Östersunds FK"], "北欧联FC": ["Nordic United FC"], "谢菲尔德联": ["Sheffield United"], "德比郡": ["Derby County", "Derby"], "哈德斯菲尔德": ["Huddersfield Town"], "维冈竞技": ["Wigan Athletic"], "布里斯托流浪者": ["Bristol Rovers"], "斯温登": ["Swindon Town"], "摩德纳": ["Modena FC"], "切塞纳": ["Cesena FC"], "特普利斯": ["FK Teplice"], "阿蒂斯布尔诺": ["FC Artis Brno"], "利贝雷茨": ["FC Slovan Liberec"], "俄斯特拉发": ["FC Baník Ostrava"], "赫根": ["BK Häcken", "Hacken"], "代格福什": ["Degerfors", "Degerfors IF"], "天狼星": ["IK Sirius", "Sirius"], "索尔纳": ["AIK", "AIK Solna（待确认）", "AIK（待确认）"], "西汉姆联": ["West Ham United"], "南安普顿": ["Southampton"], "狼队": ["Wolverhampton Wanderers"], "沃特福德": ["Watford"], "雷丁": ["Reading"], "巴恩斯利": ["Barnsley"], "巴尼特": ["Barnet"], "奥尔德姆": ["Oldham Athletic"], "切斯特菲尔德": ["Chesterfield"], "克鲁": ["Crewe Alexandra"], "KA阿克雷里": ["KA Akureyri"], "IBV韦斯特曼纳": ["IBV Vestmannaeyjar"], "雷克雅未克": ["KR Reykjavik"], "贝雷达比历克": ["Breidablik"], "IA阿克拉内斯": ["IA Akranes"], "凯夫拉维克": ["Keflavik"], "利文斯顿": ["Livingston"], "阿布罗斯": ["Arbroath"], "帕尔蒂克": ["Partick Thistle"], "斯坦豪斯摩尔": ["Stenhousemuir"], "什切青波贡": ["Pogoń Szczecin"], "拉多米亚克": ["Radomiak Radom"], "塞尔维特": ["Servette FC"], "瓦杜兹": ["FC Vaduz"], "阿劳": ["FC Aarau"], "卡洛治": ["Etoile Carouge"], "维京人": ["Vikingur Reykjavik"], "弗拉姆": ["Fram Reykjavik"], "赫罗纳": ["Girona"], "塞尔塔B队": ["Celta Fortuna"], "瓦埃勒": ["Vejle Boldklub"], "奥胡斯费马": ["Aarhus Fremad"], "SC洛克伦": ["KSC Lokeren-Temse"], "根特B队": ["KAA Gent II"], "克拉科夫": ["Wisła Kraków"], "琴斯托霍瓦": ["Raków Częstochowa"], "圣埃蒂安": ["AS Saint-Étienne"], "南特": ["FC Nantes", "Nantes"], "阿尔梅里亚": ["UD Almería"], "皇家奥维耶多": ["Real Oviedo"], "哥伦布机员": ["Columbus Crew"], "多伦多FC": ["Toronto FC"], "瓦斯科达伽马": ["Vasco da Gama"], "科林蒂安": ["Corinthians"], "帕尔梅拉斯": ["Palmeiras"], "布拉甘蒂诺RB": ["Red Bull Bragantino"], "雷加塔斯巴西": ["CRB"], "隆德里纳": ["Londrina"], "奥伊金斯": ["O'Higgins"], "科布雷萨尔": ["Cobresal"], "费城联合": ["Philadelphia Union"], "新英格兰革命": ["New England Revolution"], "罗萨里奥中央": ["Rosario Central"], "飓风队": ["Huracán"], "达拉斯FC": ["FC Dallas"], "圣何塞地震": ["San Jose Earthquakes"], "全南天龙": ["Jeonnam Dragons"], "大邱FC": ["Daegu FC"], "VPS瓦萨": ["Vaasan Palloseura (VPS)"], "图尔库国际": ["FC Inter Turku"], "埃斯比约": ["Esbjerg fB"], "弗雷德里西亚": ["FC Fredericia"], "诺霍斯": ["Raufoss"], "兰黑姆": ["Ranheim"], "兹林": ["FC Zlín"], "奥洛穆茨": ["SK Sigma Olomouc"], "普雷斯顿": ["Preston North End"], "西布罗姆维奇": ["West Bromwich Albion"], "诺茨郡": ["Notts County"], "斯托克港": ["Stockport County"], "安特卫普": ["Royal Antwerp FC"], "沙勒罗瓦": ["Sporting Charleroi"], "女王公园": ["Queen's Park"], "邓弗姆林": ["Dunfermline Athletic"], "汉坎": ["Ham-Kam", "HamKam"], "罗森博格": ["Rosenborg", "Rosenborg BK"], "蒙特利尔CF": ["CF Montréal"], "纳什维尔SC": ["Nashville SC"], "纽约红牛": ["New York Red Bulls"], "迈阿密国际": ["Inter Miami", "Inter Miami CF"], "沙佩科恩斯": ["Chapecoense"], "弗鲁米嫩塞": ["Fluminense"], "流浪者": ["Rangers"], "圣约翰斯通": ["St Johnstone"], "博德闪耀": ["Bodo Glimt", "Bodo/Glimt", "Bodø/Glimt", "FK Bodø/Glimt"], "瓦勒伦加": ["Vålerenga"], "尤尔加登": ["Djurgårdens IF"], "奥尔格里特": ["Örgryte IS"], "布拉格斯拉维亚": ["SK Slavia Praha", "Slavia Prague"], "博莱斯拉夫": ["FK Mladá Boleslav"], "雅典AEK": ["AEK Athens"], "帕纳托利克斯": ["Panetolikos"], "维也纳快速": ["SK Rapid Wien"], "奥地利卢斯特瑙": ["Austria Lustenau", "SC Austria Lustenau"], "庞特普雷塔": ["Ponte Preta"], "福塔雷萨": ["Fortaleza"], "悉尼FC": ["Sydney FC"], "阿德莱德": ["Adelaide United"], "新潟天鹅": ["Albirex Niigata"], "仙台七夕": ["Vegalta Sendai"], "东京FC": ["FC Tokyo"], "水户蜀葵": ["Mito HollyHock"], "川崎前锋": ["Kawasaki Frontale"], "冈山绿雉": ["Fagiano Okayama"], "福图纳": ["Fortuna Sittard"], "SBV精英": ["Excelsior", "SBV Excelsior"], "国际米兰": ["Inter", "Inter Milan", "Internazionale"], "佛罗伦萨": ["Fiorentina"], "毕尔巴鄂": ["Athletic Bilbao", "Athletic Club"], "赫塔费": ["Getafe"], "盖斯": ["GAIS"], "哥德堡": ["IFK Goteborg"], "赫尔辛基": ["HJK Helsinki"], "库奥皮奥": ["KuPS"], "埃因霍温": ["PSV", "PSV Eindhoven"], "费耶诺德": ["Feyenoord"], "维京": ["Viking", "Viking FK"], "特罗姆瑟": ["Tromso", "Tromsø IL"], "赫尔城": ["Hull City"], "布伦特": ["Brentford"], "水晶宫": ["Crystal Palace"], "纽卡斯尔": ["Newcastle United"], "曼联": ["Manchester United"], "伯恩茅斯": ["AFC Bournemouth", "Bournemouth"], "热那亚": ["Genoa"], "威尼斯": ["Venezia"], "亚特兰大": ["Atalanta"], "弗洛西诺": ["Frosinone"], "摩纳哥": ["AS Monaco", "Monaco"], "里尔": ["LOSC Lille", "Lille", "Lille OSC"], "霍芬海姆": ["Hoffenheim", "TSG Hoffenheim"], "勒沃库森": ["Bayer Leverkusen"], "塞尔塔": ["Celta Vigo"], "贝蒂斯": ["Real Betis"], "雷恩": ["Rennes"], "斯特拉斯": ["Strasbourg"], "桑德兰": ["Sunderland"], "利兹联": ["Leeds United"], "弗赖堡": ["Freiburg", "SC Freiburg"], "拜仁": ["Bayern Munich"], "莱切": ["Lecce"], "尤文图斯": ["Juventus"], "皇家社会": ["Real Sociedad"], "莱万特": ["Levante"], "阿尔克马": ["AZ Alkmaar"], "特温特": ["FC Twente"], "乌迪内斯": ["Udinese"], "AC米兰": ["AC Milan"], "巴萨": ["Barcelona", "FC Barcelona"], "皇马": ["Real Madrid"], "里斯本": ["Sporting CP"], "维塞乌": ["Academico de Viseu", "Académico de Viseu", "Académico de Viseu（待确认）"], "洛杉矶FC": ["Los Angeles FC"], "洛城银河": ["LA Galaxy", "Los Angeles Galaxy"], "希伯尼安": ["Hibernian"], "凯尔特人": ["Celtic"], "斯托曼": ["Strommen"], "斯托姆加斯特": ["Stromsgodset"], "诺尔比": ["Norrby"], "北雪平": ["Norrkoping"], "图恩": ["Thun"], "卢加诺": ["Lugano"], "锡尔克堡": ["Silkeborg"], "北西兰": ["FC Nordsjaelland", "Nordsjaelland"], "米亚尔比": ["Mjallby"], "哈马比": ["BK Häcken", "Hammarby", "Hammarby IF"], "鹿特丹斯巴达": ["Sparta Rotterdam"], "阿贾克斯": ["AFC Ajax", "Ajax"], "松达尔": ["Sogndal"], "康斯文格": ["Kongsvinger"], "克卢日": ["Cluj"], "布加勒斯特迪纳摩": ["Dinamo Bucuresti"], "马德拉国民": ["Nacional"], "布拉加": ["Braga"], "OFI克里特": ["OFI Crete"], "塞萨洛尼基": ["PAOK"], "拉卡莱拉联": ["Union La Calera"], "天主大学": ["Universidad Catolica"], "亨克": ["Genk"], "标准列日": ["Standard Liege"], "中日德兰": ["Midtjylland"], "林比": ["Lyngby"], "格拉茨风暴": ["Sturm Graz"], "里德": ["Ried"], "巴勒莫": ["Palermo"], "凯勒雷斯": ["Carrarese"], "法鲁尔": ["Farul Constanta"], "加拉茨钢铁": ["Otelul Galati"], "锡永": ["Sion"], "洛桑": ["Lausanne"], "巴塞尔": ["Basel"], "草蜢": ["Grasshopper"], "伊韦尔东": ["Yverdon"], "克里恩斯": ["Kriens"], "布莱尼": ["Bryne"], "埃格尔森德": ["Egersund"], "摩斯": ["Moss"], "阿萨纳": ["Asane"], "马赛": ["Marseille", "Olympique de Marseille"], "勒阿弗尔": ["Le Havre"], "比尔森": ["Viktoria Plzen"], "帕尔杜比斯": ["Pardubice"], "卡斯特利翁": ["Castellon"], "希洪竞技": ["Sporting Gijon"], "阿里斯": ["Aris Thessaloniki"], "阿特罗米托斯": ["Atromitos"], "莫尔德": ["Molde", "Molde FK"], "腓特烈斯塔": ["Fredrikstad"], "河床": ["River Plate"], "竞技": ["Racing Club"], "巴拉卡斯中央": ["Barracas Central"], "里奥库尔托学生队": ["Estudiantes Rio Cuarto"], "墨西哥美洲": ["America"], "帕丘卡": ["Pachuca"], "海于格松": ["Haugesund"], "贺特": ["Hodd"], "奥利匹亚克斯": ["Olympiacos"], "卡拉马塔": ["Kalamata"], "布拉格斯巴达": ["Sparta Prague", "Sparta Praha"], "斯托瓦茨科": ["Slovacko"], "布鲁日": ["Club Brugge"], "圣图尔登": ["Sint Truidense", "Sint-Truiden"], "圣吉罗斯": ["Union Saint-Gilloise"], "色格拉布鲁日": ["Cercle Brugge"], "沃罗斯NPS": ["Volos"], "帕纳辛纳科斯": ["Panathinaikos"], "上海申花": ["Shanghai Shenhua"], "国际图尔": ["FC Inter Turku", "Inter Turku"], "格雷米奥": ["Gremio", "Grêmio"], "巴竞技": ["Athletico Paranaense", "Club Athletico Paranaense"], "哥本哈根": ["FC Copenhagen"], "库普斯": ["KuPS"], "格尼斯坦": ["Gnistan"], "欧登塞": ["Odense BK"], "本菲卡": ["Benfica"], "沃伦塔利": ["Voluntari"], "克拉约瓦大学": ["Universitatea Craiova"], "布里斯班": ["Brisbane Roar"], "奥克兰FC": ["Auckland FC"], "波鸿": ["Bochum"], "尼斯": ["Nice", "OGC Nice"], "巴黎圣曼": ["Paris Saint-Germain"], "福伦丹": ["Volendam"], "格拉夫": ["De Graafschap"], "埃沃斯堡": ["Elversberg", "SV Elversberg"], "谢菲联": ["Sheffield United"], "雷克斯": ["Wrexham"], "比利亚雷": ["Villarreal"], "米拉索尔": ["Mirassol"], "圣伯尔滕": ["St. Polten"], "赫塔韦尔斯": ["Hertha Wels"], "奥尔堡": ["AaB"], "霍布罗": ["Hobro"], "奥迪沃特": ["Oddevold"], "布莱格": ["Brage"], "瑞普斯威尔": ["Rapperswil-Jona"], "尼奈斯": ["Stade Nyonnais"], "克莱蒙": ["Clermont"], "罗达JC": ["Roda JC"], "阿尔克马尔青年队": ["Jong AZ Alkmaar"], "科其姆波": ["Coquimbo Unido"], "斯莱戈流浪者": ["Sligo Rovers"], "德里城": ["Derry City"], "里奥夸尔托学生队": ["Estudiantes Rio Cuarto"], "拉普拉塔体操": ["Gimnasia La Plata"], "布加勒斯特快速": ["Rapid Bucuresti"], "FK米耶尔库雷亚丘克": ["Csikszereda"], "科洛科洛": ["Colo Colo"], "康塞普西翁大学": ["Universidad de Concepcion"], "克里丘马": ["Criciuma"], "大宫松鼠RB": ["Omiya Ardija", "RB Omiya Ardija"], "浦和红钻": ["Urawa Red Diamonds"], "光州FC": ["Gwangju FC"], "金泉尚武": ["Gimcheon Sangmu"], "麦克阿瑟FC": ["Macarthur FC"], "西悉尼": ["Western Sydney Wanderers"], "林肯城": ["Lincoln City"], "伯明翰": ["Birmingham City"], "马竞": ["Atletico Madrid", "Atletico de Madrid", "Atlético Madrid"], "蒙扎": ["AC Monza", "Monza"], "斯图加特": ["Stuttgart", "VfB Stuttgart"], "莱红牛": ["RB Leipzig"], "门兴": ["Borussia Monchengladbach", "Borussia Mönchengladbach"], "不来梅": ["Werder Bremen"], "伊普斯": ["Ipswich Town"], "诺丁汉": ["Nottingham Forest"], "腓特烈": ["Fredrikstad", "Fredrikstad FK"], "马拉加": ["Malaga", "Málaga CF"], "维拉": ["Aston Villa"], "阿拉维斯": ["Alaves", "Deportivo Alavés"], "珀斯": ["Perth Glory"], "海牙": ["ADO Den Haag"], "塞维利亚": ["Sevilla"], "马尔默": ["Malmo", "Malmö FF"], "布兰": ["Brann", "SK Brann"], "都灵": ["Torino"], "格罗宁根": ["FC Groningen", "Groningen"], "鹿斯巴达": ["Sparta Rotterdam"], "利物浦": ["Liverpool"], "里奥阿维": ["Rio Ave"], "图卢兹": ["Toulouse", "Toulouse FC"], "米竞技": ["Atletico Mineiro", "Atlético Mineiro"], "新英格兰": ["New England Revolution"], "赫尔辛基火花": ["Gnistan", "IF Gnistan", "IF Gnistan（待确认）"], "圣旺红星": ["Red Star", "Red Star FC"], "南锡": ["AS Nancy Lorraine", "AS Nancy-Lorraine", "Nancy"], "拉科": ["Deportivo La Coruna", "Deportivo La Coruña"], "奥萨苏纳": ["Osasuna"], "阿尔维卡": ["AVS Futebol SAD（待确认）", "Alverca", "FC Alverca", "FC Alverca（待确认）"], "布拉干蒂诺RB": ["Bragantino", "Red Bull Bragantino"], "桑托斯": ["Santos"], "纽卡斯尔喷气机": ["Newcastle Jets"], "上海海港": ["Shanghai Port"], "大田韩亚市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "泰港": ["Port FC"], "北京国安": ["Beijing Guoan"], "加拉塔萨雷": ["Galatasaray"], "拜仁慕尼黑": ["Bayern Munich"], "LASK林茨": ["LASK", "LASK Linz"], "布拉迪斯拉发": ["Slovan Bratislava"], "曼彻斯特联": ["Manchester United"], "巴塞罗那": ["Barcelona"], "巴黎圣日耳曼": ["Paris Saint-Germain"], "浦项制铁": ["Pohang Steelers"], "大阪钢巴": ["Gamba Osaka"], "武里南联": ["Buriram United"], "奥林匹亚科斯": ["Olympiacos", "Olympiakos"], "费内巴切": ["Fenerbahce", "Fenerbahçe"], "曼彻斯特城": ["Manchester City"], "PSV埃因霍温": ["PSV", "PSV Eindhoven"], "皇家贝蒂斯": ["Real Betis"], "萨巴赫": ["Sabah FK"], "布里斯托尔城": ["Bristol City"], "伍尔弗汉普顿": ["Wolverhampton"], "町田泽维亚": ["Machida Zelvia"], "奈梅亨": ["NEC Nijmegen"], "奥莫尼亚": ["Omonia", "Omonia Nicosia"], "里昂": ["Lyon"], "费伦茨瓦罗斯": ["Ferencvaros", "Ferencváros"], "特拉布宗体育": ["Trabzonspor"], "萨格勒布迪纳摩": ["Dinamo Zagreb"], "维戈塞尔塔": ["Celta Vigo"], "圣吉卢瓦斯联合": ["Union Saint-Gilloise"], "莱赫波兹南": ["Lech Poznan", "Lech Poznań"], "阿尔克马尔": ["AZ Alkmaar"], "雷莫": ["Remo"], "中央海岸": ["Central Coast Mariners"], "不伦瑞克": ["Eintracht Braunschweig"], "埃夫斯堡": ["Elfsborg", "IF Elfsborg"], "蒙彼利埃": ["Montpellier"], "梅斯": ["Metz"], "威廉二世": ["Willem II"], "奥斯": ["TOP Oss"], "瓦尔韦克": ["RKC Waalwijk", "VVV-Venlo"], "博尔顿": ["Bolton Wanderers", "Bolton"], "法马利康": ["Famalicao", "Famalicão"], "阿罗卡": ["Arouca"], "维多利亚": ["Vitoria", "Vitória"], "弗鲁米嫩": ["Fluminense"], "横滨水手": ["Yokohama F. Marinos"], "鸟栖沙岩": ["Sagan Tosu"], "富山胜利": ["Kataller Toyama"], "安养FC": ["Anyang", "FC Anyang"], "纽喷气机": ["Newcastle Jets"], "朴次茅斯": ["Portsmouth"], "斯托克城": ["Stoke City"], "桑坦德": ["Racing Santander"], "斯旺西": ["Swansea City"], "特尔斯达": ["Telstar"], "欧塞尔": ["AJ Auxerre", "Auxerre"], "盐湖城": ["Real Salt Lake"], "蔚山现代": ["Ulsan HD"], "墨胜利": ["Melbourne Victory"], "大阪樱花": ["Cerezo Osaka"], "全北现代": ["Jeonbuk Hyundai Motors", "Jeonbuk Motors"], "勒芒": ["Le Mans"], "吉马良斯": ["Vitoria Guimaraes", "Vitória SC (Guimarães)"], "伯顿": ["Burton Albion"], "布罗姆利": ["Bromley"], "米尔顿": ["MK Dons"], "谢周三": ["Sheffield Wednesday"], "阿克宁顿": ["Accrington Stanley"], "奥德汉姆": ["Oldham Athletic"], "土耳其": ["Turkey", "Turkiye"], "比利时": ["Belgium"], "亚美尼亚": ["Armenia"], "塞浦路斯": ["Cyprus"], "阿尔巴尼": ["Albania"], "芬兰": ["Finland"], "黑山": ["Montenegro"], "拉脱维亚": ["Latvia"], "英格兰": ["England"], "克罗地亚": ["Croatia"], "捷克": ["Czech Republic", "Czechia"], "西班牙": ["Spain"], "新加坡": ["Singapore"], "巴拉圭": ["Paraguay"], "摩尔多瓦": ["Moldova"], "哈萨克": ["Kazakhstan"], "保加利亚": ["Bulgaria"], "冰岛": ["Iceland"], "苏格兰": ["Scotland"], "北马其顿": ["North Macedonia"], "塞尔维亚": ["Serbia"], "德国": ["Germany"], "卢森堡": ["Luxembourg"], "爱沙尼亚": ["Estonia"], "斯洛伐克": ["Slovakia"], "法罗群岛": ["Faroe Islands"], "斯洛文尼": ["Slovenia"], "瑞士": ["Switzerland"], "荷兰": ["Netherlands"], "希腊": ["Greece"], "阿根廷": ["Argentina"], "乌拉圭": ["Uruguay"], "哥伦比亚": ["Colombia"], "智利": ["Chile"], "湘南海洋": ["Shonan Bellmare"], "横滨FC": ["Yokohama FC"], "山形山神": ["Montedio Yamagata"], "日本": ["Japan"], "巴西": ["Brazil"], "中国": ["China"], "马来西亚": ["Malaysia"], "布雷达": ["NAC Breda"], "埃门": ["Emmen"], "格鲁吉亚": ["Georgia"], "匈牙利": ["Hungary"], "挪威": ["Norway"], "威尔士": ["Wales"], "登博思": ["Den Bosch", "FC Den Bosch"], "阿尔梅勒": ["Almere City"], "海尔蒙特": ["Helmond Sport"], "奥地利": ["Austria"], "爱尔兰": ["Ireland", "Republic of Ireland"], "瑞典": ["Sweden"], "波黑": ["Bosnia and Herzegovina"], "罗马尼亚": ["Romania"], "波兰": ["Poland"], "葡萄牙": ["Portugal"], "丹麦": ["Denmark"], "沙佩科": ["Chapecoense"], "达伽马": ["Vasco da Gama"], "北爱尔兰": ["Northern Ireland"], "科索沃": ["Kosovo"], "科里蒂巴": ["Coritiba"], "弗拉门戈": ["Flamengo"], "巴伊亚": ["Bahia"], "千叶市原": ["JEF United Chiba"], "清水鼓动": ["Shimizu S-Pulse"], "比勒费": ["Arminia Bielefeld"], "芬洛": ["VVV Venlo"], "特鲁瓦": ["Troyes"], "富川FC": ["Bucheon FC 1995"], "伯恩利": ["Burnley"], "布莱克本": ["Blackburn Rovers"], "萨普斯堡": ["Sarpsborg 08"], "利勒斯特": ["Lillestrom"], "厄格里特": ["Orgryte"], "卡尔马": ["Kalmar"], "索肖": ["Sochaux"], "敦刻尔克": ["Dunkerque"], "博塔弗戈": ["Botafogo", "Botafogo FR RJ"], "圣保罗": ["Sao Paulo", "São Paulo"], "圣路易斯城": ["St Louis City SC"], "大田市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "布里兰": ["Buriram United"], "加拉塔萨": ["Galatasaray"], "布拉迪斯": ["Slovan Bratislava"], "曼谷港务": ["Port FC", "Port FC（待确认）"], "淡宾尼士": ["Tampines Rovers"], "萨迪纳摩": ["Dinamo Zagreb"], "奥林匹亚": ["Olympiakos"], "布斯巴达": ["Sparta Prague"], "比亚韦": ["Jagiellonia Bialystok"], "格风暴": ["Sturm Graz"], "纽伦堡": ["1. FC Nürnberg", "Nurnberg"], "布雷斯特": ["Brest"], "南安普敦": ["Southampton"], "米堡": ["Middlesbrough"], "哥伦布": ["Columbus Crew"], "京都": ["Kyoto Sanga"], "查尔顿": ["Charlton Athletic"], "女王巡游": ["Queens Park Rangers"], "摩雷伦斯": ["Moreirense"], "圣克拉拉": ["Santa Clara"], "帕梅拉斯": ["Palmeiras"], "拉普大学": ["Estudiantes de La Plata"], "坎布尔": ["Cambuur Leeuwaarden"], "东京绿茵": ["Tokyo Verdy"], "佐加顿斯": ["Djurgardens"], "柔佛": ["Johor Darul Ta'zim"], "叻武里": ["Ratchaburi", "Ratchaburi FC"], "基尔": ["Holstein Kiel"], "巴吞联": ["BG Pathum United"], "帕纳辛纳": ["Panathinaikos"], "圣吉联合": ["Union Saint-Gilloise"], "埃斯托里": ["Estoril", "Estoril Praia"], "奥斯纳": ["Osnabruck", "VfL Osnabrück"], "赫拉克勒": ["Heracles Almelo"], "西布罗姆": ["West Bromwich Albion"], "温哥华": ["Vancouver Whitecaps", "Vancouver Whitecaps FC"], "斯拉维亚": ["Slavia Prague"], "托卢卡": ["Toluca"], "奥兰多": ["Orlando City"], "辛辛那提": ["FC Cincinnati"], "西雅图": ["Seattle Sounders FC", "Seattle Sounders"], "巴林": ["Bahrain"], "德累斯顿": ["Dynamo Dresden"], "名古屋鲸": ["Nagoya Grampus"], "札幌冈萨": ["Consadole Sapporo"], "洛里昂": ["Lorient"], "海伦芬": ["Heerenveen"], "前进之鹰": ["Go Ahead Eagles"], "吉维森特": ["Gil Vicente"], "马姆洛迪": ["Mamelodi Sundowns"], "维迪斯": ["Vitesse Arnhem"], "夏洛特FC": ["Charlotte FC"], "长崎航海": ["V-Varen Nagasaki"], "米尔沃尔": ["Millwall"], "贝红星": ["Crvena Zvezda", "Red Star Belgrade"], "特拉布宗": ["Trabzonspor"], "阿拉木图": ["Kairat Almaty"], "斯海杜克": ["Hajduk Split"], "红色小鬼": ["Lincoln Red Imps"], "根特": ["Gent", "KAA Gent"], "安德莱": ["Anderlecht"], "贝西克塔": ["Besiktas"], "埃因霍温FC": ["FC Eindhoven"], "托特纳姆热刺": ["Tottenham Hotspur"], "奥勒松": ["Aalesunds"], "罗德兹": ["Rodez"], "兰斯": ["Reims"], "磐田喜悦": ["Jubilo Iwata"], "惠灵顿": ["Wellington Phoenix"], "葡国民": ["Nacional da Madeira"], "马斯特里": ["Maastricht"], "圣马力诺": ["San Marino"], "意大利": ["Italy"], "马里迪莫": ["Maritimo"], "诺维奇": ["Norwich City"], "加的夫城": ["Cardiff City"]};
+const PK73_MULTI_AH = {"周一001": {"-1.5": [3.3, 1.3636], "-1.25": [2.93, 1.4386], "-1": [2.57, 1.5556], "-0.75": [2.12, 1.7937], "-0.5": [1.8772, 2.04], "-0.25": [1.6369, 2.39], "0": [1.4049, 3.13], "+0.25": [1.3185, 3.6], "+0.5": [1.2646, 4.09]}, "周一002": {"-0.25": [4.66, 1.2132], "0": [4.06, 1.2604], "+0.25": [2.85, 1.4587], "+0.5": [2.32, 1.6579], "+0.75": [2.03, 1.8621], "+1": [1.7246, 2.2], "+1.25": [1.5464, 2.57], "+1.5": [1.431, 2.92], "+1.75": [1.3077, 3.63]}, "周一003": {"-1.25": [3.84, 1.2825], "-1": [3.36, 1.346], "-0.75": [2.56, 1.5495], "-0.5": [2.16, 1.7519], "-0.25": [1.8547, 2.04], "0": [1.5376, 2.6], "+0.25": [1.3984, 3.11], "+0.5": [1.3115, 3.59], "+0.75": [1.2092, 4.72]}, "周一004": {"-3.5": [3.14, 1.3717], "-3.25": [2.83, 1.4405], "-3": [2.53, 1.5435], "-2.75": [2.13, 1.7407], "-2.5": [1.9174, 1.9524], "-2.25": [1.6993, 2.19], "-2": [1.5076, 2.63], "-1.75": [1.4115, 2.95], "-1.5": [1.3472, 3.27]}}; // {no: {line: [home_dec, away_dec]}} captured from Pinnacle multi-line AH at publish (browser cannot call Pinnacle: 401 with Origin)
+const PK73_MULTI_AH_AT = "12:07";
+const PK73_WEEK = ["周一","周二","周三","周四","周五","周六","周日"];
+
+function pk73Round(x, n) {
+  if (x === null || x === undefined || !isFinite(x)) return x;
+  // Python round(): correctly-rounded decimal, ties to even.
+  const neg = x < 0; let ax = Math.abs(x);
+  let s = ax.toFixed(n + 12);
+  const dot = s.indexOf(".");
+  const intPart = s.slice(0, dot), frac = s.slice(dot + 1);
+  const keep = frac.slice(0, n), rest = frac.slice(n);
+  let digits = (intPart + keep).split("").map(Number);
+  const first = Number(rest[0] || "0");
+  const restNonZero = /[1-9]/.test(rest.slice(1));
+  let roundUp = false;
+  if (first > 5) roundUp = true;
+  else if (first === 5) {
+    if (restNonZero) roundUp = true;
+    else { const last = digits.length ? digits[digits.length - 1] : 0; roundUp = (last % 2) === 1; }
+  }
+  if (roundUp) {
+    let i = digits.length - 1;
+    while (i >= 0) { if (digits[i] === 9) { digits[i] = 0; i--; } else { digits[i]++; break; } }
+    if (i < 0) digits.unshift(1);
+  }
+  const ds = digits.join("");
+  const ipLen = ds.length - n;
+  let out = n > 0 ? ds.slice(0, ipLen) + "." + ds.slice(ipLen) : ds;
+  let v = Number(out);
+  return neg ? -v : v;
+}
+function pk73Fmt(x, n) { // python f"{x:.nf}"
+  const v = pk73Round(x, n);
+  return (Object.is(v, -0) ? 0 : v).toFixed(n);
+}
+function pk73Signed(x, n) { const s = pk73Fmt(Math.abs(x), n); return (pk73Round(x, n) < 0 ? "-" : "+") + s; }
+
+function pk73PowerDevig(odds) {
+  const invs = odds.map(o => 1.0 / o);
+  let lo = 0.05, hi = 8.0;
+  for (let i = 0; i < 60; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (invs.reduce((a, x) => a + Math.pow(x, mid), 0) > 1.0) lo = mid; else hi = mid;
+  }
+  const k = 0.5 * (lo + hi);
+  const ps = invs.map(x => Math.pow(x, k));
+  const s = ps.reduce((a, b) => a + b, 0);
+  return ps.map(x => x / s);
+}
+function pk73Fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+function pk73Pois(k, lam) { return Math.exp(-lam) * Math.pow(lam, k) / pk73Fact(k); }
+function pk73AsianOver(line, lam) {
+  const fl = Math.floor(line);
+  const frac = pk73Round(line - fl, 2);
+  const n = fl;
+  const sumTo = (m) => { let s = 0; for (let k = 0; k < m; k++) s += pk73Pois(k, lam); return s; };
+  if (frac === 0.5) return Math.max(0, Math.min(1, 1 - sumTo(n + 1)));
+  if (frac === 0.0) { const pp = pk73Pois(n, lam); const pg = 1 - sumTo(n + 1); const d = 1 - pp; return d > 1e-12 ? pg / d : 0.5; }
+  if (frac === 0.25) { const pe = pk73Pois(n, lam); const pg = 1 - sumTo(n + 1); const d = 1 - 0.5 * pe; return d > 1e-12 ? pg / d : 0.5; }
+  if (frac === 0.75) { const pe = pk73Pois(n + 1, lam); const pg = 1 - sumTo(n + 2); const d = 1 - 0.5 * pe; return d > 1e-12 ? (pg + 0.5 * pe) / d : 0.5; }
+  return Math.max(0, Math.min(1, 1 - sumTo(n + 1)));
+}
+function pk73SolveLambda(line, pOver) {
+  let lo = 0.2, hi = 8.0;
+  for (let i = 0; i < 70; i++) { const mid = 0.5 * (lo + hi); if (pk73AsianOver(line, mid) < pOver) lo = mid; else hi = mid; }
+  return 0.5 * (lo + hi);
+}
+function pk73MarginProbs(lh, la, n = 14) {
+  const dist = new Map();
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const d = i - j; dist.set(d, (dist.get(d) || 0) + pk73Pois(i, lh) * pk73Pois(j, la)); }
+  return dist;
+}
+function pk73Cover(dist, line) { let s = 0; for (const [d, p] of dist) if (d + line > 0) s += p; return s; }
+function pk73FitSplit(pH, pA, lamT) {
+  const target = pH / Math.max(1e-9, pH + pA);
+  let lo = 0.02, hi = 0.98;
+  for (let i = 0; i < 60; i++) {
+    const mid = 0.5 * (lo + hi);
+    const dist = pk73MarginProbs(lamT * mid, lamT * (1 - mid));
+    let ph = 0, pa = 0; for (const [d, p] of dist) { if (d > 0) ph += p; if (d < 0) pa += p; }
+    if (ph / Math.max(1e-9, ph + pa) < target) lo = mid; else hi = mid;
+  }
+  const mid = 0.5 * (lo + hi);
+  return [lamT * mid, lamT * (1 - mid)];
+}
+function pk73Describe(rq, side, home = "主队", away = "客队") {
+  rq = Math.trunc(rq);
+  if (side === "让平") { if (rq < 0) return home + "刚好净胜 " + (-rq) + " 球"; if (rq > 0) return away + "刚好净胜 " + rq + " 球"; return "平局"; }
+  if (side === "让胜") { const t = 1 - rq; if (t >= 1) return home + "净胜至少 " + t + " 球"; if (t === 0) return home + "不败（" + home + "胜或平局，即" + away + "赢不了）"; return home + "最多输 " + (-t) + " 球（含" + home + "胜/平局，即" + away + "赢不了 " + (-t + 1) + " 球以上）"; }
+  if (side === "让负") { const t = -rq - 1; if (t <= -1) return away + "净胜至少 " + (-t) + " 球"; if (t === 0) return home + "不胜（平局或" + away + "胜，即" + home + "赢不了）"; return home + "最多赢 " + t + " 球（含平局/" + away + "胜，即赢不了 " + (t + 1) + " 球以上）"; }
+  return "";
+}
+function pk73HcapProbs(ah, rq, pois) {
+  rq = Math.trunc(rq);
+  const cover = (line) => { for (const k of Object.keys(ah || {})) if (Math.abs(Number(k) - line) < 1e-9) return pk73PowerDevig(ah[k])[0]; return null; };
+  const needWin = rq - 0.5, needWl = rq + 0.5;
+  const cWin = cover(needWin), cWl = cover(needWl);
+  const lines = { "让胜": needWin, "让胜+让平": needWl };
+  let res;
+  if (cWin !== null && cWl !== null) res = { win: cWin, draw: cWl - cWin, loss: 1 - cWl, p_src: "平博亚盘", lines };
+  else if (pois) {
+    const dist = pk73MarginProbs(pois[0], pois[1]);
+    const pw = cWin !== null ? cWin : pk73Cover(dist, needWin);
+    const pwl = cWl !== null ? cWl : pk73Cover(dist, needWl);
+    const missing = []; if (cWin === null) missing.push(needWin); if (cWl === null) missing.push(needWl);
+    res = { win: pw, draw: pwl - pw, loss: 1 - pwl, p_src: "平博亚盘+泊松拟合补线（缺 AH " + missing.map(m => pk73Signed(m, 1)).join("/") + "）", lines };
+  } else return null;
+  res.rq = rq;
+  res.desc = {}; for (const k of ["让胜", "让平", "让负"]) res.desc[k] = pk73Describe(rq, k);
+  return res;
+}
+function pk73ToDec(p) { p = Number(p); if (Math.abs(p) >= 100) return p > 0 ? 1 + p / 100 : 1 + 100 / Math.abs(p); return p; }
+function pk73Am2Dec(a) { a = Number(a); if (1 < a && a < 100) return pk73Round(a, 4); if (a > 0) return pk73Round(1 + a / 100, 4); if (a < 0) return pk73Round(1 + 100 / (-a), 4); return null; }
+
+function pk73Attrs(tag) { const o = {}; const re = /([\w-]+)="([^"]*)"/g; let m; while ((m = re.exec(tag))) o[m[1]] = m[2]; return o; }
+function pk73Rows(html) {
+  const out = []; if (!html) return out;
+  const re = /(<tr[^>]*class="[^"]*bet-tb-tr[^"]*"[^>]*>)([\s\S]*?)(?=<\/tr>|$)/gi; let m;
+  while ((m = re.exec(html))) { out.push([m[1], m[2]]); if (m[0].length === 0) re.lastIndex++; }
+  return out;
+}
+function pk73ParseTcMain(html) {
+  const rows = {};
+  for (const [open, body] of pk73Rows(html)) {
+    const a = pk73Attrs(open);
+    const no = (a["data-matchnum"] || "").trim();
+    if (!no) continue;
+    const cls = a["class"] || "";
+    const sub = {}; (a["data-subactive"] || "").split(",").forEach(x => { const i = x.indexOf(":"); if (i >= 0) sub[x.slice(0, i)] = x.slice(i + 1); });
+    const ended = a["data-isend"] === "1" || cls.includes("bet-tb-end");
+    if (!rows[no]) rows[no] = { key: no, no, home_cn: a["data-homesxname"] || "", away_cn: a["data-awaysxname"] || "", league_cn: a["data-simpleleague"] || "", ko_date: a["data-matchdate"] || "", ko_time: a["data-matchtime"] || "", isend: ended ? "1" : "0", hc: a["data-rangqiu"] || "", nspfdg: sub["nspfdg"] || "0", nspf: {}, spf: {} };
+    const re = /data-type="(nspf|spf)"\s+data-value="(\d)"\s+data-sp="([\d.]*)"/g; let m;
+    while ((m = re.exec(body))) { if (m[3]) { const v = Number(m[3]); if (!isNaN(v)) rows[no][m[1]][m[2]] = v; } }
+  }
+  return rows;
+}
+function pk73ParseJq(html) {
+  const rows = {};
+  for (const [open, body] of pk73Rows(html)) {
+    const a = pk73Attrs(open); const no = (a["data-matchnum"] || "").trim(); if (!no) continue;
+    const jq = {}; const re = /data-type="(?:jqs|jq|zjq)"\s+data-value="(\d)"\s+data-sp="([\d.]+)"/g; let m;
+    while ((m = re.exec(body))) jq[String(Number(m[1]))] = Number(m[2]);
+    if (Object.keys(jq).length) rows[no] = jq;
+  }
+  return rows;
+}
+function pk73Limit(k) { for (const L of (k.limits || [])) if (L.type === "maxRiskStake" && L.amount !== null && L.amount !== undefined) { const v = Number(L.amount); return isNaN(v) ? null : v; } return null; }
+function pk73ParsePin(frame) {
+  const M = frame.pin_matchups || [], K = frame.pin_markets || [];
+  const ml = {};
+  for (const k of K) {
+    if (k.type !== "moneyline" || k.isAlternate) continue;
+    if ("period" in k && k.period !== 0) continue;
+    const pr = {}; (k.prices || []).forEach(x => pr[x.designation] = x);
+    if ("home" in pr && "draw" in pr && "away" in pr) {
+      try { const x12 = ["home", "draw", "away"].map(d => pk73Am2Dec(pr[d].price)); if (x12.every(x => x && x > 1)) ml[k.matchupId] = [x12, pk73Limit(k)]; } catch (e) {}
+    }
+  }
+  const out = [];
+  for (const m of M) {
+    const mid = m.id; if (!(mid in ml)) continue;
+    let home = m.home, away = m.away;
+    if (!home || !away) { const P = {}; (m.participants || []).forEach(p => P[p.alignment] = p.name); home = home || P.home; away = away || P.away; }
+    if (!home || !away) continue;
+    let lg = m.league; if (lg && typeof lg === "object") lg = lg.name || "";
+    out.push({ id: mid, start: m.startTime, league: lg || "", home, away, x12: ml[mid][0] });
+  }
+  return out;
+}
+function pk73PinTotals(frame) {
+  const totals = {};
+  for (const k of (frame.pin_markets || [])) {
+    if (k.type !== "total" || k.isAlternate) continue;
+    if ("period" in k && k.period !== 0) continue;
+    const pr = {}; (k.prices || []).forEach(x => pr[x.designation] = x);
+    if ("over" in pr && "under" in pr) {
+      const ov = pr.over.price, un = pr.under.price;
+      const pts = (pr.over.points !== null && pr.over.points !== undefined) ? pr.over.points : k.points;
+      if (ov && un && pts !== null && pts !== undefined) {
+        const od = pk73ToDec(ov), ud = pk73ToDec(un);
+        if (od > 1.01 && ud > 1.01) totals[k.matchupId] = { line: Number(pts), over_odds: od, under_odds: ud };
+      }
+    }
+  }
+  return totals;
+}
+function pk73PinAh(frame) {
+  const out = {};
+  for (const k of (frame.pin_markets || [])) {
+    if (k.type !== "spread") continue;
+    if ("period" in k && !(k.period === 0 || k.period === null)) continue;
+    const pr = {}; (k.prices || []).forEach(x => pr[x.designation] = x);
+    if (!("home" in pr) || !("away" in pr)) continue;
+    const pts = pr.home.points;
+    if (pts === null || pts === undefined || pr.home.price === null || pr.home.price === undefined || pr.away.price === null || pr.away.price === undefined) continue;
+    const h = pk73ToDec(pr.home.price), a = pk73ToDec(pr.away.price);
+    if (h > 1.01 && a > 1.01) { (out[k.matchupId] = out[k.matchupId] || {})[String(Number(pts))] = [h, a]; }
+  }
+  return out;
+}
+function pk73Strip(s) { return String(s).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase(); }
+function pk73Norm(s) { return pk73Strip(s).replace(/\b(fc|cf|afc|sc|ac|club|the)\b/g, " ").replace(/[^a-z0-9]/g, ""); }
+function pk73SeqRatio(a, b) {
+  // difflib.SequenceMatcher(None, a, b).ratio() for short strings (no autojunk below length 200)
+  const b2j = new Map();
+  for (let j = 0; j < b.length; j++) { const c = b[j]; if (!b2j.has(c)) b2j.set(c, []); b2j.get(c).push(j); }
+  const findLongest = (alo, ahi, blo, bhi) => {
+    let besti = alo, bestj = blo, bestsize = 0; let j2len = new Map();
+    for (let i = alo; i < ahi; i++) {
+      const newj2len = new Map();
+      for (const j of (b2j.get(a[i]) || [])) {
+        if (j < blo) continue; if (j >= bhi) break;
+        const k = (j2len.get(j - 1) || 0) + 1; newj2len.set(j, k);
+        if (k > bestsize) { besti = i - k + 1; bestj = j - k + 1; bestsize = k; }
+      }
+      j2len = newj2len;
+    }
+    return [besti, bestj, bestsize];
+  };
+  let matches = 0; const queue = [[0, a.length, 0, b.length]];
+  while (queue.length) { const [alo, ahi, blo, bhi] = queue.pop(); const [i, j, k] = findLongest(alo, ahi, blo, bhi); if (k) { matches += k; if (alo < i && blo < j) queue.push([alo, i, blo, j]); if (i + k < ahi && j + k < bhi) queue.push([i + k, ahi, j + k, bhi]); } }
+  const T = a.length + b.length; return T ? 2.0 * matches / T : 1.0;
+}
+function pk73NameSim(cn, en, mp) {
+  let best = 0; const e = pk73Norm(en);
+  for (const cand of (mp[cn] || [])) {
+    const c = pk73Norm(cand); if (!c || !e) continue;
+    if (c === e) return 1.0;
+    const v = (c.length >= 4 && e.length >= 4 && (e.includes(c) || c.includes(e))) ? 0.9 : pk73SeqRatio(c, e);
+    if (v > best) best = v;
+  }
+  return best;
+}
+function pk73KoUtc(r) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(r.ko_date || ""), t = /^(\d{1,2}):(\d{2})/.exec(r.ko_time || "");
+  if (!m || !t) return null;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +t[1] - 8, +t[2]);
+}
+function pk73Pair(tcRows, pinRows, mp) {
+  const pinT = [];
+  for (const p of pinRows) { const t = Date.parse(p.start); if (!isNaN(t)) pinT.push([p, t]); }
+  const used = new Set(), res = {};
+  const order = Object.values(tcRows).sort((a, b) => { const ka = [a.ko_date || "", a.ko_time || "", a.no || ""], kb = [b.ko_date || "", b.ko_time || "", b.no || ""]; for (let i = 0; i < 3; i++) { if (ka[i] < kb[i]) return -1; if (ka[i] > kb[i]) return 1; } return 0; });
+  for (const r of order) {
+    const ko = pk73KoUtc(r);
+    if (ko === null) { res[r.key] = [null, 0, "no_ko"]; continue; }
+    const cands = [];
+    for (const [p, t] of pinT) { if (used.has(p.id)) continue; const gap = Math.abs((t - ko) / 1000); if (gap > 3 * 3600) continue; const s = pk73NameSim(r.home_cn, p.home, mp) + pk73NameSim(r.away_cn, p.away, mp); cands.push([s - gap / 1e6, p]); }
+    cands.sort((a, b) => b[0] - a[0]);
+    if (!cands.length) { res[r.key] = [null, 0, "no_pin_candidate"]; continue; }
+    const [s, p] = cands[0]; const second = cands.length > 1 ? cands[1][0] : 0;
+    if (s >= 1.5 && (s >= 1.95 || s - second >= 0.15)) { used.add(p.id); res[r.key] = [p, pk73Round(Math.min(s, 2), 3), "alias"]; }
+    else res[r.key] = [null, pk73Round(s, 3), "unmapped"];
+  }
+  return res;
+}
+function pk73TsMs(s) { // "YYYY-MM-DD HH:MM:SS" Beijing -> epoch ms
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s || ""); if (!m) return NaN;
+  return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5], +(m[6] || 0));
+}
+function pk73Combos(arr, k) { const out = []; const rec = (start, cur) => { if (cur.length === k) { out.push(cur.slice()); return; } for (let i = start; i < arr.length; i++) { cur.push(arr[i]); rec(i + 1, cur); cur.pop(); } }; rec(0, []); return out; }
+function pk73Prod(a) { return a.reduce((x, y) => x * y, 1); }
+const pk73LK = (no, side) => no + "|" + side;
+
+function pk73BuildTicks(frames, dateIso) {
+  const dt = new Date(dateIso + "T00:00:00Z"); const wk = PK73_WEEK[(dt.getUTCDay() + 6) % 7];
+  const matchMeta = {}; const tickRecords = [];
+  const sorted = frames.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  for (const fr of sorted) {
+    const ts = fr.ts_bj; if (!ts) continue;
+    const hh = +ts.slice(11, 13), mm = +ts.slice(14, 16);
+    if (hh > 22 || (hh === 22 && mm > 50)) continue;
+    const tcRows = pk73ParseTcMain(fr.tc_main_html || "");
+    const tcDay = {}; for (const k of Object.keys(tcRows)) if (k.startsWith(wk) && tcRows[k].isend !== "1") tcDay[k] = tcRows[k];
+    if (!Object.keys(tcDay).length) continue;
+    const pinRows = pk73ParsePin(fr);
+    const paired = pk73Pair(tcDay, pinRows, PK73_ALIAS);
+    const legs = new Map();
+    for (const no of Object.keys(tcDay)) {
+      const tc = tcDay[no]; const pObj = (paired[no] || [null])[0];
+      if (!(no in matchMeta)) matchMeta[no] = { no, league: tc.league_cn || "", ko_bj: ((tc.ko_date || "").slice(5) + " " + (tc.ko_time || "")).trim(), home_cn: tc.home_cn || "", away_cn: tc.away_cn || "", home_en: pObj ? pObj.home : "", away_en: pObj ? pObj.away : "", rq: Math.trunc(Number(tc.hc || 0)) };
+      if (!pObj || !pObj.x12) continue;
+      const nspf = tc.nspf || {};
+      if (!["3", "1", "0"].every(v => v in nspf)) continue;
+      const oTc = [nspf["3"], nspf["1"], nspf["0"]];
+      const pPin = pk73PowerDevig(pObj.x12), pTc = pk73PowerDevig(oTc);
+      ["胜", "平", "负"].forEach((side, idx) => legs.set(pk73LK(no, side), { no, side, O_tc: oTc[idx], p_pin: pPin[idx], p_tc: pTc[idx], pO: pPin[idx] * oTc[idx], mid: pObj.id }));
+    }
+    if (legs.size) tickRecords.push({ key: fr.key, ts_bj: ts, ts_ms: pk73TsMs(ts), legs, jq_rows: pk73ParseJq(fr.tc_jq_html || ""), pin_totals: pk73PinTotals(fr), pin_ah: pk73PinAh(fr), paired, tc_day: tcDay });
+  }
+  return { matchMeta, tickRecords, framesLoaded: frames.length };
+}
+
+function pk73Compute(frames, dateIso, opts = {}) {
+  const multiAh = opts.multiAh || PK73_MULTI_AH || {};
+  const { matchMeta, tickRecords, framesLoaded } = pk73BuildTicks(frames, dateIso);
+  const day = dateIso.replace(/-/g, "");
+  const lockDay = Math.max(1, Math.round((Date.parse(dateIso + "T00:00:00Z") - Date.parse("2026-12-27T00:00:00Z")) / 86400000) + 1);
+  const findTickOffset = (idx, delta, tol) => {
+    const target = tickRecords[idx].ts_ms + delta * 60000; let bestJ = null, bestDiff = 1e9;
+    tickRecords.forEach((tr, j) => { const diff = Math.abs(tr.ts_ms - target) / 60000; if (diff <= tol && diff < bestDiff) { bestDiff = diff; bestJ = j; } });
+    return bestJ;
+  };
+  let tcMainRef = {}, tcJqRef = {};
+  if (tickRecords.length) { tcMainRef = tickRecords[tickRecords.length - 1].tc_day; tcJqRef = tickRecords[tickRecords.length - 1].jq_rows; }
+  const pool = [];
+  if (tickRecords.length) {
+    const first = tickRecords[0];
+    for (const lg of first.legs.values()) {
+      const meta = matchMeta[lg.no];
+      pool.push({ no: lg.no, cn: meta.home_cn + "-" + meta.away_cn, eh: meta.home_en, ea: meta.away_en, league: meta.league, ko_bj: meta.ko_bj, market: "胜平负", pick: lg.side, rq: 0, tc: lg.O_tc, p: lg.p_pin, protect: lg.p_pin >= 0.42 ? "胜平负" : null });
+    }
+  }
+  // CAR 1 杨德昌
+  const allMorning = pool.map(l => ({ ...l, pO: pk73Round(l.p * l.tc, 4) })).sort((a, b) => b.pO - a.pO);
+  const ydcQual = allMorning.filter(x => x.pO >= 1.0);
+  const topM = allMorning[0] || null;
+  const carYdc = { id: "yangdechang", name: "杨德昌", role: "保留标尺 1 · 早盘正期望", bankroll: 400, status: ydcQual.length ? "有票" : "空仓", n_tickets: ydcQual.length ? 1 : 0, tickets: [], stake: 0,
+    peak_leg: topM ? { no: topM.no, match: topM.cn, market: topM.market, pick: topM.pick, O: topM.tc, p: pk73Round(topM.p, 4), pO: topM.pO } : null,
+    note: (!ydcQual.length && topM) ? "今日早盘全场最高单腿为 " + topM.no + " " + topM.pick + " @" + topM.tc + "（pO=" + pk73Fmt(topM.pO, 4) + " < 1.00），坚决空仓。" : "早盘触发正期望出票。" };
+
+  const mutex = new Map(), mutexEvents = [], gasparSignals = [], hoffmanSignals = [];
+  let gasparPeak = null, hoffPeakLeg1 = null, hoffPeakPair = null;
+  tickRecords.forEach((tr, i) => {
+    const jPrev = findTickOffset(i, -15, 3), jP4 = findTickOffset(i, 4, 2), jP6 = findTickOffset(i, 6, 2);
+    const prevLegs = jPrev !== null ? tickRecords[jPrev].legs : new Map();
+    for (const cur of tr.legs.values()) {
+      const key = pk73LK(cur.no, cur.side); const prev = prevLegs.get(key); if (!prev) continue;
+      const dpPin = cur.p_pin - prev.p_pin, dpTc = cur.p_tc - prev.p_tc, cFlow = dpTc - dpPin;
+      const pAdj = prev.p_pin + 0.8 * dpPin;
+      const oExec = jP4 !== null ? ((tickRecords[jP4].legs.get(key) || cur).O_tc) : cur.O_tc;
+      const ev = pAdj * oExec;
+      const cand = { tick: tr.key, ts_bj: tr.ts_bj, no: cur.no, side: cur.side, dp_pin_pp: pk73Round(dpPin * 100, 2), c_flow_pp: pk73Round(cFlow * 100, 2), p_adj: pk73Round(pAdj, 4), O_exec: oExec, ev: pk73Round(ev, 4) };
+      if (gasparPeak === null || cand.dp_pin_pp > gasparPeak.dp_pin_pp) gasparPeak = cand;
+      if (dpPin >= 0.025 && cFlow <= -0.025 && ev >= 1.005) { if (!mutex.has(key)) { mutex.set(key, { winner: "加斯帕诺", tick: tr.key, ts_bj: tr.ts_bj }); gasparSignals.push(cand); } }
+    }
+    const legsList = Array.from(tr.legs.values());
+    for (const leg1 of legsList) {
+      const k1 = pk73LK(leg1.no, leg1.side); const prev1 = prevLegs.get(k1);
+      const dp1 = prev1 ? leg1.p_pin - prev1.p_pin : 0;
+      if (hoffPeakLeg1 === null || leg1.pO > hoffPeakLeg1.pO) hoffPeakLeg1 = { tick: tr.key, ts_bj: tr.ts_bj, no: leg1.no, side: leg1.side, O_tc: leg1.O_tc, p_pin: pk73Round(leg1.p_pin, 4), pO: pk73Round(leg1.pO, 4), dp_pin_pp: pk73Round(dp1 * 100, 2) };
+      const anchors = legsList.filter(x => x.no !== leg1.no);
+      let bestAnc = null, bestCpO = -1;
+      if (anchors.length) {
+        for (const a of anchors) { const cpO = leg1.pO * a.pO; if (cpO > bestCpO + 0.001 || (Math.abs(cpO - bestCpO) <= 0.001 && (bestAnc === null || a.O_tc < bestAnc.O_tc))) { bestCpO = cpO; bestAnc = a; } }
+        if (hoffPeakPair === null || bestCpO > hoffPeakPair.comb_pO) hoffPeakPair = { tick: tr.key, ts_bj: tr.ts_bj, leg1: leg1.no + " " + leg1.side + " @" + leg1.O_tc + " (pO=" + pk73Fmt(leg1.pO, 4) + ")", leg2: bestAnc.no + " " + bestAnc.side + " @" + bestAnc.O_tc + " (pO=" + pk73Fmt(bestAnc.pO, 4) + ")", comb_O: pk73Round(leg1.O_tc * bestAnc.O_tc, 4), comb_p: pk73Round(leg1.p_pin * bestAnc.p_pin, 4), comb_pO: pk73Round(bestCpO, 4) };
+      }
+      if (leg1.pO >= 1.0 && dp1 < 0.025) {
+        if (mutex.has(k1)) { if (mutex.get(k1).winner === "加斯帕诺") mutexEvents.push({ tick: tr.key, ts_bj: tr.ts_bj, no: leg1.no, side: leg1.side, action: "SKIPPED_BY_MUTEX", winner: "加斯帕诺" }); continue; }
+        if (anchors.length && bestCpO >= 1.0) {
+          let e1, e2, delay;
+          if (jP6 !== null) { e1 = tickRecords[jP6].legs.get(k1) || leg1; e2 = tickRecords[jP6].legs.get(pk73LK(bestAnc.no, bestAnc.side)) || bestAnc; delay = "+6m 帧 " + tickRecords[jP6].key; }
+          else { e1 = leg1; e2 = bestAnc; delay = "末帧不足+6m，暂按当前帧"; }
+          const cO = e1.O_tc * e2.O_tc, cp = e1.p_pin * e2.p_pin, cpO = cp * cO;
+          if (cpO >= 1.0) {
+            const f = 0.25 * (cpO - 1) / (cO - 1); const stake = Math.max(2, Math.floor(Math.min(400 * f, 8) / 2) * 2);
+            mutex.set(k1, { winner: "菲利普·塞莫尔·霍夫曼", tick: tr.key, ts_bj: tr.ts_bj });
+            hoffmanSignals.push({ tick: tr.key, ts_bj: tr.ts_bj, delay_note: delay, leg1: { no: e1.no, side: e1.side, O: e1.O_tc, p: pk73Round(e1.p_pin, 4), pO: pk73Round(e1.pO, 4) }, leg2: { no: e2.no, side: e2.side, O: e2.O_tc, p: pk73Round(e2.p_pin, 4), pO: pk73Round(e2.pO, 4) }, comb_O: pk73Round(cO, 4), comb_p: pk73Round(cp, 4), comb_pO: pk73Round(cpO, 4), stake });
+          }
+        }
+      }
+    }
+  });
+  const lastTs = tickRecords.length ? tickRecords[tickRecords.length - 1].ts_bj.slice(11, 16) : "";
+  const scanWin = tickRecords.length ? tickRecords[0].ts_bj.slice(11, 16) + "–" + lastTs : "无";
+  const carGaspar = { id: "gaspar_noe", name: "加斯帕诺", role: "保留标尺 2 · 15分钟急拉蒸汽", bankroll: 400, status: gasparSignals.length ? "有票" : "监控中（暂未触发）", n_tickets: gasparSignals.length, tickets: gasparSignals,
+    stake: gasparSignals.reduce((a, x) => a + (x.stake || 0), 0), ticks_scanned: tickRecords.length, scan_window_bj: scanWin, peak_obs: gasparPeak,
+    note: (!gasparSignals.length && gasparPeak) ? "截至 " + lastTs + " 已扫描 " + tickRecords.length + " 帧，暂未出现 15 分钟 Δp≥+2.5pp 急拉（最大 Δp=" + pk73Signed(gasparPeak.dp_pin_pp, 2) + "pp，" + gasparPeak.no + gasparPeak.side + "），盘中继续监控至 22:50。" : (gasparSignals.length ? "已触发盘中急拉信号。" : "暂无有效对照帧，盘中继续监控至 22:50。") };
+  const carHoff = { id: "philip_hoffman", name: "菲利普·塞莫尔·霍夫曼", role: "主假设 1 · 盘中慢漂移 2串1（只看 CLV）", bankroll: 400, status: hoffmanSignals.length ? "有票" : "监控中（暂未触发）", n_tickets: hoffmanSignals.length, tickets: hoffmanSignals,
+    stake: hoffmanSignals.reduce((a, x) => a + x.stake, 0), ticks_scanned: tickRecords.length, scan_window_bj: scanWin, mutex_conflicts: mutexEvents.length, mutex_events: mutexEvents, peak_leg1: hoffPeakLeg1, peak_pair: hoffPeakPair,
+    note: (!hoffmanSignals.length && hoffPeakLeg1) ? "截至 " + lastTs + " 已串行扫描 " + tickRecords.length + " 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=" + pk73Fmt(hoffPeakLeg1.pO, 4) + "（" + hoffPeakLeg1.no + hoffPeakLeg1.side + " @" + hoffPeakLeg1.O_tc + "），最优配对合 pO=" + pk73Fmt(hoffPeakPair.comb_pO, 4) + "（未达 1.00），继续盘中监控至 22:50。" : (hoffmanSignals.length ? "已触发慢漂移 2串1。" : "暂无有效对照帧，继续盘中监控至 22:50。") };
+
+  const latestTr = tickRecords.length ? tickRecords[tickRecords.length - 1] : null;
+  const pinByNo = {};
+  for (const tr of tickRecords) for (const no of Object.keys(matchMeta)) { const p = (tr.paired[no] || [null])[0]; if (p && p.x12) pinByNo[no] = { x12: p.x12, id: p.id, home: p.home, away: p.away }; }
+  const jqLatest = ((latestTr && Object.keys(latestTr.jq_rows).length) ? latestTr.jq_rows : tcJqRef) || tcJqRef;
+  const nos = Object.keys(matchMeta).sort();
+  const solMatches = [], solCands = [];
+  for (const no of nos) {
+    const meta = matchMeta[no]; let tot = null;
+    if (latestTr && no in latestTr.paired) { const p = latestTr.paired[no][0]; if (p && p.id in latestTr.pin_totals) tot = latestTr.pin_totals[p.id]; }
+    const jq = jqLatest[no] || tcJqRef[no] || {};
+    if (!tot || !Object.keys(jq).length) continue;
+    const pOv = pk73PowerDevig([tot.over_odds, tot.under_odds])[0];
+    const lam = pk73SolveLambda(tot.line, pOv);
+    const bins = {}; let bestAllowed = null;
+    for (let g = 0; g < 8; g++) {
+      let pg; if (g < 7) pg = pk73Pois(g, lam); else { let s = 0; for (let k = 0; k < 7; k++) s += pk73Pois(k, lam); pg = Math.max(0, 1 - s); }
+      const oG = jq[String(g)]; if (oG === undefined || oG === null) continue;
+      const pO = pg * oG, allowed = oG <= 6.0;
+      const rec = { no, match: meta.home_cn + " vs " + meta.away_cn, bin: g < 7 ? g + "球" : "7+球", g, p_pois: pk73Round(pg, 4), O_tc: oG, pO: pk73Round(pO, 4), allowed_le_6: allowed, lambda: pk73Round(lam, 4), total_line: tot.line };
+      bins[rec.bin] = rec;
+      if (allowed) { solCands.push(rec); if (bestAllowed === null || pO > bestAllowed.pO) bestAllowed = rec; }
+    }
+    solMatches.push({ no, match: meta.home_cn + " vs " + meta.away_cn, total_line: tot.line, over_odds: pk73Round(tot.over_odds, 4), under_odds: pk73Round(tot.under_odds, 4), p_over_devig: pk73Round(pOv, 4), lambda: pk73Round(lam, 4), best_allowed: bestAllowed, bins });
+  }
+  solCands.sort((a, b) => b.pO - a.pO);
+  const solPick = solCands.find(x => x.pO >= 0.9) || null;
+  const carSol = { id: "sol_kyung_gu", name: "薛景求", role: "主假设 2 · 总进球单关（B1）", bankroll: 400, status: solPick ? "有票" : "空仓", n_tickets: solPick ? 1 : 0, stake: solPick ? 20 : 0,
+    tickets: solPick ? [{ ...solPick, market: "总进球单关", pick: solPick.bin, stake: 20, potential_return: pk73Round(20 * solPick.O_tc, 2) }] : [],
+    selected_bin_log: solPick ? solPick.bin : null, matches_lambda: solMatches, top5_candidates: solCands.slice(0, 5),
+    note: solPick ? "选中 " + solPick.no + " " + solPick.match + " 总进球「" + solPick.bin + "」@" + solPick.O_tc + "（泊松 Λ=" + pk73Fmt(solPick.lambda, 3) + "，p=" + pk73Fmt(solPick.p_pois * 100, 2) + "%，pO=" + pk73Fmt(solPick.pO, 4) + " ≥ 0.90），纸面下注 20 元。" : (solCands.length ? "今日 " + solMatches.length + " 场总进球单关（赔率≤6.0）最高 pO=" + pk73Fmt(solCands[0].pO, 4) + "（" + solCands[0].no + " " + solCands[0].bin + " @" + solCands[0].O_tc + "）< 0.90，今日空仓。" : "今日暂无可用总进球单关数据。") };
+
+  const mikiLegs = [];
+  for (const no of nos) {
+    const meta = matchMeta[no]; const tc = tcMainRef[no] || {}; const nspf = tc.nspf || {}, spf = tc.spf || {}, rq = meta.rq;
+    if (["3", "1", "0"].every(v => v in nspf)) { const o3 = [nspf["3"], nspf["1"], nspf["0"]]; const p3 = pk73PowerDevig(o3); ["胜", "平", "负"].forEach((side, idx) => { if (p3[idx] >= 0.6) mikiLegs.push({ no, match: meta.home_cn + " vs " + meta.away_cn, market: "胜平负", pick: side, rq: 0, O_tc: o3[idx], p_tc: pk73Round(p3[idx], 4) }); }); }
+    if (["3", "1", "0"].every(v => v in spf)) { const o3 = [spf["3"], spf["1"], spf["0"]]; const p3 = pk73PowerDevig(o3); ["让胜", "让平", "让负"].forEach((side, idx) => { if (p3[idx] >= 0.6) mikiLegs.push({ no, match: meta.home_cn + " vs " + meta.away_cn, market: "让球胜平负", pick: side + "(" + (rq >= 0 ? "+" : "-") + Math.abs(rq) + ")", rq, O_tc: o3[idx], p_tc: pk73Round(p3[idx], 4) }); }); }
+  }
+  const mikiPairs = [];
+  for (const [a, b] of pk73Combos(mikiLegs, 2)) { if (a.no === b.no) continue; const cO = a.O_tc * b.O_tc, cp = a.p_tc * b.p_tc; if (cO >= 1.5 && cO <= 2.1) mikiPairs.push({ leg1: a, leg2: b, comb_O: pk73Round(cO, 4), comb_p_tc: pk73Round(cp, 4), comb_pO_tc: pk73Round(cp * cO, 4) }); }
+  mikiPairs.sort((a, b) => b.comb_p_tc - a.comb_p_tc);
+  const mikiPick = mikiPairs[0] || null;
+  const carMiki = { id: "miki_manojlovic", name: "米基·马诺伊洛维奇", role: "对照组 3 · 纯体彩高胜率低赔", bankroll: 400, status: mikiPick ? "有票" : "空仓", n_tickets: mikiPick ? 1 : 0, stake: mikiPick ? 20 : 0,
+    tickets: mikiPick ? [{ ...mikiPick, stake: 20, potential_return: pk73Round(20 * mikiPick.comb_O, 2) }] : [], qualifying_legs: mikiLegs, n_valid_pairs: mikiPairs.length,
+    note: mikiPick ? "零平博信息！选中 " + mikiPick.leg1.no + " " + mikiPick.leg1.pick + "@" + mikiPick.leg1.O_tc + "（p_tc=" + pk73Fmt(mikiPick.leg1.p_tc * 100, 1) + "%）× " + mikiPick.leg2.no + " " + mikiPick.leg2.pick + "@" + mikiPick.leg2.O_tc + "（p_tc=" + pk73Fmt(mikiPick.leg2.p_tc * 100, 1) + "%），合赔 " + pk73Fmt(mikiPick.comb_O, 4) + "，纯体彩联合命中率 " + pk73Fmt(mikiPick.comb_p_tc * 100, 2) + "%，纸面下注 20 元。" : "今日仅 " + mikiLegs.length + " 条纯体彩去水 p_tc≥60% 腿，无法组成合赔 [1.50, 2.10] 异场 2串1，今日空仓。" };
+
+  const ironsFrom = (prot) => {
+    const pairs = [];
+    for (const [a, b] of pk73Combos(prot, 2)) { if (a.no === b.no) continue; const cO = a.tc * b.tc, cp = a.p * b.p; if (cO >= 2 && cO <= 4) pairs.push({ leg1: a.no + " " + a.pick + " @" + a.tc, leg2: b.no + " " + b.pick + " @" + b.tc, comb_O: pk73Round(cO, 4), comb_p: pk73Round(cp, 4), comb_pO: pk73Round(cp * cO, 4), legs: [{ ...a }, { ...b }] }); }
+    pairs.sort((a, b) => b.comb_pO - a.comb_pO);
+    return pairs;
+  };
+  let protLegs = pool.filter(x => x.protect);
+  let ironsPairs = ironsFrom(protLegs).map(x => ({ leg1: x.leg1, leg2: x.leg2, comb_O: x.comb_O, comb_p: x.comb_p, comb_pO: x.comb_pO }));
+  let ironsPass = ironsPairs.filter(x => x.comb_pO >= 0.85);
+  const carIrons = { id: "jeremy_irons", name: "杰瑞米·艾恩斯", role: "对照组 4 · 旧规 20 元小注标尺", bankroll: 400, status: ironsPass.length ? "有票" : "空仓", n_tickets: ironsPass.length ? 1 : 0, stake: ironsPass.length ? 20 : 0, tickets: ironsPass.slice(0, 1), best_near_miss: ironsPairs[0] || null,
+    note: (!ironsPass.length && ironsPairs.length) ? "按旧安哲规则，今日 " + ironsPairs.length + " 组合赔 [2,4] 保护腿 2串1 中最高 pO=" + pk73Fmt(ironsPairs[0].comb_pO, 4) + "（" + ironsPairs[0].leg1 + " × " + ironsPairs[0].leg2 + "）< 0.85，今日空仓。" : (ironsPass.length ? "旧规触发出票（固定 20 元）。" : "今日无合赔 [2,4] 组合，空仓。") };
+
+  const bestLegOf = (prot) => { const best = {}; for (const leg of prot) { const pO = leg.p * leg.tc; const rq = leg.rq; const rec = { no: leg.no, match: leg.cn, home_en: leg.eh, away_en: leg.ea, market: leg.market, pick: leg.market === "让球胜平负" ? leg.pick + "(" + (rq >= 0 ? "+" : "-") + Math.abs(rq) + ")" : leg.pick, O: leg.tc, p: leg.p, pO }; if (!(leg.no in best) || pO > best[leg.no].pO) best[leg.no] = rec; } return best; };
+  let bestLegByMatch = bestLegOf(protLegs);
+  const labBestLegByMatch = bestLegByMatch; // 串关实验室在引擎里用的是加入让球保护腿之前的早盘池
+
+  // multi-line AH
+  const midByNo = {}, lastAhByNo = {};
+  for (const tr of tickRecords) for (const no of Object.keys(matchMeta)) { const p = (tr.paired[no] || [null])[0]; if (p && p.id) { midByNo[no] = p.id; if (tr.pin_ah[p.id]) lastAhByNo[no] = { ...tr.pin_ah[p.id] }; } }
+  const hcapU = {}, ahLinesByNo = {}, ahSrcByNo = {};
+  const ahLatest = (latestTr && latestTr.pin_ah) || {};
+  for (const no of nos) {
+    const rq = Math.trunc(matchMeta[no].rq || 0); if (rq === 0) continue;
+    const ah = {};
+    let pObj = latestTr && no in latestTr.paired ? latestTr.paired[no][0] : null;
+    let mid = pObj ? pObj.id : null; if (mid === null || mid === undefined) mid = midByNo[no];
+    const live = multiAh[no] || {};
+    const hasLive = Object.keys(live).length > 0;
+    if (hasLive) for (const k of Object.keys(live)) ah[String(Number(k))] = live[k];
+    if (mid !== null && mid !== undefined && ahLatest[mid]) for (const k of Object.keys(ahLatest[mid])) { const kk = String(Number(k)); if (!(kk in ah)) ah[kk] = ahLatest[mid][k]; }
+    for (const k of Object.keys(lastAhByNo[no] || {})) { const kk = String(Number(k)); if (!(kk in ah)) ah[kk] = lastAhByNo[no][k]; }
+    if (Object.keys(ah).length) { ahLinesByNo[no] = {}; Object.keys(ah).map(Number).sort((a, b) => a - b).forEach(k => { let key = k === 0 ? "0" : (k > 0 ? "+" : "-") + Math.abs(k).toFixed(2).replace(/0+$/, "").replace(/\.$/, ""); ahLinesByNo[no][key] = [pk73Round(ah[String(k)][0], 4), pk73Round(ah[String(k)][1], 4)]; }); }
+    const solM = solMatches.find(x => x.no === no) || {};
+    const lamT = solM.lambda;
+    const pinR = pinByNo[no] || {};
+    const pRef = pinR.x12 ? pk73PowerDevig(pinR.x12) : (pObj && pObj.x12 ? pk73PowerDevig(pObj.x12) : null);
+    const pois = (lamT && pRef) ? pk73FitSplit(pRef[0], pRef[2], lamT) : null;
+    const ahNum = {}; for (const k of Object.keys(ah)) ahNum[k] = ah[k];
+    const rHc = pk73HcapProbs(ahNum, rq, pois);
+    if (rHc) {
+      const hasPair = hasLive && Object.keys(live).some(k => Math.abs(Number(k) - (rq - 0.5)) < 1e-9) && Object.keys(live).some(k => Math.abs(Number(k) - (rq + 0.5)) < 1e-9);
+      if (hasPair) ahSrcByNo[no] = "multi_ah_live"; else if (rHc.p_src === "平博亚盘") ahSrcByNo[no] = "pin_ah_saved"; else ahSrcByNo[no] = "poisson_fallback";
+      if (hasPair) rHc.p_src = "multi_ah_live";
+      const o = {}; for (const k of Object.keys(rHc)) o[k] = typeof rHc[k] === "number" && k !== "rq" ? pk73Round(rHc[k], 4) : rHc[k];
+      hcapU[no] = o;
+    }
+  }
+
+  // Day 2+ handicap protected legs
+  if (tickRecords.length) {
+    const firstTc = tickRecords[0].tc_day || {};
+    for (const no of nos) {
+      const meta = matchMeta[no]; const rq = Math.trunc(meta.rq || 0); const hc = hcapU[no] || {};
+      const spfM = (firstTc[no] || {}).spf || (tcMainRef[no] || {}).spf || {};
+      if (rq === 0 || !Object.keys(hc).length || !["3", "1", "0"].every(k => k in spfM)) continue;
+      if (pool.some(x => x.no === no && x.market === "让球胜平负")) continue;
+      let pick, o, p, lab;
+      if (rq < 0) { pick = "让负"; o = Number(spfM["0"]); p = Number(hc.loss || 0); lab = "让负" + rq + "(受让方)"; }
+      else { pick = "让胜"; o = Number(spfM["3"]); p = Number(hc.win || 0); lab = "让胜+" + rq + "(主不败)"; }
+      if (p <= 0) continue;
+      pool.push({ no, cn: meta.home_cn + "-" + meta.away_cn, eh: meta.home_en, ea: meta.away_en, league: meta.league, ko_bj: meta.ko_bj, market: "让球胜平负", pick, rq, tc: o, p, protect: lab });
+    }
+    protLegs = pool.filter(x => x.protect);
+    ironsPairs = ironsFrom(protLegs);
+    ironsPass = ironsPairs.filter(x => x.comb_pO >= 0.85);
+    const lg = (x) => ({ no: x.no, match: x.cn, market: x.market, pick: x.pick, rq: x.rq, O_tc: x.tc, p: x.p });
+    Object.assign(carIrons, { status: ironsPass.length ? "有票" : "空仓", n_tickets: ironsPass.length ? 1 : 0, stake: ironsPass.length ? 20 : 0,
+      tickets: ironsPass.length ? [{ leg1: lg(ironsPass[0].legs[0]), leg2: lg(ironsPass[0].legs[1]), leg1_label: ironsPass[0].leg1, leg2_label: ironsPass[0].leg2, comb_O: ironsPass[0].comb_O, comb_p: ironsPass[0].comb_p, comb_pO: ironsPass[0].comb_pO, stake: 20, potential_return: pk73Round(20 * ironsPass[0].comb_O, 2) }] : [],
+      best_near_miss: ironsPairs[0] ? { leg1: ironsPairs[0].leg1, leg2: ironsPairs[0].leg2, comb_O: ironsPairs[0].comb_O, comb_p: ironsPairs[0].comb_p, comb_pO: ironsPairs[0].comb_pO, legs: ironsPairs[0].legs } : null,
+      note: (!ironsPass.length && ironsPairs.length) ? "按旧安哲规则，今日 " + ironsPairs.length + " 组合赔 [2,4] 保护腿 2串1 中最高 pO=" + pk73Fmt(ironsPairs[0].comb_pO, 4) + "（" + ironsPairs[0].leg1 + " × " + ironsPairs[0].leg2 + "）< 0.85，今日空仓。" : (ironsPass.length ? "旧规触发出票：" + ironsPass[0].leg1 + " × " + ironsPass[0].leg2 + "，合赔 " + pk73Fmt(ironsPass[0].comb_O, 4) + "，合 pO=" + pk73Fmt(ironsPass[0].comb_pO, 4) + " ≥ 0.85（固定 20 元纸面）。" : "今日无合赔 [2,4] 组合，空仓。") });
+    bestLegByMatch = bestLegOf(protLegs);
+  }
+
+  // series
+  const findPrev15 = (idx) => { const target = tickRecords[idx].ts_ms - 15 * 60000; let bj = null, bd = 1e9; for (let j = 0; j < idx; j++) { const d = Math.abs(tickRecords[j].ts_ms - target); if (d < bd) { bd = d; bj = j; } } return (bj !== null && bd <= 480000) ? bj : null; };
+  const seriesByNo = {}; for (const no of Object.keys(matchMeta)) seriesByNo[no] = [];
+  const closingByNo = {};
+  const latestKey = latestTr ? latestTr.key : null;
+  tickRecords.forEach((tr, i) => {
+    const j15 = findPrev15(i); const prevLegs = j15 !== null ? tickRecords[j15].legs : new Map(); const tHm = tr.ts_bj.slice(11, 16);
+    for (const no of Object.keys(matchMeta)) {
+      const lH = tr.legs.get(pk73LK(no, "胜")), lD = tr.legs.get(pk73LK(no, "平")), lA = tr.legs.get(pk73LK(no, "负"));
+      if (!(lH && lD && lA)) continue;
+      const dp = {};
+      for (const [sk, cur, side] of [["H", lH, "胜"], ["D", lD, "平"], ["A", lA, "负"]]) { const pv = prevLegs.get(pk73LK(no, side)); dp[sk] = pv ? pk73Round((cur.p_pin - pv.p_pin) * 100, 2) : 0; }
+      seriesByNo[no].push({ t: tHm, pH: pk73Round(lH.p_pin, 4), pD: pk73Round(lD.p_pin, 4), pA: pk73Round(lA.p_pin, 4), oH: pk73Round(lH.O_tc, 2), oD: pk73Round(lD.O_tc, 2), oA: pk73Round(lA.O_tc, 2), pO_H: pk73Round(lH.pO, 4), pO_D: pk73Round(lD.pO, 4), pO_A: pk73Round(lA.pO, 4), best_pO: pk73Round(Math.max(lH.pO, lD.pO, lA.pO), 4), dp15_H: dp.H, dp15_D: dp.D, dp15_A: dp.A });
+      const spf = ((tr.tc_day || {})[no] || {}).spf || {};
+      closingByNo[no] = { ts_bj: tHm, tick_key: tr.key, is_pre_ko: tr.key !== latestKey, p_close: { "胜": pk73Round(lH.p_pin, 4), "平": pk73Round(lD.p_pin, 4), "负": pk73Round(lA.p_pin, 4) }, o_close: { "胜": pk73Round(lH.O_tc, 2), "平": pk73Round(lD.O_tc, 2), "负": pk73Round(lA.O_tc, 2) }, spf_close: { "让胜": spf["3"] !== undefined ? spf["3"] : null, "让平": spf["1"] !== undefined ? spf["1"] : null, "让负": spf["0"] !== undefined ? spf["0"] : null } };
+    }
+  });
+  for (const no of Object.keys(seriesByNo)) {
+    const pts = seriesByNo[no]; const cl = closingByNo[no]; if (!cl) continue;
+    const hc = hcapU[no];
+    if (hc) { cl.p_close["让胜"] = hc.win; cl.p_close["让平"] = hc.draw; cl.p_close["让负"] = hc.loss; cl.o_close["让胜"] = cl.spf_close["让胜"]; cl.o_close["让平"] = cl.spf_close["让平"]; cl.o_close["让负"] = cl.spf_close["让负"]; }
+    let mx = { val: 0, side: "胜", t: pts.length ? pts[0].t : "" };
+    for (const pt of pts) for (const [sk, side] of [["dp15_H", "胜"], ["dp15_D", "平"], ["dp15_A", "负"]]) if (pt[sk] > mx.val) mx = { val: pt[sk], side, t: pt.t };
+    cl.max_dp15 = mx; cl.n_ticks = pts.length;
+  }
+
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const vetoGate = (series) => {
+    if (!series || series.length < 2) return { H: { dp_30m_max: 0, dp_cum: 0, max_t: "" }, A: { dp_30m_max: 0, dp_cum: 0, max_t: "" } };
+    const hm = (s) => { const [h, m] = String(s).split(":"); const v = (+h) * 60 + (+m); return isNaN(v) ? 0 : v; };
+    const times = series.map(x => hm(x.t || "00:00")); const out = {};
+    for (const [side, key] of [["H", "pH"], ["A", "pA"]]) {
+      const vals = series.map(x => Number(x[key] || 0)); const cum = (vals[vals.length - 1] - vals[0]) * 100; let b30 = 0, bt = "";
+      for (let i = 0; i < series.length; i++) for (let j = i - 1; j >= 0; j--) { const d = times[i] - times[j]; if (d < 0) continue; if (d > 32) break; const dp = (vals[i] - vals[j]) * 100; if (dp > b30) { b30 = dp; bt = series[i].t || ""; } }
+      out[side] = { dp_30m_max: pk73Round(b30, 2), dp_cum: pk73Round(cum, 2), max_t: bt };
+    }
+    return out;
+  };
+  const checkVeto = (vi, opp) => { const v = (vi || {})[opp] || {}; const d30 = Number(v.dp_30m_max || 0), dc = Number(v.dp_cum || 0); const lbl = opp === "H" ? "主胜" : "客胜"; if (d30 >= 3.0) return [true, "被否决闸拦截：对手方向(" + lbl + ") 30m 急拉 +" + pk73Fmt(d30, 2) + "pp（≥3.0pp，" + (v.max_t || "") + "）"]; if (dc >= 4.0) return [true, "被否决闸拦截：对手方向(" + lbl + ")全天累计拉升 +" + pk73Fmt(dc, 2) + "pp（≥4.0pp）"]; return [false, ""]; };
+  const rqsOf = (rq) => rq > 0 ? "+" + rq : String(rq);
+  const mainline = (meta, p1, nspf, spf, hcap, vi) => {
+    const rq = Math.trunc(meta.rq || 0), rqs = rqsOf(rq); const opts = [];
+    if (p1 && p1.length === 3) { if (nspf["3"] && p1[0] > 0) opts.push({ market: "胜平负", pick: "胜", O: Number(nspf["3"]), p: p1[0], sd: "H", od: "A" }); if (nspf["0"] && p1[2] > 0) opts.push({ market: "胜平负", pick: "负", O: Number(nspf["0"]), p: p1[2], sd: "A", od: "H" }); }
+    if (hcap && spf) { if (spf["3"] && hcap.win) opts.push({ market: "让球胜平负", pick: "让胜(" + rqs + ")", O: Number(spf["3"]), p: Number(hcap.win), sd: "H", od: "A" }); if (spf["0"] && hcap.loss) opts.push({ market: "让球胜平负", pick: "让负(" + rqs + ")", O: Number(spf["0"]), p: Number(hcap.loss), sd: "A", od: "H" }); }
+    const ranked = opts.map(o => { const pO = o.p * o.O; const dps = Number(((vi || {})[o.sd] || {}).dp_cum || 0); const rs = pO + 0.004 * Math.max(-5, Math.min(5, dps)); const [vet, why] = checkVeto(vi, o.od); return { market: o.market, pick: o.pick, O: pk73Round(o.O, 2), p: pk73Round(o.p, 4), pO: pk73Round(pO, 4), dp_same_dir: pk73Round(dps, 2), rank_score: pk73Round(rs, 4), vetoed: vet, veto_reason: why, main_signal_ok: pO >= 1.0 }; });
+    ranked.sort((a, b) => (Number(a.vetoed) - Number(b.vetoed)) || (b.rank_score - a.rank_score));
+    const nv = ranked.filter(x => !x.vetoed); const vl = ranked.filter(x => x.vetoed);
+    return { formula: "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)", options: ranked, top_pick: nv[0] || null, n_vetoed: vl.length, veto_summary: vl.length ? vl[0].veto_reason : "双边均通过聪明钱否决闸" };
+  };
+  const divergence = (meta, p1, nspf, spf, hcap) => {
+    const rq = Math.trunc(meta.rq || 0), rqs = rqsOf(rq); const x12 = [], hc = [];
+    if (p1 && p1.length === 3 && ["3", "1", "0"].every(k => k in nspf)) { const o = [nspf["3"], nspf["1"], nspf["0"]].map(Number); const pt = pk73PowerDevig(o); ["胜", "平", "负"].forEach((lbl, i) => { const pO = p1[i] * o[i]; x12.push({ pick: lbl, O_tc: pk73Round(o[i], 2), p_pin: pk73Round(p1[i], 4), p_tc: pk73Round(pt[i], 4), diff_pp: pk73Round((p1[i] - pt[i]) * 100, 2), pO: pk73Round(pO, 4), signal: pO >= 1.0 }); }); }
+    if (hcap && ["3", "1", "0"].every(k => k in spf)) { const o = [spf["3"], spf["1"], spf["0"]].map(Number); const pt = pk73PowerDevig(o); const ph = [Number(hcap.win || 0), Number(hcap.draw || 0), Number(hcap.loss || 0)]; ["让胜(" + rqs + ")", "让平(" + rqs + ")", "让负(" + rqs + ")"].forEach((lbl, i) => { const pO = ph[i] * o[i]; hc.push({ pick: lbl, O_tc: pk73Round(o[i], 2), p_pin: pk73Round(ph[i], 4), p_tc: pk73Round(pt[i], 4), diff_pp: pk73Round((ph[i] - pt[i]) * 100, 2), pO: pk73Round(pO, 4), signal: pO >= 1.0 }); }); }
+    // 总进球：引擎内 jq_odds 的键是整数，字符串键 "0".."7+" 查不到，故 jq 偏差恒为空（与引擎输出一致）
+    const jq = [];
+    const cands = [...x12.map(r => ({ mk: "胜平负", pick: r.pick, diff_pp: r.diff_pp, pO: r.pO, O_tc: r.O_tc })), ...hc.map(r => ({ mk: "让球", pick: r.pick, diff_pp: r.diff_pp, pO: r.pO, O_tc: r.O_tc }))];
+    let best = null; for (const c of cands) if (best === null || c.diff_pp > best.diff_pp) best = c;
+    const summary = best ? "最大正向偏差：" + best.mk + "「" + best.pick + "」@" + best.O_tc + "（平博较体彩去水高 " + pk73Signed(best.diff_pp, 2) + "pp，平博侧 pO=" + pk73Fmt(best.pO, 4) + "）" : "暂无完整双向赔率对比";
+    return { x12, hcap: hc, jq, jq_top2: [], max_div: best, max_div_summary: summary };
+  };
+  const scoreV2 = (bestLeg, rp, dg, p1, nspf, series) => {
+    const pO = Number(bestLeg.pO || 0.78); const x = clamp((pO - 0.78) / 0.22, 0, 1.15);
+    const baseVal = 35 * Math.min(1, 0.7 * x + 0.3 * x * x);
+    let dpTotal = null, dpNote = "无盘中曲线，给中性 7.5 分", mom;
+    const pk = String(bestLeg.pick || ""); const rq = Math.trunc(bestLeg.rq || 0);
+    if (series && series.length >= 2) {
+      let sk = (pk === "胜" || pk.startsWith("让胜")) ? "pH" : (pk === "负" || pk.startsWith("让负")) ? "pA" : pk === "平" ? "pD" : "pH";
+      if (pk.startsWith("让负") && rq < 0) dpTotal = ((1 - series[series.length - 1].pH) - (1 - series[0].pH)) * 100;
+      else if (pk.startsWith("让胜") && rq > 0) dpTotal = ((1 - series[series.length - 1].pA) - (1 - series[0].pA)) * 100;
+      else dpTotal = (series[series.length - 1][sk] - series[0][sk]) * 100;
+      dpNote = "全天聪明钱同向变动 " + pk73Signed(dpTotal, 2) + "pp"; mom = clamp(7.5 + dpTotal * 3, 0, 15);
+    } else mom = 7.5;
+    let taxAdj = 0, taxFav = 0;
+    if (p1 && nspf && ["3", "1", "0"].every(k => k in nspf)) {
+      const pt = pk73PowerDevig([nspf["3"], nspf["1"], nspf["0"]]); const fi = p1[0] >= p1[2] ? 0 : 2; taxFav = (pt[fi] - p1[fi]) * 100;
+      let lb = 0;
+      if (pk === "胜") lb = (p1[0] - pt[0]) * 100; else if (pk === "负") lb = (p1[2] - pt[2]) * 100; else if (pk === "平") lb = (p1[1] - pt[1]) * 100;
+      else if (pk.startsWith("让负") && rq < 0) lb = ((1 - p1[0]) - (1 - pt[0])) * 100; else if (pk.startsWith("让胜") && rq > 0) lb = ((1 - p1[2]) - (1 - pt[2])) * 100;
+      taxAdj = clamp(lb * 2.5, -10, 10);
+    }
+    const taxScore = clamp(5 + taxAdj * 0.5, 0, 10);
+    const clScore = 15 * clamp(50 / 100, 0, 1);
+    const rpV = Number(rp || 0); let rpScore;
+    if (rpV <= 0) rpScore = 7.5; else if (rpV <= 0.2) rpScore = 15; else if (rpV <= 0.24) rpScore = 15 - (rpV - 0.2) / 0.04 * 4; else rpScore = Math.max(0, 11 - (rpV - 0.24) / 0.05 * 11);
+    const flex = String(dg) === "1" ? 10 : 4;
+    const valT = pk73Round(baseVal + mom, 1), stabT = pk73Round(clScore + rpScore + taxScore + flex, 1);
+    const total = pk73Round(clamp(valT + stabT, 0, 100), 0);
+    let verdict, tone; if (total >= 78) { verdict = "较优可考虑"; tone = "good"; } else if (total >= 62) { verdict = "中性可小注搭串"; tone = "gold"; } else if (total >= 48) { verdict = "偏勉强，只宜轻注娱乐"; tone = "warn"; } else { verdict = "性价比偏低，建议回避"; tone = "bad"; }
+    return { total, value_score: valT, stability_score: stabT, base_val: pk73Round(baseVal, 1), mom_score: pk73Round(mom, 1), cl_rp_score: pk73Round(clScore + rpScore, 1), cl_score: pk73Round(clScore, 1), rp_score: pk73Round(rpScore, 1), tax_score: pk73Round(taxScore, 1), tax_adj: pk73Round(taxAdj, 2), tax_pp_fav: pk73Round(taxFav, 2), flex_score: flex, dp_total: dpTotal !== null ? pk73Round(dpTotal, 2) : null, dp_note: dpNote, verdict, tone };
+  };
+  const profile = (meta, p1, nspf, lam, series, closing) => {
+    const home = meta.home_cn, away = meta.away_cn; const [pH, pD, pA] = (p1 && p1.length === 3) ? p1 : [0, 0, 0];
+    const favHome = pH >= pA, favName = favHome ? home : away, favP = favHome ? pH : pA, gap = Math.abs(pH - pA) * 100;
+    const tier = favP >= 0.65 ? "绝对热门" : favP >= 0.52 ? "明显占优" : favP >= 0.45 ? "轻微热门（接近五五开）" : "无明确热门";
+    const tempo = (lam || 0) >= 3 ? "开放对攻" : (lam || 0) >= 2.6 ? "常规节奏" : "偏闷防守";
+    const consensus = favName + "为" + tier + "（平博 " + pk73Fmt(favP * 100, 1) + "%，主客差 " + pk73Fmt(gap, 1) + "pp）；预期总进球 Λ=" + pk73Fmt(lam || 0, 2) + "（" + tempo + "）。";
+    let smSide = "平局", smDp = 0, smText;
+    if (series && series.length >= 2) {
+      const L = series[series.length - 1]; const arr = [[home + "胜", (L.pH - series[0].pH) * 100], ["平局", (L.pD - series[0].pD) * 100], [away + "胜", (L.pA - series[0].pA) * 100]];
+      let b = arr[0]; for (const x of arr) if (x[1] > b[1]) b = x; smSide = b[0]; smDp = pk73Round(b[1], 2);
+      const mdp = (closing || {}).max_dp15 || { val: 0, side: "", t: "" };
+      smText = "Pinnacle 全天资金净流入「" + smSide + "」（" + pk73Signed(smDp, 2) + "pp，开盘 " + series[0].t + " → " + ((closing || {}).ts_bj || L.t) + "）；最大 15m 异动为 " + (mdp.t || "") + "「" + (mdp.side || "") + "」" + pk73Signed(mdp.val || 0, 2) + "pp。";
+    } else smText = "暂无盘中连续切片，无法判定聪明钱方向。";
+    let pubSide = "", pubTax = 0, valSide = "", valPp = 0, pubText;
+    if (p1 && nspf && ["3", "1", "0"].every(k => k in nspf)) {
+      const pt = pk73PowerDevig([nspf["3"], nspf["1"], nspf["0"]]); const diffs = [[home + "胜", (pt[0] - pH) * 100], ["平局", (pt[1] - pD) * 100], [away + "胜", (pt[2] - pA) * 100]];
+      let pub = diffs[0], val = diffs[0]; for (const x of diffs) { if (x[1] > pub[1]) pub = x; if (x[1] < val[1]) val = x; }
+      pubSide = pub[0]; pubTax = pk73Round(pub[1], 2); valSide = val[0]; valPp = pk73Round(-val[1], 2);
+      pubText = "体彩人气税最重压在「" + pubSide + "」（体彩去水比平博高 +" + pk73Fmt(pubTax, 2) + "pp，赔率被压低）；反向价值洼地在「" + valSide + "」（平博比体彩高 +" + pk73Fmt(valPp, 2) + "pp）。";
+    } else pubText = "缺少体彩胜平负赔率，无法计算人气税偏差。";
+    const tag = smDp >= 2 ? "顺聪明钱方向" : pubTax >= 3 ? "逆散户吃受让" : (pubTax >= 1.5 && favP < 0.5) ? "谨防热门抽水坑" : "盘面均衡 · 看赔率择优";
+    return { consensus, smart_money: smText, public_bias: pubText, sm_side: smSide, sm_dp: smDp, pub_side: pubSide, pub_tax: pubTax, val_side: valSide, val_pp: valPp, action_tag: tag };
+  };
+
+  const vetoByNo = {}; for (const no of Object.keys(matchMeta)) vetoByNo[no] = vetoGate(seriesByNo[no] || []);
+  const matches = [];
+  for (const no of nos) {
+    const meta = matchMeta[no]; const tc = tcMainRef[no] || {}; const solM = solMatches.find(x => x.no === no) || {}; const pinR = pinByNo[no] || {};
+    const p1 = pinR.x12 ? pk73PowerDevig(pinR.x12) : [0, 0, 0];
+    const bl = bestLegByMatch[no] || {};
+    matches.push({ no, league: meta.league, ko_bj: meta.ko_bj, home_cn: meta.home_cn, away_cn: meta.away_cn, home_en: meta.home_en, away_en: meta.away_en, rq: meta.rq,
+      nspf: tc.nspf || {}, spf: tc.spf || {}, pin_1x2_p: p1.map(x => pk73Round(x, 4)), rangping_p: pk73Round((hcapU[no] || {}).draw || 0, 4), hcap: hcapU[no] || null,
+      clarity: "", total_line: solM.total_line !== undefined ? solM.total_line : null, lambda_goals: solM.lambda !== undefined ? solM.lambda : null, jq_odds: jqLatest[no] || tcJqRef[no] || {},
+      best_prot_leg: bl, ah_lines: ahLinesByNo[no] || {}, ah_src: ahSrcByNo[no] || "", series: seriesByNo[no] || [], closing: closingByNo[no] || {}, espn_live: {},
+      score_v2: scoreV2(bl, 0, tc.nspfdg || "0", p1, tc.nspf || {}, seriesByNo[no] || []),
+      market_profile: profile(meta, p1, tc.nspf || {}, solM.lambda, seriesByNo[no] || [], closingByNo[no] || {}),
+      veto_gate: vetoByNo[no], mainline_4opt: mainline(meta, p1, tc.nspf || {}, tc.spf || {}, hcapU[no], vetoByNo[no]),
+      divergence: divergence(meta, p1, tc.nspf || {}, tc.spf || {}, hcapU[no]) });
+  }
+
+  // parlay lab
+  const labLegs = Object.keys(labBestLegByMatch).sort().map(k => labBestLegByMatch[k]);
+  const avgSingle = labLegs.length ? labLegs.reduce((a, x) => a + x.pO, 0) / labLegs.length : 0.88;
+  const legOut = (x) => ({ no: x.no, match: x.match, pick: x.pick, O: x.O, p: pk73Round(x.p, 4) });
+  const p3c1 = pk73Combos(labLegs, 3).map(c => ({ legs: c.map(legOut), comb_O: pk73Round(pk73Prod(c.map(x => x.O)), 4), comb_p: pk73Round(pk73Prod(c.map(x => x.p)), 4), comb_pO: pk73Round(pk73Prod(c.map(x => x.p * x.O)), 4), stake_20_return: pk73Round(20 * pk73Prod(c.map(x => x.O)), 2) }));
+  const p3c2 = pk73Combos(labLegs, 3).map(c => {
+    const pairs = pk73Combos(c, 2), cost = 60; const p3 = pk73Prod(c.map(x => x.p)); const r3 = pairs.reduce((a, [x, y]) => a + 20 * x.O * y.O, 0);
+    let ph2 = 0, ev2 = 0; const rr = [];
+    for (let mi = 0; mi < 3; mi++) { const hp = c.filter((_, j) => j !== mi); const pc = hp[0].p * hp[1].p * (1 - c[mi].p); const rc = 20 * hp[0].O * hp[1].O; ph2 += pc; ev2 += pc * rc; rr.push(pk73Round(rc, 2)); }
+    const ev = p3 * r3 + ev2;
+    return { legs: c.map(legOut), tickets: 3, unit_stake: 20, total_cost: cost, p_hit3: pk73Round(p3, 4), ret_hit3: pk73Round(r3, 2), p_hit2: pk73Round(ph2, 4), ret_hit2_range: [Math.min(...rr), Math.max(...rr)], p_any_return: pk73Round(p3 + ph2, 4), ev_return: pk73Round(ev, 2), ev_roi_pct: pk73Round((ev - cost) / cost * 100, 2) };
+  }).sort((a, b) => b.ev_roi_pct - a.ev_roi_pct);
+  const p4c3 = pk73Combos(labLegs, 4).map(c => {
+    const trip = pk73Combos(c, 3), cost = 80; const p4 = pk73Prod(c.map(x => x.p)); const r4 = trip.reduce((a, t) => a + 20 * pk73Prod(t.map(x => x.O)), 0);
+    let ph3 = 0, ev3 = 0; const rr = [];
+    for (let mi = 0; mi < 4; mi++) { const ht = c.filter((_, j) => j !== mi); const pc = pk73Prod(ht.map(x => x.p)) * (1 - c[mi].p); const rc = 20 * pk73Prod(ht.map(x => x.O)); ph3 += pc; ev3 += pc * rc; rr.push(pk73Round(rc, 2)); }
+    const ev = p4 * r4 + ev3;
+    return { legs: c.map(legOut), tickets: 4, unit_stake: 20, total_cost: cost, p_hit4: pk73Round(p4, 4), ret_hit4: pk73Round(r4, 2), p_hit3: pk73Round(ph3, 4), ret_hit3_range: [Math.min(...rr), Math.max(...rr)], p_any_return: pk73Round(p4 + ph3, 4), ev_return: pk73Round(ev, 2), ev_roi_pct: pk73Round((ev - cost) / cost * 100, 2) };
+  }).sort((a, b) => b.ev_roi_pct - a.ev_roi_pct);
+  const p5c1 = pk73Combos(labLegs, 5).map(c => ({ legs: c.map(legOut), comb_O: pk73Round(pk73Prod(c.map(x => x.O)), 4), comb_p: pk73Round(pk73Prod(c.map(x => x.p)), 4), comb_pO: pk73Round(pk73Prod(c.map(x => x.p * x.O)), 4), stake_20_return: pk73Round(20 * pk73Prod(c.map(x => x.O)), 2) })).sort((a, b) => b.comb_pO - a.comb_pO);
+  const vig = [1, 2, 3, 4, 5].map(k => ({ legs: k, label: k === 1 ? "单关" : k + "串1", theory_088_pct: pk73Round(Math.pow(0.88, k) * 100, 1), today_avg_pO_pct: pk73Round(Math.pow(avgSingle, k) * 100, 1), house_edge_pct: pk73Round((1 - Math.pow(avgSingle, k)) * 100, 1) }));
+
+  // wildcard 维伦纽瓦
+  const byNo = {}; matches.forEach(m => byNo[m.no] = m);
+  const tickHcap = (tr, no) => {
+    const m = byNo[no]; if (!m) return null; const rq = Math.trunc(m.rq || 0); if (rq === 0) return null;
+    const p = (tr.paired[no] || [null])[0]; const mid = p ? p.id : null;
+    const ah = (mid !== null && mid !== undefined && tr.pin_ah[mid]) ? { ...tr.pin_ah[mid] } : {};
+    const lH = tr.legs.get(pk73LK(no, "胜")), lA = tr.legs.get(pk73LK(no, "负")); const lam = m.lambda_goals;
+    const pois = (lH && lA && lam) ? pk73FitSplit(lH.p_pin, lA.p_pin, lam) : null;
+    return pk73HcapProbs(ah, rq, pois) || hcapU[no] || null;
+  };
+  const triggered = new Map(), mutexSkips = []; let maxDp = 0, maxPOtrig = 0;
+  const open1x2 = new Map();
+  for (const tr of tickRecords) for (const [k, cur] of tr.legs) if (!open1x2.has(k)) open1x2.set(k, cur.p_pin);
+  tickRecords.forEach((tr, i) => {
+    for (const no of Object.keys(tr.tc_day || {})) {
+      const tc = tr.tc_day[no]; const m = byNo[no]; if (!m) continue; const rq = Math.trunc(m.rq || 0); if (rq === 0) continue;
+      const rqs = rqsOf(rq); const spf = tc.spf || {}; const hcNow = tickHcap(tr, no); if (!hcNow) continue;
+      for (const [sideCn, x12, spk, hck] of [["让胜", "胜", "3", "win"], ["让负", "负", "0", "loss"]]) {
+        const tk = pk73LK(no, sideCn); if (triggered.has(tk)) continue;
+        const cur = tr.legs.get(pk73LK(no, x12)); const op = open1x2.get(pk73LK(no, x12));
+        if (!cur || op === undefined || !(spk in spf) || !hcNow[hck]) continue;
+        const dcum = (cur.p_pin - op) * 100; let d30 = 0;
+        for (let pi = i - 1; pi >= 0; pi--) { const d = (tr.ts_ms - tickRecords[pi].ts_ms) / 60000; if (d > 32) break; const pl = tickRecords[pi].legs.get(pk73LK(no, x12)); if (pl) d30 = Math.max(d30, (cur.p_pin - pl.p_pin) * 100); }
+        const dbest = Math.max(d30, dcum); if (dbest > maxDp) maxDp = dbest;
+        if (!(d30 >= 2.0 || dcum >= 2.5)) continue;
+        const Ot = Number(spf[spk]), pt = Number(hcNow[hck]), pOt = pt * Ot; if (pOt > maxPOtrig) maxPOtrig = pOt;
+        if (pOt < 0.94) continue;
+        if (mutex.has(pk73LK(no, x12))) { mutexSkips.push({ no, side: sideCn + "(" + rqs + ")", ts_bj: tr.ts_bj.slice(11, 16), winner: mutex.get(pk73LK(no, x12)).winner }); continue; }
+        const j = findTickOffset(i, 6, 4); if (j === null) continue;
+        const te = tickRecords[j]; const tce = (te.tc_day || {})[no] || {}; const spfe = tce.spf || {}; const hce = tickHcap(te, no);
+        if (!(spk in spfe) || !hce || !hce[hck]) continue;
+        const Oe = Number(spfe[spk]), pe = Number(hce[hck]);
+        triggered.set(tk, { no, match: (m.home_cn || "") + " vs " + (m.away_cn || ""), market: "让球胜平负", pick: sideCn + "(" + rqs + ")", rq, trigger_bj: tr.ts_bj.slice(11, 16), exec_bj: te.ts_bj.slice(11, 16), exec_idx: j, dp_30m: pk73Round(d30, 2), dp_cum: pk73Round(dcum, 2), O_trig: pk73Round(Ot, 2), pO_trig: pk73Round(pOt, 4), O_tc: pk73Round(Oe, 2), p_pin: pk73Round(pe, 4), pO: pk73Round(pe * Oe, 4), spfdg: String(tce.spfdg || "0") });
+      }
+    }
+  });
+  const trigList = Array.from(triggered.values());
+  let ticket = null, bestPairPO = 0, bestPairDesc = "";
+  if (trigList.length >= 2) {
+    for (let a = 0; a < trigList.length; a++) for (let b = a + 1; b < trigList.length; b++) {
+      const la = trigList[a], lb = trigList[b]; if (la.no === lb.no) continue; const cpO = la.pO * lb.pO;
+      if (cpO > bestPairPO) { bestPairPO = cpO; bestPairDesc = la.no + " " + la.pick + " × " + lb.no + " " + lb.pick; }
+      if (cpO >= 1.0 && (ticket === null || cpO > ticket.comb_pO)) { const cO = la.O_tc * lb.O_tc, cp = la.p_pin * lb.p_pin; ticket = { mode: "两场顺势让球互串 (2串1)", trigger_bj: la.trigger_bj > lb.trigger_bj ? la.trigger_bj : lb.trigger_bj, exec_bj: la.exec_bj > lb.exec_bj ? la.exec_bj : lb.exec_bj, leg1: la, leg2: lb, comb_O: pk73Round(cO, 4), comb_p: pk73Round(cp, 4), comb_pO: pk73Round(cpO, 4), stake: 20, potential_return: pk73Round(20 * cO, 2) }; }
+    }
+  }
+  if (ticket === null && trigList.length) {
+    outer: for (const la of trigList) {
+      if (la.spfdg === "1" && la.pO >= 1.0) { ticket = { mode: "让球单关", trigger_bj: la.trigger_bj, exec_bj: la.exec_bj, leg1: la, leg2: null, comb_O: la.O_tc, comb_p: la.p_pin, comb_pO: la.pO, stake: 20, potential_return: pk73Round(20 * la.O_tc, 2) }; break outer; }
+      const te = tickRecords[la.exec_idx]; let anc = null;
+      for (const m2 of matches) {
+        const no2 = m2.no; if (no2 === la.no) continue; const vi2 = vetoByNo[no2] || {}; const tc2 = (te.tc_day || {})[no2] || {}; const hc2 = tickHcap(te, no2); const rq2 = Math.trunc(m2.rq || 0), rqs2 = rqsOf(rq2);
+        const c2s = [];
+        for (const [s, od] of [["胜", "A"], ["负", "H"]]) { const l2 = te.legs.get(pk73LK(no2, s)); if (l2 && !checkVeto(vi2, od)[0]) c2s.push({ no: no2, match: m2.home_cn + " vs " + m2.away_cn, market: "胜平负", pick: s, rq: 0, O_tc: pk73Round(l2.O_tc, 2), p_pin: pk73Round(l2.p_pin, 4), pO: pk73Round(l2.pO, 4) }); }
+        if (hc2 && tc2.spf) for (const [s, spk, hck, od] of [["让胜(" + rqs2 + ")", "3", "win", "A"], ["让负(" + rqs2 + ")", "0", "loss", "H"]]) if (spk in tc2.spf && hc2[hck]) { if (!checkVeto(vi2, od)[0]) { const o2 = Number(tc2.spf[spk]), p2 = Number(hc2[hck]); c2s.push({ no: no2, match: m2.home_cn + " vs " + m2.away_cn, market: "让球胜平负", pick: s, rq: rq2, O_tc: pk73Round(o2, 2), p_pin: pk73Round(p2, 4), pO: pk73Round(p2 * o2, 4) }); } }
+        for (const c of c2s) if (anc === null || c.pO > anc.pO) anc = c;
+      }
+      if (anc) {
+        const cpO = la.pO * anc.pO;
+        if (cpO > bestPairPO) { bestPairPO = cpO; bestPairDesc = la.no + " " + la.pick + " × " + anc.no + " " + anc.pick; }
+        if (cpO >= 1.0 && (ticket === null || cpO > ticket.comb_pO)) { const cO = la.O_tc * anc.O_tc, cp = la.p_pin * anc.p_pin; ticket = { mode: "单场顺势让球 × 无否决锚点 (2串1)", trigger_bj: la.trigger_bj, exec_bj: la.exec_bj, leg1: la, leg2: anc, comb_O: pk73Round(cO, 4), comb_p: pk73Round(cp, 4), comb_pO: pk73Round(cpO, 4), stake: 20, potential_return: pk73Round(20 * cO, 2) }; }
+      }
+    }
+  }
+  let wcEmpty = "", wcNote;
+  if (ticket) { wcNote = "于 " + ticket.trigger_bj + " 触发、+6m（" + ticket.exec_bj + "）延迟成交：" + ticket.mode + "，合赔 " + pk73Fmt(ticket.comb_O, 4) + "，合 pO=" + pk73Fmt(ticket.comb_pO, 4) + " ≥ 1.00。"; }
+  else if (!tickRecords.length) { wcEmpty = "未触发：当日尚无有效雷达切片"; wcNote = "等待 11:00 开盘雷达切片。"; }
+  else if (!trigList.length) {
+    if (maxDp < 2.0) wcEmpty = "未触发：Δp 不足（最大 " + pk73Signed(maxDp, 2) + "pp < 2.0pp 门槛）"; else if (mutexSkips.length) wcEmpty = "未触发：与锁赛车硬互斥跳过 " + mutexSkips.length + " 次"; else wcEmpty = "未触发：让球单腿 pO 峰值 " + pk73Fmt(maxPOtrig, 4) + " < 0.94";
+    wcNote = "扫描 " + tickRecords.length + " 帧，" + wcEmpty + "。";
+  } else { wcEmpty = "未触发：合 pO 未达 1.00（+6m 最优 " + bestPairDesc + " 合 pO=" + pk73Fmt(bestPairPO, 4) + " < 1.00）"; wcNote = "盘中触发 " + trigList.length + " 条让球顺势腿（" + trigList.map(x => x.no + " " + x.pick + "@" + x.O_tc + "(+6m pO=" + pk73Fmt(x.pO, 4) + ")").join("、") + "），但" + wcEmpty + "，严守纪律空仓。"; }
+  const wildcard = [{ id: "wc_villeneuve_hc", name: "维伦纽瓦 · 让球顺流", badge: "唯一外卡车 · 14天锁规", bankroll: 400, primary_metric: "CLV", rule: "只打让胜/让负；顺平博 1X2 30m≥+2.0pp 或累计≥+2.5pp 且 pO≥0.94；与加斯帕诺/霍夫曼硬互斥；+6m 延迟成交；合 pO ≥ 1.00 才出票（固定 20 元）。", status: ticket ? "有票" : "空仓", empty_reason: wcEmpty, n_tickets: ticket ? 1 : 0, tickets: ticket ? [ticket] : [], triggered_legs: trigList, mutex_skips: mutexSkips, note: wcNote }];
+
+  const racers = [carYdc, carGaspar, carHoff, carSol, carMiki, carIrons];
+  // empty reasons + CLV
+  const closeP = (no, market, pick) => {
+    const cl = closingByNo[no] || {}; const pc = cl.p_close || {};
+    if (market === "胜平负") return pc[pick] !== undefined ? pc[pick] : null;
+    if (market === "让球胜平负") {
+      const m = byNo[no] || {}; const rq = Math.trunc(m.rq || 0); const lam = m.lambda_goals;
+      if (pc["胜"] && pc["负"] && lam && rq !== 0) { const pois = pk73FitSplit(Number(pc["胜"]), Number(pc["负"]), Number(lam)); const h = pk73HcapProbs({}, rq, pois); if (h) { const s = String(pick); if (s.startsWith("让胜")) return h.win; if (s.startsWith("让平")) return h.draw; if (s.startsWith("让负")) return h.loss; } }
+      const h = hcapU[no] || {}; const s = String(pick); if (s.startsWith("让胜")) return h.win; if (s.startsWith("让平")) return h.draw; if (s.startsWith("让负")) return h.loss;
+    }
+    return null;
+  };
+  const openP = (no, pick) => { const p1 = (byNo[no] || {}).pin_1x2_p || []; return p1.length === 3 ? { "胜": p1[0], "平": p1[1], "负": p1[2] }[pick] : undefined; };
+  for (const r of racers) {
+    if (!r.n_tickets) {
+      if (r.id === "yangdechang") { const pk = (r.peak_leg || {}).pO || 0; r.empty_reason = pk ? "未触发：早盘峰值 pO " + pk73Fmt(pk, 4) + " < 1.00 门槛" : "未触发：早盘无 pO ≥ 1.00 正期望腿"; }
+      else if (r.id === "gaspar_noe") { const gp = r.peak_obs || {}; const v = Number(gp.dp_pin_pp || gp.dp_pp || gp.dp || 0); r.empty_reason = v >= 2.5 ? "未触发：15m Δp 曾达 +" + pk73Fmt(v, 2) + "pp，但 C_flow 反向流未达 -2.5pp" : "未触发：15m Δp 不足（峰值 +" + pk73Fmt(v, 2) + "pp < 2.5pp）"; }
+      else if (r.id === "philip_hoffman") { const pp = r.peak_pair || {}, pl = r.peak_leg1 || {}; r.empty_reason = pp.comb_pO ? "未触发：+6m 最优合 pO " + pk73Fmt(pp.comb_pO, 4) + " < 1.00 门槛" : pl.pO ? "未触发：单腿峰值 pO " + pk73Fmt(pl.pO, 4) + "，未凑齐合 pO ≥ 1.00" : "未触发：盘中慢漂移未达合 pO ≥ 1.00"; }
+      else if (r.id === "sol_kyung_gu") r.empty_reason = "未触发：当日无赔率 ≤6.0 且 pO ≥ 0.90 的总进球单关";
+      else if (r.id === "miki_manojlovic") r.empty_reason = "未触发：当日不足 2 场可用最低赔组合";
+      else if (r.id === "jeremy_irons") r.empty_reason = "未触发：无满足 O∈[2,4] 且合 pO ≥ 0.85 的 2串1";
+      else r.empty_reason = "未触发：未达入场门槛";
+    } else r.empty_reason = "";
+    for (const t of r.tickets) {
+      if (r.id === "sol_kyung_gu") { const pb = Number(t.p_pois || 0), ob = Number(t.O_tc || 0); const bp = Number(t.pO || pb * ob); t.clv = { buy_pO: pk73Round(bp, 4), close_pO: pk73Round(bp, 4), clv_pp: 0, is_pos: true, note: "总进球按赛前泊松主盘" }; }
+      else if (t.leg1 && t.leg2 && typeof t.leg1 === "object") {
+        const l1 = t.leg1, l2 = t.leg2;
+        const p1c = closeP(l1.no, l1.market || "胜平负", l1.pick || l1.side || ""), p2c = closeP(l2.no, l2.market || "胜平负", l2.pick || l2.side || "");
+        const o1 = Number(l1.O_tc || l1.O || 0), o2 = Number(l2.O_tc || l2.O || 0);
+        const p1b = Number(l1.p_pin || l1.p || openP(l1.no, l1.pick || "") || l1.p_tc || 0), p2b = Number(l2.p_pin || l2.p || openP(l2.no, l2.pick || "") || l2.p_tc || 0);
+        const bp = Number(t.comb_pO || p1b * o1 * p2b * o2);
+        if (p1c !== null && p1c !== undefined && p2c !== null && p2c !== undefined && o1 > 0 && o2 > 0) { const cp = p1c * o1 * p2c * o2; t.clv = { buy_pO: pk73Round(bp, 4), close_pO: pk73Round(cp, 4), clv_pp: pk73Round(((p1c - p1b) + (p2c - p2b)) / 2 * 100, 2), is_pos: cp >= bp }; }
+      }
+    }
+  }
+  for (const w of wildcard) for (const t of w.tickets) if (t.leg1 && t.leg2) {
+    const l1 = t.leg1, l2 = t.leg2; const p1c = closeP(l1.no, l1.market || "让球胜平负", l1.pick || ""), p2c = closeP(l2.no, l2.market || "让球胜平负", l2.pick || ""); const bp = Number(t.comb_pO || 0);
+    if (p1c !== null && p1c !== undefined && p2c !== null && p2c !== undefined) { const cp = p1c * l1.O_tc * p2c * l2.O_tc; t.clv = { buy_pO: pk73Round(bp, 4), close_pO: pk73Round(cp, 4), clv_pp: pk73Round(((p1c - l1.p_pin) + (p2c - l2.p_pin)) / 2 * 100, 2), is_pos: cp >= bp }; }
+  }
+
+  return { date: dateIso, lock_day: lockDay, lock_total_days: 14, lock_range: "2026-12-27 ~ 2027-01-09", real_buying_paused: true, real_bankroll: 324.9,
+    ticks_loaded: framesLoaded, ticks_valid_day: tickRecords.length, latest_tick: latestTr ? latestTr.key : null, latest_ts_bj: latestTr ? latestTr.ts_bj : null,
+    racers, wildcard_racers: wildcard, matches,
+    parlay_lab: { disclaimer: "独立展示区 · 完全不计入 6 辆锁参赛车 14 天排名，仅基于当日真实验证赔率与平博概率计算。", avg_single_pO: pk73Round(avgSingle, 4), vig_curve: vig, p3c1_top_pO: p3c1.slice().sort((a, b) => b.comb_pO - a.comb_pO).slice(0, 3), p3c1_top_hit: p3c1.slice().sort((a, b) => b.comb_p - a.comb_p).slice(0, 2), p3c2_top: p3c2.slice(0, 3), p4c3_top: p4c3.slice(0, 3), p5c1_top: p5c1.slice(0, 3) } };
+}
+
+// ===== PK-73 integration: recompute today's slate from fetched radar frames =====
+const PK73 = { cache: new Map(), lastKey: null, busy: false, status: "", error: "" };
+async function pk73FetchTicks(keys) {
+  const missing = keys.filter(k => !PK73.cache.has(k));
+  let idx = 0;
+  async function worker() {
+    while (idx < missing.length) {
+      const k = missing[idx++];
+      try {
+        const r = await fetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(k), { cache: "no-store" });
+        if (r.ok) { const o = await r.json(); o.key = k; PK73.cache.set(k, o); }
+      } catch (e) {}
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(6, missing.length) }, worker));
+  return keys.filter(k => PK73.cache.has(k)).map(k => PK73.cache.get(k));
+}
+function pk73Banner() {
+  let el = document.getElementById("pk73-frame-note");
+  if (!el) {
+    const anchor = document.getElementById("hero-headline");
+    if (!anchor) return;
+    el = document.createElement("div");
+    el.id = "pk73-frame-note";
+    el.style.cssText = "margin-top:8px;font-size:12.5px;line-height:1.6;color:#F3E3C4;";
+    anchor.parentNode.insertBefore(el, anchor.nextSibling);
+  }
+  el.textContent = PK73.status || "";
+  el.style.display = PK73.status ? "" : "none";
+}
+async function pk73AfterRefresh() {
+  const wantDate = STATE.activeDate;
+  const todayIso = bjNow().dateIso;
+  if (STATE.activeDate !== wantDate) return;
+  if (wantDate !== todayIso) {
+    if (BOOTSTRAP_HISTORY[wantDate]) {
+      STATE.data = structuredClone(BOOTSTRAP_HISTORY[wantDate]);
+      STATE.dataMode = "snapshot";
+    } else if (wantDate === BOOTSTRAP_DATA.date) {
+      STATE.data = structuredClone(BOOTSTRAP_DATA);
+      STATE.dataMode = "snapshot";
+    }
+    PK73.status = "";
+    const pill = document.getElementById("live-pill"), pillText = document.getElementById("live-pill-text");
+    if (pill && STATE.dataMode === "snapshot") { pill.className = "pill warn"; pillText.textContent = "历史快照 " + STATE.data.date; }
+    pk73Banner();
+    renderAll();
+    return;
+  }
+  if (STATE.dataMode === "custom_file") return;
+  if (PK73.busy) return;
+  PK73.busy = true;
+  try {
+    const dayCompact = wantDate.replace(/-/g, "");
+    const rKeys = await fetch(LIVE_CFG.radarBase + "/keys?day=" + dayCompact + "&_=" + Date.now(), { cache: "no-store" });
+    if (!rKeys.ok) throw new Error("keys " + rKeys.status);
+    const kJson = await rKeys.json();
+    const keys = (Array.isArray(kJson) ? kJson : (kJson.keys || [])).slice().sort();
+    if (!keys.length) { PK73.status = "今天雷达还没有盘口帧，暂显示已保存的快照。"; pk73Banner(); return; }
+    const frames = await pk73FetchTicks(keys);
+    const prev = STATE.data && STATE.data.date === wantDate ? STATE.data : (BOOTSTRAP_DATA.date === wantDate ? BOOTSTRAP_DATA : null);
+    const out = pk73Compute(frames, wantDate);
+    if (!out.ticks_valid_day || !out.matches.length) {
+      PK73.status = "今天雷达帧里还没有当天比赛的盘口，暂显示已保存的快照。";
+      pk73Banner(); renderAll(); return;
+    }
+    const prevByNo = {};
+    ((prev && prev.matches) || []).forEach(m => prevByNo[m.no] = m);
+    out.matches.forEach(m => { const p = prevByNo[m.no]; if (p && p.espn_live && Object.keys(p.espn_live).length) m.espn_live = p.espn_live; if (p && p.clarity) m.clarity = p.clarity; });
+    out.generated_at_bj = out.latest_ts_bj || "";
+    out.live_recomputed = true;
+    out.frames_fetched = frames.length;
+    STATE.data = out;
+    STATE.dataMode = "live_radar";
+    const hm = (out.latest_ts_bj || "").slice(11, 16);
+    PK73.status = "本页分析按雷达 " + hm + " 这一帧重新计算：今天已读取 " + frames.length + " 帧，其中 " + out.ticks_valid_day + " 帧有当天比赛盘口（" + (out.racers[1].scan_window_bj || "") + "）。每 2 分钟自动更新。";
+    PK73.lastKey = out.latest_tick;
+    const pillText = document.getElementById("live-pill-text");
+    if (pillText) pillText.textContent = "雷达实时 · 分析截至 " + hm;
+    STATE.sourceNotes.radar = "直连成功，已按最新帧 " + out.latest_tick + " 重新计算";
+    pk73Banner();
+    renderAll();
+    fetchEspnScores();
+  } catch (e) {
+    PK73.error = String(e && e.message || e);
+    PK73.status = "雷达帧读取失败（" + PK73.error + "），暂显示上一次的分析结果。";
+    pk73Banner();
+  } finally {
+    PK73.busy = false;
+  }
+};
+
 </script>
 
   <!-- Fixed Mobile-First Bottom Navigation Bar -->
