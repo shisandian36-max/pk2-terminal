@@ -468,6 +468,18 @@
   .src-badge.adj { color:#FCD34D; border-color:rgba(252,211,77,0.35); background:rgba(252,211,77,0.10); }
   .src-badge.pois { color:#FCA5A5; border-color:rgba(239,68,68,0.35); background:rgba(239,68,68,0.10); }
   .src-badge.obs { color:#F9A8D4; border-color:rgba(244,114,182,0.35); }
+  .ticket-block { margin-top:10px; padding:12px 14px; border-radius:14px; background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.08); width:100%; box-sizing:border-box; }
+  .ticket-block.later { border-color:rgba(252,211,77,0.28); background:rgba(252,211,77,0.05); }
+  .ticket-kicker { font-size:11px; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
+  .ticket-leg { margin-top:8px; padding:8px 10px; border-radius:10px; background:rgba(0,0,0,0.18); font-size:13px; line-height:1.55; }
+  .ticket-leg b { color:var(--text); }
+  .trigger-stack { display:flex; flex-direction:column; gap:8px; }
+  @media (max-width: 820px) {
+    .ticket-block { padding:12px; }
+    .src-badge, .lock-badge, .ev-badge { font-size:12px; padding:4px 9px; }
+    .ticket-leg { font-size:13.5px; }
+    .empty-reason-pill { font-size:13px; padding:9px 11px; line-height:1.6; }
+  }
   .ev-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; border:1px solid var(--border); }
   .ev-badge.paper-ok { color:#93C5FD; border-color:rgba(147,197,253,0.4); background:rgba(59,130,246,0.12); }
   .ev-badge.ev-pos { color:#6EE7B7; border-color:rgba(52,211,153,0.4); background:rgba(52,211,153,0.12); }
@@ -847,7 +859,7 @@ const SAT_REVIEW = {"date": "2026-12-26", "summary": "周六 7 条签发腿中 4
 const LIVE_CFG = {
   radarBase: "https://pk2-radar.shisandian36.workers.dev",
   githubTodayUrl: "https://raw.githubusercontent.com/shisandian36-max/profit-queen-odds/main/today.json",
-  espnBase: "https://site.web.api.espn.com/apis/site/v2/sports/soccer/",
+  espnBase: "https://site.api.espn.com/apis/site/v2/sports/soccer/",
   espnLeagues: ["aus.1", "eng.1", "eng.2", "por.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions"],
   pollLiveMs: 120000,
   pollScoreMs: 90000,
@@ -894,15 +906,20 @@ function pk76SrcKind(src) {
 }
 function pk76SrcLabel(src, market) {
   const s = String(src || "");
+  const mkt = String(market || "");
+  const isHcap = mkt.indexOf("让球") >= 0;
+  // Multi-line / Asian quotes converted into 让胜/让平/让负 are adjacent conversion, not a direct 1X2 quote.
+  if (isHcap && (s === "multi_ah_live" || s === "pin_ah_saved" || s === "平博亚盘" || s.indexOf("相邻") >= 0)) {
+    return { kind: "adj", text: "相邻盘换算", tradable: true };
+  }
   const kind = pk76SrcKind(s);
   if (kind === "direct") {
-    if (s === "multi_ah_live") return { kind: kind, text: "平博直接报价（多档亚盘）", tradable: true };
-    if (s === "pin_ah_saved" || s === "平博亚盘") return { kind: kind, text: "平博亚盘报价", tradable: true };
+    if (s === "multi_ah_live") return { kind: "adj", text: "相邻盘换算", tradable: true };
+    if (s === "pin_ah_saved" || s === "平博亚盘") return { kind: "adj", text: "相邻盘换算", tradable: true };
     return { kind: kind, text: "平博直接报价", tradable: true };
   }
   if (kind === "adj") return { kind: kind, text: "相邻盘换算", tradable: true };
   if (kind === "pois") {
-    const mkt = String(market || "");
     if (mkt.indexOf("总进球") >= 0 || mkt.indexOf("大小") >= 0) return { kind: kind, text: "泊松反解（大小球主盘）", tradable: false, obs: true };
     return { kind: kind, text: "泊松补线（缺平博对应盘）", tradable: false, obs: true };
   }
@@ -944,6 +961,7 @@ function pk76ClvHtml(clv) {
   const cls = v >= 0 ? "pos" : "neg";
   return '<span class="clv-badge ' + cls + '">CLV ' + (v >= 0 ? "+" : "") + v.toFixed(2) + "pp</span>";
 }
+const PK76_SCORES_BY_DATE = {"2026-12-29":{"周二001":{"phase":"final","hg":1,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二002":{"phase":"final","hg":0,"ag":1,"detail":"全场","src":"espn_embed_20261229"},"周二003":{"phase":"final","hg":2,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二004":{"phase":"final","hg":0,"ag":5,"detail":"全场","src":"espn_embed_20261229"},"周二005":{"phase":"final","hg":1,"ag":0,"detail":"全场","src":"espn_embed_20261229"},"周二006":{"phase":"final","hg":3,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二007":{"phase":"final","hg":1,"ag":0,"detail":"全场","src":"espn_embed_20261229"},"周二008":{"phase":"final","hg":2,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二009":{"phase":"final","hg":2,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二010":{"phase":"final","hg":0,"ag":3,"detail":"全场","src":"espn_embed_20261229"},"周二011":{"phase":"final","hg":4,"ag":2,"detail":"全场","src":"espn_embed_20261229"},"周二012":{"phase":"final","hg":0,"ag":0,"detail":"全场","src":"espn_embed_20261229"},"周二013":{"phase":"final","hg":3,"ag":4,"detail":"全场","src":"espn_embed_20261229"},"周二014":{"phase":"final","hg":0,"ag":0,"detail":"全场","src":"espn_embed_20261229"},"周二015":{"phase":"final","hg":0,"ag":3,"detail":"全场","src":"espn_embed_20261229"},"周二016":{"phase":"final","hg":3,"ag":1,"detail":"全场","src":"espn_embed_20261229"}},"2026-12-28":{"周一001":{"phase":"final","hg":1,"ag":1,"detail":"全场","src":"espn_embed_20261228"},"周一002":{"phase":"final","hg":0,"ag":2,"detail":"全场","src":"espn_embed_20261228"},"周一003":{"phase":"final","hg":1,"ag":1,"detail":"全场","src":"espn_embed_20261228"}},"2026-12-27":{"周日001":{"phase":"final","hg":3,"ag":0,"detail":"全场","src":"espn_embed_20261227"},"周日002":{"phase":"final","hg":3,"ag":0,"detail":"全场","src":"espn_embed_20261227"},"周日003":{"phase":"final","hg":1,"ag":3,"detail":"全场","src":"espn_embed_20261227"},"周日004":{"phase":"final","hg":4,"ag":0,"detail":"全场","src":"espn_embed_20261227"},"周日005":{"phase":"final","hg":2,"ag":0,"detail":"全场","src":"espn_embed_20261227"},"周日006":{"phase":"final","hg":1,"ag":1,"detail":"全场","src":"espn_embed_20261227"}}};
 const PK76_ISSUED_KEY = "pk2_issued_lock_v2_";
 const PK76_ISSUED_ARCHIVE = {"2026-12-27":{"date":"2026-12-27","source":"research/racers_v2/daily/20261227.json","locked_at_bj":"2026-12-27 交付（引擎快照 generated 2026-12-28 11:12:49）","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-27 引擎日终快照（交付记录）","n_tickets":1,"status":"有票","stake":20,"note":"选中 周日002 阿德莱德 vs 中央海岸 总进球「2球」@5.1（泊松 Λ=3.428，p=19.07%，pO=0.9726 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周日002","match":"阿德莱德 vs 中央海岸","market":"总进球单关","pick":"2球","bin":"2球","g":2,"O_tc":5.1,"p_pois":0.1907,"pO":0.9726,"lambda":3.4276,"total_line":3.25,"stake":20,"potential_return":102.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"miki_manojlovic":{"name":"米基·马诺伊洛维奇","locked_at_bj":"2026-12-27 引擎日终快照（交付记录）","n_tickets":1,"status":"有票","stake":20,"note":"零平博信息！选中 周日003 负@1.47（p_tc=63.9%）× 周日006 负@1.26（p_tc=75.7%），合赔 1.8522，纯体彩联合命中率 48.36%，纸面下注 20 元。","tickets":[{"leg1":{"no":"周日003","match":"考文垂 vs 切尔西","market":"胜平负","pick":"负","rq":0,"O_tc":1.47,"p_tc":0.6388,"p_src":"体彩去水"},"leg2":{"no":"周日006","match":"水晶宫 vs 阿森纳","market":"胜平负","pick":"负","rq":0,"O_tc":1.26,"p_tc":0.7571,"p_src":"体彩去水"},"comb_O":1.8522,"comb_p":null,"comb_p_tc":0.4836,"comb_pO":0.8958,"comb_pO_tc":0.8958,"stake":20,"potential_return":37.04,"leg1_label":null,"leg2_label":null}],"kind":"racer","origin":"delivered"},"wc_villeneuve_hc":{"name":"维伦纽瓦 · 让球顺流","locked_at_bj":"12:44","n_tickets":1,"status":"有票","stake":null,"note":"于 14:26 触发、+6m（14:32）延迟成交：两场顺势让球互串 (2串1)，合赔 10.4520，合 pO=1.1531 ≥ 1.00。","tickets":[{"leg1":{"no":"周日002","match":"阿德莱德 vs 中央海岸","market":"让球胜平负","pick":"让胜(-1)","rq":-1,"exec_bj":"12:44","O_tc":3.12,"p_pin":0.3538,"pO":1.1039},"leg2":{"no":"周日001","match":"墨尔本城 vs 奥克兰FC","market":"让球胜平负","pick":"让胜(-1)","rq":-1,"exec_bj":"14:32","O_tc":3.35,"p_pin":0.3118,"pO":1.0446},"comb_O":10.452,"comb_p":0.1103,"comb_p_tc":null,"comb_pO":1.1531,"comb_pO_tc":null,"stake":20,"potential_return":209.04,"leg1_label":null,"leg2_label":null}],"kind":"wildcard","origin":"delivered"}},"note":"权威交付出票；页面回看重算不得覆盖此记录"},"2026-12-28":{"date":"2026-12-28","source":"2026-12-28 早盘交付（艾恩斯）；research/racers_v2/daily/20261228.json（薛景求）","locked_at_bj":"2026-12-28 11:14:26","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-28 12:01:59","n_tickets":1,"status":"有票","stake":20,"note":"选中 周一001 悉尼FC vs 麦克阿瑟FC 总进球「1球」@5.75（泊松 Λ=2.908，p=15.87%，pO=0.9126 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周一001","match":"悉尼FC vs 麦克阿瑟FC","market":"总进球单关","pick":"1球","bin":"1球","g":1,"O_tc":5.75,"p_pois":0.1587,"pO":0.9126,"lambda":2.9082,"total_line":2.75,"stake":20,"potential_return":115.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"jeremy_irons":{"name":"杰瑞米·艾恩斯","locked_at_bj":"2026-12-28 11:14:26","n_tickets":1,"status":"有票","stake":20,"note":"旧规触发出票：周一002 让胜 @2.14 × 周一003 让负 @1.68，合赔 3.5952，合 pO=0.8665 ≥ 0.85（固定 20 元纸面）。","tickets":[{"leg1":{"no":"周一002","match":"马里迪莫-布拉加","market":"让球胜平负","pick":"让胜","rq":1,"O_tc":2.14,"p":0.4344,"p_src":"multi_ah_live"},"leg2":{"no":"周一003","match":"吉维森特-阿罗卡","market":"让球胜平负","pick":"让负","rq":-1,"O_tc":1.68,"p":0.5548,"p_src":"poisson_fallback"},"leg1_label":"周一002 让胜 @2.14","leg2_label":"周一003 让负 @1.68","comb_O":3.5952,"comb_p":0.241,"comb_pO":0.8665,"stake":20,"potential_return":71.9,"clv":{"buy_pO":0.8665,"close_pO":0.8094,"clv_pp":-1.66,"is_pos":false}}],"kind":"racer","origin":"delivered","source":"2026-12-28 早盘交付快照"}},"note":"权威交付出票；页面回看重算不得覆盖此记录","later_records":{"jeremy_irons":{"name":"杰瑞米·艾恩斯","locked_at_bj":"2026-12-28 12:01:59","n_tickets":1,"status":"有票","stake":20,"note":"旧规触发出票：周一001 让负 @1.91 × 周一003 让负 @1.68，合赔 3.2088，合 pO=0.8518 ≥ 0.85（固定 20 元纸面）。","tickets":[{"leg1":{"no":"周一001","match":"悉尼FC-麦克阿瑟FC","market":"让球胜平负","pick":"让负","rq":-1,"O_tc":1.91},"leg2":{"no":"周一003","match":"吉维森特-阿罗卡","market":"让球胜平负","pick":"让负","rq":-1,"O_tc":1.68},"comb_O":3.2088,"comb_p":0.2655,"comb_p_tc":null,"comb_pO":0.8518,"comb_pO_tc":null,"stake":20,"potential_return":64.18,"leg1_label":"周一001 让负 @1.91","leg2_label":"周一003 让负 @1.68"}],"kind":"racer","origin":"delivered"}}},"2026-12-29":{"date":"2026-12-29","source":"research/racers_v2/daily/20261229.json 早盘交付","locked_at_bj":"2026-12-29 11:13:29","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"选中 周二005 伯恩利 vs 林肯城 总进球「1球」@5.0（泊松 Λ=2.626，p=19.00%，pO=0.9500 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周二005","match":"伯恩利 vs 林肯城","market":"总进球单关","pick":"1球","bin":"1球","g":1,"O_tc":5.0,"p_pois":0.19,"pO":0.95,"lambda":2.6263,"total_line":2.5,"stake":20,"potential_return":100.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"miki_manojlovic":{"name":"米基·马诺伊洛维奇","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"零平博信息！选中 周二006 胜@1.24（p_tc=77.1%）× 周二007 胜@1.4（p_tc=67.4%），合赔 1.7360，纯体彩联合命中率 51.96%，纸面下注 20 元。","tickets":[{"leg1":{"no":"周二006","match":"米堡 vs 博尔顿","market":"胜平负","pick":"胜","rq":0,"O_tc":1.24,"p_tc":0.7707,"p_src":"体彩去水"},"leg2":{"no":"周二007","match":"诺维奇 vs 查尔顿","market":"胜平负","pick":"胜","rq":0,"O_tc":1.4,"p_tc":0.6742,"p_src":"体彩去水"},"comb_O":1.736,"comb_p":null,"comb_p_tc":0.5196,"comb_pO":0.902,"comb_pO_tc":0.902,"stake":20,"potential_return":34.72,"leg1_label":null,"leg2_label":null}],"kind":"racer","origin":"delivered"},"jeremy_irons":{"name":"杰瑞米·艾恩斯","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"旧规触发出票：周二016 胜 @1.55 × 周二003 让胜 @1.48，合赔 2.2940，合 pO=0.8799 ≥ 0.85（固定 20 元纸面）。","tickets":[{"leg1":{"no":"周二016","match":"本菲卡-里斯本","market":"胜平负","pick":"胜","rq":0,"O_tc":1.55},"leg2":{"no":"周二003","match":"卡萨皮亚-法马利康","market":"让球胜平负","pick":"让胜","rq":1,"O_tc":1.48},"comb_O":2.294,"comb_p":0.3836,"comb_p_tc":null,"comb_pO":0.8799,"comb_pO_tc":null,"stake":20,"potential_return":45.88,"leg1_label":"周二016 胜 @1.55","leg2_label":"周二003 让胜 @1.48"}],"kind":"racer","origin":"delivered"},"wc_villeneuve_hc":{"name":"维伦纽瓦 · 让球顺流","locked_at_bj":"2026-12-29 15:40","n_tickets":1,"status":"有票","stake":20,"note":"于 15:34 触发、+6m（15:40）延迟成交：两场顺势让球互串 (2串1)，合赔 21.1150，合 pO=1.0356 ≥ 1.00。 两腿均为泊松补线，仅作观察。","tickets":[{"mode":"两场顺势让球互串 (2串1)","trigger_bj":"15:34","exec_bj":"15:40","leg1":{"no":"周二009","match":"德比郡 vs 谢菲联","market":"让球胜平负","pick":"让负(+1)","rq":1,"trigger_bj":"14:18","exec_bj":"14:24","exec_idx":95,"dp_30m":2.11,"dp_cum":1.88,"O_trig":4.1,"pO_trig":0.9531,"O_tc":4.1,"p_pin":0.2325,"pO":0.9531,"spfdg":"0","p_src":"poisson_fallback"},"leg2":{"no":"周二001","match":"墨胜利 vs 惠灵顿","market":"让球胜平负","pick":"让胜(-1)","rq":-1,"trigger_bj":"15:34","exec_bj":"15:40","exec_idx":131,"dp_30m":2.55,"dp_cum":0.69,"O_trig":5.15,"pO_trig":1.0866,"O_tc":5.15,"p_pin":0.211,"pO":1.0866,"spfdg":"0","p_src":"poisson_fallback"},"comb_O":21.115,"comb_p":0.0491,"comb_pO":1.0356,"stake":20,"potential_return":422.3,"clv":{"unavailable":true,"note":"原始记录未保存收盘数据"}}],"kind":"wildcard","origin":"delivered","source":"2026-12-29 15:42 保存记录，15:44 已告知用户"}},"note":"权威交付出票；页面回看重算不得覆盖此记录"}};
 function pk76LoadIssued(dateIso) {
@@ -1159,8 +1177,14 @@ function pk76AnnotateLegSources(data) {
       t.ev_per_yuan = Number((pO - 1).toFixed(4));
     }
   };
-  (data.racers || []).forEach(function(r){ (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); }); });
-  (data.wildcard_racers || []).forEach(function(r){ (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); }); });
+  (data.racers || []).forEach(function(r){
+    (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); });
+    (r.tickets_live || []).forEach(function(t){ tagTicket(t, r.id); });
+  });
+  (data.wildcard_racers || []).forEach(function(r){
+    (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); });
+    (r.tickets_live || []).forEach(function(t){ tagTicket(t, r.id); });
+  });
   return data;
 }
 function pk76FinalizeData(data) {
@@ -1345,8 +1369,27 @@ function saveLedgerStore() {
 }
 
 // ================= LIVE FETCHERS (RADAR / GITHUB / ESPN) =================
-function normTeam(s) { return String(s || "").toLowerCase().replace(/\b(fc|afc|cf|sc|ac)\b/g, "").replace(/[^a-z0-9]/g, ""); }
-function teamEq(a, b) { const x = normTeam(a), y = normTeam(b); return !!(x && y && (x === y || x.includes(y) || y.includes(x))); }
+function normTeam(s) { return String(s || "").toLowerCase().replace(/(fc|afc|cf|sc|ac)/g, "").replace(/[^a-z0-9]/g, ""); }
+function teamEq(a, b) {
+  const x = normTeam(a), y = normTeam(b);
+  if (x && y && (x === y || x.includes(y) || y.includes(x))) return true;
+  try {
+    if (typeof PK73_ALIAS === "object" && PK73_ALIAS) {
+      const cands = [];
+      Object.keys(PK73_ALIAS).forEach(function(cn) {
+        if (String(a).indexOf(cn) >= 0 || String(b).indexOf(cn) >= 0) {
+          (PK73_ALIAS[cn] || []).forEach(function(en){ cands.push(normTeam(en)); });
+        }
+      });
+      for (let k = 0; k < cands.length; k++) {
+        const c = cands[k];
+        if (!c) continue;
+        if (c === x || c === y || (x && x.indexOf(c) >= 0) || (y && y.indexOf(c) >= 0)) return true;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
 
 async function fetchEspnScores() {
   const d0 = STATE.activeDate.replace(/-/g, "");
@@ -1384,18 +1427,55 @@ async function fetchEspnScores() {
       else if (st.completed) { phase = "final"; detail = "全场"; nFinal++; }
       next[m.no] = { phase, hg: Number(h.score), ag: Number(a.score), detail };
     });
+    const emb = (typeof PK76_SCORES_BY_DATE !== "undefined" && PK76_SCORES_BY_DATE[STATE.activeDate]) ? PK76_SCORES_BY_DATE[STATE.activeDate] : null;
+    let embUsed = 0;
+    if (emb) {
+      (STATE.data.matches || []).forEach(function(m) {
+        const cur = next[m.no];
+        const ex = emb[m.no];
+        if (!ex) return;
+        if (!cur || cur.phase === "pre" || cur.hg === undefined || !isFinite(cur.hg)) {
+          next[m.no] = { phase: ex.phase || "final", hg: Number(ex.hg), ag: Number(ex.ag), detail: ex.detail || "全场", embedded: true };
+          embUsed++;
+          if ((ex.phase || "final") === "final") nFinal++;
+        }
+      });
+      matched = Object.keys(next).filter(function(k){ return next[k] && next[k].phase !== "pre"; }).length;
+    }
     STATE.scores = next;
     try { simAutoSettle(); } catch (e) {}
-    STATE.sourceNotes.espn = "在线（匹配 " + matched + "/" + (STATE.data.matches || []).length + " 场 · " + bjNow().timeStr + "）";
-    el.className = "pill live";
-    el.textContent = "ESPN 实时 · 完场 " + nFinal + " / 进行中 " + nLive;
+    if (matched > 0 || embUsed > 0) {
+      STATE.sourceNotes.espn = (embUsed ? ("赛果归档 " + embUsed + " 场") : "在线") + "（显示 " + matched + "/" + (STATE.data.matches || []).length + " 场 · " + bjNow().timeStr + "）";
+      el.className = "pill live";
+      el.textContent = "赛果 · 完场 " + nFinal + " / 进行中 " + nLive + (embUsed ? (" · 含归档 " + embUsed) : "");
+    } else {
+      STATE.sourceNotes.espn = "浏览器直连 ESPN 受跨域限制，且本页无该日赛果归档";
+      el.className = "pill warn";
+      el.textContent = "赛果暂不可用（ESPN 跨域）";
+    }
   } catch (e) {
-    STATE.sourceNotes.espn = "暂不可达（" + e.message + "）";
-    el.className = "pill warn";
-    el.textContent = "ESPN 暂不可达（本地未开赛显示）";
+    const emb = (typeof PK76_SCORES_BY_DATE !== "undefined" && PK76_SCORES_BY_DATE[STATE.activeDate]) ? PK76_SCORES_BY_DATE[STATE.activeDate] : null;
+    if (emb) {
+      const next2 = {}; let nFinal2 = 0;
+      (STATE.data.matches || []).forEach(function(m) {
+        const ex = emb[m.no];
+        if (!ex) { next2[m.no] = { phase: "pre", detail: "未开赛" }; return; }
+        next2[m.no] = { phase: ex.phase || "final", hg: Number(ex.hg), ag: Number(ex.ag), detail: ex.detail || "全场", embedded: true };
+        if ((ex.phase || "final") === "final") nFinal2++;
+      });
+      STATE.scores = next2;
+      STATE.sourceNotes.espn = "赛果归档（ESPN 直连失败：" + e.message + "）";
+      el.className = "pill live";
+      el.textContent = "赛果归档 · 完场 " + nFinal2;
+    } else {
+      STATE.sourceNotes.espn = "暂不可达（" + e.message + "）";
+      el.className = "pill warn";
+      el.textContent = "ESPN 暂不可达（本地未开赛显示）";
+    }
   }
   renderHomeScores();
   renderMatches();
+  try { if (typeof renderTrack === "function") renderTrack(); } catch (e) {}
   renderSourceDiag();
 }
 
@@ -1612,8 +1692,10 @@ function pk76TicketEvHtml(r, t, pO, thr) {
   }
   return html;
 }
-function pk76TicketBlockHtml(r, t) {
+function pk76TicketBlockHtml(r, t, opts) {
   if (!t) return "";
+  opts = opts || {};
+  const later = !!opts.later;
   const pO = Number(t.comb_pO != null ? t.comb_pO : t.pO);
   const thr = t.paper_threshold != null ? t.paper_threshold : pk76PaperThrFor(r.id);
   let legs = "";
@@ -1629,12 +1711,13 @@ function pk76TicketBlockHtml(r, t) {
       if (leg.p_pois != null) return Number(leg.p_pois);
       return null;
     })();
-    return '<div style="margin-top:4px;">' + label + ' <b>' + (leg.no || "") + '</b> ' + (leg.match || "") + ' <b>' + (leg.pick || leg.bin || leg.side || "") + '</b> @' + (leg.O_tc != null ? leg.O_tc : (leg.O || "")) +
-      ' <span class="mono muted">p=' + (pv != null ? pv.toFixed(4) : "—") + '</span> ' + pk76SrcBadgeHtml(src, leg.market || "") + '</div>';
+    return '<div class="ticket-leg"><div class="muted" style="font-size:11px;">' + label + '</div><div><b>' + (leg.no || "") + '</b> ' + (leg.match || "") + '</div><div><b>' + (leg.pick || leg.bin || leg.side || "") + '</b> @' + (leg.O_tc != null ? leg.O_tc : (leg.O || "")) +
+      ' <span class="mono muted">p=' + (pv != null ? pv.toFixed(4) : "—") + '</span></div><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76SrcBadgeHtml(src, leg.market || "") + '</div></div>';
   };
   if (t.leg1 || t.leg2) legs = showLeg(t.leg1, "腿1") + showLeg(t.leg2, "腿2");
   else legs = showLeg(t, "单关");
   const lock = (function(){
+    if (later) return '<span class="lock-badge" style="color:#FCD34D;border-color:rgba(252,211,77,0.35);">盘中后来出现的票（未覆盖交付票）</span>';
     if (!r.issued_lock) return "";
     const L = r.issued_lock;
     const origin = L.origin || "";
@@ -1653,10 +1736,11 @@ function pk76TicketBlockHtml(r, t) {
     }
     return '<span class="lock-badge">' + (L.label || "出票记录") + " " + (L.locked_at_bj || "") + '</span>';
   })();
+  const kicker = later ? '<div class="ticket-kicker">后来的票</div>' : '<div class="ticket-kicker">交付 / 锁定出票</div>';
 
-  return '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">' +
+  return '<div class="ticket-block' + (later ? " later" : "") + '">' + kicker +
     lock +
-    '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76TicketEvHtml(r, t, pO, thr) + '</div>' +
+    '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76TicketEvHtml(r, t, pO, thr) + '</div>' +
     '<div style="margin-top:6px;">' + pk76ClvHtml(t.clv) + '</div>' +
     legs +
     '<details style="margin-top:8px;"><summary class="muted" style="cursor:pointer;font-size:12px;">严谨数字</summary>' +
@@ -1665,6 +1749,18 @@ function pk76TicketBlockHtml(r, t) {
       ' · 合 pO ' + (pO || "—") +
       ' · 期望/元 ' + (t.ev_per_yuan != null ? t.ev_per_yuan : (pO ? (pO - 1).toFixed(4) : "—")) +
       '</div></details></div>';
+}
+function pk76LaterTicketsHtml(r) {
+  const live = r.tickets_live || [];
+  const locked = r.tickets || [];
+  if (!live.length) return "";
+  const lockedKeys = new Set(locked.map(pk76SelectionKey));
+  const extras = live.filter(function(t){ return !lockedKeys.has(pk76SelectionKey(t)); });
+  if (!extras.length) return "";
+  return '<div class="trigger-stack" style="width:100%;margin-top:4px;">' +
+    '<div class="muted" style="font-size:12px;line-height:1.5;">下面这些是盘中/回看后来算出来的票，只作对照，不会覆盖上面的交付票。</div>' +
+    extras.map(function(t){ return pk76TicketBlockHtml(r, t, { later: true }); }).join("") +
+    '</div>';
 }
 
 function renderRacersDetail() {
@@ -1720,6 +1816,7 @@ function renderRacersDetail() {
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm" data-toggle-math="' + r.id + '">' + (isOpen ? "收起数学明细" : "展开数学公式与明细") + '</button>' +
         ((r.tickets || []).map(function(t){ return pk76TicketBlockHtml(r, t); }).join("") || "") +
+        pk76LaterTicketsHtml(r) +
         '<button class="btn btn-sm btn-ghost" data-jump="matches">对照盘口 →</button>' +
       '</div>' +
       '<div class="math-box" ' + (isOpen ? '' : 'hidden') + '>' + mathHtml + '</div>' +
@@ -3537,27 +3634,32 @@ function pk76SideBySideMarketsHtml(m) {
     const o = nspf[x[1]]; const p = pin[x[2]];
     if (o != null) rows.push({mk:"胜平负", pick:x[0], O:o, p:p, src:(p != null && p > 0) ? "平博直接报价" : "无平博", direct: !!(p != null && p > 0)});
   });
-  const ahDirect = (m.ah_src === "multi_ah_live" || m.ah_src === "pin_ah_saved" || m.ah_src === "平博亚盘");
+  const ahAdj = (m.ah_src === "相邻盘换算" || m.ah_src === "multi_ah_live" || m.ah_src === "pin_ah_saved" || m.ah_src === "平博亚盘" || (m.ah_src && String(m.ah_src).indexOf("相邻") >= 0));
   const spf = m.spf || {};
   const rq = m.rq;
-  if (ahDirect && m.ah_p) {
-    [["让胜",0],["让平",1],["让负",2]].forEach(function(x){
-      const o = spf[["3","1","0"][x[1]]];
-      const p = m.ah_p[x[1]];
-      if (o != null) rows.push({mk:"让球(" + (rq >= 0 ? "+" : "") + rq + ")", pick:x[0], O:o, p:p, src:"平博直接报价", direct:true});
+  const hc = m.hcap || null;
+  const ahOk = ahAdj && hc && (hc.win != null || hc.draw != null || hc.loss != null);
+  if (ahOk) {
+    [["让胜", hc.win],["让平", hc.draw],["让负", hc.loss]].forEach(function(x){
+      const key = x[0] === "让胜" ? "3" : (x[0] === "让平" ? "1" : "0");
+      const o = spf[key];
+      const p = x[1];
+      if (o != null && p != null) rows.push({mk:"让球(" + (rq >= 0 ? "+" : "") + rq + ")", pick:x[0], O:o, p:p, src:"相邻盘换算", direct:false, show:true, adj:true});
     });
+  } else if (hc && String(m.ah_src || "").indexOf("泊松") >= 0) {
+    rows.push({mk:"让球", pick:"—", O:null, p:null, src:"缺相邻平博盘（不画泊松补线概率）", direct:false, show:false});
   } else {
-    rows.push({mk:"让球", pick:"—", O:null, p:null, src:(m.ah_src && String(m.ah_src).indexOf("泊松") >= 0) ? "缺平博对应盘（不画补线概率）" : "无平博直接让球报价", direct:false});
+    rows.push({mk:"让球", pick:"—", O:null, p:null, src:"无可用相邻盘", direct:false, show:false});
   }
   const totLine = m.total_line;
   if (totLine != null) {
     rows.push({mk:"总进球", pick:"主盘 " + totLine, O:null, p:null, src:"仅显示盘口；概率为泊松反解，不作可买依据", direct:false});
   }
-  return '<div class="card" style="margin:12px 0;"><div class="section-kicker">三玩法同屏（只标直接报价）</div>' +
-    '<div class="muted" style="font-size:11.5px;margin:4px 0 8px;">胜平负用平博去水概率；让球只在有平博对应盘时给出概率；总进球不把泊松概率当作可买依据。相邻盘换算尚未接入，这里不假装有。</div>' +
+  return '<div class="card" style="margin:12px 0;"><div class="section-kicker">三玩法同屏</div>' +
+    '<div class="muted" style="font-size:11.5px;margin:4px 0 8px;">胜平负：平博直接报价。让球：仅在相邻平博亚盘齐备（或可在已有档位间插值）时给出「相邻盘换算」概率；缺档时不画泊松补线。总进球只显示盘口，不作可买依据。</div>' +
     '<div class="tbl-wrap"><table><thead><tr><th>玩法</th><th>选项</th><th class="num">体彩赔率</th><th class="num">概率</th><th>来源</th></tr></thead><tbody>' +
     rows.map(function(r){
-      return '<tr><td>' + r.mk + '</td><td>' + r.pick + '</td><td class="num mono">' + (r.O != null ? ("@" + Number(r.O).toFixed(2)) : "—") + '</td><td class="num mono">' + (r.p != null && r.direct ? ((Number(r.p)*100).toFixed(2)+"%") : "—") + '</td><td>' + r.src + '</td></tr>';
+      return '<tr><td>' + r.mk + '</td><td>' + r.pick + '</td><td class="num mono">' + (r.O != null ? ("@" + Number(r.O).toFixed(2)) : "—") + '</td><td class="num mono">' + (r.p != null && (r.direct || r.adj || r.show) ? ((Number(r.p)*100).toFixed(2)+"%") : "—") + '</td><td>' + r.src + '</td></tr>';
     }).join("") +
     '</tbody></table></div></div>';
 }
@@ -3565,7 +3667,12 @@ function pk76ClvDistHtml(clvRows) {
   const xs = (clvRows || []).filter(function(r){
     const mk = String(r.market || "");
     if (mk.indexOf("总进球") >= 0) return false;
-    if (mk.indexOf("让球") >= 0) return false;
+    // 让球：仅收盘也来自相邻盘换算/直接亚盘时进入；泊松补线排除
+    if (mk.indexOf("让球") >= 0) {
+      const note = String(r.closeNote || r.src || "");
+      if (note.indexOf("泊松") >= 0) return false;
+      if (!(note.indexOf("相邻") >= 0 || note.indexOf("亚盘") >= 0 || note.indexOf("平博") >= 0 || r.adj)) return false;
+    }
     return r.clvPp != null && isFinite(r.clvPp) && String(r.closeNote || "").indexOf("泊松") < 0;
   });
   if (!xs.length) {
@@ -5158,6 +5265,8 @@ const PK73_ALIAS = {"首尔FC": ["FC Seoul"], "江原FC": ["Gangwon FC"], "仁�
 const PK73_MULTI_AH = {"周一001": {"-1.5": [3.3, 1.3636], "-1.25": [2.93, 1.4386], "-1": [2.57, 1.5556], "-0.75": [2.12, 1.7937], "-0.5": [1.8772, 2.04], "-0.25": [1.6369, 2.39], "0": [1.4049, 3.13], "+0.25": [1.3185, 3.6], "+0.5": [1.2646, 4.09]}, "周一002": {"-0.25": [4.66, 1.2132], "0": [4.06, 1.2604], "+0.25": [2.85, 1.4587], "+0.5": [2.32, 1.6579], "+0.75": [2.03, 1.8621], "+1": [1.7246, 2.2], "+1.25": [1.5464, 2.57], "+1.5": [1.431, 2.92], "+1.75": [1.3077, 3.63]}, "周一003": {"-1.25": [3.84, 1.2825], "-1": [3.36, 1.346], "-0.75": [2.56, 1.5495], "-0.5": [2.16, 1.7519], "-0.25": [1.8547, 2.04], "0": [1.5376, 2.6], "+0.25": [1.3984, 3.11], "+0.5": [1.3115, 3.59], "+0.75": [1.2092, 4.72]}, "周一004": {"-3.5": [3.14, 1.3717], "-3.25": [2.83, 1.4405], "-3": [2.53, 1.5435], "-2.75": [2.13, 1.7407], "-2.5": [1.9174, 1.9524], "-2.25": [1.6993, 2.19], "-2": [1.5076, 2.63], "-1.75": [1.4115, 2.95], "-1.5": [1.3472, 3.27]}}; // {no: {line: [home_dec, away_dec]}} captured from Pinnacle multi-line AH at publish (browser cannot call Pinnacle: 401 with Origin)
 const PK73_MULTI_AH_AT = "12:07";
 const PK73_MULTI_AH_DATE = "2026-12-28"; // the saved multi-line set belongs to this day only
+const PK73_MULTI_AH_BY_DATE = {"2026-12-27":{"at":"12:49","lines":{"周日001":{"-1.5":[3.73,1.3021],"-1.25":[3.33,1.3597],"-1":[2.93,1.4484],"-0.75":[1.9524,1.9524],"-0.5":[2.03,1.885],"-0.25":[1.7519,2.18],"0":[1.4878,2.78],"+0.25":[1.3745,3.24],"+0.5":[1.3049,3.71]},"周日002":{"-1.75":[3.7,1.3058],"-1.5":[3.02,1.4167],"-1.25":[2.72,1.5051],"-1":[2.41,1.6289],"-0.75":[1.9709,1.9346],"-0.5":[1.8333,2.07],"-0.25":[1.6329,2.39],"0":[1.431,2.96],"+0.25":[1.3546,3.36]},"周日003":{"-0.25":[4.21,1.2532],"0":[3.71,1.3049],"+0.25":[2.77,1.4902],"+0.5":[2.31,1.6711],"+0.75":[2.04,1.8696],"+1":[1.9434,1.9804],"+1.25":[1.5814,2.5],"+1.5":[1.4651,2.82],"+1.75":[1.3367,3.47]},"周日004":{"-1.5":[3.7,1.2985],"-1.25":[3.26,1.3623],"-1":[2.82,1.4673],"-0.75":[2.22,1.7143],"-0.5":[2.02,1.8929],"-0.25":[1.6536,2.33],"0":[1.3984,3.11],"+0.25":[1.3067,3.64],"+0.5":[1.25,4.17]},"周日005":{"-1.5":[3.96,1.277],"-1.25":[3.54,1.3279],"-1":[3.13,1.4049],"-0.75":[2.46,1.6061],"-0.5":[2.12,1.8264],"-0.25":[1.8403,2.06],"0":[1.565,2.54],"+0.25":[1.4329,2.96],"+0.5":[1.3521,3.37]},"周日006":{"+0.25":[4.17,1.2571],"+0.5":[3.2,1.3817],"+0.75":[2.84,1.4717],"+1":[2.46,1.5988],"+1.25":[2.05,1.885],"+1.5":[1.7937,2.11],"+1.75":[1.6061,2.45],"+2":[1.4098,3.05],"+2.25":[1.339,3.46]}}},"2026-12-28":{"at":"01:59","lines":{"周一001":{"-1.5":[3.3,1.3636],"-1.25":[2.93,1.4386],"-1":[2.57,1.5556],"-0.75":[2.12,1.7937],"-0.5":[1.8772,2.04],"-0.25":[1.6369,2.39],"0":[1.4049,3.13],"+0.25":[1.3185,3.6],"+0.5":[1.2646,4.09]},"周一002":{"-0.25":[4.66,1.2132],"0":[4.06,1.2604],"+0.25":[2.85,1.4587],"+0.5":[2.32,1.6579],"+0.75":[2.03,1.8621],"+1":[1.7246,2.2],"+1.25":[1.5464,2.57],"+1.5":[1.431,2.92],"+1.75":[1.3077,3.63]},"周一003":{"-1.25":[3.84,1.2825],"-1":[3.36,1.346],"-0.75":[2.56,1.5495],"-0.5":[2.16,1.7519],"-0.25":[1.8547,2.04],"0":[1.5376,2.6],"+0.25":[1.3984,3.11],"+0.5":[1.3115,3.59],"+0.75":[1.2092,4.72]},"周一004":{"-3.5":[3.14,1.3717],"-3.25":[2.83,1.4405],"-3":[2.53,1.5435],"-2.75":[2.13,1.7407],"-2.5":[1.9174,1.9524],"-2.25":[1.6993,2.19],"-2":[1.5076,2.63],"-1.75":[1.4115,2.95],"-1.5":[1.3472,3.27]}}},"2026-12-29":{"at":"13:29","lines":{"周二001":{"-1.25":[4.18,1.2564],"-1":[3.73,1.303],"-0.75":[2.85,1.4695],"-0.5":[2.39,1.6369],"-0.25":[2.07,1.8403],"0":[1.7353,2.21],"+0.25":[1.5405,2.61],"+0.5":[1.4219,3.01],"+0.75":[1.2976,3.77]},"周二002":{"-1.75":[4.21,1.2463],"-1.5":[3.32,1.3534],"-1.25":[2.93,1.4386],"-1":[2.52,1.5682],"-0.75":[2.06,1.8333],"-0.5":[1.8,2.09],"-0.25":[1.5618,2.52],"0":[1.3247,3.5],"+0.25":[1.2571,4.09]},"周二003":{"-1":[5.37,1.1739],"-0.75":[3.64,1.3058],"-0.5":[2.9,1.4464],"-0.25":[2.48,1.5848],"0":[2.07,1.8333],"+0.25":[1.7246,2.2],"+0.5":[1.5435,2.57],"+0.75":[1.3846,3.14],"+1":[1.2358,4.34]},"周二004":{"-0.5":[4.48,1.232],"-0.25":[3.91,1.2825],"0":[3.34,1.3663],"+0.25":[2.43,1.6173],"+0.5":[2.04,1.8772],"+0.75":[1.7752,2.15],"+1":[1.5208,2.68],"+1.25":[1.4032,3.09],"+1.5":[1.33,3.52]},"周二005":{"-1.25":[3.92,1.274],"-1":[3.46,1.33],"-0.75":[2.65,1.5155],"-0.5":[2.24,1.7042],"-0.25":[1.9259,1.9615],"0":[1.5952,2.45],"+0.25":[1.4386,2.93],"+0.5":[1.3413,3.39],"+0.75":[1.2347,4.36]},"周二006":{"-2.5":[3.5,1.3247],"-2.25":[3.15,1.3817],"-2":[2.82,1.4673],"-1.75":[2.32,1.6579],"-1.5":[2.04,1.8547],"-1.25":[1.8,2.09],"-1":[1.565,2.52],"-0.75":[1.4444,2.87],"-0.5":[1.369,3.22]},"周二007":{"-2":[3.73,1.295],"-1.75":[2.86,1.4464],"-1.5":[2.42,1.6061],"-1.25":[2.14,1.7634],"-1":[1.8621,2.03],"-0.75":[1.6494,2.33],"-0.5":[1.5208,2.64],"-0.25":[1.3636,3.25],"0":[1.2155,4.62]},"周二008":{"-1.25":[3.46,1.33],"-1":[3.05,1.4016],"-0.75":[2.43,1.6024],"-0.5":[2.09,1.8],"-0.25":[1.8264,2.08],"0":[1.5464,2.58],"+0.25":[1.4202,3.01],"+0.5":[1.3356,3.42],"+0.75":[1.2331,4.38]},"周二009":{"-0.75":[4.35,1.2347],"-0.5":[3.36,1.3448],"-0.25":[2.91,1.4425],"0":[2.44,1.5988],"+0.25":[1.9615,1.9259],"+0.5":[1.7042,2.24],"+0.75":[1.5128,2.66],"+1":[1.3236,3.51],"+1.25":[1.2674,3.98]},"周二010":{"-0.75":[3.93,1.2732],"-0.5":[3.09,1.3953],"-0.25":[2.68,1.5076],"0":[2.26,1.6944],"+0.25":[1.8621,2.03],"+0.5":[1.6452,2.34],"+0.75":[1.4651,2.83],"+1":[1.2841,3.83],"+1.25":[1.2364,4.33]},"周二011":{"-1.5":[3.92,1.274],"-1.25":[3.48,1.3279],"-1":[3.04,1.4132],"-0.75":[2.37,1.6329],"-0.5":[2.03,1.8621],"-0.25":[1.7407,2.17],"0":[1.4608,2.84],"+0.25":[1.346,3.36],"+0.5":[1.2786,3.87]},"周二012":{"0":[4.26,1.2427],"+0.25":[3.02,1.4098],"+0.5":[2.47,1.5848],"+0.75":[2.18,1.7407],"+1":[1.8929,2.0],"+1.25":[1.6667,2.3],"+1.5":[1.5319,2.61],"+1.75":[1.3861,3.13],"+2":[1.25,4.17]},"周二013":{"-1.5":[3.1,1.3922],"-1.25":[2.78,1.4673],"-1":[2.47,1.5848],"-0.75":[2.09,1.8],"-0.5":[1.8696,2.02],"-0.25":[1.6579,2.33],"0":[1.4464,2.9],"+0.25":[1.3584,3.28],"+0.5":[1.3012,3.68]},"周二014":{"-0.25":[4.61,1.2227],"0":[4.08,1.2653],"+0.25":[2.97,1.4386],"+0.5":[2.43,1.6098],"+0.75":[2.16,1.7812],"+1":[1.8621,2.02],"+1.25":[1.6579,2.34],"+1.5":[1.5236,2.63],"+1.75":[1.3846,3.18]},"周二015":{"-1":[4.06,1.2597],"-0.75":[3.06,1.4],"-0.5":[2.56,1.5495],"-0.25":[2.25,1.6944],"0":[1.9524,1.9346],"+0.25":[1.6993,2.24],"+0.5":[1.5556,2.54],"+0.75":[1.4132,3.0],"+1":[1.2801,3.86]},"周二016":{"-2":[4.0,1.266],"-1.75":[3.06,1.4],"-1.5":[2.57,1.5435],"-1.25":[2.29,1.6757],"-1":[2.01,1.885],"-0.75":[1.7576,2.15],"-0.5":[1.6061,2.42],"-0.25":[1.4237,2.96],"0":[1.2506,4.16]}}}};
+
 const PK73_WEEK = ["周一","周二","周三","周四","周五","周六","周日"];
 
 function pk73Round(x, n) {
@@ -5249,20 +5358,56 @@ function pk73Describe(rq, side, home = "主队", away = "客队") {
   if (side === "让负") { const t = -rq - 1; if (t <= -1) return away + "净胜至少 " + (-t) + " 球"; if (t === 0) return home + "不胜（平局或" + away + "胜，即" + home + "赢不了）"; return home + "最多赢 " + t + " 球（含平局/" + away + "胜，即赢不了 " + (t + 1) + " 球以上）"; }
   return "";
 }
+function pk73CoverFromAh(ah, line) {
+  const pts = [];
+  for (const k of Object.keys(ah || {})) {
+    const ln = Number(k);
+    const pair = ah[k];
+    if (!pair || pair.length < 2) continue;
+    const p = pk73PowerDevig(pair)[0];
+    if (!isFinite(ln) || !isFinite(p)) continue;
+    if (Math.abs(ln - line) < 1e-9) return { p: p, how: "exact", lo: ln, hi: ln };
+    pts.push({ line: ln, p: p });
+  }
+  pts.sort((a, b) => a.line - b.line);
+  let lo = null, hi = null;
+  for (const pt of pts) {
+    if (pt.line <= line + 1e-12) lo = pt;
+    if (pt.line >= line - 1e-12 && hi === null) hi = pt;
+  }
+  if (lo && hi && Math.abs(hi.line - lo.line) > 1e-12) {
+    const t = (line - lo.line) / (hi.line - lo.line);
+    const p = lo.p + t * (hi.p - lo.p);
+    return { p: Math.max(0, Math.min(1, p)), how: "interp", lo: lo.line, hi: hi.line };
+  }
+  return null;
+}
 function pk73HcapProbs(ah, rq, pois) {
   rq = Math.trunc(rq);
-  const cover = (line) => { for (const k of Object.keys(ah || {})) if (Math.abs(Number(k) - line) < 1e-9) return pk73PowerDevig(ah[k])[0]; return null; };
   const needWin = rq - 0.5, needWl = rq + 0.5;
-  const cWin = cover(needWin), cWl = cover(needWl);
+  const wObj = pk73CoverFromAh(ah, needWin), lObj = pk73CoverFromAh(ah, needWl);
   const lines = { "让胜": needWin, "让胜+让平": needWl };
   let res;
-  if (cWin !== null && cWl !== null) res = { win: cWin, draw: cWl - cWin, loss: 1 - cWl, p_src: "平博亚盘", lines };
-  else if (pois) {
+  if (wObj && lObj) {
+    const cWin = wObj.p, cWl = lObj.p;
+    const how = (wObj.how === "exact" && lObj.how === "exact") ? "exact" : "interp";
+    res = {
+      win: cWin,
+      draw: cWl - cWin,
+      loss: 1 - cWl,
+      p_src: "相邻盘换算",
+      adj_how: how,
+      adj_note: how === "exact"
+        ? ("用平博亚盘 " + pk73Signed(needWin, 1) + " 与 " + pk73Signed(needWl, 1) + " 换算让胜/让平/让负")
+        : ("用相邻平博亚盘插值换算（" + pk73Signed(wObj.lo, 1) + "~" + pk73Signed(wObj.hi, 1) + " / " + pk73Signed(lObj.lo, 1) + "~" + pk73Signed(lObj.hi, 1) + "）"),
+      lines
+    };
+  } else if (pois) {
     const dist = pk73MarginProbs(pois[0], pois[1]);
-    const pw = cWin !== null ? cWin : pk73Cover(dist, needWin);
-    const pwl = cWl !== null ? cWl : pk73Cover(dist, needWl);
-    const missing = []; if (cWin === null) missing.push(needWin); if (cWl === null) missing.push(needWl);
-    res = { win: pw, draw: pwl - pw, loss: 1 - pwl, p_src: "平博亚盘+泊松拟合补线（缺 AH " + missing.map(m => pk73Signed(m, 1)).join("/") + "）", lines };
+    const pw = wObj ? wObj.p : pk73Cover(dist, needWin);
+    const pwl = lObj ? lObj.p : pk73Cover(dist, needWl);
+    const missing = []; if (!wObj) missing.push(needWin); if (!lObj) missing.push(needWl);
+    res = { win: pw, draw: pwl - pw, loss: 1 - pwl, p_src: "泊松补线（缺平博对应盘 " + missing.map(m => pk73Signed(m, 1)).join("/") + "）", lines };
   } else return null;
   res.rq = rq;
   res.desc = {}; for (const k of ["让胜", "让平", "让负"]) res.desc[k] = pk73Describe(rq, k);
@@ -5451,7 +5596,8 @@ function pk73BuildTicks(frames, dateIso) {
 }
 
 function pk73Compute(frames, dateIso, opts = {}) {
-  const multiAh = opts.multiAh || (dateIso === PK73_MULTI_AH_DATE ? PK73_MULTI_AH : {}) || {};
+  const multiAh = opts.multiAh || ((typeof PK73_MULTI_AH_BY_DATE !== "undefined" && PK73_MULTI_AH_BY_DATE[dateIso] && PK73_MULTI_AH_BY_DATE[dateIso].lines) ? PK73_MULTI_AH_BY_DATE[dateIso].lines : (dateIso === PK73_MULTI_AH_DATE ? PK73_MULTI_AH : {})) || {};
+  const multiAhAt = (typeof PK73_MULTI_AH_BY_DATE !== "undefined" && PK73_MULTI_AH_BY_DATE[dateIso] && PK73_MULTI_AH_BY_DATE[dateIso].at) ? PK73_MULTI_AH_BY_DATE[dateIso].at : PK73_MULTI_AH_AT;
   const { matchMeta, tickRecords, framesLoaded } = pk73BuildTicks(frames, dateIso);
   const day = dateIso.replace(/-/g, "");
   const lockDay = Math.max(1, Math.round((Date.parse(dateIso + "T00:00:00Z") - Date.parse("2026-12-27T00:00:00Z")) / 86400000) + 1);
@@ -5615,7 +5761,15 @@ function pk73Compute(frames, dateIso, opts = {}) {
     const live = multiAh[no] || {};
     const hasLive = Object.keys(live).length > 0;
     if (hasLive) for (const k of Object.keys(live)) ah[String(Number(k))] = live[k];
-    // Newest radar frame wins on any line it prices (its main spread); saved 12:07 prices stay only on lines the frame does not carry.
+    // Across-day main-line moves: keep every distinct AH line seen in any radar frame; later frames overwrite the same line's price.
+    if (mid !== null && mid !== undefined) {
+      for (const tr of tickRecords) {
+        const bag = tr.pin_ah && tr.pin_ah[mid];
+        if (!bag) continue;
+        for (const k of Object.keys(bag)) ah[String(Number(k))] = bag[k];
+      }
+    }
+    // Newest radar frame wins on any line it prices (its main spread); saved multi-line prices stay only on lines the frame does not carry.
     const frameLines = {};
     if (mid !== null && mid !== undefined && ahLatest[mid]) for (const k of Object.keys(ahLatest[mid])) { const kk = String(Number(k)); frameLines[kk] = ahLatest[mid][k]; ah[kk] = ahLatest[mid][k]; }
     {
@@ -5626,7 +5780,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
       for (const kk of Object.keys(frameLines)) { if (!(kk in savedN) || !same(savedN[kk], frameLines[kk])) moved.push({ line: fmtL(kk), saved: savedN[kk] || null, frame: [pk73Round(frameLines[kk][0], 4), pk73Round(frameLines[kk][1], 4)] }); }
       for (const kk of Object.keys(savedN)) if (!(kk in frameLines)) stale.push(fmtL(kk));
       stale.sort((a, b) => Number(a) - Number(b));
-      ahFreshByNo[no] = { main_moved: moved.length > 0 && hasLive, moved, stale_saved_lines: stale, frame_lines: Object.keys(frameLines).map(fmtL), saved_at: PK73_MULTI_AH_AT };
+      ahFreshByNo[no] = { main_moved: moved.length > 0 && hasLive, moved, stale_saved_lines: stale, frame_lines: Object.keys(frameLines).map(fmtL), saved_at: (typeof multiAhAt !== 'undefined' ? multiAhAt : PK73_MULTI_AH_AT) };
     }
     for (const k of Object.keys(lastAhByNo[no] || {})) { const kk = String(Number(k)); if (!(kk in ah)) ah[kk] = lastAhByNo[no][k]; }
     if (Object.keys(ah).length) { ahLinesByNo[no] = {}; Object.keys(ah).map(Number).sort((a, b) => a - b).forEach(k => { let key = k === 0 ? "0" : (k > 0 ? "+" : "-") + Math.abs(k).toFixed(2).replace(/0+$/, "").replace(/\.$/, ""); ahLinesByNo[no][key] = [pk73Round(ah[String(k)][0], 4), pk73Round(ah[String(k)][1], 4)]; }); }
@@ -5638,9 +5792,9 @@ function pk73Compute(frames, dateIso, opts = {}) {
     const ahNum = {}; for (const k of Object.keys(ah)) ahNum[k] = ah[k];
     const rHc = pk73HcapProbs(ahNum, rq, pois);
     if (rHc) {
-      const hasPair = hasLive && Object.keys(live).some(k => Math.abs(Number(k) - (rq - 0.5)) < 1e-9) && Object.keys(live).some(k => Math.abs(Number(k) - (rq + 0.5)) < 1e-9);
-      if (hasPair) ahSrcByNo[no] = "multi_ah_live"; else if (rHc.p_src === "平博亚盘") ahSrcByNo[no] = "pin_ah_saved"; else ahSrcByNo[no] = "poisson_fallback";
-      if (hasPair) rHc.p_src = "multi_ah_live";
+      if (String(rHc.p_src || "").indexOf("相邻") >= 0) ahSrcByNo[no] = "相邻盘换算";
+      else if (String(rHc.p_src || "").indexOf("泊松") >= 0) ahSrcByNo[no] = "poisson_fallback";
+      else ahSrcByNo[no] = rHc.p_src || "unknown";
       const o = {}; for (const k of Object.keys(rHc)) o[k] = typeof rHc[k] === "number" && k !== "rq" ? pk73Round(rHc[k], 4) : rHc[k];
       hcapU[no] = o;
     }
