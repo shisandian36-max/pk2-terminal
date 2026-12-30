@@ -462,6 +462,20 @@
 
 
   /* ===== PK-71 display-only: high-variance warning, diff colors, provenance, discipline banner, CLV robustness ===== */
+  /* ===== PK-76 display-only: prob source, paper vs +EV, issued lock, stale-day honesty ===== */
+  .src-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:650; border:1px solid var(--border); background:rgba(255,255,255,0.04); white-space:nowrap; }
+  .src-badge.direct { color:#6EE7B7; border-color:rgba(52,211,153,0.35); background:rgba(52,211,153,0.12); }
+  .src-badge.adj { color:#FCD34D; border-color:rgba(252,211,77,0.35); background:rgba(252,211,77,0.10); }
+  .src-badge.pois { color:#FCA5A5; border-color:rgba(239,68,68,0.35); background:rgba(239,68,68,0.10); }
+  .src-badge.obs { color:#F9A8D4; border-color:rgba(244,114,182,0.35); }
+  .ev-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; border:1px solid var(--border); }
+  .ev-badge.paper-ok { color:#93C5FD; border-color:rgba(147,197,253,0.4); background:rgba(59,130,246,0.12); }
+  .ev-badge.ev-pos { color:#6EE7B7; border-color:rgba(52,211,153,0.4); background:rgba(52,211,153,0.12); }
+  .ev-badge.ev-neg { color:#FCA5A5; border-color:rgba(239,68,68,0.35); background:rgba(239,68,68,0.10); }
+  .lock-badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:700; color:#E3C07B; border:1px solid rgba(227,192,123,0.4); background:rgba(227,192,123,0.10); }
+  .stale-banner { margin:10px 0 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(252,211,77,0.35); background:rgba(252,211,77,0.08); color:#FDE68A; font-size:13px; line-height:1.55; }
+  .clv-na { color:#A8A29E; font-style:italic; }
+
   .hv-odds { color: #FCA5A5 !important; font-weight: 800; }
   .hv-warn { display: inline-block; margin-top: 4px; padding: 3px 8px; border-radius: 8px; font-size: 11px; line-height: 1.45; background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.42); color: #FCA5A5; font-weight: 600; }
   .prov-pill { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 7px; font-size: 10.5px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-strong); color: var(--muted); }
@@ -858,6 +872,184 @@ function bjNow() {
     dayCompact: d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()),
   };
 }
+// ===== PK-76 helpers (display-only; selection rules unchanged) =====
+function pk76IsToday(dateIso) {
+  return dateIso === bjNow().dateIso;
+}
+function pk76DayWord(dateIso) {
+  return pk76IsToday(dateIso) ? "今日" : (dateIso || "该日");
+}
+function pk76SrcKind(src) {
+  const s = String(src || "");
+  if (!s) return "unknown";
+  if (s === "multi_ah_live" || s === "平博" || s === "平博亚盘" || s === "pin_ah_saved" || s.indexOf("直接") >= 0) return "direct";
+  if (s.indexOf("相邻") >= 0 || s.indexOf("换算") >= 0 || s.indexOf("adj") >= 0) return "adj";
+  if (s === "poisson_fallback" || s.indexOf("泊松") >= 0 || s.indexOf("pois") >= 0 || s.indexOf("Poisson") >= 0) return "pois";
+  return "unknown";
+}
+function pk76SrcLabel(src, market) {
+  const s = String(src || "");
+  const kind = pk76SrcKind(s);
+  if (kind === "direct") {
+    if (s === "multi_ah_live") return { kind: kind, text: "平博直接报价（多档亚盘）", tradable: true };
+    if (s === "pin_ah_saved" || s === "平博亚盘") return { kind: kind, text: "平博亚盘报价", tradable: true };
+    return { kind: kind, text: "平博直接报价", tradable: true };
+  }
+  if (kind === "adj") return { kind: kind, text: "相邻盘换算", tradable: true };
+  if (kind === "pois") {
+    const mkt = String(market || "");
+    if (mkt.indexOf("总进球") >= 0 || mkt.indexOf("大小") >= 0) return { kind: kind, text: "泊松反解（大小球主盘）", tradable: false, obs: true };
+    return { kind: kind, text: "泊松补线（缺平博对应盘）", tradable: false, obs: true };
+  }
+  if (s === "体彩去水") return { kind: "unknown", text: "体彩去水（无平博）", tradable: false, obs: true };
+  return { kind: "unknown", text: s || "来源未标注", tradable: false, obs: true };
+}
+function pk76SrcBadgeHtml(src, market) {
+  const L = pk76SrcLabel(src, market);
+  const cls = L.kind === "direct" ? "direct" : (L.kind === "adj" ? "adj" : (L.kind === "pois" ? "pois" : ""));
+  const obs = (L.obs || !L.tradable) ? ' <span class="src-badge obs">仅观察·不可当作可买</span>' : "";
+  return '<span class="src-badge ' + cls + '">' + L.text + '</span>' + obs;
+}
+function pk76PaperThrFor(racerId) {
+  const id = String(racerId || "");
+  if (id === "jeremy_irons") return 0.85;
+  if (id === "sol_kyung_gu") return 0.90;
+  if (id === "yangdechang" || id === "gaspar_noe" || id === "philip_hoffman") return 1.00;
+  if (id.indexOf("villeneuve") >= 0 || id.indexOf("wc_") === 0) return 1.00;
+  return 0.85;
+}
+function pk76EvBadgesHtml(pO, paperThr) {
+  const p = Number(pO);
+  if (!(p > 0)) return "";
+  const thr = paperThr == null ? 0.85 : Number(paperThr);
+  const paperOk = p >= thr;
+  const evPos = p >= 1;
+  const ev = p - 1;
+  const evTxt = (ev >= 0 ? "+" : "") + ev.toFixed(3);
+  return '<span class="ev-badge ' + (paperOk ? "paper-ok" : "ev-neg") + '">纸面门槛 ' + (paperOk ? "过" : "未过") + "（≥" + thr.toFixed(2) + "）</span>" +
+    '<span class="ev-badge ' + (evPos ? "ev-pos" : "ev-neg") + '">相对平博' + (evPos ? "有正期望" : "无正期望") + "（pO≥1）</span>" +
+    '<span class="ev-badge ' + (evPos ? "ev-pos" : "ev-neg") + '">期望/元 ' + evTxt + "</span>";
+}
+function pk76ClvHtml(clv) {
+  if (!clv || clv.unavailable || clv.clv_pp == null || !isFinite(Number(clv.clv_pp))) {
+    const why = (clv && clv.note) ? clv.note : "收盘概率不可用";
+    return '<span class="clv-na">CLV 不可用 · ' + why + '</span>';
+  }
+  const v = Number(clv.clv_pp);
+  const cls = v >= 0 ? "pos" : "neg";
+  return '<span class="clv-badge ' + cls + '">CLV ' + (v >= 0 ? "+" : "") + v.toFixed(2) + "pp</span>";
+}
+const PK76_ISSUED_KEY = "pk2_issued_lock_v1_";
+function pk76LoadIssued(dateIso) {
+  try {
+    const o = JSON.parse(localStorage.getItem(PK76_ISSUED_KEY + dateIso) || "null");
+    if (o && o.date === dateIso && o.byId) return o;
+  } catch (e) {}
+  return { date: dateIso, byId: {}, updated_at_bj: null };
+}
+function pk76SaveIssued(store) {
+  try { localStorage.setItem(PK76_ISSUED_KEY + store.date, JSON.stringify(store)); } catch (e) {}
+}
+function pk76TicketFingerprint(racerId, tickets) {
+  try { return racerId + "::" + JSON.stringify(tickets || []); }
+  catch (e) { return racerId + "::err"; }
+}
+function pk76ApplyIssuedLocks(data) {
+  if (!data || !data.date) return data;
+  const store = pk76LoadIssued(data.date);
+  const nowBj = bjNow().dateIso + " " + bjNow().timeStr;
+  const applyList = function(list, kind) {
+    (list || []).forEach(function(r) {
+      if (!r || !r.id) return;
+      const n = Number(r.n_tickets || ((r.tickets || []).length) || 0);
+      const existing = store.byId[r.id];
+      if (existing && existing.tickets && existing.tickets.length) {
+        r.tickets_live = structuredClone(r.tickets || []);
+        r.status_live = r.status;
+        r.note_live = r.note;
+        r.tickets = structuredClone(existing.tickets);
+        r.n_tickets = existing.n_tickets;
+        r.status = existing.status || r.status;
+        if (existing.stake != null) r.stake = existing.stake;
+        r.note = existing.note || r.note;
+        r.issued_lock = {
+          locked_at_bj: existing.locked_at_bj,
+          kind: kind,
+          fingerprint: existing.fingerprint,
+          live_changed: pk76TicketFingerprint(r.id, r.tickets_live) !== existing.fingerprint
+        };
+      } else if (n > 0 && (r.tickets || []).length) {
+        const snapTickets = structuredClone(r.tickets);
+        store.byId[r.id] = {
+          locked_at_bj: data.generated_at_bj || data.latest_ts_bj || nowBj,
+          n_tickets: n,
+          status: r.status,
+          stake: r.stake,
+          note: r.note,
+          tickets: snapTickets,
+          fingerprint: pk76TicketFingerprint(r.id, snapTickets),
+          kind: kind
+        };
+        store.updated_at_bj = nowBj;
+        r.issued_lock = { locked_at_bj: store.byId[r.id].locked_at_bj, kind: kind, fingerprint: store.byId[r.id].fingerprint, live_changed: false };
+      }
+    });
+  };
+  applyList(data.racers, "racer");
+  applyList(data.wildcard_racers, "wildcard");
+  pk76SaveIssued(store);
+  data.issued_lock_store = { date: store.date, updated_at_bj: store.updated_at_bj, n_locked: Object.keys(store.byId).length };
+  return data;
+}
+function pk76AnnotateLegSources(data) {
+  (data.matches || []).forEach(function(m) {
+    m.p_src_1x2 = (m.pin_1x2_p && m.pin_1x2_p.some(function(x){ return x > 0; })) ? "平博" : "体彩去水";
+    if (!m.ah_src) m.ah_src = "";
+    m.ah_src_label = pk76SrcLabel(m.ah_src, "让球胜平负");
+    m.tot_src_label = pk76SrcLabel("poisson_fallback", "总进球");
+  });
+  const tagTicket = function(t, racerId) {
+    if (!t) return;
+    const tagLeg = function(leg, fallbackMarket) {
+      if (!leg || typeof leg !== "object") return;
+      const mkt = leg.market || fallbackMarket || "";
+      if (!leg.p_src) {
+        if (String(mkt).indexOf("总进球") >= 0 || leg.bin || leg.p_pois != null) leg.p_src = "poisson_fallback";
+        else if (String(mkt).indexOf("让球") >= 0) {
+          const m = (data.matches || []).find(function(x){ return x.no === leg.no; });
+          leg.p_src = (m && m.ah_src) ? m.ah_src : "unknown";
+        } else {
+          const m = (data.matches || []).find(function(x){ return x.no === leg.no; });
+          leg.p_src = (m && m.p_src_1x2) ? m.p_src_1x2 : "平博";
+        }
+      }
+      leg.p_src_label = pk76SrcLabel(leg.p_src, mkt);
+    };
+    if (t.leg1) tagLeg(t.leg1, "胜平负");
+    if (t.leg2) tagLeg(t.leg2, "胜平负");
+    if (t.bin || t.p_pois != null) { t.p_src = t.p_src || "poisson_fallback"; t.p_src_label = pk76SrcLabel(t.p_src, "总进球"); }
+    const pO = Number(t.comb_pO != null ? t.comb_pO : t.pO);
+    if (pO > 0) {
+      const thr = pk76PaperThrFor(racerId);
+      t.paper_threshold = thr;
+      t.paper_threshold_ok = pO >= thr;
+      t.positive_ev = pO >= 1;
+      t.ev_per_yuan = Number((pO - 1).toFixed(4));
+    }
+  };
+  (data.racers || []).forEach(function(r){ (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); }); });
+  (data.wildcard_racers || []).forEach(function(r){ (r.tickets || []).forEach(function(t){ tagTicket(t, r.id); }); });
+  return data;
+}
+function pk76FinalizeData(data) {
+  if (!data) return data;
+  pk76AnnotateLegSources(data);
+  pk76ApplyIssuedLocks(data);
+  pk76AnnotateLegSources(data);
+  return data;
+}
+
+
 
 function addDaysIso(iso, delta) {
   const parts = iso.split("-").map(Number);
@@ -1179,20 +1371,48 @@ function renderHero() {
   const d = STATE.data;
   const activeTickets = (d.racers || []).filter(r => r.n_tickets > 0);
   const monitoring = (d.racers || []).filter(r => (r.status || "").includes("监控"));
+  const dayWord = pk76DayWord(d.date);
+  const isToday = pk76IsToday(d.date);
   document.getElementById("lock-sub").textContent = "长期盘口推理 · 聪明钱追踪 · 复式模拟";
-  document.getElementById("hero-kicker").textContent = d.date + " · 主线：体彩赛事长期推理";
+  document.getElementById("hero-kicker").textContent = d.date + (isToday ? " · 主线：体彩赛事长期推理" : " · 非今日数据（今天是 " + bjNow().dateIso + "）");
   let headline = "";
-  if (activeTickets.length > 0) {
+  if (!isToday) {
+    headline = "当前显示的是 " + d.date + " 的分析，不是今天（" + bjNow().dateIso + "）。" + ((function(){ try { return PK73 && PK73.status; } catch(e) { return ""; } })() || "今天还没有可用雷达帧时，不会把旧日写成今日。");
+  } else if (activeTickets.length > 0) {
     const names = activeTickets.map(r => r.name).join("、");
-    const topM = (d.matches || []).slice().sort((a,b) => askScoreV2(b).total - askScoreV2(a).total)[0]; headline = "今日 " + (d.matches || []).length + " 场体彩推理就绪" + (topM ? "：榜首 " + topM.no + " " + topM.home_cn + " vs " + topM.away_cn + "（" + askScoreV2(topM).total + "分）" : "") + "，聪明钱与人气税已定位；支线 6 车中 " + names + " 已出票。";
+    const topM = (d.matches || []).slice().sort((a,b) => askScoreV2(b).total - askScoreV2(a).total)[0];
+    headline = "今日 " + (d.matches || []).length + " 场体彩推理就绪" + (topM ? "：榜首 " + topM.no + " " + topM.home_cn + " vs " + topM.away_cn + "（" + askScoreV2(topM).total + "分）" : "") + "，聪明钱与人气税已定位；支线 6 车中 " + names + " 已出票。";
   } else {
     headline = "今日早盘 6 车暂未触及硬门槛，" + (monitoring.length ? monitoring.map(r => r.name).join("与") + " 正在 2 分钟雷达盘中监控至 22:50。" : "全部守纪空仓。");
   }
   document.getElementById("hero-headline").textContent = headline;
   document.getElementById("pill-real").textContent = "实买暂停 · 真实本金 ¥" + Number(d.real_bankroll || 324.9).toFixed(2);
   document.getElementById("pill-lock").textContent = "支线实验：14天6车 第 " + lockDayNumber(d.date) + "/14 天";
-  const srcLabel = STATE.dataMode === "live_radar" ? "雷达 2 分钟直连" : (STATE.dataMode === "live_github" ? "GitHub 实时赛程" : "验证快照 " + d.date + "（雷达帧 " + (d.ticks_valid_day || 0) + "）");
+  const srcLabel = STATE.dataMode === "live_radar"
+    ? ("雷达 2 分钟直连 · " + d.date)
+    : (STATE.dataMode === "live_github"
+      ? ("GitHub 实时赛程 · " + d.date)
+      : ((isToday ? "验证快照 " : "历史快照 ") + d.date + "（雷达帧 " + (d.ticks_valid_day || 0) + "）"));
   document.getElementById("pill-source").textContent = srcLabel;
+  let ban = document.getElementById("pk76-stale-banner");
+  if (!ban) {
+    const host = document.getElementById("hero-headline");
+    if (host && host.parentElement) {
+      ban = document.createElement("div");
+      ban.id = "pk76-stale-banner";
+      ban.className = "stale-banner";
+      host.parentElement.insertBefore(ban, host.nextSibling);
+    }
+  }
+  if (ban) {
+    if (!isToday) {
+      ban.style.display = "";
+      ban.textContent = "注意：页面数据日期是 " + d.date + "，今天是 " + bjNow().dateIso + "。雷达通常约 11:00（北京时间）才开始记今天的帧；在此之前不会把旧日标成「今日」。";
+    } else {
+      ban.style.display = "none";
+      ban.textContent = "";
+    }
+  }
 }
 
 function renderTrack() {
@@ -1203,7 +1423,7 @@ function renderTrack() {
     const pct = Math.max(8, Math.min(92, ((Number(r.bankroll || 400) - 300) / 200) * 100));
     const hasT = r.n_tickets > 0;
     const isMon = (r.status || "").includes("监控");
-    let chip = "今日空仓";
+    let chip = pk76DayWord(STATE.data.date) + "空仓";
     let targetMatch = "";
     if (hasT && r.id === "miki_manojlovic" && r.tickets[0]) {
       const t = r.tickets[0];
@@ -1253,6 +1473,35 @@ function renderHomeScores() {
       '<div class="score-teams"><span>' + m.home_cn + '</span><span class="score-val">' + scoreTxt + '</span><span>' + m.away_cn + '</span></div>' +
     '</div>';
   }).join("");
+}
+
+
+function pk76TicketBlockHtml(r, t) {
+  if (!t) return "";
+  const pO = Number(t.comb_pO != null ? t.comb_pO : t.pO);
+  const thr = t.paper_threshold != null ? t.paper_threshold : pk76PaperThrFor(r.id);
+  let legs = "";
+  const showLeg = function(leg, label) {
+    if (!leg || typeof leg !== "object") return "";
+    const src = leg.p_src || t.p_src || "";
+    const pv = leg.p != null ? Number(leg.p) : (leg.p_pin != null ? Number(leg.p_pin) : (leg.p_pois != null ? Number(leg.p_pois) : null));
+    return '<div style="margin-top:4px;">' + label + ' <b>' + (leg.no || "") + '</b> ' + (leg.match || "") + ' <b>' + (leg.pick || leg.bin || "") + '</b> @' + (leg.O_tc != null ? leg.O_tc : (leg.O || "")) +
+      ' <span class="mono muted">p=' + (pv != null ? pv.toFixed(4) : "—") + '</span> ' + pk76SrcBadgeHtml(src, leg.market || "") + '</div>';
+  };
+  if (t.leg1 || t.leg2) legs = showLeg(t.leg1, "腿1") + showLeg(t.leg2, "腿2");
+  else legs = showLeg(t, "单关");
+  const lock = r.issued_lock ? ('<span class="lock-badge">已锁定出票 ' + r.issued_lock.locked_at_bj + (r.issued_lock.live_changed ? " · 后续扫描有变票，未覆盖" : "") + '</span>') : "";
+  return '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">' +
+    lock +
+    '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76EvBadgesHtml(pO, thr) + '</div>' +
+    '<div style="margin-top:6px;">' + pk76ClvHtml(t.clv) + '</div>' +
+    legs +
+    '<details style="margin-top:8px;"><summary class="muted" style="cursor:pointer;font-size:12px;">严谨数字</summary>' +
+      '<div class="mono" style="font-size:12px;margin-top:6px;line-height:1.6;">合赔 ' + (t.comb_O != null ? t.comb_O : "—") +
+      ' · 合 p ' + (t.comb_p != null ? t.comb_p : "—") +
+      ' · 合 pO ' + (pO || "—") +
+      ' · 期望/元 ' + (t.ev_per_yuan != null ? t.ev_per_yuan : (pO ? (pO - 1).toFixed(4) : "—")) +
+      '</div></details></div>';
 }
 
 function renderRacersDetail() {
@@ -1307,7 +1556,8 @@ function renderRacersDetail() {
       '<div class="progress-bar"><div class="progress-fill" style="width:' + pctN + '%;background:' + m.tone + ';"></div></div>' +
       '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm" data-toggle-math="' + r.id + '">' + (isOpen ? "收起数学明细" : "展开数学公式与明细") + '</button>' +
-        '<button class="btn btn-sm btn-ghost" data-jump="matches">对照今日盘口 →</button>' +
+        ((r.tickets || []).map(function(t){ return pk76TicketBlockHtml(r, t); }).join("") || "") +
+        '<button class="btn btn-sm btn-ghost" data-jump="matches">对照盘口 →</button>' +
       '</div>' +
       '<div class="math-box" ' + (isOpen ? '' : 'hidden') + '>' + mathHtml + '</div>' +
     '</div>';
@@ -1315,7 +1565,7 @@ function renderRacersDetail() {
 }
 
 function renderMatches() {
-  document.getElementById("matches-heading").textContent = STATE.data.date + " 当日盘口矩阵（" + (STATE.data.matches || []).length + " 场）";
+  document.getElementById("matches-heading").textContent = STATE.data.date + (pk76IsToday(STATE.data.date) ? " 当日" : "（非今日）") + "盘口矩阵（" + (STATE.data.matches || []).length + " 场）";
   const tbody = document.getElementById("matches-tbody");
   tbody.innerHTML = (STATE.data.matches || []).map(m => {
     const sc = STATE.scores[m.no];
@@ -1325,9 +1575,13 @@ function renderMatches() {
     const p1 = m.pin_1x2_p && m.pin_1x2_p[0] ? m.pin_1x2_p.map(x => (x * 100).toFixed(1) + "%").join(" / ") : "—";
     const bl = m.best_prot_leg || {};
     const blStr = bl.pick ? (bl.pick + " @" + bl.O + " (pO=" + (bl.pO ? bl.pO.toFixed(3) : "-") + ")") : "—";
+    const src1 = pk76SrcBadgeHtml(m.p_src_1x2 || ((m.pin_1x2_p && m.pin_1x2_p.some(x => x > 0)) ? "平博" : "体彩去水"), "胜平负");
+    const srcAh = m.ah_src ? pk76SrcBadgeHtml(m.ah_src, "让球胜平负") : '<span class="muted">让球来源 —</span>';
+    const srcTot = m.total_line ? pk76SrcBadgeHtml("poisson_fallback", "总进球") : '<span class="muted">大小球 —</span>';
     return '<tr class="' + (STATE.highlightMatch === m.no ? 'row-hl' : '') + '">' +
       '<td class="mono"><strong>' + m.no + '</strong><div class="muted" style="font-size:11px;">' + m.league + ' · ' + m.ko_bj + '</div></td>' +
-      '<td><strong>' + m.home_cn + ' vs ' + m.away_cn + '</strong><div class="muted" style="font-size:11px;">' + m.home_en + ' vs ' + m.away_en + '</div></td>' +
+      '<td><strong>' + m.home_cn + ' vs ' + m.away_cn + '</strong><div class="muted" style="font-size:11px;">' + m.home_en + ' vs ' + m.away_en + '</div>' +
+        '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + src1 + srcAh + srcTot + '</div></td>' +
       '<td class="mono">' + scoreStr + '</td>' +
       '<td class="mono">' + nspfStr + '</td>' +
       '<td class="mono">' + spfStr + '</td>' +
@@ -1338,6 +1592,7 @@ function renderMatches() {
     '</tr>';
   }).join("");
 }
+
 
 function renderParlays() {
   const lab = STATE.data.parlay_lab || computeParlayLabJS(STATE.data.matches || []);
@@ -1420,6 +1675,14 @@ function renderSourceDiag() {
 }
 
 function renderAll() {
+  if (STATE.data && !STATE.data._pk76) {
+    pk76FinalizeData(STATE.data);
+    STATE.data._pk76 = true;
+  }
+  try {
+    const tab = document.querySelector('.nav-tab[data-view="matches"]');
+    if (tab) tab.textContent = pk76IsToday(STATE.data.date) ? "今日盘口" : (STATE.data.date + " 盘口");
+  } catch (e) {}
   renderCurves();
   renderSim();
   renderAskSide();
@@ -4658,7 +4921,7 @@ setInterval(fetchEspnScores, LIVE_CFG.pollScoreMs);
 
 
 // ===== PK-73: browser-side recompute from live radar frames (port of engine_v2.py Day 2+ path; rules unchanged) =====
-const PK73_ALIAS = {"首尔FC": ["FC Seoul"], "江原FC": ["Gangwon FC"], "仁川联": ["Incheon United", "Incheon United FC"], "济州SK": ["Jeju SK", "Jeju SK FC"], "神户胜利": ["Vissel Kobe"], "町田泽维": ["FC Machida Zelvia", "Machida Zelvia"], "鹿岛鹿角": ["Kashima Antlers"], "柏太阳神": ["Kashiwa Reysol"], "墨尔本胜利": ["Melbourne Victory FC"], "墨尔本城": ["Melbourne City", "Melbourne City FC"], "阿斯顿维拉": ["Aston Villa"], "曼城": ["Manchester City"], "巴列卡诺": ["Rayo Vallecano"], "埃尔切": ["Elche", "Elche CF"], "科莫": ["Como", "Como 1907"], "萨索洛": ["Sassuolo", "US Sassuolo"], "卡利亚里": ["Cagliari", "Cagliari Calcio"], "博洛尼亚": ["Bologna", "Bologna FC 1909"], "莱比锡红牛": ["RB Leipzig"], "埃弗斯堡": ["SV 07 Elversberg"], "美因茨": ["1. FSV Mainz 05", "Mainz 05"], "云达不莱梅": ["SV Werder Bremen"], "帕德博恩": ["Paderborn", "SC Paderborn 07"], "汉堡": ["Hamburger SV"], "科隆": ["1. FC Köln", "FC Koln"], "沙尔克04": ["FC Schalke 04", "Schalke 04"], "奥格斯堡": ["Augsburg", "FC Augsburg"], "柏林联合": ["1. FC Union Berlin", "Union Berlin"], "阿森纳": ["Arsenal"], "埃弗顿": ["Everton"], "考文垂": ["Coventry City", "Coventry"], "富勒姆": ["Fulham"], "桑坦德竞技": ["Real Racing Club de Santander"], "西班牙人": ["Espanyol", "RCD Espanyol de Barcelona"], "乌德勒支": ["FC Utrecht"], "兹沃勒": ["PEC Zwolle"], "阿马多拉": ["CF Estrela da Amadora", "Estrela da Amadora"], "卡萨皮亚": ["Casa Pia", "Casa Pia AC"], "那不勒斯": ["Napoli", "SSC Napoli"], "罗马": ["AS Roma", "Roma"], "切尔西": ["Chelsea"], "热刺": ["Tottenham Hotspur"], "多特蒙德": ["Borussia Dortmund"], "法兰克福": ["Eintracht Frankfurt"], "巴伦西亚": ["Valencia", "Valencia CF"], "比利亚雷亚尔": ["Villarreal", "Villarreal CF"], "拉齐奥": ["Lazio", "SS Lazio"], "帕尔马": ["Parma", "Parma Calcio 1913"], "朗斯": ["Lens", "RC Lens"], "巴黎FC": ["Paris FC"], "马德里竞技": ["Atletico Madrid", "Atlético Madrid", "Atlético de Madrid"], "拉科鲁尼亚": ["RC Deportivo de La Coruña"], "吉尔维森特": ["Gil Vicente", "Gil Vicente FC"], "波尔图": ["FC Porto", "Porto"], "广岛三箭": ["Sanfrecce Hiroshima"], "清水心跳": ["Shimizu S-Pulse"], "金浦市民": ["Gimpo FC"], "金海": ["Gimhae FC"], "海登海姆": ["1. FC Heidenheim 1846", "Heidenheim"], "科特布斯": ["Energie Cottbus", "FC Energie Cottbus"], "柏林赫塔": ["Hertha BSC"], "比勒费尔德": ["Arminia Bielefeld"], "马格德堡": ["1. FC Magdeburg", "FC Magdeburg"], "卡尔斯鲁厄": ["Karlsruher SC"], "厄斯特松德": ["Östersunds FK"], "北欧联FC": ["Nordic United FC"], "谢菲尔德联": ["Sheffield United"], "德比郡": ["Derby County", "Derby"], "哈德斯菲尔德": ["Huddersfield Town"], "维冈竞技": ["Wigan Athletic"], "布里斯托流浪者": ["Bristol Rovers"], "斯温登": ["Swindon Town"], "摩德纳": ["Modena FC"], "切塞纳": ["Cesena FC"], "特普利斯": ["FK Teplice"], "阿蒂斯布尔诺": ["FC Artis Brno"], "利贝雷茨": ["FC Slovan Liberec"], "俄斯特拉发": ["FC Baník Ostrava"], "赫根": ["BK Häcken", "Hacken"], "代格福什": ["Degerfors", "Degerfors IF"], "天狼星": ["IK Sirius", "Sirius"], "索尔纳": ["AIK", "AIK Solna（待确认）", "AIK（待确认）"], "西汉姆联": ["West Ham United"], "南安普顿": ["Southampton"], "狼队": ["Wolverhampton Wanderers"], "沃特福德": ["Watford"], "雷丁": ["Reading"], "巴恩斯利": ["Barnsley"], "巴尼特": ["Barnet"], "奥尔德姆": ["Oldham Athletic"], "切斯特菲尔德": ["Chesterfield"], "克鲁": ["Crewe Alexandra"], "KA阿克雷里": ["KA Akureyri"], "IBV韦斯特曼纳": ["IBV Vestmannaeyjar"], "雷克雅未克": ["KR Reykjavik"], "贝雷达比历克": ["Breidablik"], "IA阿克拉内斯": ["IA Akranes"], "凯夫拉维克": ["Keflavik"], "利文斯顿": ["Livingston"], "阿布罗斯": ["Arbroath"], "帕尔蒂克": ["Partick Thistle"], "斯坦豪斯摩尔": ["Stenhousemuir"], "什切青波贡": ["Pogoń Szczecin"], "拉多米亚克": ["Radomiak Radom"], "塞尔维特": ["Servette FC"], "瓦杜兹": ["FC Vaduz"], "阿劳": ["FC Aarau"], "卡洛治": ["Etoile Carouge"], "维京人": ["Vikingur Reykjavik"], "弗拉姆": ["Fram Reykjavik"], "赫罗纳": ["Girona"], "塞尔塔B队": ["Celta Fortuna"], "瓦埃勒": ["Vejle Boldklub"], "奥胡斯费马": ["Aarhus Fremad"], "SC洛克伦": ["KSC Lokeren-Temse"], "根特B队": ["KAA Gent II"], "克拉科夫": ["Wisła Kraków"], "琴斯托霍瓦": ["Raków Częstochowa"], "圣埃蒂安": ["AS Saint-Étienne"], "南特": ["FC Nantes", "Nantes"], "阿尔梅里亚": ["UD Almería"], "皇家奥维耶多": ["Real Oviedo"], "哥伦布机员": ["Columbus Crew"], "多伦多FC": ["Toronto FC"], "瓦斯科达伽马": ["Vasco da Gama"], "科林蒂安": ["Corinthians"], "帕尔梅拉斯": ["Palmeiras"], "布拉甘蒂诺RB": ["Red Bull Bragantino"], "雷加塔斯巴西": ["CRB"], "隆德里纳": ["Londrina"], "奥伊金斯": ["O'Higgins"], "科布雷萨尔": ["Cobresal"], "费城联合": ["Philadelphia Union"], "新英格兰革命": ["New England Revolution"], "罗萨里奥中央": ["Rosario Central"], "飓风队": ["Huracán"], "达拉斯FC": ["FC Dallas"], "圣何塞地震": ["San Jose Earthquakes"], "全南天龙": ["Jeonnam Dragons"], "大邱FC": ["Daegu FC"], "VPS瓦萨": ["Vaasan Palloseura (VPS)"], "图尔库国际": ["FC Inter Turku"], "埃斯比约": ["Esbjerg fB"], "弗雷德里西亚": ["FC Fredericia"], "诺霍斯": ["Raufoss"], "兰黑姆": ["Ranheim"], "兹林": ["FC Zlín"], "奥洛穆茨": ["SK Sigma Olomouc"], "普雷斯顿": ["Preston North End"], "西布罗姆维奇": ["West Bromwich Albion"], "诺茨郡": ["Notts County"], "斯托克港": ["Stockport County"], "安特卫普": ["Royal Antwerp FC"], "沙勒罗瓦": ["Sporting Charleroi"], "女王公园": ["Queen's Park"], "邓弗姆林": ["Dunfermline Athletic"], "汉坎": ["Ham-Kam", "HamKam"], "罗森博格": ["Rosenborg", "Rosenborg BK"], "蒙特利尔CF": ["CF Montréal"], "纳什维尔SC": ["Nashville SC"], "纽约红牛": ["New York Red Bulls"], "迈阿密国际": ["Inter Miami", "Inter Miami CF"], "沙佩科恩斯": ["Chapecoense"], "弗鲁米嫩塞": ["Fluminense"], "流浪者": ["Rangers"], "圣约翰斯通": ["St Johnstone"], "博德闪耀": ["Bodo Glimt", "Bodo/Glimt", "Bodø/Glimt", "FK Bodø/Glimt"], "瓦勒伦加": ["Vålerenga"], "尤尔加登": ["Djurgårdens IF"], "奥尔格里特": ["Örgryte IS"], "布拉格斯拉维亚": ["SK Slavia Praha", "Slavia Prague"], "博莱斯拉夫": ["FK Mladá Boleslav"], "雅典AEK": ["AEK Athens"], "帕纳托利克斯": ["Panetolikos"], "维也纳快速": ["SK Rapid Wien"], "奥地利卢斯特瑙": ["Austria Lustenau", "SC Austria Lustenau"], "庞特普雷塔": ["Ponte Preta"], "福塔雷萨": ["Fortaleza"], "悉尼FC": ["Sydney FC"], "阿德莱德": ["Adelaide United"], "新潟天鹅": ["Albirex Niigata"], "仙台七夕": ["Vegalta Sendai"], "东京FC": ["FC Tokyo"], "水户蜀葵": ["Mito HollyHock"], "川崎前锋": ["Kawasaki Frontale"], "冈山绿雉": ["Fagiano Okayama"], "福图纳": ["Fortuna Sittard"], "SBV精英": ["Excelsior", "SBV Excelsior"], "国际米兰": ["Inter", "Inter Milan", "Internazionale"], "佛罗伦萨": ["Fiorentina"], "毕尔巴鄂": ["Athletic Bilbao", "Athletic Club"], "赫塔费": ["Getafe"], "盖斯": ["GAIS"], "哥德堡": ["IFK Goteborg"], "赫尔辛基": ["HJK Helsinki"], "库奥皮奥": ["KuPS"], "埃因霍温": ["PSV", "PSV Eindhoven"], "费耶诺德": ["Feyenoord"], "维京": ["Viking", "Viking FK"], "特罗姆瑟": ["Tromso", "Tromsø IL"], "赫尔城": ["Hull City"], "布伦特": ["Brentford"], "水晶宫": ["Crystal Palace"], "纽卡斯尔": ["Newcastle United"], "曼联": ["Manchester United"], "伯恩茅斯": ["AFC Bournemouth", "Bournemouth"], "热那亚": ["Genoa"], "威尼斯": ["Venezia"], "亚特兰大": ["Atalanta"], "弗洛西诺": ["Frosinone"], "摩纳哥": ["AS Monaco", "Monaco"], "里尔": ["LOSC Lille", "Lille", "Lille OSC"], "霍芬海姆": ["Hoffenheim", "TSG Hoffenheim"], "勒沃库森": ["Bayer Leverkusen"], "塞尔塔": ["Celta Vigo"], "贝蒂斯": ["Real Betis"], "雷恩": ["Rennes"], "斯特拉斯": ["Strasbourg"], "桑德兰": ["Sunderland"], "利兹联": ["Leeds United"], "弗赖堡": ["Freiburg", "SC Freiburg"], "拜仁": ["Bayern Munich"], "莱切": ["Lecce"], "尤文图斯": ["Juventus"], "皇家社会": ["Real Sociedad"], "莱万特": ["Levante"], "阿尔克马": ["AZ Alkmaar"], "特温特": ["FC Twente"], "乌迪内斯": ["Udinese"], "AC米兰": ["AC Milan"], "巴萨": ["Barcelona", "FC Barcelona"], "皇马": ["Real Madrid"], "里斯本": ["Sporting CP"], "维塞乌": ["Academico de Viseu", "Académico de Viseu", "Académico de Viseu（待确认）"], "洛杉矶FC": ["Los Angeles FC"], "洛城银河": ["LA Galaxy", "Los Angeles Galaxy"], "希伯尼安": ["Hibernian"], "凯尔特人": ["Celtic"], "斯托曼": ["Strommen"], "斯托姆加斯特": ["Stromsgodset"], "诺尔比": ["Norrby"], "北雪平": ["Norrkoping"], "图恩": ["Thun"], "卢加诺": ["Lugano"], "锡尔克堡": ["Silkeborg"], "北西兰": ["FC Nordsjaelland", "Nordsjaelland"], "米亚尔比": ["Mjallby"], "哈马比": ["BK Häcken", "Hammarby", "Hammarby IF"], "鹿特丹斯巴达": ["Sparta Rotterdam"], "阿贾克斯": ["AFC Ajax", "Ajax"], "松达尔": ["Sogndal"], "康斯文格": ["Kongsvinger"], "克卢日": ["Cluj"], "布加勒斯特迪纳摩": ["Dinamo Bucuresti"], "马德拉国民": ["Nacional"], "布拉加": ["Braga"], "OFI克里特": ["OFI Crete"], "塞萨洛尼基": ["PAOK"], "拉卡莱拉联": ["Union La Calera"], "天主大学": ["Universidad Catolica"], "亨克": ["Genk"], "标准列日": ["Standard Liege"], "中日德兰": ["Midtjylland"], "林比": ["Lyngby"], "格拉茨风暴": ["Sturm Graz"], "里德": ["Ried"], "巴勒莫": ["Palermo"], "凯勒雷斯": ["Carrarese"], "法鲁尔": ["Farul Constanta"], "加拉茨钢铁": ["Otelul Galati"], "锡永": ["Sion"], "洛桑": ["Lausanne"], "巴塞尔": ["Basel"], "草蜢": ["Grasshopper"], "伊韦尔东": ["Yverdon"], "克里恩斯": ["Kriens"], "布莱尼": ["Bryne"], "埃格尔森德": ["Egersund"], "摩斯": ["Moss"], "阿萨纳": ["Asane"], "马赛": ["Marseille", "Olympique de Marseille"], "勒阿弗尔": ["Le Havre"], "比尔森": ["Viktoria Plzen"], "帕尔杜比斯": ["Pardubice"], "卡斯特利翁": ["Castellon"], "希洪竞技": ["Sporting Gijon"], "阿里斯": ["Aris Thessaloniki"], "阿特罗米托斯": ["Atromitos"], "莫尔德": ["Molde", "Molde FK"], "腓特烈斯塔": ["Fredrikstad"], "河床": ["River Plate"], "竞技": ["Racing Club"], "巴拉卡斯中央": ["Barracas Central"], "里奥库尔托学生队": ["Estudiantes Rio Cuarto"], "墨西哥美洲": ["America"], "帕丘卡": ["Pachuca"], "海于格松": ["Haugesund"], "贺特": ["Hodd"], "奥利匹亚克斯": ["Olympiacos"], "卡拉马塔": ["Kalamata"], "布拉格斯巴达": ["Sparta Prague", "Sparta Praha"], "斯托瓦茨科": ["Slovacko"], "布鲁日": ["Club Brugge"], "圣图尔登": ["Sint Truidense", "Sint-Truiden"], "圣吉罗斯": ["Union Saint-Gilloise"], "色格拉布鲁日": ["Cercle Brugge"], "沃罗斯NPS": ["Volos"], "帕纳辛纳科斯": ["Panathinaikos"], "上海申花": ["Shanghai Shenhua"], "国际图尔": ["FC Inter Turku", "Inter Turku"], "格雷米奥": ["Gremio", "Grêmio"], "巴竞技": ["Athletico Paranaense", "Club Athletico Paranaense"], "哥本哈根": ["FC Copenhagen"], "库普斯": ["KuPS"], "格尼斯坦": ["Gnistan"], "欧登塞": ["Odense BK"], "本菲卡": ["Benfica"], "沃伦塔利": ["Voluntari"], "克拉约瓦大学": ["Universitatea Craiova"], "布里斯班": ["Brisbane Roar"], "奥克兰FC": ["Auckland FC"], "波鸿": ["Bochum"], "尼斯": ["Nice", "OGC Nice"], "巴黎圣曼": ["Paris Saint-Germain"], "福伦丹": ["Volendam"], "格拉夫": ["De Graafschap"], "埃沃斯堡": ["Elversberg", "SV Elversberg"], "谢菲联": ["Sheffield United"], "雷克斯": ["Wrexham"], "比利亚雷": ["Villarreal"], "米拉索尔": ["Mirassol"], "圣伯尔滕": ["St. Polten"], "赫塔韦尔斯": ["Hertha Wels"], "奥尔堡": ["AaB"], "霍布罗": ["Hobro"], "奥迪沃特": ["Oddevold"], "布莱格": ["Brage"], "瑞普斯威尔": ["Rapperswil-Jona"], "尼奈斯": ["Stade Nyonnais"], "克莱蒙": ["Clermont"], "罗达JC": ["Roda JC"], "阿尔克马尔青年队": ["Jong AZ Alkmaar"], "科其姆波": ["Coquimbo Unido"], "斯莱戈流浪者": ["Sligo Rovers"], "德里城": ["Derry City"], "里奥夸尔托学生队": ["Estudiantes Rio Cuarto"], "拉普拉塔体操": ["Gimnasia La Plata"], "布加勒斯特快速": ["Rapid Bucuresti"], "FK米耶尔库雷亚丘克": ["Csikszereda"], "科洛科洛": ["Colo Colo"], "康塞普西翁大学": ["Universidad de Concepcion"], "克里丘马": ["Criciuma"], "大宫松鼠RB": ["Omiya Ardija", "RB Omiya Ardija"], "浦和红钻": ["Urawa Red Diamonds"], "光州FC": ["Gwangju FC"], "金泉尚武": ["Gimcheon Sangmu"], "麦克阿瑟FC": ["Macarthur FC"], "西悉尼": ["Western Sydney Wanderers"], "林肯城": ["Lincoln City"], "伯明翰": ["Birmingham City"], "马竞": ["Atletico Madrid", "Atletico de Madrid", "Atlético Madrid"], "蒙扎": ["AC Monza", "Monza"], "斯图加特": ["Stuttgart", "VfB Stuttgart"], "莱红牛": ["RB Leipzig"], "门兴": ["Borussia Monchengladbach", "Borussia Mönchengladbach"], "不来梅": ["Werder Bremen"], "伊普斯": ["Ipswich Town"], "诺丁汉": ["Nottingham Forest"], "腓特烈": ["Fredrikstad", "Fredrikstad FK"], "马拉加": ["Malaga", "Málaga CF"], "维拉": ["Aston Villa"], "阿拉维斯": ["Alaves", "Deportivo Alavés"], "珀斯": ["Perth Glory"], "海牙": ["ADO Den Haag"], "塞维利亚": ["Sevilla"], "马尔默": ["Malmo", "Malmö FF"], "布兰": ["Brann", "SK Brann"], "都灵": ["Torino"], "格罗宁根": ["FC Groningen", "Groningen"], "鹿斯巴达": ["Sparta Rotterdam"], "利物浦": ["Liverpool"], "里奥阿维": ["Rio Ave"], "图卢兹": ["Toulouse", "Toulouse FC"], "米竞技": ["Atletico Mineiro", "Atlético Mineiro"], "新英格兰": ["New England Revolution"], "赫尔辛基火花": ["Gnistan", "IF Gnistan", "IF Gnistan（待确认）"], "圣旺红星": ["Red Star", "Red Star FC"], "南锡": ["AS Nancy Lorraine", "AS Nancy-Lorraine", "Nancy"], "拉科": ["Deportivo La Coruna", "Deportivo La Coruña"], "奥萨苏纳": ["Osasuna"], "阿尔维卡": ["AVS Futebol SAD（待确认）", "Alverca", "FC Alverca", "FC Alverca（待确认）"], "布拉干蒂诺RB": ["Bragantino", "Red Bull Bragantino"], "桑托斯": ["Santos"], "纽卡斯尔喷气机": ["Newcastle Jets"], "上海海港": ["Shanghai Port"], "大田韩亚市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "泰港": ["Port FC"], "北京国安": ["Beijing Guoan"], "加拉塔萨雷": ["Galatasaray"], "拜仁慕尼黑": ["Bayern Munich"], "LASK林茨": ["LASK", "LASK Linz"], "布拉迪斯拉发": ["Slovan Bratislava"], "曼彻斯特联": ["Manchester United"], "巴塞罗那": ["Barcelona"], "巴黎圣日耳曼": ["Paris Saint-Germain"], "浦项制铁": ["Pohang Steelers"], "大阪钢巴": ["Gamba Osaka"], "武里南联": ["Buriram United"], "奥林匹亚科斯": ["Olympiacos", "Olympiakos"], "费内巴切": ["Fenerbahce", "Fenerbahçe"], "曼彻斯特城": ["Manchester City"], "PSV埃因霍温": ["PSV", "PSV Eindhoven"], "皇家贝蒂斯": ["Real Betis"], "萨巴赫": ["Sabah FK"], "布里斯托尔城": ["Bristol City"], "伍尔弗汉普顿": ["Wolverhampton"], "町田泽维亚": ["Machida Zelvia"], "奈梅亨": ["NEC Nijmegen"], "奥莫尼亚": ["Omonia", "Omonia Nicosia"], "里昂": ["Lyon"], "费伦茨瓦罗斯": ["Ferencvaros", "Ferencváros"], "特拉布宗体育": ["Trabzonspor"], "萨格勒布迪纳摩": ["Dinamo Zagreb"], "维戈塞尔塔": ["Celta Vigo"], "圣吉卢瓦斯联合": ["Union Saint-Gilloise"], "莱赫波兹南": ["Lech Poznan", "Lech Poznań"], "阿尔克马尔": ["AZ Alkmaar"], "雷莫": ["Remo"], "中央海岸": ["Central Coast Mariners"], "不伦瑞克": ["Eintracht Braunschweig"], "埃夫斯堡": ["Elfsborg", "IF Elfsborg"], "蒙彼利埃": ["Montpellier"], "梅斯": ["Metz"], "威廉二世": ["Willem II"], "奥斯": ["TOP Oss"], "瓦尔韦克": ["RKC Waalwijk", "VVV-Venlo"], "博尔顿": ["Bolton Wanderers", "Bolton"], "法马利康": ["Famalicao", "Famalicão"], "阿罗卡": ["Arouca"], "维多利亚": ["Vitoria", "Vitória"], "弗鲁米嫩": ["Fluminense"], "横滨水手": ["Yokohama F. Marinos"], "鸟栖沙岩": ["Sagan Tosu"], "富山胜利": ["Kataller Toyama"], "安养FC": ["Anyang", "FC Anyang"], "纽喷气机": ["Newcastle Jets"], "朴次茅斯": ["Portsmouth"], "斯托克城": ["Stoke City"], "桑坦德": ["Racing Santander"], "斯旺西": ["Swansea City"], "特尔斯达": ["Telstar"], "欧塞尔": ["AJ Auxerre", "Auxerre"], "盐湖城": ["Real Salt Lake"], "蔚山现代": ["Ulsan HD"], "墨胜利": ["Melbourne Victory"], "大阪樱花": ["Cerezo Osaka"], "全北现代": ["Jeonbuk Hyundai Motors", "Jeonbuk Motors"], "勒芒": ["Le Mans"], "吉马良斯": ["Vitoria Guimaraes", "Vitória SC (Guimarães)"], "伯顿": ["Burton Albion"], "布罗姆利": ["Bromley"], "米尔顿": ["MK Dons"], "谢周三": ["Sheffield Wednesday"], "阿克宁顿": ["Accrington Stanley"], "奥德汉姆": ["Oldham Athletic"], "土耳其": ["Turkey", "Turkiye"], "比利时": ["Belgium"], "亚美尼亚": ["Armenia"], "塞浦路斯": ["Cyprus"], "阿尔巴尼": ["Albania"], "芬兰": ["Finland"], "黑山": ["Montenegro"], "拉脱维亚": ["Latvia"], "英格兰": ["England"], "克罗地亚": ["Croatia"], "捷克": ["Czech Republic", "Czechia"], "西班牙": ["Spain"], "新加坡": ["Singapore"], "巴拉圭": ["Paraguay"], "摩尔多瓦": ["Moldova"], "哈萨克": ["Kazakhstan"], "保加利亚": ["Bulgaria"], "冰岛": ["Iceland"], "苏格兰": ["Scotland"], "北马其顿": ["North Macedonia"], "塞尔维亚": ["Serbia"], "德国": ["Germany"], "卢森堡": ["Luxembourg"], "爱沙尼亚": ["Estonia"], "斯洛伐克": ["Slovakia"], "法罗群岛": ["Faroe Islands"], "斯洛文尼": ["Slovenia"], "瑞士": ["Switzerland"], "荷兰": ["Netherlands"], "希腊": ["Greece"], "阿根廷": ["Argentina"], "乌拉圭": ["Uruguay"], "哥伦比亚": ["Colombia"], "智利": ["Chile"], "湘南海洋": ["Shonan Bellmare"], "横滨FC": ["Yokohama FC"], "山形山神": ["Montedio Yamagata"], "日本": ["Japan"], "巴西": ["Brazil"], "中国": ["China"], "马来西亚": ["Malaysia"], "布雷达": ["NAC Breda"], "埃门": ["Emmen"], "格鲁吉亚": ["Georgia"], "匈牙利": ["Hungary"], "挪威": ["Norway"], "威尔士": ["Wales"], "登博思": ["Den Bosch", "FC Den Bosch"], "阿尔梅勒": ["Almere City"], "海尔蒙特": ["Helmond Sport"], "奥地利": ["Austria"], "爱尔兰": ["Ireland", "Republic of Ireland"], "瑞典": ["Sweden"], "波黑": ["Bosnia and Herzegovina"], "罗马尼亚": ["Romania"], "波兰": ["Poland"], "葡萄牙": ["Portugal"], "丹麦": ["Denmark"], "沙佩科": ["Chapecoense"], "达伽马": ["Vasco da Gama"], "北爱尔兰": ["Northern Ireland"], "科索沃": ["Kosovo"], "科里蒂巴": ["Coritiba"], "弗拉门戈": ["Flamengo"], "巴伊亚": ["Bahia"], "千叶市原": ["JEF United Chiba"], "清水鼓动": ["Shimizu S-Pulse"], "比勒费": ["Arminia Bielefeld"], "芬洛": ["VVV Venlo"], "特鲁瓦": ["Troyes"], "富川FC": ["Bucheon FC 1995"], "伯恩利": ["Burnley"], "布莱克本": ["Blackburn Rovers"], "萨普斯堡": ["Sarpsborg 08"], "利勒斯特": ["Lillestrom"], "厄格里特": ["Orgryte"], "卡尔马": ["Kalmar"], "索肖": ["Sochaux"], "敦刻尔克": ["Dunkerque"], "博塔弗戈": ["Botafogo", "Botafogo FR RJ"], "圣保罗": ["Sao Paulo", "São Paulo"], "圣路易斯城": ["St Louis City SC"], "大田市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "布里兰": ["Buriram United"], "加拉塔萨": ["Galatasaray"], "布拉迪斯": ["Slovan Bratislava"], "曼谷港务": ["Port FC", "Port FC（待确认）"], "淡宾尼士": ["Tampines Rovers"], "萨迪纳摩": ["Dinamo Zagreb"], "奥林匹亚": ["Olympiakos"], "布斯巴达": ["Sparta Prague"], "比亚韦": ["Jagiellonia Bialystok"], "格风暴": ["Sturm Graz"], "纽伦堡": ["1. FC Nürnberg", "Nurnberg"], "布雷斯特": ["Brest"], "南安普敦": ["Southampton"], "米堡": ["Middlesbrough"], "哥伦布": ["Columbus Crew"], "京都": ["Kyoto Sanga"], "查尔顿": ["Charlton Athletic"], "女王巡游": ["Queens Park Rangers"], "摩雷伦斯": ["Moreirense"], "圣克拉拉": ["Santa Clara"], "帕梅拉斯": ["Palmeiras"], "拉普大学": ["Estudiantes de La Plata"], "坎布尔": ["Cambuur Leeuwaarden"], "东京绿茵": ["Tokyo Verdy"], "佐加顿斯": ["Djurgardens"], "柔佛": ["Johor Darul Ta'zim"], "叻武里": ["Ratchaburi", "Ratchaburi FC"], "基尔": ["Holstein Kiel"], "巴吞联": ["BG Pathum United"], "帕纳辛纳": ["Panathinaikos"], "圣吉联合": ["Union Saint-Gilloise"], "埃斯托里": ["Estoril", "Estoril Praia"], "奥斯纳": ["Osnabruck", "VfL Osnabrück"], "赫拉克勒": ["Heracles Almelo"], "西布罗姆": ["West Bromwich Albion"], "温哥华": ["Vancouver Whitecaps", "Vancouver Whitecaps FC"], "斯拉维亚": ["Slavia Prague"], "托卢卡": ["Toluca"], "奥兰多": ["Orlando City"], "辛辛那提": ["FC Cincinnati"], "西雅图": ["Seattle Sounders FC", "Seattle Sounders"], "巴林": ["Bahrain"], "德累斯顿": ["Dynamo Dresden"], "名古屋鲸": ["Nagoya Grampus"], "札幌冈萨": ["Consadole Sapporo"], "洛里昂": ["Lorient"], "海伦芬": ["Heerenveen"], "前进之鹰": ["Go Ahead Eagles"], "吉维森特": ["Gil Vicente"], "马姆洛迪": ["Mamelodi Sundowns"], "维迪斯": ["Vitesse Arnhem"], "夏洛特FC": ["Charlotte FC"], "长崎航海": ["V-Varen Nagasaki"], "米尔沃尔": ["Millwall"], "贝红星": ["Crvena Zvezda", "Red Star Belgrade"], "特拉布宗": ["Trabzonspor"], "阿拉木图": ["Kairat Almaty"], "斯海杜克": ["Hajduk Split"], "红色小鬼": ["Lincoln Red Imps"], "根特": ["Gent", "KAA Gent"], "安德莱": ["Anderlecht"], "贝西克塔": ["Besiktas"], "埃因霍温FC": ["FC Eindhoven"], "托特纳姆热刺": ["Tottenham Hotspur"], "奥勒松": ["Aalesunds"], "罗德兹": ["Rodez"], "兰斯": ["Reims"], "磐田喜悦": ["Jubilo Iwata"], "惠灵顿": ["Wellington Phoenix"], "葡国民": ["Nacional da Madeira"], "马斯特里": ["Maastricht"], "圣马力诺": ["San Marino"], "意大利": ["Italy"], "马里迪莫": ["Maritimo"], "诺维奇": ["Norwich City"], "加的夫城": ["Cardiff City"]};
+const PK73_ALIAS = {"首尔FC": ["FC Seoul"], "江原FC": ["Gangwon FC"], "仁川联": ["Incheon United", "Incheon United FC"], "济州SK": ["Jeju SK", "Jeju SK FC"], "神户胜利": ["Vissel Kobe"], "町田泽维": ["FC Machida Zelvia", "Machida Zelvia"], "鹿岛鹿角": ["Kashima Antlers"], "柏太阳神": ["Kashiwa Reysol"], "墨尔本胜利": ["Melbourne Victory FC"], "墨尔本城": ["Melbourne City", "Melbourne City FC"], "阿斯顿维拉": ["Aston Villa"], "曼城": ["Manchester City"], "巴列卡诺": ["Rayo Vallecano"], "埃尔切": ["Elche", "Elche CF"], "科莫": ["Como", "Como 1907"], "萨索洛": ["Sassuolo", "US Sassuolo"], "卡利亚里": ["Cagliari", "Cagliari Calcio"], "博洛尼亚": ["Bologna", "Bologna FC 1909"], "莱比锡红牛": ["RB Leipzig"], "埃弗斯堡": ["SV 07 Elversberg"], "美因茨": ["1. FSV Mainz 05", "Mainz 05"], "云达不莱梅": ["SV Werder Bremen"], "帕德博恩": ["Paderborn", "SC Paderborn 07"], "汉堡": ["Hamburger SV"], "科隆": ["1. FC Köln", "FC Koln"], "沙尔克04": ["FC Schalke 04", "Schalke 04"], "奥格斯堡": ["Augsburg", "FC Augsburg"], "柏林联合": ["1. FC Union Berlin", "Union Berlin"], "阿森纳": ["Arsenal"], "埃弗顿": ["Everton"], "考文垂": ["Coventry City", "Coventry"], "富勒姆": ["Fulham"], "桑坦德竞技": ["Real Racing Club de Santander"], "西班牙人": ["Espanyol", "RCD Espanyol de Barcelona"], "乌德勒支": ["FC Utrecht"], "兹沃勒": ["PEC Zwolle"], "阿马多拉": ["CF Estrela da Amadora", "Estrela da Amadora"], "卡萨皮亚": ["Casa Pia", "Casa Pia AC"], "那不勒斯": ["Napoli", "SSC Napoli"], "罗马": ["AS Roma", "Roma"], "切尔西": ["Chelsea"], "热刺": ["Tottenham Hotspur"], "多特蒙德": ["Borussia Dortmund"], "法兰克福": ["Eintracht Frankfurt"], "巴伦西亚": ["Valencia", "Valencia CF"], "比利亚雷亚尔": ["Villarreal", "Villarreal CF"], "拉齐奥": ["Lazio", "SS Lazio"], "帕尔马": ["Parma", "Parma Calcio 1913"], "朗斯": ["Lens", "RC Lens"], "巴黎FC": ["Paris FC"], "马德里竞技": ["Atletico Madrid", "Atlético Madrid", "Atlético de Madrid"], "拉科鲁尼亚": ["RC Deportivo de La Coruña"], "吉尔维森特": ["Gil Vicente", "Gil Vicente FC"], "波尔图": ["FC Porto", "Porto"], "广岛三箭": ["Sanfrecce Hiroshima"], "清水心跳": ["Shimizu S-Pulse"], "金浦市民": ["Gimpo FC"], "金海": ["Gimhae FC"], "海登海姆": ["1. FC Heidenheim 1846", "Heidenheim"], "科特布斯": ["Energie Cottbus", "FC Energie Cottbus"], "柏林赫塔": ["Hertha BSC"], "比勒费尔德": ["Arminia Bielefeld"], "马格德堡": ["1. FC Magdeburg", "FC Magdeburg"], "卡尔斯鲁厄": ["Karlsruher SC"], "厄斯特松德": ["Östersunds FK"], "北欧联FC": ["Nordic United FC"], "谢菲尔德联": ["Sheffield United"], "德比郡": ["Derby County", "Derby"], "哈德斯菲尔德": ["Huddersfield Town"], "维冈竞技": ["Wigan Athletic"], "布里斯托流浪者": ["Bristol Rovers"], "斯温登": ["Swindon Town"], "摩德纳": ["Modena FC"], "切塞纳": ["Cesena FC"], "特普利斯": ["FK Teplice"], "阿蒂斯布尔诺": ["FC Artis Brno"], "利贝雷茨": ["FC Slovan Liberec"], "俄斯特拉发": ["FC Baník Ostrava"], "赫根": ["BK Häcken", "Hacken"], "代格福什": ["Degerfors", "Degerfors IF"], "天狼星": ["IK Sirius", "Sirius"], "索尔纳": ["AIK", "AIK Solna（待确认）", "AIK（待确认）"], "西汉姆联": ["West Ham United"], "南安普顿": ["Southampton"], "狼队": ["Wolverhampton Wanderers"], "沃特福德": ["Watford"], "雷丁": ["Reading"], "巴恩斯利": ["Barnsley"], "巴尼特": ["Barnet"], "奥尔德姆": ["Oldham Athletic"], "切斯特菲尔德": ["Chesterfield"], "克鲁": ["Crewe Alexandra"], "KA阿克雷里": ["KA Akureyri"], "IBV韦斯特曼纳": ["IBV Vestmannaeyjar"], "雷克雅未克": ["KR Reykjavik"], "贝雷达比历克": ["Breidablik"], "IA阿克拉内斯": ["IA Akranes"], "凯夫拉维克": ["Keflavik"], "利文斯顿": ["Livingston"], "阿布罗斯": ["Arbroath"], "帕尔蒂克": ["Partick Thistle"], "斯坦豪斯摩尔": ["Stenhousemuir"], "什切青波贡": ["Pogoń Szczecin"], "拉多米亚克": ["Radomiak Radom"], "塞尔维特": ["Servette FC"], "瓦杜兹": ["FC Vaduz"], "阿劳": ["FC Aarau"], "卡洛治": ["Etoile Carouge"], "维京人": ["Vikingur Reykjavik"], "弗拉姆": ["Fram Reykjavik"], "赫罗纳": ["Girona"], "塞尔塔B队": ["Celta Fortuna"], "瓦埃勒": ["Vejle Boldklub"], "奥胡斯费马": ["Aarhus Fremad"], "SC洛克伦": ["KSC Lokeren-Temse"], "根特B队": ["KAA Gent II"], "克拉科夫": ["Wisła Kraków"], "琴斯托霍瓦": ["Raków Częstochowa"], "圣埃蒂安": ["AS Saint-Étienne"], "南特": ["FC Nantes", "Nantes"], "阿尔梅里亚": ["UD Almería"], "皇家奥维耶多": ["Real Oviedo"], "哥伦布机员": ["Columbus Crew"], "多伦多FC": ["Toronto FC"], "瓦斯科达伽马": ["Vasco da Gama"], "科林蒂安": ["Corinthians"], "帕尔梅拉斯": ["Palmeiras"], "布拉甘蒂诺RB": ["Red Bull Bragantino"], "雷加塔斯巴西": ["CRB"], "隆德里纳": ["Londrina"], "奥伊金斯": ["O'Higgins"], "科布雷萨尔": ["Cobresal"], "费城联合": ["Philadelphia Union"], "新英格兰革命": ["New England Revolution"], "罗萨里奥中央": ["Rosario Central"], "飓风队": ["Huracán"], "达拉斯FC": ["FC Dallas"], "圣何塞地震": ["San Jose Earthquakes"], "全南天龙": ["Jeonnam Dragons"], "大邱FC": ["Daegu FC"], "VPS瓦萨": ["Vaasan Palloseura (VPS)"], "图尔库国际": ["FC Inter Turku"], "埃斯比约": ["Esbjerg fB"], "弗雷德里西亚": ["FC Fredericia"], "诺霍斯": ["Raufoss"], "兰黑姆": ["Ranheim"], "兹林": ["FC Zlín"], "奥洛穆茨": ["SK Sigma Olomouc"], "普雷斯顿": ["Preston North End"], "西布罗姆维奇": ["West Bromwich Albion"], "诺茨郡": ["Notts County"], "斯托克港": ["Stockport County"], "安特卫普": ["Royal Antwerp FC"], "沙勒罗瓦": ["Sporting Charleroi"], "女王公园": ["Queen's Park"], "邓弗姆林": ["Dunfermline Athletic"], "汉坎": ["Ham-Kam", "HamKam"], "罗森博格": ["Rosenborg", "Rosenborg BK"], "蒙特利尔CF": ["CF Montréal"], "纳什维尔SC": ["Nashville SC"], "纽约红牛": ["New York Red Bulls"], "迈阿密国际": ["Inter Miami", "Inter Miami CF"], "沙佩科恩斯": ["Chapecoense"], "弗鲁米嫩塞": ["Fluminense"], "流浪者": ["Rangers"], "圣约翰斯通": ["St Johnstone"], "博德闪耀": ["Bodo Glimt", "Bodo/Glimt", "Bodø/Glimt", "FK Bodø/Glimt"], "瓦勒伦加": ["Vålerenga"], "尤尔加登": ["Djurgårdens IF"], "奥尔格里特": ["Örgryte IS"], "布拉格斯拉维亚": ["SK Slavia Praha", "Slavia Prague"], "博莱斯拉夫": ["FK Mladá Boleslav"], "雅典AEK": ["AEK Athens"], "帕纳托利克斯": ["Panetolikos"], "维也纳快速": ["SK Rapid Wien"], "奥地利卢斯特瑙": ["Austria Lustenau", "SC Austria Lustenau"], "庞特普雷塔": ["Ponte Preta"], "福塔雷萨": ["Fortaleza"], "悉尼FC": ["Sydney FC"], "阿德莱德": ["Adelaide United"], "新潟天鹅": ["Albirex Niigata"], "仙台七夕": ["Vegalta Sendai"], "东京FC": ["FC Tokyo"], "水户蜀葵": ["Mito HollyHock"], "川崎前锋": ["Kawasaki Frontale"], "冈山绿雉": ["Fagiano Okayama"], "福图纳": ["Fortuna Sittard"], "SBV精英": ["Excelsior", "SBV Excelsior"], "国际米兰": ["Inter", "Inter Milan", "Internazionale"], "佛罗伦萨": ["Fiorentina"], "毕尔巴鄂": ["Athletic Bilbao", "Athletic Club"], "赫塔费": ["Getafe"], "盖斯": ["GAIS"], "哥德堡": ["IFK Goteborg"], "赫尔辛基": ["HJK Helsinki"], "库奥皮奥": ["KuPS"], "埃因霍温": ["PSV", "PSV Eindhoven"], "费耶诺德": ["Feyenoord"], "维京": ["Viking", "Viking FK"], "特罗姆瑟": ["Tromso", "Tromsø IL"], "赫尔城": ["Hull City"], "布伦特": ["Brentford"], "水晶宫": ["Crystal Palace"], "纽卡斯尔": ["Newcastle United"], "曼联": ["Manchester United"], "伯恩茅斯": ["AFC Bournemouth", "Bournemouth"], "热那亚": ["Genoa"], "威尼斯": ["Venezia"], "亚特兰大": ["Atalanta"], "弗洛西诺": ["Frosinone"], "摩纳哥": ["AS Monaco", "Monaco"], "里尔": ["LOSC Lille", "Lille", "Lille OSC"], "霍芬海姆": ["Hoffenheim", "TSG Hoffenheim"], "勒沃库森": ["Bayer Leverkusen"], "塞尔塔": ["Celta Vigo"], "贝蒂斯": ["Real Betis"], "雷恩": ["Rennes"], "斯特拉斯": ["Strasbourg"], "桑德兰": ["Sunderland"], "利兹联": ["Leeds United"], "弗赖堡": ["Freiburg", "SC Freiburg"], "拜仁": ["Bayern Munich"], "莱切": ["Lecce"], "尤文图斯": ["Juventus"], "皇家社会": ["Real Sociedad"], "莱万特": ["Levante"], "阿尔克马": ["AZ Alkmaar"], "特温特": ["FC Twente"], "乌迪内斯": ["Udinese"], "AC米兰": ["AC Milan"], "巴萨": ["Barcelona", "FC Barcelona"], "皇马": ["Real Madrid"], "里斯本": ["Sporting CP"], "维塞乌": ["Academico de Viseu", "Académico de Viseu", "Académico de Viseu（待确认）"], "洛杉矶FC": ["Los Angeles FC"], "洛城银河": ["LA Galaxy", "Los Angeles Galaxy"], "希伯尼安": ["Hibernian"], "凯尔特人": ["Celtic"], "斯托曼": ["Strommen"], "斯托姆加斯特": ["Stromsgodset"], "诺尔比": ["Norrby"], "北雪平": ["Norrkoping"], "图恩": ["Thun"], "卢加诺": ["Lugano"], "锡尔克堡": ["Silkeborg"], "北西兰": ["FC Nordsjaelland", "Nordsjaelland"], "米亚尔比": ["Mjallby"], "哈马比": ["BK Häcken", "Hammarby", "Hammarby IF"], "鹿特丹斯巴达": ["Sparta Rotterdam"], "阿贾克斯": ["AFC Ajax", "Ajax"], "松达尔": ["Sogndal"], "康斯文格": ["Kongsvinger"], "克卢日": ["Cluj"], "布加勒斯特迪纳摩": ["Dinamo Bucuresti"], "马德拉国民": ["Nacional"], "布拉加": ["Braga"], "OFI克里特": ["OFI Crete"], "塞萨洛尼基": ["PAOK"], "拉卡莱拉联": ["Union La Calera"], "天主大学": ["Universidad Catolica"], "亨克": ["Genk"], "标准列日": ["Standard Liege"], "中日德兰": ["Midtjylland"], "林比": ["Lyngby"], "格拉茨风暴": ["Sturm Graz"], "里德": ["Ried"], "巴勒莫": ["Palermo"], "凯勒雷斯": ["Carrarese"], "法鲁尔": ["Farul Constanta"], "加拉茨钢铁": ["Otelul Galati"], "锡永": ["Sion"], "洛桑": ["Lausanne"], "巴塞尔": ["Basel"], "草蜢": ["Grasshopper"], "伊韦尔东": ["Yverdon"], "克里恩斯": ["Kriens"], "布莱尼": ["Bryne"], "埃格尔森德": ["Egersund"], "摩斯": ["Moss"], "阿萨纳": ["Asane"], "马赛": ["Marseille", "Olympique de Marseille"], "勒阿弗尔": ["Le Havre"], "比尔森": ["Viktoria Plzen"], "帕尔杜比斯": ["Pardubice"], "卡斯特利翁": ["Castellon"], "希洪竞技": ["Sporting Gijon"], "阿里斯": ["Aris Thessaloniki"], "阿特罗米托斯": ["Atromitos"], "莫尔德": ["Molde", "Molde FK"], "腓特烈斯塔": ["Fredrikstad"], "河床": ["River Plate"], "竞技": ["Racing Club"], "巴拉卡斯中央": ["Barracas Central"], "里奥库尔托学生队": ["Estudiantes Rio Cuarto"], "墨西哥美洲": ["America"], "帕丘卡": ["Pachuca"], "海于格松": ["Haugesund"], "贺特": ["Hodd"], "奥利匹亚克斯": ["Olympiacos"], "卡拉马塔": ["Kalamata"], "布拉格斯巴达": ["Sparta Prague", "Sparta Praha"], "斯托瓦茨科": ["Slovacko"], "布鲁日": ["Club Brugge"], "圣图尔登": ["Sint Truidense", "Sint-Truiden"], "圣吉罗斯": ["Union Saint-Gilloise"], "色格拉布鲁日": ["Cercle Brugge"], "沃罗斯NPS": ["Volos"], "帕纳辛纳科斯": ["Panathinaikos"], "上海申花": ["Shanghai Shenhua"], "国际图尔": ["FC Inter Turku", "Inter Turku"], "格雷米奥": ["Gremio", "Grêmio"], "巴竞技": ["Athletico Paranaense", "Club Athletico Paranaense"], "哥本哈根": ["FC Copenhagen"], "库普斯": ["KuPS"], "格尼斯坦": ["Gnistan"], "欧登塞": ["Odense BK"], "本菲卡": ["Benfica"], "沃伦塔利": ["Voluntari"], "克拉约瓦大学": ["Universitatea Craiova"], "布里斯班": ["Brisbane Roar"], "奥克兰FC": ["Auckland FC"], "波鸿": ["Bochum"], "尼斯": ["Nice", "OGC Nice"], "巴黎圣曼": ["Paris Saint-Germain"], "福伦丹": ["Volendam"], "格拉夫": ["De Graafschap"], "埃沃斯堡": ["Elversberg", "SV Elversberg"], "谢菲联": ["Sheffield United"], "雷克斯": ["Wrexham"], "比利亚雷": ["Villarreal"], "米拉索尔": ["Mirassol"], "圣伯尔滕": ["St. Polten"], "赫塔韦尔斯": ["Hertha Wels"], "奥尔堡": ["AaB"], "霍布罗": ["Hobro"], "奥迪沃特": ["Oddevold"], "布莱格": ["Brage"], "瑞普斯威尔": ["Rapperswil-Jona"], "尼奈斯": ["Stade Nyonnais"], "克莱蒙": ["Clermont"], "罗达JC": ["Roda JC"], "阿尔克马尔青年队": ["Jong AZ Alkmaar"], "科其姆波": ["Coquimbo Unido"], "斯莱戈流浪者": ["Sligo Rovers"], "德里城": ["Derry City"], "里奥夸尔托学生队": ["Estudiantes Rio Cuarto"], "拉普拉塔体操": ["Gimnasia La Plata"], "布加勒斯特快速": ["Rapid Bucuresti"], "FK米耶尔库雷亚丘克": ["Csikszereda"], "科洛科洛": ["Colo Colo"], "康塞普西翁大学": ["Universidad de Concepcion"], "克里丘马": ["Criciuma"], "大宫松鼠RB": ["Omiya Ardija", "RB Omiya Ardija"], "浦和红钻": ["Urawa Red Diamonds"], "光州FC": ["Gwangju FC"], "金泉尚武": ["Gimcheon Sangmu"], "麦克阿瑟FC": ["Macarthur FC"], "西悉尼": ["Western Sydney Wanderers"], "林肯城": ["Lincoln City"], "伯明翰": ["Birmingham City"], "马竞": ["Atletico Madrid", "Atletico de Madrid", "Atlético Madrid"], "蒙扎": ["AC Monza", "Monza"], "斯图加特": ["Stuttgart", "VfB Stuttgart"], "莱红牛": ["RB Leipzig"], "门兴": ["Borussia Monchengladbach", "Borussia Mönchengladbach"], "不来梅": ["Werder Bremen"], "伊普斯": ["Ipswich Town"], "诺丁汉": ["Nottingham Forest"], "腓特烈": ["Fredrikstad", "Fredrikstad FK"], "马拉加": ["Malaga", "Málaga CF"], "维拉": ["Aston Villa"], "阿拉维斯": ["Alaves", "Deportivo Alavés"], "珀斯": ["Perth Glory"], "海牙": ["ADO Den Haag"], "塞维利亚": ["Sevilla"], "马尔默": ["Malmo", "Malmö FF"], "布兰": ["Brann", "SK Brann"], "都灵": ["Torino"], "格罗宁根": ["FC Groningen", "Groningen"], "鹿斯巴达": ["Sparta Rotterdam"], "利物浦": ["Liverpool"], "里奥阿维": ["Rio Ave"], "图卢兹": ["Toulouse", "Toulouse FC"], "米竞技": ["Atletico Mineiro", "Atlético Mineiro"], "新英格兰": ["New England Revolution"], "赫尔辛基火花": ["Gnistan", "IF Gnistan", "IF Gnistan（待确认）"], "圣旺红星": ["Red Star", "Red Star FC"], "南锡": ["AS Nancy Lorraine", "AS Nancy-Lorraine", "Nancy"], "拉科": ["Deportivo La Coruna", "Deportivo La Coruña"], "奥萨苏纳": ["Osasuna"], "阿尔维卡": ["AVS Futebol SAD（待确认）", "Alverca", "FC Alverca", "FC Alverca（待确认）"], "布拉干蒂诺RB": ["Bragantino", "Red Bull Bragantino"], "桑托斯": ["Santos"], "纽卡斯尔喷气机": ["Newcastle Jets"], "上海海港": ["Shanghai Port"], "大田韩亚市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "泰港": ["Port FC"], "北京国安": ["Beijing Guoan"], "加拉塔萨雷": ["Galatasaray"], "拜仁慕尼黑": ["Bayern Munich"], "LASK林茨": ["LASK", "LASK Linz"], "布拉迪斯拉发": ["Slovan Bratislava"], "曼彻斯特联": ["Manchester United"], "巴塞罗那": ["Barcelona"], "巴黎圣日耳曼": ["Paris Saint-Germain"], "浦项制铁": ["Pohang Steelers"], "大阪钢巴": ["Gamba Osaka"], "武里南联": ["Buriram United"], "奥林匹亚科斯": ["Olympiacos", "Olympiakos"], "费内巴切": ["Fenerbahce", "Fenerbahçe"], "曼彻斯特城": ["Manchester City"], "PSV埃因霍温": ["PSV", "PSV Eindhoven"], "皇家贝蒂斯": ["Real Betis"], "萨巴赫": ["Sabah FK"], "布里斯托尔城": ["Bristol City"], "布城": ["Bristol City"], "伍尔弗汉普顿": ["Wolverhampton"], "町田泽维亚": ["Machida Zelvia"], "奈梅亨": ["NEC Nijmegen"], "奥莫尼亚": ["Omonia", "Omonia Nicosia"], "里昂": ["Lyon"], "费伦茨瓦罗斯": ["Ferencvaros", "Ferencváros"], "特拉布宗体育": ["Trabzonspor"], "萨格勒布迪纳摩": ["Dinamo Zagreb"], "维戈塞尔塔": ["Celta Vigo"], "圣吉卢瓦斯联合": ["Union Saint-Gilloise"], "莱赫波兹南": ["Lech Poznan", "Lech Poznań"], "阿尔克马尔": ["AZ Alkmaar"], "雷莫": ["Remo"], "中央海岸": ["Central Coast Mariners"], "不伦瑞克": ["Eintracht Braunschweig"], "埃夫斯堡": ["Elfsborg", "IF Elfsborg"], "蒙彼利埃": ["Montpellier"], "梅斯": ["Metz"], "威廉二世": ["Willem II"], "奥斯": ["TOP Oss"], "瓦尔韦克": ["RKC Waalwijk", "VVV-Venlo"], "博尔顿": ["Bolton Wanderers", "Bolton"], "法马利康": ["Famalicao", "Famalicão"], "阿罗卡": ["Arouca"], "维多利亚": ["Vitoria", "Vitória"], "弗鲁米嫩": ["Fluminense"], "横滨水手": ["Yokohama F. Marinos"], "鸟栖沙岩": ["Sagan Tosu"], "富山胜利": ["Kataller Toyama"], "安养FC": ["Anyang", "FC Anyang"], "纽喷气机": ["Newcastle Jets"], "朴次茅斯": ["Portsmouth"], "斯托克城": ["Stoke City"], "桑坦德": ["Racing Santander"], "斯旺西": ["Swansea City"], "特尔斯达": ["Telstar"], "欧塞尔": ["AJ Auxerre", "Auxerre"], "盐湖城": ["Real Salt Lake"], "蔚山现代": ["Ulsan HD"], "墨胜利": ["Melbourne Victory"], "大阪樱花": ["Cerezo Osaka"], "全北现代": ["Jeonbuk Hyundai Motors", "Jeonbuk Motors"], "勒芒": ["Le Mans"], "吉马良斯": ["Vitoria Guimaraes", "Vitória SC (Guimarães)"], "伯顿": ["Burton Albion"], "布罗姆利": ["Bromley"], "米尔顿": ["MK Dons"], "谢周三": ["Sheffield Wednesday"], "阿克宁顿": ["Accrington Stanley"], "奥德汉姆": ["Oldham Athletic"], "土耳其": ["Turkey", "Turkiye"], "比利时": ["Belgium"], "亚美尼亚": ["Armenia"], "塞浦路斯": ["Cyprus"], "阿尔巴尼": ["Albania"], "芬兰": ["Finland"], "黑山": ["Montenegro"], "拉脱维亚": ["Latvia"], "英格兰": ["England"], "克罗地亚": ["Croatia"], "捷克": ["Czech Republic", "Czechia"], "西班牙": ["Spain"], "新加坡": ["Singapore"], "巴拉圭": ["Paraguay"], "摩尔多瓦": ["Moldova"], "哈萨克": ["Kazakhstan"], "保加利亚": ["Bulgaria"], "冰岛": ["Iceland"], "苏格兰": ["Scotland"], "北马其顿": ["North Macedonia"], "塞尔维亚": ["Serbia"], "德国": ["Germany"], "卢森堡": ["Luxembourg"], "爱沙尼亚": ["Estonia"], "斯洛伐克": ["Slovakia"], "法罗群岛": ["Faroe Islands"], "斯洛文尼": ["Slovenia"], "瑞士": ["Switzerland"], "荷兰": ["Netherlands"], "希腊": ["Greece"], "阿根廷": ["Argentina"], "乌拉圭": ["Uruguay"], "哥伦比亚": ["Colombia"], "智利": ["Chile"], "湘南海洋": ["Shonan Bellmare"], "横滨FC": ["Yokohama FC"], "山形山神": ["Montedio Yamagata"], "日本": ["Japan"], "巴西": ["Brazil"], "中国": ["China"], "马来西亚": ["Malaysia"], "布雷达": ["NAC Breda"], "埃门": ["Emmen"], "格鲁吉亚": ["Georgia"], "匈牙利": ["Hungary"], "挪威": ["Norway"], "威尔士": ["Wales"], "登博思": ["Den Bosch", "FC Den Bosch"], "阿尔梅勒": ["Almere City"], "海尔蒙特": ["Helmond Sport"], "奥地利": ["Austria"], "爱尔兰": ["Ireland", "Republic of Ireland"], "瑞典": ["Sweden"], "波黑": ["Bosnia and Herzegovina"], "罗马尼亚": ["Romania"], "波兰": ["Poland"], "葡萄牙": ["Portugal"], "丹麦": ["Denmark"], "沙佩科": ["Chapecoense"], "达伽马": ["Vasco da Gama"], "北爱尔兰": ["Northern Ireland"], "科索沃": ["Kosovo"], "科里蒂巴": ["Coritiba"], "弗拉门戈": ["Flamengo"], "巴伊亚": ["Bahia"], "千叶市原": ["JEF United Chiba"], "清水鼓动": ["Shimizu S-Pulse"], "比勒费": ["Arminia Bielefeld"], "芬洛": ["VVV Venlo"], "特鲁瓦": ["Troyes"], "富川FC": ["Bucheon FC 1995"], "伯恩利": ["Burnley"], "布莱克本": ["Blackburn Rovers"], "萨普斯堡": ["Sarpsborg 08"], "利勒斯特": ["Lillestrom"], "厄格里特": ["Orgryte"], "卡尔马": ["Kalmar"], "索肖": ["Sochaux"], "敦刻尔克": ["Dunkerque"], "博塔弗戈": ["Botafogo", "Botafogo FR RJ"], "圣保罗": ["Sao Paulo", "São Paulo"], "圣路易斯城": ["St Louis City SC"], "大田市民": ["Daejeon Citizen", "Daejeon Hana Citizen"], "布里兰": ["Buriram United"], "加拉塔萨": ["Galatasaray"], "布拉迪斯": ["Slovan Bratislava"], "曼谷港务": ["Port FC", "Port FC（待确认）"], "淡宾尼士": ["Tampines Rovers"], "萨迪纳摩": ["Dinamo Zagreb"], "奥林匹亚": ["Olympiakos"], "布斯巴达": ["Sparta Prague"], "比亚韦": ["Jagiellonia Bialystok"], "格风暴": ["Sturm Graz"], "纽伦堡": ["1. FC Nürnberg", "Nurnberg"], "布雷斯特": ["Brest"], "南安普敦": ["Southampton"], "米堡": ["Middlesbrough"], "哥伦布": ["Columbus Crew"], "京都": ["Kyoto Sanga"], "查尔顿": ["Charlton Athletic"], "女王巡游": ["Queens Park Rangers"], "摩雷伦斯": ["Moreirense"], "圣克拉拉": ["Santa Clara"], "帕梅拉斯": ["Palmeiras"], "拉普大学": ["Estudiantes de La Plata"], "坎布尔": ["Cambuur Leeuwaarden"], "东京绿茵": ["Tokyo Verdy"], "佐加顿斯": ["Djurgardens"], "柔佛": ["Johor Darul Ta'zim"], "叻武里": ["Ratchaburi", "Ratchaburi FC"], "基尔": ["Holstein Kiel"], "巴吞联": ["BG Pathum United"], "帕纳辛纳": ["Panathinaikos"], "圣吉联合": ["Union Saint-Gilloise"], "埃斯托里": ["Estoril", "Estoril Praia"], "奥斯纳": ["Osnabruck", "VfL Osnabrück"], "赫拉克勒": ["Heracles Almelo"], "西布罗姆": ["West Bromwich Albion"], "温哥华": ["Vancouver Whitecaps", "Vancouver Whitecaps FC"], "斯拉维亚": ["Slavia Prague"], "托卢卡": ["Toluca"], "奥兰多": ["Orlando City"], "辛辛那提": ["FC Cincinnati"], "西雅图": ["Seattle Sounders FC", "Seattle Sounders"], "巴林": ["Bahrain"], "德累斯顿": ["Dynamo Dresden"], "名古屋鲸": ["Nagoya Grampus"], "札幌冈萨": ["Consadole Sapporo"], "洛里昂": ["Lorient"], "海伦芬": ["Heerenveen"], "前进之鹰": ["Go Ahead Eagles"], "吉维森特": ["Gil Vicente"], "马姆洛迪": ["Mamelodi Sundowns"], "维迪斯": ["Vitesse Arnhem"], "夏洛特FC": ["Charlotte FC"], "长崎航海": ["V-Varen Nagasaki"], "米尔沃尔": ["Millwall"], "贝红星": ["Crvena Zvezda", "Red Star Belgrade"], "特拉布宗": ["Trabzonspor"], "阿拉木图": ["Kairat Almaty"], "斯海杜克": ["Hajduk Split"], "红色小鬼": ["Lincoln Red Imps"], "根特": ["Gent", "KAA Gent"], "安德莱": ["Anderlecht"], "贝西克塔": ["Besiktas"], "埃因霍温FC": ["FC Eindhoven"], "托特纳姆热刺": ["Tottenham Hotspur"], "奥勒松": ["Aalesunds"], "罗德兹": ["Rodez"], "兰斯": ["Reims"], "磐田喜悦": ["Jubilo Iwata"], "惠灵顿": ["Wellington Phoenix"], "葡国民": ["Nacional da Madeira"], "马斯特里": ["Maastricht"], "圣马力诺": ["San Marino"], "意大利": ["Italy"], "马里迪莫": ["Maritimo"], "诺维奇": ["Norwich City"], "加的夫城": ["Cardiff City"]};
 const PK73_MULTI_AH = {"周一001": {"-1.5": [3.3, 1.3636], "-1.25": [2.93, 1.4386], "-1": [2.57, 1.5556], "-0.75": [2.12, 1.7937], "-0.5": [1.8772, 2.04], "-0.25": [1.6369, 2.39], "0": [1.4049, 3.13], "+0.25": [1.3185, 3.6], "+0.5": [1.2646, 4.09]}, "周一002": {"-0.25": [4.66, 1.2132], "0": [4.06, 1.2604], "+0.25": [2.85, 1.4587], "+0.5": [2.32, 1.6579], "+0.75": [2.03, 1.8621], "+1": [1.7246, 2.2], "+1.25": [1.5464, 2.57], "+1.5": [1.431, 2.92], "+1.75": [1.3077, 3.63]}, "周一003": {"-1.25": [3.84, 1.2825], "-1": [3.36, 1.346], "-0.75": [2.56, 1.5495], "-0.5": [2.16, 1.7519], "-0.25": [1.8547, 2.04], "0": [1.5376, 2.6], "+0.25": [1.3984, 3.11], "+0.5": [1.3115, 3.59], "+0.75": [1.2092, 4.72]}, "周一004": {"-3.5": [3.14, 1.3717], "-3.25": [2.83, 1.4405], "-3": [2.53, 1.5435], "-2.75": [2.13, 1.7407], "-2.5": [1.9174, 1.9524], "-2.25": [1.6993, 2.19], "-2": [1.5076, 2.63], "-1.75": [1.4115, 2.95], "-1.5": [1.3472, 3.27]}}; // {no: {line: [home_dec, away_dec]}} captured from Pinnacle multi-line AH at publish (browser cannot call Pinnacle: 401 with Origin)
 const PK73_MULTI_AH_AT = "12:07";
 const PK73_MULTI_AH_DATE = "2026-12-28"; // the saved multi-line set belongs to this day only
@@ -5031,7 +5294,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
     note: (!gasparSignals.length && gasparPeak) ? "截至 " + lastTs + " 已扫描 " + tickRecords.length + " 帧，暂未出现 15 分钟 Δp≥+2.5pp 急拉（最大 Δp=" + pk73Signed(gasparPeak.dp_pin_pp, 2) + "pp，" + gasparPeak.no + gasparPeak.side + "），盘中继续监控至 22:50。" : (gasparSignals.length ? "已触发盘中急拉信号。" : "暂无有效对照帧，盘中继续监控至 22:50。") };
   const carHoff = { id: "philip_hoffman", name: "菲利普·塞莫尔·霍夫曼", role: "主假设 1 · 盘中慢漂移 2串1（只看 CLV）", bankroll: 400, status: hoffmanSignals.length ? "有票" : "监控中（暂未触发）", n_tickets: hoffmanSignals.length, tickets: hoffmanSignals,
     stake: hoffmanSignals.reduce((a, x) => a + x.stake, 0), ticks_scanned: tickRecords.length, scan_window_bj: scanWin, mutex_conflicts: mutexEvents.length, mutex_events: mutexEvents, peak_leg1: hoffPeakLeg1, peak_pair: hoffPeakPair,
-    note: (!hoffmanSignals.length && hoffPeakLeg1) ? "截至 " + lastTs + " 已串行扫描 " + tickRecords.length + " 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=" + pk73Fmt(hoffPeakLeg1.pO, 4) + "（" + hoffPeakLeg1.no + hoffPeakLeg1.side + " @" + hoffPeakLeg1.O_tc + "），最优配对合 pO=" + pk73Fmt(hoffPeakPair.comb_pO, 4) + "（未达 1.00），继续盘中监控至 22:50。" : (hoffmanSignals.length ? "已触发慢漂移 2串1。" : "暂无有效对照帧，继续盘中监控至 22:50。") };
+    note: (!hoffmanSignals.length && hoffPeakLeg1 && !hoffPeakPair) ? "截至 " + lastTs + " 只有一场可计算的比赛，无法组成两场不同比赛的二串一。" : (!hoffmanSignals.length && hoffPeakLeg1) ? "截至 " + lastTs + " 已串行扫描 " + tickRecords.length + " 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=" + pk73Fmt(hoffPeakLeg1.pO, 4) + "（" + hoffPeakLeg1.no + hoffPeakLeg1.side + " @" + hoffPeakLeg1.O_tc + "），最优配对合 pO=" + pk73Fmt(hoffPeakPair.comb_pO, 4) + "（未达 1.00），继续盘中监控至 22:50。" : (hoffmanSignals.length ? "已触发慢漂移 2串1。" : "暂无有效对照帧，继续盘中监控至 22:50。") };
 
   const latestTr = tickRecords.length ? tickRecords[tickRecords.length - 1] : null;
   const pinByNo = {};
@@ -5411,7 +5674,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
       else r.empty_reason = "未触发：未达入场门槛";
     } else r.empty_reason = "";
     for (const t of r.tickets) {
-      if (r.id === "sol_kyung_gu") { const pb = Number(t.p_pois || 0), ob = Number(t.O_tc || 0); const bp = Number(t.pO || pb * ob); t.clv = { buy_pO: pk73Round(bp, 4), close_pO: pk73Round(bp, 4), clv_pp: 0, is_pos: true, note: "总进球按赛前泊松主盘" }; }
+      if (r.id === "sol_kyung_gu") { const pb = Number(t.p_pois || 0), ob = Number(t.O_tc || 0); const bp = Number(t.pO || pb * ob); t.clv = { buy_pO: pk73Round(bp, 4), close_pO: null, clv_pp: null, unavailable: true, is_pos: null, note: "总进球收盘不可用：收盘口径不能复用买入时泊松值" }; }
       else if (t.leg1 && t.leg2 && typeof t.leg1 === "object") {
         const l1 = t.leg1, l2 = t.leg2;
         const p1c = closeP(l1.no, l1.market || "胜平负", l1.pick || l1.side || ""), p2c = closeP(l2.no, l2.market || "胜平负", l2.pick || l2.side || "");
@@ -5434,7 +5697,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
 }
 
 // ===== PK-73 integration: recompute today's slate from fetched radar frames =====
-const PK73 = { cache: new Map(), lastKey: null, busy: false, status: "", error: "" };
+const PK73 = { cache: new Map(), lastKey: null, busy: false, status: "", error: "" }; try { window.PK73 = PK73; } catch (e) {}
 async function pk73FetchTicks(keys) {
   const missing = keys.filter(k => !PK73.cache.has(k));
   let idx = 0;
@@ -5463,11 +5726,113 @@ function pk73Banner() {
   el.textContent = PK73.status || "";
   el.style.display = PK73.status ? "" : "none";
 }
+// Restore completed days from the radar. Keep the separately archived Day 1 unchanged.
+const PK73_HISTORY_CACHE = new Map();
+const PK73_HISTORY_JOBS = new Map();
+function pk73CanRestoreDay(d) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(d || "") && d >= BOOTSTRAP_DATA.date && d < bjNow().dateIso && !BOOTSTRAP_HISTORY[d];
+}
+async function pk73RestoreDay(d) {
+  if (PK73_HISTORY_CACHE.has(d)) return structuredClone(PK73_HISTORY_CACHE.get(d));
+  if (PK73_HISTORY_JOBS.has(d)) return structuredClone(await PK73_HISTORY_JOBS.get(d));
+  const job = (async () => {
+    const storageKey = "pk2_history_end_v1_" + d;
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && saved.date === d && Array.isArray(saved.racers) && Array.isArray(saved.matches)) {
+        PK73_HISTORY_CACHE.set(d, saved);
+        return saved;
+      }
+    } catch (e) {}
+    const compact = d.replace(/-/g, "");
+    const r = await fetch(LIVE_CFG.radarBase + "/keys?day=" + compact + "&_=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("keys " + r.status);
+    const j = await r.json();
+    const keys = (Array.isArray(j) ? j : (j.keys || [])).filter(k => k.slice(-4) <= "2250").sort();
+    if (!keys.length) return null;
+    const frames = new Array(keys.length);
+    let idx = 0, failed = 0;
+    await Promise.all(Array.from({ length: Math.min(10, keys.length) }, async () => {
+      while (idx < keys.length) {
+        const i = idx++, k = keys[i];
+        let o = PK73.cache.get(k);
+        for (let attempt = 0; !o && attempt < 2; attempt++) {
+          try {
+            const resp = await fetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(k), { cache: "no-store" });
+            if (!resp.ok) throw new Error("frame " + resp.status);
+            o = await resp.json();
+            o.key = k;
+          } catch (e) { o = null; }
+        }
+        if (!o) { failed++; return; }
+        frames[i] = o;
+      }
+    }));
+    if (failed) throw new Error(failed + " 帧雷达数据未读到");
+    const out = pk76FinalizeData(pk73Compute(frames, d));
+    if (!out.ticks_valid_day || !out.matches.length) return null;
+    const base = d === BOOTSTRAP_DATA.date ? BOOTSTRAP_DATA : null;
+    const prevByNo = {};
+    ((base && base.matches) || []).forEach(m => prevByNo[m.no] = m);
+    out.matches.forEach(m => {
+      const p = prevByNo[m.no];
+      if (p && p.espn_live && Object.keys(p.espn_live).length) m.espn_live = p.espn_live;
+      if (p && p.clarity) m.clarity = p.clarity;
+    });
+    out.generated_at_bj = out.latest_ts_bj || "";
+    out.live_recomputed = true;
+    out.frames_fetched = frames.length;
+    PK73_HISTORY_CACHE.set(d, out);
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("pk2_history_end_v1_") && k < storageKey) localStorage.removeItem(k);
+      }
+      localStorage.setItem(storageKey, JSON.stringify(out));
+    } catch (e) {}
+    return out;
+  })();
+  PK73_HISTORY_JOBS.set(d, job);
+  try { return structuredClone(await job); }
+  finally { PK73_HISTORY_JOBS.delete(d); }
+}
+async function pk73ShowRestoredDay(d, selected) {
+  let restored = null, err = "";
+  PK73.status = "正在读取 " + d + " 全天的雷达记录…";
+  pk73Banner();
+  try { restored = await pk73RestoreDay(d); }
+  catch (e) { err = String(e && e.message || e); }
+  if (STATE.activeDate !== selected || STATE.dataMode === "custom_file") return;
+  if (restored) {
+    STATE.data = restored;
+    STATE.dataMode = "snapshot";
+    PK73.error = "";
+    const hm = (restored.latest_ts_bj || "").slice(11, 16);
+    const detail = d + " 的分析已按全天雷达记录重新计算，最后有效盘口 " + hm + "。";
+    PK73.status = selected === d ? detail : "今天雷达还没有盘口帧，暂显示昨天的记录。" + detail;
+    const pill = document.getElementById("live-pill"), pillText = document.getElementById("live-pill-text");
+    if (pill && pillText) { pill.className = "pill warn"; pillText.textContent = "历史记录 " + d + " · " + hm; }
+    STATE.sourceNotes.radar = detail;
+    pk73Banner();
+    renderAll();
+    fetchEspnScores();
+  } else {
+    PK73.status = (selected === d ? "" : "今天雷达还没有盘口帧，暂显示已保存的快照。") + (err ? " 全天记录读取失败（" + err + "），可刷新重试。" : (selected === d ? "该日期没有可用的雷达记录。" : ""));
+    pk73Banner();
+    renderAll();
+  }
+}
+
 async function pk73AfterRefresh() {
   const wantDate = STATE.activeDate;
   const todayIso = bjNow().dateIso;
   if (STATE.activeDate !== wantDate) return;
   if (wantDate !== todayIso) {
+    if (STATE.dataMode === "custom_file") return;
+    if (pk73CanRestoreDay(wantDate)) {
+      await pk73ShowRestoredDay(wantDate, wantDate);
+      return;
+    }
     if (BOOTSTRAP_HISTORY[wantDate]) {
       STATE.data = structuredClone(BOOTSTRAP_HISTORY[wantDate]);
       STATE.dataMode = "snapshot";
@@ -5491,10 +5856,19 @@ async function pk73AfterRefresh() {
     if (!rKeys.ok) throw new Error("keys " + rKeys.status);
     const kJson = await rKeys.json();
     const keys = (Array.isArray(kJson) ? kJson : (kJson.keys || [])).slice().sort();
-    if (!keys.length) { PK73.status = "今天雷达还没有盘口帧，暂显示已保存的快照。"; pk73Banner(); return; }
+    if (!keys.length) {
+      const previous = addDaysIso(wantDate, -1);
+      if (pk73CanRestoreDay(previous)) {
+        await pk73ShowRestoredDay(previous, wantDate);
+      } else {
+        PK73.status = "今天（" + wantDate + "）雷达还没有盘口帧（通常约 11:00 北京时间开始）。当前仍显示已保存快照 " + ((STATE.data && STATE.data.date) || BOOTSTRAP_DATA.date) + "，不会把它标成今日。";
+        pk73Banner(); renderAll();
+      }
+      return;
+    }
     const frames = await pk73FetchTicks(keys);
     const prev = STATE.data && STATE.data.date === wantDate ? STATE.data : (BOOTSTRAP_DATA.date === wantDate ? BOOTSTRAP_DATA : null);
-    const out = pk73Compute(frames, wantDate);
+    const out = pk76FinalizeData(pk73Compute(frames, wantDate));
     if (!out.ticks_valid_day || !out.matches.length) {
       PK73.status = "今天雷达帧里还没有当天比赛的盘口，暂显示已保存的快照。";
       pk73Banner(); renderAll(); return;
