@@ -3511,14 +3511,12 @@ function renderAskParlayGate(q, m) {
   if (!ms.length) return '<div class="ask-empty">当前没有比赛数据。</div>';
   const rows = ms.map(x => {
     const sale = String(x.sale_status || x.status_cn || x.dg_note || x.pass_type || "");
-    let gate = "以体彩开售页的单关/过关标记为准";
-    if (/仅过关|不可单关/.test(sale)) gate = sale;
-    if (x.single_allowed === false || x.can_single === false) gate = "仅过关（常规玩法不可单关）";
-    if (x.single_allowed === true || x.can_single === true) gate = "可单关";
-    if (x.nspf && x.nspf.single === false) gate = "胜平负仅过关";
-    if (x.nspf && x.nspf.single === true) gate = "胜平负可单关";
-    if (x.had_single === false) gate = "胜平负仅过关";
-    if (x.had_single === true) gate = "胜平负可单关";
+    let gate = "常规胜平负的单关状态未确认";
+    if (x.nspfdg === "1" || x.nspfdg === 1) gate = "常规胜平负可单关";
+    else if (x.nspfdg === "0" || x.nspfdg === 0) gate = "仅过关，常规胜平负不可单关";
+    else if (/仅过关|不可单关/.test(sale)) gate = sale;
+    else if (x.single_allowed === false || x.can_single === false) gate = "仅过关（常规玩法不可单关）";
+    else if (x.single_allowed === true || x.can_single === true) gate = "可单关";
     return '<div class="leg">• <b>' + x.no + ' ' + simEsc(x.home_cn) + ' vs ' + simEsc(x.away_cn) + '</b>：' + simEsc(gate) +
       (x.rq != null ? ('；让球(' + (x.rq > 0 ? "+" : "") + x.rq + ')') : "") + '</div>';
   }).join("");
@@ -5466,6 +5464,14 @@ function p72Answer(q) {
   const hits = p72FindMatches(q);
   const ranked = p72ranked();
   const budget = askBudgetOf(q);
+  const routed = (typeof askIntentOf === "function") ? askIntentOf(q) : null;
+  const routedMatch = hits.length === 1 ? hits[0].m : null;
+  if (routed === "stake") return renderAskStake(q);
+  if (routed === "parlay_gate") return renderAskParlayGate(q, routedMatch);
+  if (routed === "market_pick") return renderAskMarketPick(q, routedMatch);
+  if (routed === "score") return renderAskScoreIntent(q, routedMatch);
+  if (routed === "today") return renderAskToday(q);
+  if (routed === "racer_why") return renderAskRacerWhy(q);
 
   // comparison
   if (hits.length >= 2 && /哪|比|还是|更|对比|vs/i.test(q)) {
