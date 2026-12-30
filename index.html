@@ -590,6 +590,13 @@
   .pm-mini { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; }
   @media (prefers-reduced-motion: reduce) { .pk-num { transition: none; } .pk-num:hover, .pk-num.on { transform: none; } }
 </style>
+<style id="pk87-delay-style">
+.pk87-delay-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11.5px;line-height:1.5;font-weight:600;color:#1a1408;background:#F2C14E;white-space:normal;vertical-align:middle;}
+.pk87-delay-badge.block{display:block;margin:6px 0 2px;width:fit-content;max-width:100%;}
+.pk87-delay-badge.stale{background:#E5484D;color:#fff;}
+.pk87-stale{color:#E5484D !important;text-decoration:line-through !important;text-decoration-thickness:1.5px;}
+.pk87-stale-note{display:block;margin:4px 0;padding:4px 8px;border:1px solid #E5484D;border-radius:6px;color:#FF8A8E;font-size:12.5px;font-weight:700;}
+</style>
 </head>
 <body>
 <div class="bg-photo" aria-hidden="true"></div>
@@ -1122,6 +1129,207 @@ const ARCHIVE_OLD6 = {"archived_at_bj": "2026-12-27 12:00:00", "as_of_settled_da
 const PREREG_V2 = {"version": "PK2_RACERS_V2", "registered_at_bj": "2026-12-27 12:00:00", "approved_by": "lacun (t763u)", "lock_start_date": "2026-12-27", "lock_end_date": "2027-01-09", "lock_days": 14, "min_sample_gate": 8, "min_sample_rule": "14 天结束时已结算票数 < 8 张强制标记「样本不足」，不参与任何排名，只做定性观察。", "primary_eval_metric": "CLV (p_close × O_exec)", "real_buying_paused": true, "real_bankroll_reference": 324.9, "serial_mutex_rule": "单帧严格串行：每读取一帧 2 分钟雷达数据，先完整跑完Gaspar Noé并写入 (match_no, side) 互斥锁，再运行Philip Seymour Hoffman；同帧同场同边冲突时固定Gaspar Noé 优先、Philip Seymour Hoffman 跳过并写日志。", "racers": [{"id": "yangdechang", "name": "Edward Yang", "role": "保留标尺 1（早盘正期望）", "tier": "ruler", "start_bankroll": 400, "rule_plain": "早盘只买真有正期望（p×O ≥ 1.00）的选项，半凯利下注；没机会就坚决空仓。", "params": {"scan": "morning", "min_pO": 1, "sizing": "half_kelly"}}, {"id": "gaspar_noe", "name": "Gaspar Noé", "role": "保留标尺 2（盘中 15 分钟急拉蒸汽）", "tier": "ruler", "start_bankroll": 400, "rule_plain": "盯住 15 分钟内平博突然急拉（≥+2.5 个百分点）而体彩没跟上的急刹车窗，+4 分钟模拟成交，优先级高于 Philip Seymour Hoffman。", "params": {"scan": "2min_radar", "cutoff_bj": "22:50", "delta_p_min": 0.025, "c_flow_max": -0.025, "lambda": 0.8, "delay_min": 4, "min_ev": 1.005, "mutex_priority": 1}}, {"id": "philip_hoffman", "name": "Philip Seymour Hoffman", "role": "主假设 1（盘中慢漂移 2串1）", "tier": "primary", "start_bankroll": 400, "rule_plain": "专门抓平博慢慢漂移、体彩懒得调赔的滞后窗（15 分钟变动 <2.5pp），配同帧异场最优锚腿凑成合 pO ≥ 1.00 的 2串1，+6 分钟模拟成交；1/4 凯利封顶 2%（最高 8 元），14 天只看 CLV 不看短期盈亏。", "params": {"scan": "2min_radar", "cutoff_bj": "22:50", "leg1_min_pO": 1, "delta_p_max": 0.025, "comb_min_pO": 1, "anchor_tie_eps": 0.001, "delay_min": 6, "sizing": "quarter_kelly_cap_2pct", "max_stake_rmb": 8, "min_stake_rmb": 2, "eval_mode": "CLV_only", "mutex_priority": 2}}, {"id": "sol_kyung_gu", "name": "Sul Kyung-gu", "role": "主假设 2（总进球单关 B1）", "tier": "primary", "start_bankroll": 400, "rule_plain": "完全不碰胜平负：只用平博大小球主盘反解总进球泊松参数 Λ，算 0–7+ 球概率去打体彩总进球单关（限赔率 ≤ 6.0 防尾部噪声），每天最多 1 张最高 pO ≥ 0.90，固定 20 元。", "params": {"market": "总进球单关", "lambda_source": "pinnacle_total_main_power_devig", "max_tc_odds": 6, "min_pO": 0.9, "max_tickets_per_day": 1, "stake_rmb": 20, "log_goal_bin": true}}, {"id": "miki_manojlovic", "name": "Miki Manojlović", "role": "对照组 3（纯体彩高胜率低赔）", "tier": "control", "start_bankroll": 400, "rule_plain": "零平博信息！只用体彩自身去水概率 ≥ 60% 的高命中腿凑合赔 [1.50, 2.10] 的 2串1，每天 1 张最高命中率，固定 20 元，正面测试彩经网式连红打法在抽水下的真实表现。", "params": {"p_source": "pure_sporttery_power_devig", "min_leg_p_tc": 0.6, "comb_O_min": 1.5, "comb_O_max": 2.1, "rank_by": "p_tc1_times_p_tc2", "max_tickets_per_day": 1, "stake_rmb": 20}}, {"id": "jeremy_irons", "name": "Jeremy Irons", "role": "对照组 4（旧规 20 元小注标尺）", "tier": "control", "start_bankroll": 400, "rule_plain": "完全照搬旧 Theo Angelopoulos的早盘选票规则（保护腿合赔 [2, 4]、pO ≥ 0.85），注码改成固定 20 元（5%），当老规则对照组。", "params": {"rule": "old_anzhe_morning", "comb_O_min": 2, "comb_O_max": 4, "min_pO": 0.85, "stake_rmb": 20}}]};
 const SAT_REVIEW = {"date": "2026-12-26", "summary": "周六 7 条签发腿中 4 中 3 错（周六005、009、004、008 命中；周六014、017、001 落空），2串1 需两腿全中，最终仅 Shinzo Abe 票 2 命中。", "legs": [{"leg": "周六005 让负(-1)", "open_p": "50.00%", "close_p": "46.07% (22:58)", "delta": "-3.93pp", "res": "中"}, {"leg": "周六014 负", "open_p": "50.20%", "close_p": "47.25% (22:58)", "delta": "-2.95pp", "res": "错"}, {"leg": "周六009 让负(-1)", "open_p": "57.77%", "close_p": "56.47% (21:45)", "delta": "-1.30pp", "res": "中"}, {"leg": "周六017 让胜(+1)", "open_p": "50.00%", "close_p": "52.15% (23:58)", "delta": "+2.15pp", "res": "错"}, {"leg": "周六004 胜", "open_p": "41.33%", "close_p": "43.99% (20:28)", "delta": "+2.66pp", "res": "中"}, {"leg": "周六001 让负(-1)", "open_p": "43.15%", "close_p": "45.13% (16:10)", "delta": "+1.98pp", "res": "错"}, {"leg": "周六008 让负(-1)", "open_p": "64.37%", "close_p": "65.74% (21:45)", "delta": "+1.37pp", "res": "中"}], "missed_causes": [{"match": "周六014 林肯城 0-0 西布罗姆", "cause": "赛前平博客胜概率跌近 3pp、平局升至 28.16%；西布罗姆 74.3% 控球仅 13 射 3 正且 88′ 吃红牌，单边客胜遇平即黑。"}, {"match": "周六017 纽卡斯尔 1-2 曼城", "cause": "市场虽朝纽卡受让走强、射门 12–12 均势，但最终恰好输一球落进「让平」（赛前平博让平概率 23.2%）。"}, {"match": "周六001 西悉尼 4-2 纽喷气机", "cause": "本身即 43.15% 弱腿，西悉尼全场 28 射 14 正，85′ 与 89′ 连进两球直接打穿让球。"}]};
 
+
+
+// ===== PK87 scores: same-origin score mirror when ESPN is unreachable =====
+const PK87_SCORES = { cache: new Map(), source: "", at: "" };
+async function pk87ScoreMirror(day) {
+  const hit = PK87_SCORES.cache.get(day);
+  if (hit && Date.now() - hit.at < 60000) return hit.p;
+  const p = (async () => {
+    const urls = [
+      { u: "data/scores/" + day + ".json?_=" + Date.now(), via: "mirror" },
+      { u: "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/scores/" + day + ".json", via: "cdn" },
+    ];
+    for (const x of urls) {
+      try {
+        const r = await pk87TimedFetch(x.u, 15000);
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && j.matches && typeof j.matches === "object") return { j, via: x.via };
+      } catch (e) {}
+    }
+    return null;
+  })();
+  PK87_SCORES.cache.set(day, { at: Date.now(), p });
+  const res = await p;
+  if (!res) PK87_SCORES.cache.delete(day);
+  return res;
+}
+function pk87ScoreNote(text) {
+  const anchor = document.getElementById("espn-status");
+  if (!anchor) return;
+  let el = document.getElementById("pk87-score-note");
+  if (!el) {
+    el = document.createElement("span");
+    el.id = "pk87-score-note";
+    el.style.cssText = "margin-left:6px;font-size:12px;color:#CBBFA6;opacity:.9;";
+    anchor.parentNode.insertBefore(el, anchor.nextSibling);
+  }
+  el.textContent = text || "";
+  el.style.display = text ? "" : "none";
+}
+// Returns true if mirror scores were applied.
+async function pk87ApplyScoreMirror(day, el) {
+  const got = await pk87ScoreMirror(day);
+  if (!got) { pk87ScoreNote("比分：暂时取不到（ESPN 和比分镜像都没有响应）"); return false; }
+  const ms = got.j.matches || {};
+  const next = {}; let nFinal = 0, nLive = 0, nMatched = 0;
+  (STATE.data.matches || []).forEach(m => {
+    const x = ms[m.no];
+    if (!x || !x.matched) { next[m.no] = { phase: "pre", detail: "未开赛" }; return; }
+    nMatched++;
+    const phase = x.phase || "pre";
+    if (phase === "live") nLive++;
+    if (phase === "final") nFinal++;
+    next[m.no] = { phase, detail: x.detail || (phase === "final" ? "全场" : "未开赛"), mirrored: true };
+    if (x.hg !== null && x.hg !== undefined) next[m.no].hg = Number(x.hg);
+    if (x.ag !== null && x.ag !== undefined) next[m.no].ag = Number(x.ag);
+    if (phase === "live" && x.minute) next[m.no].detail = (x.detail && !/^\d/.test(x.detail) ? x.detail + " " : "") + x.minute;
+  });
+  // keep embedded archived results when they exist and the mirror has nothing for that match
+  const emb = (typeof PK76_SCORES_BY_DATE !== "undefined" && PK76_SCORES_BY_DATE[STATE.activeDate]) ? PK76_SCORES_BY_DATE[STATE.activeDate] : null;
+  if (emb) {
+    (STATE.data.matches || []).forEach(m => {
+      const ex = emb[m.no], cur = next[m.no];
+      if (ex && (!cur || cur.phase === "pre")) { next[m.no] = { phase: ex.phase || "final", hg: Number(ex.hg), ag: Number(ex.ag), detail: ex.detail || "全场", embedded: true }; if ((ex.phase || "final") === "final") nFinal++; }
+    });
+  }
+  STATE.scores = next;
+  try { simAutoSettle(); } catch (e) {}
+  const hm = String(got.j.updated_at_bj || "").slice(11, 16) || "--:--";
+  const dayTxt = (got.j.day && got.j.day !== bjNow().dayCompact) ? got.j.day.slice(4, 6) + "-" + got.j.day.slice(6, 8) + " " : "";
+  pk87ScoreNote(got.via === "cdn" ? "比分：备用镜像 jsDelivr（最新 " + dayTxt + hm + "）" : "比分：镜像（最新 " + dayTxt + hm + "）");
+  if (el) {
+    el.className = "pill live";
+    el.textContent = "赛果 · 完场 " + nFinal + " / 进行中 " + nLive;
+  }
+  STATE.sourceNotes.espn = "比分镜像（" + (got.j.updated_at_bj || "") + "）";
+  PK87_SCORES.source = got.via;
+  return true;
+}
+function pk87MirrorPillText(hm) {
+  const src = PK87_RADAR.source;
+  if (src === "mirror" || src === "cdn") return "平博镜像 · 分析截至 " + hm;
+  return "雷达实时 · 分析截至 " + hm;
+}
+
+
+// ===== PK87 delay markers: make mirror/jsDelivr data delay impossible to miss =====
+const PK87_DELAY = { timer: null, busy: false };
+
+async function pk87ReadHeartbeat() {
+  let hb = null;
+  try {
+    const r = await pk87TimedFetch("data/radar/heartbeat.json?_=" + Date.now(), 10000);
+    if (r.ok) hb = await r.json();
+  } catch (e) {}
+  if (!hb) {
+    try {
+      const r = await pk87TimedFetch("https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/radar/heartbeat.json", 10000);
+      if (r.ok) hb = await r.json();
+    } catch (e) {}
+  }
+  const el = document.getElementById("pk87-source-note");
+  if (!hb || !el) return;
+  PK87_RADAR.heartbeat = hb;
+  let line = document.getElementById("pk87-heartbeat-note");
+  if (!line) {
+    line = document.createElement("div");
+    line.id = "pk87-heartbeat-note";
+    line.style.cssText = "margin-top:2px;font-size:11.5px;line-height:1.5;color:#A89E8A;";
+    el.parentNode.insertBefore(line, el.nextSibling);
+  }
+  const runMs = pk73TsMs(hb.run_at_bj || "");
+  const age = isFinite(runMs) ? Math.max(0, Math.floor((Date.now() - runMs) / 60000)) : null;
+  const writer = hb.writer === "actions" ? "GitHub 自动任务" : (hb.writer === "box" ? "后台服务器" : (hb.writer || ""));
+  line.textContent = "镜像心跳：最近一次 " + String(hb.run_at_bj || "").slice(5, 16) + (writer ? "（" + writer + "）" : "") + (age !== null ? "，距今 " + age + " 分钟" : "");
+  const bj = new Date(Date.now() + 8 * 3600000);
+  if (age !== null && age > 20 && bj.getUTCHours() >= 11 && bj.getUTCHours() <= 23) { line.style.color = "#FF8A8E"; line.textContent += " · 镜像可能已停止更新"; }
+}
+
+function pk87DelayState() {
+  const d = STATE.data || {};
+  const today = bjNow().dateIso;
+  if (!d.date || d.date !== today || STATE.dataMode === "custom_file") return null;
+  const ts = d.latest_ts_bj || "";
+  const ms = pk73TsMs(ts);
+  if (!isFinite(ms)) return null;
+  const now = Date.now();
+  const delay = Math.max(0, Math.floor((now - ms) / 60000));
+  const src = PK87_RADAR.source;
+  const mirror = src === "mirror" || src === "cdn";
+  const bj = new Date(now + 8 * 3600000);
+  const hour = bj.getUTCHours();
+  const inHours = hour >= 11 && hour <= 23;
+  const stale = delay > 15;
+  if (mirror) return { delay, stale, src, hm: ts.slice(11, 16) };
+  if (src === "direct" && stale && inHours) return { delay, stale, src, hm: ts.slice(11, 16) };
+  return null;
+}
+function pk87BadgeHtml(st, block) {
+  const base = "数据延迟 " + st.delay + " 分钟";
+  const txt = st.stale ? "⚠ " + base + " · 延迟超过 15 分钟，pO 和排序可能已过时" : base;
+  return '<span class="pk87-delay-badge' + (block ? " block" : "") + (st.stale ? " stale" : "") + '" data-pk87-delay="' + st.delay + '">' + txt + "</span>";
+}
+const PK87_PO_VALUE = /pO\s*(?:[=:]|≈)?\s*\d\.\d+/;
+function pk87ClearDelayMarks() {
+  document.querySelectorAll(".pk87-delay-badge, .pk87-stale-note").forEach(e => e.remove());
+  document.querySelectorAll(".pk87-stale").forEach(e => e.classList.remove("pk87-stale"));
+}
+function pk87ApplyDelayMarks() {
+  if (PK87_DELAY.busy) return;
+  PK87_DELAY.busy = true;
+  try {
+    pk87ClearDelayMarks();
+    const st = pk87DelayState();
+    if (!st) return;
+    const tpl = document.createElement("template");
+    // 1) formal-ticket card and top-recommendation cards
+    const cards = [];
+    document.querySelectorAll(".pm-card").forEach(c => { if (/FORMAL TICKET|正式单/.test((c.querySelector(".section-kicker") || {}).textContent || "")) cards.push(c); });
+    document.querySelectorAll("#home-top-strip .ts-card").forEach(c => cards.push(c));
+    cards.forEach(c => {
+      tpl.innerHTML = pk87BadgeHtml(st, true);
+      const k = c.querySelector(".section-kicker, .card-title-row");
+      if (k && k.parentNode === c) k.insertAdjacentElement("afterend", tpl.content.firstChild);
+      else c.insertBefore(tpl.content.firstChild, c.firstChild);
+      if (st.stale) {
+        c.querySelectorAll(".pk-num, b, .v").forEach(x => { if (/\d\.\d+/.test(x.textContent)) x.classList.add("pk87-stale"); });
+        const note = document.createElement("div");
+        note.className = "pk87-stale-note";
+        note.textContent = "延迟超过 15 分钟，pO 和排序可能已过时";
+        c.appendChild(note);
+      }
+    });
+    // 2) every displayed pO value
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const targets = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const v = n.nodeValue || "";
+      if (!PK87_PO_VALUE.test(v)) continue;
+      const el = n.parentElement;
+      if (!el || /SCRIPT|STYLE|TEMPLATE/.test(el.tagName) || el.closest(".pk87-delay-badge")) continue;
+      targets.push(el);
+    }
+    const seen = new Set();
+    targets.forEach(el => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      tpl.innerHTML = pk87BadgeHtml(st, false);
+      el.appendChild(tpl.content.firstChild);
+      if (st.stale) el.classList.add("pk87-stale");
+    });
+    // 3) source note gets the delay too
+    const sn = document.getElementById("pk87-source-note");
+    if (sn && sn.textContent) {
+      tpl.innerHTML = pk87BadgeHtml(st, false);
+      sn.appendChild(tpl.content.firstChild);
+    }
+  } catch (e) { console.warn("pk87 delay", e); }
+  finally { PK87_DELAY.busy = false; }
+}
 
 // ===== PK87: radar access with same-origin mirror fallback (for networks that cannot reach *.workers.dev) =====
 const PK87_RADAR = {
@@ -2052,14 +2260,22 @@ async function fetchEspnScores() {
   const d1 = addDaysIso(pk86ScoreDate, 1).replace(/-/g, "");
   const el = document.getElementById("espn-status");
   try {
-    const reqs = [];
+    const reqs = []; let espnOk = 0;
     for (const lg of LIVE_CFG.espnLeagues) {
       for (const dt of [d0, d1]) {
         reqs.push(pk87TimedFetch(LIVE_CFG.espnBase + lg + "/scoreboard?dates=" + dt + "&_=" + Date.now(), 8000)
-          .then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })));
+          .then(r => { if (r.ok) { espnOk++; return r.json(); } return { events: [] }; }).catch(() => ({ events: [] })));
       }
     }
     const payloads = await Promise.all(reqs);
+    if (espnOk === 0 && await pk87ApplyScoreMirror(d0, el)) {
+      renderHomeScores();
+      renderMatches();
+      try { if (typeof renderTrack === "function") renderTrack(); } catch (e) {}
+      renderSourceDiag();
+      return;
+    }
+    if (espnOk > 0) pk87ScoreNote("比分：ESPN 直连");
     const events = [];
     payloads.forEach(p => (p.events || []).forEach(e => events.push(e)));
     let matched = 0, nLive = 0, nFinal = 0;
@@ -2207,7 +2423,7 @@ async function refreshLiveData() {
   STATE.lastRefreshBj = bjNow().timeStr;
   if (STATE.dataMode === "live_radar") {
     pill.className = "pill live";
-    pillText.textContent = "雷达实时 · " + STATE.lastRefreshBj;
+    pillText.textContent = (PK87_RADAR.source === "mirror" || PK87_RADAR.source === "cdn") ? "平博镜像 · " + STATE.lastRefreshBj : "雷达实时 · " + STATE.lastRefreshBj;
   } else if (STATE.dataMode === "live_github") {
     pill.className = "pill live";
     pillText.textContent = "GitHub 实时 · " + STATE.lastRefreshBj;
@@ -2613,6 +2829,7 @@ function renderAll() {
   renderMatches();
   renderParlays();
   renderArchive();
+  try { pk87ApplyDelayMarks(); } catch (e) {}
 }
 
 // ================= SPA NAVIGATION =================
@@ -6094,6 +6311,8 @@ else renderAll();
 refreshLiveData();
 setInterval(refreshLiveData, LIVE_CFG.pollLiveMs);
 setInterval(fetchEspnScores, LIVE_CFG.pollScoreMs);
+setInterval(() => { try { pk87ApplyDelayMarks(); } catch (e) {} }, 60000);
+pk87ReadHeartbeat();
 
 
 // ===== PK-73: browser-side recompute from live radar frames (port of engine_v2.py Day 2+ path; rules unchanged) =====
@@ -7133,7 +7352,7 @@ async function pk73AfterRefresh() {
     }
     PK73.lastKey = out.latest_tick;
     const pillText = document.getElementById("live-pill-text");
-    if (pillText) pillText.textContent = "雷达实时 · 分析截至 " + hm;
+    if (pillText) pillText.textContent = pk87MirrorPillText(hm);
     STATE.sourceNotes.radar = "直连成功，已按最新帧 " + out.latest_tick + " 重新计算";
     pk73Banner();
     renderAll();
