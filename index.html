@@ -859,7 +859,7 @@ const SAT_REVIEW = {"date": "2026-12-26", "summary": "周六 7 条签发腿中 4
 const LIVE_CFG = {
   radarBase: "https://pk2-radar.shisandian36.workers.dev",
   githubTodayUrl: "https://raw.githubusercontent.com/shisandian36-max/profit-queen-odds/main/today.json",
-  espnBase: "https://site.api.espn.com/apis/site/v2/sports/soccer/",
+  espnBase: "https://site.web.api.espn.com/apis/site/v2/sports/soccer/",
   espnLeagues: ["aus.1", "eng.1", "eng.2", "por.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.champions"],
   pollLiveMs: 120000,
   pollScoreMs: 90000,
@@ -1449,9 +1449,9 @@ async function fetchEspnScores() {
       el.className = "pill live";
       el.textContent = "赛果 · 完场 " + nFinal + " / 进行中 " + nLive + (embUsed ? (" · 含归档 " + embUsed) : "");
     } else {
-      STATE.sourceNotes.espn = "浏览器直连 ESPN 受跨域限制，且本页无该日赛果归档";
+      STATE.sourceNotes.espn = "比分源暂时没有返回可匹配的赛果";
       el.className = "pill warn";
-      el.textContent = "赛果暂不可用（ESPN 跨域）";
+      el.textContent = "赛果暂未取到，未开赛的场次仍显示未开赛";
     }
   } catch (e) {
     const emb = (typeof PK76_SCORES_BY_DATE !== "undefined" && PK76_SCORES_BY_DATE[STATE.activeDate]) ? PK76_SCORES_BY_DATE[STATE.activeDate] : null;
@@ -2241,7 +2241,7 @@ async function fetchEspnFundamentals() {
       const cacheKey = hit.lg + ":" + hit.e.id;
       const sumReq = STATE.espnSummaryCache[cacheKey]
         ? Promise.resolve(STATE.espnSummaryCache[cacheKey])
-        : fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/" + hit.lg + "/summary?event=" + hit.e.id, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) STATE.espnSummaryCache[cacheKey] = j; return j; });
+        : fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/" + hit.lg + "/summary?event=" + hit.e.id, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) STATE.espnSummaryCache[cacheKey] = j; return j; });
       jobs.push(sumReq.then(s => {
         if (!s) return;
         info.summary = true;
@@ -3933,6 +3933,16 @@ function pk69InitStoryIdx() {
   return STATE.storyIdx;
 }
 
+
+function pk79StoryTag(st) {
+  const today = String((STATE.activeDate || (STATE.data && STATE.data.date) || "")).slice(5, 10);
+  const md = String((st && st.mmdd) || "");
+  const shown = md ? (md.slice(0, 2) + "月" + md.slice(3, 5) + "日") : "";
+  if (md && today && md === today) return "历史上的今天 · " + shown;
+  const todayShown = today ? (today.slice(0, 2) + "月" + today.slice(3, 5) + "日") : "";
+  return (todayShown ? ("今天是" + todayShown + "，") : "") + "这则不是当天的故事" + (shown ? (" · 故事对应" + shown) : "");
+}
+
 function renderBlackSwanCard() {
   const el = document.getElementById("home-story");
   if (!el) return;
@@ -3940,7 +3950,7 @@ function renderBlackSwanCard() {
   const st = BLACK_SWAN_STORIES[idx] || BLACK_SWAN_STORIES[0];
   el.innerHTML = '<div class="card story-card">' +
     '<div class="card-title-row" style="margin-bottom:6px;">' +
-      '<div><div class="section-kicker">DAILY BLACK SWAN · 每日黑天鹅故事</div><div class="story-title">' + simEsc(st.date) + ' · ' + simEsc(st.match) + ' <span class="pill gold" style="font-size:11px;vertical-align:middle;">' + simEsc(st.tag) + '</span></div></div>' +
+      '<div><div class="section-kicker">DAILY BLACK SWAN · 每日黑天鹅故事</div><div class="story-title">' + simEsc(st.date) + ' · ' + simEsc(st.match) + ' <span class="pill gold" style="font-size:11px;vertical-align:middle;">' + simEsc(pk79StoryTag(st)) + '</span></div></div>' +
       '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
         '<button class="btn btn-sm btn-ghost" data-story-nav="-1">‹ 上一则</button>' +
         '<span class="muted mono" style="font-size:11.5px;">' + (idx + 1) + '/' + BLACK_SWAN_STORIES.length + '</span>' +
@@ -4544,6 +4554,19 @@ renderHomeReasoning = function() {
     }).join("") + '</div></div>';
 };
 
+
+function pk79SingleNote(m, tp) {
+  if (!m || !tp) return "";
+  const market = String(tp.market || "");
+  const pick = String(tp.pick || "");
+  const is1x2 = market.indexOf("让") < 0 && pick.indexOf("让") < 0 && ["胜","平","负"].indexOf(pick) >= 0;
+  if (!is1x2) return "";
+  const dg = m.nspfdg;
+  if (dg === "1" || dg === 1) return "常规胜平负可单关";
+  if (dg === "0" || dg === 0) return "仅过关，常规胜平负不可单关";
+  return "单关状态未确认";
+}
+
 renderTopStrip = function() {
   const el = document.getElementById("home-top-strip");
   if (!el) return;
@@ -4767,7 +4790,7 @@ renderTopStrip = function() {
   const left = '<div class="ts-card">' +
     '<div class="card-title-row" style="margin-bottom:2px;"><div class="section-kicker" style="margin:0;">' + pk76DayTitle('主线推荐') + '</div><span class="pill ' + (vetoed.length ? "bad" : "good") + '" style="font-size:10.5px;">已避雷 ' + vetoed.length + ' 项</span></div>' +
     (best ? (
-      '<div class="plain-lead">' + pk76DayTitle('最值得看：') + best.m.no + ' ' + simEsc(best.m.home_cn) + ' vs ' + simEsc(best.m.away_cn) + ' · ' + simEsc(best.tp.pick) + ' @' + best.tp.O + '</div>' +
+      '<div class="plain-lead">' + pk76DayTitle('最值得看：') + best.m.no + ' ' + simEsc(best.m.home_cn) + ' vs ' + simEsc(best.m.away_cn) + ' · ' + simEsc(best.tp.pick) + ' @' + best.tp.O + (pk79SingleNote(best.m, best.tp) ? ' · ' + pk79SingleNote(best.m, best.tp) : '') + '</div>' +
       '<div class="plain-take">平博估值' + (best.tp.pO >= 0.97 ? "接近或超过回本线" : "接近回本线") + '（' + p72worth(best.tp.pO) + '）· ' + p72flow(best.tp.dp_same_dir) + '</div>' +
       (vetoed.length ? '<div style="display:flex;flex-direction:column;gap:3px;">' + vetoed.map(x => '<span class="veto-pill">' + simEsc(p72vetoPlain(x.m.no, x.o.pick, x.o.veto_reason)) + '</span>').join("") + '</div>' : '') +
       '<details class="math-toggle"><summary>数学细节</summary><div class="math-mini">RankScore ' + Number(best.tp.rank_score).toFixed(4) + ' · pO ' + Number(best.tp.pO).toFixed(4) + ' · 同向 Δp ' + (best.tp.dp_same_dir >= 0 ? "+" : "") + best.tp.dp_same_dir + 'pp · 公式 pO + 0.004×clip(Δp,-5,+5)，仅胜/负/让胜/让负</div></details>' +
@@ -5170,7 +5193,7 @@ function p72Answer(q) {
   if (!hits.length && /最稳|稳|最好|推荐|值得|怎么买|买什么|买啥|首选|今天/.test(q)) {
     const top = ranked[0], sec = ranked[1];
     if (!top) return p72card(q, pk76DayTitle("推荐"), "今天没有通过避雷检查的方向。", ["建议今天不出手。"], "");
-    return p72card(q, pk76DayTitle("推荐"), "今天最值得看的是 <b>" + p72name(top.m) + " · " + simEsc(top.tp.pick) + "</b> @" + top.tp.O + "。",
+    return p72card(q, pk76DayTitle("推荐"), "今天最值得看的是 <b>" + p72name(top.m) + " · " + simEsc(top.tp.pick) + "</b> @" + top.tp.O + (pk79SingleNote(top.m, top.tp) ? "（" + pk79SingleNote(top.m, top.tp) + "）" : "") + "。",
       ["<b>赔率值不值：</b>" + p72worth(top.tp.pO) + "。",
        "<b>资金与避雷：</b>" + p72flow(top.tp.dp_same_dir) + (sec ? "；其次是 " + sec.m.no + "「" + simEsc(sec.tp.pick) + "」@" + sec.tp.O : "") + "。",
        "<b>风险与实操：</b>" + (top.tp.pO >= 1 ? "已过回本线，可小注。" : "还没过回本线，只适合小注或观察，别重仓。")],
@@ -5190,7 +5213,7 @@ function p72Answer(q) {
 
   // fallback: closest overview, never "听不懂"
   const top = ranked[0];
-  return p72card(q, pk76DayTitle("概览"), "这个问题我按今天的整体情况来答：最值得看的是 <b>" + (top ? p72name(top.m) + " · " + simEsc(top.tp.pick) + " @" + top.tp.O : "暂无") + "</b>。",
+  return p72card(q, pk76DayTitle("概览"), "这个问题我按今天的整体情况来答：最值得看的是 <b>" + (top ? p72name(top.m) + " · " + simEsc(top.tp.pick) + " @" + top.tp.O + (pk79SingleNote(top.m, top.tp) ? "（" + pk79SingleNote(top.m, top.tp) + "）" : "") : "暂无") + "</b>。",
     ["<b>赔率值不值：</b>" + (top ? p72worth(top.tp.pO) : "—"),
      "<b>资金与避雷：</b>今天共有 " + ms.reduce((a, m) => a + p72vetoed(m).length, 0) + " 项被避雷。",
      "<b>风险与实操：</b>可以换个问法，比如「今天怎么买最稳？」「50块怎么买？」或直接说队名。"],
@@ -5946,7 +5969,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
     const p1 = pinR.x12 ? pk73PowerDevig(pinR.x12) : [0, 0, 0];
     const bl = bestLegByMatch[no] || {};
     matches.push({ no, league: meta.league, ko_bj: meta.ko_bj, home_cn: meta.home_cn, away_cn: meta.away_cn, home_en: meta.home_en, away_en: meta.away_en, rq: meta.rq,
-      nspf: tc.nspf || {}, spf: tc.spf || {}, pin_1x2_p: p1.map(x => pk73Round(x, 4)), rangping_p: pk73Round((hcapU[no] || {}).draw || 0, 4), hcap: hcapU[no] || null,
+      nspf: tc.nspf || {}, spf: tc.spf || {}, nspfdg: (tc.nspfdg === undefined || tc.nspfdg === null || tc.nspfdg === "") ? "" : String(tc.nspfdg), pin_1x2_p: p1.map(x => pk73Round(x, 4)), rangping_p: pk73Round((hcapU[no] || {}).draw || 0, 4), hcap: hcapU[no] || null,
       clarity: "", total_line: solM.total_line !== undefined ? solM.total_line : null, lambda_goals: solM.lambda !== undefined ? solM.lambda : null, jq_odds: jqLatest[no] || tcJqRef[no] || {},
       best_prot_leg: bl, ah_lines: ahLinesByNo[no] || {}, ah_src: ahSrcByNo[no] || "", ah_fresh: ahFreshByNo[no] || null, series: seriesByNo[no] || [], closing: closingByNo[no] || {}, espn_live: {},
       score_v2: scoreV2(bl, 0, tc.nspfdg || "0", p1, tc.nspf || {}, seriesByNo[no] || []),
