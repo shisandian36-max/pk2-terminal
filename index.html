@@ -879,6 +879,11 @@ function pk76IsToday(dateIso) {
 function pk76DayWord(dateIso) {
   return pk76IsToday(dateIso) ? "今日" : (dateIso || "该日");
 }
+function pk76DayTitle(suffix) {
+  const d = (STATE.data && STATE.data.date) || "";
+  return pk76IsToday(d) ? ("今日" + suffix) : ((d || "该日") + " · " + suffix);
+}
+
 function pk76SrcKind(src) {
   const s = String(src || "");
   if (!s) return "unknown";
@@ -939,7 +944,8 @@ function pk76ClvHtml(clv) {
   const cls = v >= 0 ? "pos" : "neg";
   return '<span class="clv-badge ' + cls + '">CLV ' + (v >= 0 ? "+" : "") + v.toFixed(2) + "pp</span>";
 }
-const PK76_ISSUED_KEY = "pk2_issued_lock_v1_";
+const PK76_ISSUED_KEY = "pk2_issued_lock_v2_";
+const PK76_ISSUED_ARCHIVE = {"2026-12-27":{"date":"2026-12-27","source":"research/racers_v2/daily/20261227.json","locked_at_bj":"2026-12-27 交付（引擎快照 generated 2026-12-28 11:12:49）","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-27 引擎日终快照（交付记录）","n_tickets":1,"status":"有票","stake":20,"note":"选中 周日002 阿德莱德 vs 中央海岸 总进球「2球」@5.1（泊松 Λ=3.428，p=19.07%，pO=0.9726 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周日002","match":"阿德莱德 vs 中央海岸","market":"总进球单关","pick":"2球","bin":"2球","g":2,"O_tc":5.1,"p_pois":0.1907,"pO":0.9726,"lambda":3.4276,"total_line":3.25,"stake":20,"potential_return":102.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"miki_manojlovic":{"name":"米基·马诺伊洛维奇","locked_at_bj":"2026-12-27 引擎日终快照（交付记录）","n_tickets":1,"status":"有票","stake":20,"note":"零平博信息！选中 周日003 负@1.47（p_tc=63.9%）× 周日006 负@1.26（p_tc=75.7%），合赔 1.8522，纯体彩联合命中率 48.36%，纸面下注 20 元。","tickets":[{"leg1":{"no":"周日003","match":"考文垂 vs 切尔西","market":"胜平负","pick":"负","rq":0,"O_tc":1.47,"p_tc":0.6388,"p_src":"体彩去水"},"leg2":{"no":"周日006","match":"水晶宫 vs 阿森纳","market":"胜平负","pick":"负","rq":0,"O_tc":1.26,"p_tc":0.7571,"p_src":"体彩去水"},"comb_O":1.8522,"comb_p":null,"comb_p_tc":0.4836,"comb_pO":0.8958,"comb_pO_tc":0.8958,"stake":20,"potential_return":37.04,"leg1_label":null,"leg2_label":null}],"kind":"racer","origin":"delivered"},"wc_villeneuve_hc":{"name":"维伦纽瓦 · 让球顺流","locked_at_bj":"12:44","n_tickets":1,"status":"有票","stake":null,"note":"于 14:26 触发、+6m（14:32）延迟成交：两场顺势让球互串 (2串1)，合赔 10.4520，合 pO=1.1531 ≥ 1.00。","tickets":[{"leg1":{"no":"周日002","match":"阿德莱德 vs 中央海岸","market":"让球胜平负","pick":"让胜(-1)","rq":-1,"exec_bj":"12:44","O_tc":3.12,"p_pin":0.3538,"pO":1.1039},"leg2":{"no":"周日001","match":"墨尔本城 vs 奥克兰FC","market":"让球胜平负","pick":"让胜(-1)","rq":-1,"exec_bj":"14:32","O_tc":3.35,"p_pin":0.3118,"pO":1.0446},"comb_O":10.452,"comb_p":0.1103,"comb_p_tc":null,"comb_pO":1.1531,"comb_pO_tc":null,"stake":20,"potential_return":209.04,"leg1_label":null,"leg2_label":null}],"kind":"wildcard","origin":"delivered"}},"note":"权威交付出票；页面回看重算不得覆盖此记录"},"2026-12-28":{"date":"2026-12-28","source":"research/racers_v2/daily/20261228.json","locked_at_bj":"2026-12-28 12:01:59","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-28 12:01:59","n_tickets":1,"status":"有票","stake":20,"note":"选中 周一001 悉尼FC vs 麦克阿瑟FC 总进球「1球」@5.75（泊松 Λ=2.908，p=15.87%，pO=0.9126 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周一001","match":"悉尼FC vs 麦克阿瑟FC","market":"总进球单关","pick":"1球","bin":"1球","g":1,"O_tc":5.75,"p_pois":0.1587,"pO":0.9126,"lambda":2.9082,"total_line":2.75,"stake":20,"potential_return":115.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"jeremy_irons":{"name":"杰瑞米·艾恩斯","locked_at_bj":"2026-12-28 12:01:59","n_tickets":1,"status":"有票","stake":20,"note":"旧规触发出票：周一001 让负 @1.91 × 周一003 让负 @1.68，合赔 3.2088，合 pO=0.8518 ≥ 0.85（固定 20 元纸面）。","tickets":[{"leg1":{"no":"周一001","match":"悉尼FC-麦克阿瑟FC","market":"让球胜平负","pick":"让负","rq":-1,"O_tc":1.91},"leg2":{"no":"周一003","match":"吉维森特-阿罗卡","market":"让球胜平负","pick":"让负","rq":-1,"O_tc":1.68},"comb_O":3.2088,"comb_p":0.2655,"comb_p_tc":null,"comb_pO":0.8518,"comb_pO_tc":null,"stake":20,"potential_return":64.18,"leg1_label":"周一001 让负 @1.91","leg2_label":"周一003 让负 @1.68"}],"kind":"racer","origin":"delivered"}},"note":"权威交付出票；页面回看重算不得覆盖此记录"},"2026-12-29":{"date":"2026-12-29","source":"research/racers_v2/daily/20261229.json 早盘交付","locked_at_bj":"2026-12-29 11:13:29","byId":{"sol_kyung_gu":{"name":"薛景求","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"选中 周二005 伯恩利 vs 林肯城 总进球「1球」@5.0（泊松 Λ=2.626，p=19.00%，pO=0.9500 ≥ 0.90），纸面下注 20 元。","tickets":[{"no":"周二005","match":"伯恩利 vs 林肯城","market":"总进球单关","pick":"1球","bin":"1球","g":1,"O_tc":5.0,"p_pois":0.19,"pO":0.95,"lambda":2.6263,"total_line":2.5,"stake":20,"potential_return":100.0,"p_src":"poisson_fallback"}],"kind":"racer","origin":"delivered"},"miki_manojlovic":{"name":"米基·马诺伊洛维奇","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"零平博信息！选中 周二006 胜@1.24（p_tc=77.1%）× 周二007 胜@1.4（p_tc=67.4%），合赔 1.7360，纯体彩联合命中率 51.96%，纸面下注 20 元。","tickets":[{"leg1":{"no":"周二006","match":"米堡 vs 博尔顿","market":"胜平负","pick":"胜","rq":0,"O_tc":1.24,"p_tc":0.7707,"p_src":"体彩去水"},"leg2":{"no":"周二007","match":"诺维奇 vs 查尔顿","market":"胜平负","pick":"胜","rq":0,"O_tc":1.4,"p_tc":0.6742,"p_src":"体彩去水"},"comb_O":1.736,"comb_p":null,"comb_p_tc":0.5196,"comb_pO":0.902,"comb_pO_tc":0.902,"stake":20,"potential_return":34.72,"leg1_label":null,"leg2_label":null}],"kind":"racer","origin":"delivered"},"jeremy_irons":{"name":"杰瑞米·艾恩斯","locked_at_bj":"2026-12-29 11:13:29","n_tickets":1,"status":"有票","stake":20,"note":"旧规触发出票：周二016 胜 @1.55 × 周二003 让胜 @1.48，合赔 2.2940，合 pO=0.8799 ≥ 0.85（固定 20 元纸面）。","tickets":[{"leg1":{"no":"周二016","match":"本菲卡-里斯本","market":"胜平负","pick":"胜","rq":0,"O_tc":1.55},"leg2":{"no":"周二003","match":"卡萨皮亚-法马利康","market":"让球胜平负","pick":"让胜","rq":1,"O_tc":1.48},"comb_O":2.294,"comb_p":0.3836,"comb_p_tc":null,"comb_pO":0.8799,"comb_pO_tc":null,"stake":20,"potential_return":45.88,"leg1_label":"周二016 胜 @1.55","leg2_label":"周二003 让胜 @1.48"}],"kind":"racer","origin":"delivered"}},"note":"权威交付出票；页面回看重算不得覆盖此记录"}};
 function pk76LoadIssued(dateIso) {
   try {
     const o = JSON.parse(localStorage.getItem(PK76_ISSUED_KEY + dateIso) || "null");
@@ -954,51 +960,118 @@ function pk76TicketFingerprint(racerId, tickets) {
   try { return racerId + "::" + JSON.stringify(tickets || []); }
   catch (e) { return racerId + "::err"; }
 }
+function pk76ArchiveFor(dateIso) {
+  return (PK76_ISSUED_ARCHIVE && PK76_ISSUED_ARCHIVE[dateIso]) || null;
+}
 function pk76ApplyIssuedLocks(data) {
   if (!data || !data.date) return data;
-  const store = pk76LoadIssued(data.date);
+  const isToday = pk76IsToday(data.date);
+  const arch = pk76ArchiveFor(data.date);
+  const store = isToday ? pk76LoadIssued(data.date) : { date: data.date, byId: {}, updated_at_bj: null };
   const nowBj = bjNow().dateIso + " " + bjNow().timeStr;
   const applyList = function(list, kind) {
     (list || []).forEach(function(r) {
       if (!r || !r.id) return;
-      const n = Number(r.n_tickets || ((r.tickets || []).length) || 0);
-      const existing = store.byId[r.id];
-      if (existing && existing.tickets && existing.tickets.length) {
-        r.tickets_live = structuredClone(r.tickets || []);
-        r.status_live = r.status;
-        r.note_live = r.note;
-        r.tickets = structuredClone(existing.tickets);
-        r.n_tickets = existing.n_tickets;
-        r.status = existing.status || r.status;
-        if (existing.stake != null) r.stake = existing.stake;
-        r.note = existing.note || r.note;
+      const liveTickets = structuredClone(r.tickets || []);
+      const liveN = Number(r.n_tickets || liveTickets.length || 0);
+      r.tickets_live = liveTickets;
+      r.status_live = r.status;
+      r.note_live = r.note;
+      const archEntry = arch && arch.byId ? arch.byId[r.id] : null;
+      if (archEntry && archEntry.tickets && archEntry.tickets.length) {
+        r.tickets = structuredClone(archEntry.tickets);
+        r.n_tickets = archEntry.n_tickets != null ? archEntry.n_tickets : archEntry.tickets.length;
+        r.status = archEntry.status || (r.n_tickets ? "有票" : r.status);
+        if (archEntry.stake != null) r.stake = archEntry.stake;
+        if (archEntry.note) r.note = archEntry.note;
+        const liveChanged = pk76TicketFingerprint(r.id, liveTickets) !== pk76TicketFingerprint(r.id, r.tickets);
         r.issued_lock = {
-          locked_at_bj: existing.locked_at_bj,
+          locked_at_bj: archEntry.locked_at_bj || arch.locked_at_bj,
           kind: kind,
-          fingerprint: existing.fingerprint,
-          live_changed: pk76TicketFingerprint(r.id, r.tickets_live) !== existing.fingerprint
+          origin: "delivered",
+          fingerprint: pk76TicketFingerprint(r.id, r.tickets),
+          live_changed: liveChanged,
+          source: arch.source || "",
+          label: "当日交付出票"
         };
-      } else if (n > 0 && (r.tickets || []).length) {
-        const snapTickets = structuredClone(r.tickets);
-        store.byId[r.id] = {
-          locked_at_bj: data.generated_at_bj || data.latest_ts_bj || nowBj,
-          n_tickets: n,
-          status: r.status,
-          stake: r.stake,
-          note: r.note,
-          tickets: snapTickets,
-          fingerprint: pk76TicketFingerprint(r.id, snapTickets),
-          kind: kind
+        return;
+      }
+      if (isToday && liveN > 0 && liveTickets.length) {
+        const existing = store.byId[r.id];
+        if (existing && existing.tickets && existing.tickets.length) {
+          r.tickets = structuredClone(existing.tickets);
+          r.n_tickets = existing.n_tickets;
+          r.status = existing.status || r.status;
+          if (existing.stake != null) r.stake = existing.stake;
+          r.note = existing.note || r.note;
+          r.issued_lock = {
+            locked_at_bj: existing.locked_at_bj,
+            kind: kind,
+            origin: "browser_first",
+            fingerprint: existing.fingerprint,
+            live_changed: pk76TicketFingerprint(r.id, liveTickets) !== existing.fingerprint,
+            label: "当日首次出票（浏览器锁定）"
+          };
+        } else {
+          const snapTickets = structuredClone(liveTickets);
+          store.byId[r.id] = {
+            locked_at_bj: data.generated_at_bj || data.latest_ts_bj || nowBj,
+            n_tickets: liveN,
+            status: r.status,
+            stake: r.stake,
+            note: r.note,
+            tickets: snapTickets,
+            fingerprint: pk76TicketFingerprint(r.id, snapTickets),
+            kind: kind,
+            origin: "browser_first"
+          };
+          store.updated_at_bj = nowBj;
+          r.issued_lock = {
+            locked_at_bj: store.byId[r.id].locked_at_bj,
+            kind: kind,
+            origin: "browser_first",
+            fingerprint: store.byId[r.id].fingerprint,
+            live_changed: false,
+            label: "当日首次出票（浏览器锁定）"
+          };
+        }
+        return;
+      }
+      if (liveN > 0 && liveTickets.length) {
+        r.issued_lock = {
+          locked_at_bj: data.generated_at_bj || data.latest_ts_bj || "",
+          kind: kind,
+          origin: "reconstruction",
+          fingerprint: pk76TicketFingerprint(r.id, liveTickets),
+          live_changed: false,
+          label: "回看重算",
+          note: arch
+            ? ("本页有 " + data.date + " 的交付档案，但该车当日无交付出票记录；以下为按全天雷达重算，不能当作当时出票。")
+            : ("本页没有 " + data.date + " 该车的当日交付出票记录；以下为按全天雷达重算，不能当作当时出票。")
         };
-        store.updated_at_bj = nowBj;
-        r.issued_lock = { locked_at_bj: store.byId[r.id].locked_at_bj, kind: kind, fingerprint: store.byId[r.id].fingerprint, live_changed: false };
+      } else if (!isToday) {
+        r.issued_lock = {
+          locked_at_bj: "",
+          kind: kind,
+          origin: arch ? "delivered_empty" : "unknown",
+          fingerprint: "",
+          live_changed: false,
+          label: arch ? "当日交付：空仓" : "无交付记录",
+          note: arch ? "" : ("本页没有 " + data.date + " 的权威交付出票档案。")
+        };
       }
     });
   };
   applyList(data.racers, "racer");
   applyList(data.wildcard_racers, "wildcard");
-  pk76SaveIssued(store);
-  data.issued_lock_store = { date: store.date, updated_at_bj: store.updated_at_bj, n_locked: Object.keys(store.byId).length };
+  if (isToday) pk76SaveIssued(store);
+  data.issued_lock_store = {
+    date: data.date,
+    updated_at_bj: isToday ? store.updated_at_bj : ((arch && arch.locked_at_bj) || null),
+    n_locked: isToday ? Object.keys(store.byId).length : (arch ? Object.keys(arch.byId || {}).length : 0),
+    archive: !!(arch),
+    archive_source: arch ? arch.source : null
+  };
   return data;
 }
 function pk76AnnotateLegSources(data) {
@@ -1010,10 +1083,14 @@ function pk76AnnotateLegSources(data) {
   });
   const tagTicket = function(t, racerId) {
     if (!t) return;
+    const isMiki = racerId === "miki_manojlovic";
     const tagLeg = function(leg, fallbackMarket) {
       if (!leg || typeof leg !== "object") return;
       const mkt = leg.market || fallbackMarket || "";
-      if (!leg.p_src) {
+      if (isMiki) {
+        leg.p_src = "体彩去水";
+        if (leg.p_tc != null) leg.p = Number(leg.p_tc);
+      } else if (!leg.p_src) {
         if (String(mkt).indexOf("总进球") >= 0 || leg.bin || leg.p_pois != null) leg.p_src = "poisson_fallback";
         else if (String(mkt).indexOf("让球") >= 0) {
           const m = (data.matches || []).find(function(x){ return x.no === leg.no; });
@@ -1028,7 +1105,8 @@ function pk76AnnotateLegSources(data) {
     if (t.leg1) tagLeg(t.leg1, "胜平负");
     if (t.leg2) tagLeg(t.leg2, "胜平负");
     if (t.bin || t.p_pois != null) { t.p_src = t.p_src || "poisson_fallback"; t.p_src_label = pk76SrcLabel(t.p_src, "总进球"); }
-    const pO = Number(t.comb_pO != null ? t.comb_pO : t.pO);
+    if (isMiki) { t.p_src = "体彩去水"; t.p_src_label = pk76SrcLabel("体彩去水", "胜平负"); }
+    const pO = Number(t.comb_pO != null ? t.comb_pO : (t.comb_pO_tc != null ? t.comb_pO_tc : t.pO));
     if (pO > 0) {
       const thr = pk76PaperThrFor(racerId);
       t.paper_threshold = thr;
@@ -1048,6 +1126,7 @@ function pk76FinalizeData(data) {
   pk76AnnotateLegSources(data);
   return data;
 }
+
 
 
 
@@ -1423,7 +1502,7 @@ function renderTrack() {
     const pct = Math.max(8, Math.min(92, ((Number(r.bankroll || 400) - 300) / 200) * 100));
     const hasT = r.n_tickets > 0;
     const isMon = (r.status || "").includes("监控");
-    let chip = pk76DayWord(STATE.data.date) + "空仓";
+    let chip = pk76DayTitle("空仓");
     let targetMatch = "";
     if (hasT && r.id === "miki_manojlovic" && r.tickets[0]) {
       const t = r.tickets[0];
@@ -1484,13 +1563,40 @@ function pk76TicketBlockHtml(r, t) {
   const showLeg = function(leg, label) {
     if (!leg || typeof leg !== "object") return "";
     const src = leg.p_src || t.p_src || "";
-    const pv = leg.p != null ? Number(leg.p) : (leg.p_pin != null ? Number(leg.p_pin) : (leg.p_pois != null ? Number(leg.p_pois) : null));
+    const pv = (function(){
+      if (r.id === "miki_manojlovic" && leg.p_tc != null) return Number(leg.p_tc);
+      if (leg.p != null) return Number(leg.p);
+      if (String(leg.p_src || src || "").indexOf("体彩") >= 0 && leg.p_tc != null) return Number(leg.p_tc);
+      if (leg.p_pin != null) return Number(leg.p_pin);
+      if (leg.p_tc != null) return Number(leg.p_tc);
+      if (leg.p_pois != null) return Number(leg.p_pois);
+      return null;
+    })();
     return '<div style="margin-top:4px;">' + label + ' <b>' + (leg.no || "") + '</b> ' + (leg.match || "") + ' <b>' + (leg.pick || leg.bin || "") + '</b> @' + (leg.O_tc != null ? leg.O_tc : (leg.O || "")) +
       ' <span class="mono muted">p=' + (pv != null ? pv.toFixed(4) : "—") + '</span> ' + pk76SrcBadgeHtml(src, leg.market || "") + '</div>';
   };
   if (t.leg1 || t.leg2) legs = showLeg(t.leg1, "腿1") + showLeg(t.leg2, "腿2");
   else legs = showLeg(t, "单关");
-  const lock = r.issued_lock ? ('<span class="lock-badge">已锁定出票 ' + r.issued_lock.locked_at_bj + (r.issued_lock.live_changed ? " · 后续扫描有变票，未覆盖" : "") + '</span>') : "";
+  const lock = (function(){
+    if (!r.issued_lock) return "";
+    const L = r.issued_lock;
+    const origin = L.origin || "";
+    if (origin === "delivered") {
+      return '<span class="lock-badge">' + (L.label || "当日交付出票") + " " + (L.locked_at_bj || "") + (L.live_changed ? " · 回看重算不同，未覆盖交付票" : "") + '</span>';
+    }
+    if (origin === "browser_first") {
+      return '<span class="lock-badge">' + (L.label || "当日首次出票") + " " + (L.locked_at_bj || "") + (L.live_changed ? " · 后续扫描有变票，未覆盖" : "") + '</span>';
+    }
+    if (origin === "reconstruction") {
+      return '<span class="lock-badge" style="color:#FCA5A5;border-color:rgba(239,68,68,0.35);">回看重算（非当日交付锁定）' + (L.locked_at_bj ? (" · 重算时点 " + L.locked_at_bj) : "") + '</span>' +
+        (L.note ? '<div class="muted" style="font-size:11.5px;margin-top:4px;line-height:1.5;">' + L.note + '</div>' : "");
+    }
+    if (origin === "delivered_empty" || origin === "unknown") {
+      return L.note ? '<span class="muted" style="font-size:11.5px;">' + L.note + '</span>' : "";
+    }
+    return '<span class="lock-badge">' + (L.label || "出票记录") + " " + (L.locked_at_bj || "") + '</span>';
+  })();
+
   return '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">' +
     lock +
     '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76EvBadgesHtml(pO, thr) + '</div>' +
@@ -3365,6 +3471,74 @@ function renderCurvesSvg(m, side) {
     '<div class="curve-wrap">' + svg2 + '</div>';
 }
 
+function pk76SideBySideMarketsHtml(m) {
+  if (!m) return "";
+  const rows = [];
+  const nspf = m.nspf || {};
+  const pin = m.pin_1x2_p || [];
+  [["胜","3",0],["平","1",1],["负","0",2]].forEach(function(x){
+    const o = nspf[x[1]]; const p = pin[x[2]];
+    if (o != null) rows.push({mk:"胜平负", pick:x[0], O:o, p:p, src:(p != null && p > 0) ? "平博直接报价" : "无平博", direct: !!(p != null && p > 0)});
+  });
+  const ahDirect = (m.ah_src === "multi_ah_live" || m.ah_src === "pin_ah_saved" || m.ah_src === "平博亚盘");
+  const spf = m.spf || {};
+  const rq = m.rq;
+  if (ahDirect && m.ah_p) {
+    [["让胜",0],["让平",1],["让负",2]].forEach(function(x){
+      const o = spf[["3","1","0"][x[1]]];
+      const p = m.ah_p[x[1]];
+      if (o != null) rows.push({mk:"让球(" + (rq >= 0 ? "+" : "") + rq + ")", pick:x[0], O:o, p:p, src:"平博直接报价", direct:true});
+    });
+  } else {
+    rows.push({mk:"让球", pick:"—", O:null, p:null, src:(m.ah_src && String(m.ah_src).indexOf("泊松") >= 0) ? "缺平博对应盘（不画补线概率）" : "无平博直接让球报价", direct:false});
+  }
+  const totLine = m.total_line;
+  if (totLine != null) {
+    rows.push({mk:"总进球", pick:"主盘 " + totLine, O:null, p:null, src:"仅显示盘口；概率为泊松反解，不作可买依据", direct:false});
+  }
+  return '<div class="card" style="margin:12px 0;"><div class="section-kicker">三玩法同屏（只标直接报价）</div>' +
+    '<div class="muted" style="font-size:11.5px;margin:4px 0 8px;">胜平负用平博去水概率；让球只在有平博对应盘时给出概率；总进球不把泊松概率当作可买依据。相邻盘换算尚未接入，这里不假装有。</div>' +
+    '<div class="tbl-wrap"><table><thead><tr><th>玩法</th><th>选项</th><th class="num">体彩赔率</th><th class="num">概率</th><th>来源</th></tr></thead><tbody>' +
+    rows.map(function(r){
+      return '<tr><td>' + r.mk + '</td><td>' + r.pick + '</td><td class="num mono">' + (r.O != null ? ("@" + Number(r.O).toFixed(2)) : "—") + '</td><td class="num mono">' + (r.p != null && r.direct ? ((Number(r.p)*100).toFixed(2)+"%") : "—") + '</td><td>' + r.src + '</td></tr>';
+    }).join("") +
+    '</tbody></table></div></div>';
+}
+function pk76ClvDistHtml(clvRows) {
+  const xs = (clvRows || []).filter(function(r){
+    const mk = String(r.market || "");
+    if (mk.indexOf("总进球") >= 0) return false;
+    if (mk.indexOf("让球") >= 0) return false;
+    return r.clvPp != null && isFinite(r.clvPp) && String(r.closeNote || "").indexOf("泊松") < 0;
+  });
+  if (!xs.length) {
+    return '<div class="card" style="margin-top:12px;"><div class="section-kicker">CLV 分布（仅胜平负直接报价）</div><div class="ask-empty">暂无可用的胜平负直接报价 CLV 样本；让球补线与总进球泊松不进入本图。</div></div>';
+  }
+  const vals = xs.map(function(r){ return r.clvPp; });
+  const mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  const lo = Math.floor(mn) - 1, hi = Math.ceil(mx) + 1;
+  const width = Math.max(1, hi - lo);
+  const bins = Math.min(12, Math.max(6, Math.round(width)));
+  const step = width / bins;
+  const counts = Array.from({length: bins}, function(){ return 0; });
+  vals.forEach(function(v){
+    let i = Math.floor((v - lo) / step);
+    if (i < 0) i = 0;
+    if (i >= bins) i = bins - 1;
+    counts[i]++;
+  });
+  const maxC = Math.max.apply(null, counts) || 1;
+  const mean = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+  const bars = counts.map(function(c, i){
+    const a = lo + i * step, b = a + step;
+    const h = Math.max(2, Math.round(c / maxC * 64));
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;"><div title="' + a.toFixed(1) + "~" + b.toFixed(1) + "pp : " + c + '" style="width:100%;height:' + h + 'px;background:rgba(110,231,183,0.55);border-radius:4px 4px 0 0;"></div><div class="mono muted" style="font-size:9px;">' + a.toFixed(0) + '</div></div>';
+  }).join("");
+  return '<div class="card" style="margin-top:12px;"><div class="card-title-row"><div class="section-kicker">CLV 分布（仅胜平负直接报价）</div><span class="pill mono">n=' + xs.length + " · 均 " + (mean >= 0 ? "+" : "") + mean.toFixed(2) + "pp</span></div>" +
+    '<div class="muted" style="font-size:11.5px;margin:4px 0 8px;">横轴：CLV（pp）。不含让球泊松补线、不含总进球泊松反解。</div>' +
+    '<div style="display:flex;align-items:flex-end;gap:4px;height:80px;padding:0 4px;">' + bars + '</div></div>';
+}
+
 function renderCurves() {
   const root = document.getElementById("curves-root");
   if (!root) return;
@@ -3391,7 +3565,7 @@ function renderCurves() {
       ).join("") +
       '<button class="btn btn-sm" data-ask="' + m.no + '">去「问一场」看基本面与组合 →</button>' +
     '</div>' +
-    renderMarketProfileCard(m, false) + renderCurvesSvg(m, STATE.curveSide) +
+    renderMarketProfileCard(m, false) + pk76SideBySideMarketsHtml(m) + renderCurvesSvg(m, STATE.curveSide) +
     '<div class="steam-strip">' +
       '<div><span class="muted">本场最大 15m 异动 Δp</span><b class="mono ' + (mdp.val >= 2.5 ? "good" : "") + '">' + (mdp.val >= 0 ? "+" : "") + Number(mdp.val).toFixed(2) + 'pp（' + simEsc(mdp.side) + ' · ' + simEsc(mdp.t) + '）</b></div>' +
       '<div><span class="muted">加斯帕诺（15m Δp ≥ +2.5pp 且 C_flow ≤ -2.5pp）</span><b>' + (mdp.val >= 2.5 ? "曾达 Δp 阈值（需同时满足 C_flow 反向流才出票）" : "未达 +2.5pp 阈值") + '</b></div>' +
@@ -3406,13 +3580,14 @@ function renderCurves() {
     '<span class="pill mono">' + clvRows.length + ' 条腿' + (avgClv != null ? " · 均 CLV " + (avgClv >= 0 ? "+" : "") + avgClv.toFixed(2) + "pp" : "") + '</span></div>' +
     '<div class="muted" style="font-size:12px;margin-top:6px;">CLV = 终盘/最新真实概率 − 买入时真实概率。正值代表你在市场涨价前拿到了更划算的赔率（跑赢终盘）。自动合并 6 辆锁赛车 + 你的 ¥1000 模拟盘注单。</div>';
   if (!clvRows.length) {
-    h += '<div class="ask-empty">今日暂无已出票腿（可在「模拟投注」出 1 张纸面票立即看到实时 CLV）。</div>';
+    h += '<div class="ask-empty">' + pk76DayTitle('暂无已出票腿（可在「模拟投注」出 1 张纸面票立即看到实时 CLV）。') + '</div>';
   } else {
     h += '<div class="tbl-wrap" style="margin-top:10px;"><table><thead><tr><th>来源</th><th>场次与选项</th><th class="num">买入赔率</th><th class="num">买入概率 / pO</th><th class="num">终盘/最新概率</th><th class="num">CLV（概率差）</th><th class="num">隐含价值差</th><th>状态</th></tr></thead><tbody>' +
       clvRows.map(r => '<tr class="' + (r.isUser ? "sim-me" : "") + '"><td><b>' + simEsc(r.src) + '</b></td><td><span class="mono">' + r.no + '</span> ' + simEsc(r.match) + ' · <b>' + simEsc(r.pick) + '</b></td><td class="num mono">@' + r.oBuy.toFixed(2) + '</td><td class="num mono">' + (r.pBuy * 100).toFixed(2) + '% / ' + r.pOBuy.toFixed(4) + '</td><td class="num mono">' + (r.pClose != null ? (r.pClose * 100).toFixed(2) + '% <span class="muted">(' + simEsc(r.closeNote) + ' ' + simEsc(r.ts) + ')</span>' : "—") + '</td><td class="num mono">' + (r.clvPp != null ? ((r.clvPp >= 0 ? "+" : "") + r.clvPp.toFixed(2) + "pp") : "—") + '</td><td class="num mono">' + (r.clvPct != null ? ((r.clvPct >= 0 ? "+" : "") + r.clvPct.toFixed(2) + "%") : "—") + '</td><td>' + pk68ClvBadge(r.clvPp) + '</td></tr>').join("") +
       '</tbody></table></div>';
   }
   h += '</div>';
+  h += pk76ClvDistHtml(clvRows);
   root.innerHTML = h;
 }
 
@@ -4426,9 +4601,9 @@ renderTopStrip = function() {
   const { best, vetoed } = p72best4();
   const wc = ((STATE.data && STATE.data.wildcard_racers) || [])[0] || null;
   const left = '<div class="ts-card">' +
-    '<div class="card-title-row" style="margin-bottom:2px;"><div class="section-kicker" style="margin:0;">今日主线推荐</div><span class="pill ' + (vetoed.length ? "bad" : "good") + '" style="font-size:10.5px;">已避雷 ' + vetoed.length + ' 项</span></div>' +
+    '<div class="card-title-row" style="margin-bottom:2px;"><div class="section-kicker" style="margin:0;">' + pk76DayTitle('主线推荐') + '</div><span class="pill ' + (vetoed.length ? "bad" : "good") + '" style="font-size:10.5px;">已避雷 ' + vetoed.length + ' 项</span></div>' +
     (best ? (
-      '<div class="plain-lead">今日最值得看：' + best.m.no + ' ' + simEsc(best.m.home_cn) + ' vs ' + simEsc(best.m.away_cn) + ' · ' + simEsc(best.tp.pick) + ' @' + best.tp.O + '</div>' +
+      '<div class="plain-lead">' + pk76DayTitle('最值得看：') + best.m.no + ' ' + simEsc(best.m.home_cn) + ' vs ' + simEsc(best.m.away_cn) + ' · ' + simEsc(best.tp.pick) + ' @' + best.tp.O + '</div>' +
       '<div class="plain-take">平博估值' + (best.tp.pO >= 0.97 ? "接近或超过回本线" : "接近回本线") + '（' + p72worth(best.tp.pO) + '）· ' + p72flow(best.tp.dp_same_dir) + '</div>' +
       (vetoed.length ? '<div style="display:flex;flex-direction:column;gap:3px;">' + vetoed.map(x => '<span class="veto-pill">' + simEsc(p72vetoPlain(x.m.no, x.o.pick, x.o.veto_reason)) + '</span>').join("") + '</div>' : '') +
       '<details class="math-toggle"><summary>数学细节</summary><div class="math-mini">RankScore ' + Number(best.tp.rank_score).toFixed(4) + ' · pO ' + Number(best.tp.pO).toFixed(4) + ' · 同向 Δp ' + (best.tp.dp_same_dir >= 0 ? "+" : "") + best.tp.dp_same_dir + 'pp · 公式 pO + 0.004×clip(Δp,-5,+5)，仅胜/负/让胜/让负</div></details>' +
@@ -4448,7 +4623,7 @@ renderTopStrip = function() {
         (t.leg2 ? '<br>• <b>' + t.leg2.no + ' ' + simEsc(t.leg2.pick) + '</b> @' + t.leg2.O_tc + '（' + simEsc(t.leg2.exec_bj) + ' 成交）' : '') + '</div>' +
         '<div class="lane-clv-row">' + pk70ClvBadge(t.clv) + '</div>' + (btn ? '<div style="margin-top:4px;">' + btn + '</div>' : '');
     } else {
-      body = '<div class="empty-reason-pill">' + simEsc(p72emptyPlain(wc.empty_reason) || "今日空仓：条件没达到") + '</div>';
+      body = '<div class="empty-reason-pill">' + simEsc(p72emptyPlain(wc.empty_reason) || (pk76DayTitle("空仓") + "：条件没达到")) + '</div>';
     }
     right = '<div class="ts-card wc"><div class="card-title-row" style="margin-bottom:2px;"><div class="section-kicker" style="margin:0;">外卡车 · ' + simEsc(wc.name) + '</div><span class="pill ' + (wc.n_tickets ? "good" : "") + '" style="font-size:10.5px;">' + (wc.n_tickets ? "已出票" : "空仓") + '</span></div>' + body +
       '<div class="muted" style="font-size:10.5px;">只买让球 · 顺着大资金 · 等 6 分钟再按当时赔率记账 · 合起来要过回本线才出票</div></div>';
@@ -4458,18 +4633,19 @@ renderTopStrip = function() {
 
 function p72emptyPlain(s) {
   s = String(s || "");
+  const dw = pk76DayTitle("空仓");
   let m;
-  if ((m = s.match(/早盘峰值 pO ([\d.]+)/))) return "今日空仓：早盘赔率不够划算（最高 " + (Number(m[1]) * 100).toFixed(1) + "%，没过 100% 回本线）";
-  if (/早盘无/.test(s)) return "今日空仓：早盘没有达到回本线的选项";
-  if ((m = s.match(/15m Δp 曾达 \+([\d.]+)pp/))) return "今日空仓：虽有 15 分钟急拉（+" + m[1] + "%），但反向资金流未达触发线";
-  if ((m = s.match(/15m Δp 不足（峰值 \+([\d.]+)pp/))) return "今日空仓：15 分钟内没有足够大的急拉（最大 +" + m[1] + "%）";
-  if ((m = s.match(/最优合 pO ([\d.]+) < 1\.00/))) return "今日空仓：延迟 6 分钟后最优 2串1 仅 " + (Number(m[1]) * 100).toFixed(1) + "%，差 " + ((1 - Number(m[1])) * 100).toFixed(1) + "% 未过线";
-  if (/艾恩斯|O∈\[2,4\]/.test(s)) return "今日空仓：无同时满足「合赔 2–4 倍且划算度 ≥ 85%」的 2串1";
-  if (/总进球/.test(s)) return "今日空仓：没有赔率 ≤6 且够划算的总进球单关";
-  if (/Δp 不足/.test(s)) return "今日空仓：大资金没有明显往一个方向走";
-  if (/互斥/.test(s)) return "今日空仓：符合条件的方向已被其他车先买";
-  if (/合 pO 未达/.test(s)) return "今日空仓：合起来没过回本线";
-  return s ? s.replace(/^未触发/, "今日空仓") : "";
+  if ((m = s.match(/早盘峰值 pO ([\d.]+)/))) return dw + "：早盘赔率不够划算（最高 " + (Number(m[1]) * 100).toFixed(1) + "%，没过 100% 回本线）";
+  if (/早盘无/.test(s)) return dw + "：早盘没有达到回本线的选项";
+  if ((m = s.match(/15m Δp 曾达 \+([\d.]+)pp/))) return dw + "：虽有 15 分钟急拉（+" + m[1] + "%），但反向资金流未达触发线";
+  if ((m = s.match(/15m Δp 不足（峰值 \+([\d.]+)pp/))) return dw + "：15 分钟内没有足够大的急拉（最大 +" + m[1] + "%）";
+  if ((m = s.match(/最优合 pO ([\d.]+) < 1\.00/))) return dw + "：延迟 6 分钟后最优 2串1 仅 " + (Number(m[1]) * 100).toFixed(1) + "%，差 " + ((1 - Number(m[1])) * 100).toFixed(1) + "% 未过线";
+  if (/艾恩斯|O∈\[2,4\]/.test(s)) return dw + "：无同时满足「合赔 2–4 倍且划算度 ≥ 85%」的 2串1";
+  if (/总进球/.test(s)) return dw + "：没有赔率 ≤6 且够划算的总进球单关";
+  if (/Δp 不足/.test(s)) return dw + "：大资金没有明显往一个方向走";
+  if (/互斥/.test(s)) return dw + "：符合条件的方向已被其他车先买";
+  if (/合 pO 未达/.test(s)) return dw + "：合起来没过回本线";
+  return s ? s.replace(/^未触发/, dw) : "";
 }
 
 renderDualProbTable = function(m) {
@@ -4515,7 +4691,7 @@ renderHomeReasoning = function() {
   const ranked = ms.map(m => ({ m, sc: askScoreV2(m) })).sort((a, b) => b.sc.total - a.sc.total);
   el.innerHTML = '<div class="card" style="margin-top:14px;">' +
     '<div class="card-title-row" style="margin-bottom:10px;">' +
-      '<div><div class="section-kicker">今日每场一句话</div><div class="section-h2" style="font-size:16px;">每场结论 · 平博与体彩对比 · 避雷提示</div></div>' +
+      '<div><div class="section-kicker">' + pk76DayTitle('每场一句话') + '</div><div class="section-h2" style="font-size:16px;">每场结论 · 平博与体彩对比 · 避雷提示</div></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-sm" data-ask="为什么曼联不被首推？">为什么曼联不被首推？</button><button class="btn btn-sm" data-ask="今天聪明钱站在哪边？">大资金站在哪边？</button></div>' +
     '</div>' +
     '<div class="rs-grid">' + ranked.map((x, idx) => {
@@ -4829,8 +5005,8 @@ function p72Answer(q) {
   // best / safest
   if (!hits.length && /最稳|稳|最好|推荐|值得|怎么买|买什么|买啥|首选|今天/.test(q)) {
     const top = ranked[0], sec = ranked[1];
-    if (!top) return p72card(q, "今日推荐", "今天没有通过避雷检查的方向。", ["建议今天不出手。"], "");
-    return p72card(q, "今日推荐", "今天最值得看的是 <b>" + p72name(top.m) + " · " + simEsc(top.tp.pick) + "</b> @" + top.tp.O + "。",
+    if (!top) return p72card(q, pk76DayTitle("推荐"), "今天没有通过避雷检查的方向。", ["建议今天不出手。"], "");
+    return p72card(q, pk76DayTitle("推荐"), "今天最值得看的是 <b>" + p72name(top.m) + " · " + simEsc(top.tp.pick) + "</b> @" + top.tp.O + "。",
       ["<b>赔率值不值：</b>" + p72worth(top.tp.pO) + "。",
        "<b>资金与避雷：</b>" + p72flow(top.tp.dp_same_dir) + (sec ? "；其次是 " + sec.m.no + "「" + simEsc(sec.tp.pick) + "」@" + sec.tp.O : "") + "。",
        "<b>风险与实操：</b>" + (top.tp.pO >= 1 ? "已过回本线，可小注。" : "还没过回本线，只适合小注或观察，别重仓。")],
@@ -4850,7 +5026,7 @@ function p72Answer(q) {
 
   // fallback: closest overview, never "听不懂"
   const top = ranked[0];
-  return p72card(q, "今日概览", "这个问题我按今天的整体情况来答：最值得看的是 <b>" + (top ? p72name(top.m) + " · " + simEsc(top.tp.pick) + " @" + top.tp.O : "暂无") + "</b>。",
+  return p72card(q, pk76DayTitle("概览"), "这个问题我按今天的整体情况来答：最值得看的是 <b>" + (top ? p72name(top.m) + " · " + simEsc(top.tp.pick) + " @" + top.tp.O : "暂无") + "</b>。",
     ["<b>赔率值不值：</b>" + (top ? p72worth(top.tp.pO) : "—"),
      "<b>资金与避雷：</b>今天共有 " + ms.reduce((a, m) => a + p72vetoed(m).length, 0) + " 项被避雷。",
      "<b>风险与实操：</b>可以换个问法，比如「今天怎么买最稳？」「50块怎么买？」或直接说队名。"],
@@ -5280,6 +5456,8 @@ function pk73Compute(frames, dateIso, opts = {}) {
           const cO = e1.O_tc * e2.O_tc, cp = e1.p_pin * e2.p_pin, cpO = cp * cO;
           if (cpO >= 1.0) {
             const f = 0.25 * (cpO - 1) / (cO - 1); const stake = Math.max(2, Math.floor(Math.min(400 * f, 8) / 2) * 2);
+            const hoffPairKey = [e1.no, e2.no].slice().sort().join("|");
+            if (hoffmanSignals.some(function(s){ return [s.leg1.no, s.leg2.no].slice().sort().join("|") === hoffPairKey; })) continue;
             mutex.set(k1, { winner: "菲利普·塞莫尔·霍夫曼", tick: tr.key, ts_bj: tr.ts_bj });
             hoffmanSignals.push({ tick: tr.key, ts_bj: tr.ts_bj, delay_note: delay, leg1: { no: e1.no, side: e1.side, O: e1.O_tc, p: pk73Round(e1.p_pin, 4), pO: pk73Round(e1.pO, 4) }, leg2: { no: e2.no, side: e2.side, O: e2.O_tc, p: pk73Round(e2.p_pin, 4), pO: pk73Round(e2.pO, 4) }, comb_O: pk73Round(cO, 4), comb_p: pk73Round(cp, 4), comb_pO: pk73Round(cpO, 4), stake });
           }
@@ -5292,6 +5470,16 @@ function pk73Compute(frames, dateIso, opts = {}) {
   const carGaspar = { id: "gaspar_noe", name: "加斯帕诺", role: "保留标尺 2 · 15分钟急拉蒸汽", bankroll: 400, status: gasparSignals.length ? "有票" : "监控中（暂未触发）", n_tickets: gasparSignals.length, tickets: gasparSignals,
     stake: gasparSignals.reduce((a, x) => a + (x.stake || 0), 0), ticks_scanned: tickRecords.length, scan_window_bj: scanWin, peak_obs: gasparPeak,
     note: (!gasparSignals.length && gasparPeak) ? "截至 " + lastTs + " 已扫描 " + tickRecords.length + " 帧，暂未出现 15 分钟 Δp≥+2.5pp 急拉（最大 Δp=" + pk73Signed(gasparPeak.dp_pin_pp, 2) + "pp，" + gasparPeak.no + gasparPeak.side + "），盘中继续监控至 22:50。" : (gasparSignals.length ? "已触发盘中急拉信号。" : "暂无有效对照帧，盘中继续监控至 22:50。") };
+  const hoffSeenPairs = new Set();
+  const hoffmanSignalsDedup = [];
+  hoffmanSignals.forEach(function(s) {
+    const pk = [s.leg1.no, s.leg2.no].slice().sort().join("|");
+    if (hoffSeenPairs.has(pk)) return;
+    hoffSeenPairs.add(pk);
+    hoffmanSignalsDedup.push(s);
+  });
+  hoffmanSignals.length = 0;
+  hoffmanSignalsDedup.forEach(function(s){ hoffmanSignals.push(s); });
   const carHoff = { id: "philip_hoffman", name: "菲利普·塞莫尔·霍夫曼", role: "主假设 1 · 盘中慢漂移 2串1（只看 CLV）", bankroll: 400, status: hoffmanSignals.length ? "有票" : "监控中（暂未触发）", n_tickets: hoffmanSignals.length, tickets: hoffmanSignals,
     stake: hoffmanSignals.reduce((a, x) => a + x.stake, 0), ticks_scanned: tickRecords.length, scan_window_bj: scanWin, mutex_conflicts: mutexEvents.length, mutex_events: mutexEvents, peak_leg1: hoffPeakLeg1, peak_pair: hoffPeakPair,
     note: (!hoffmanSignals.length && hoffPeakLeg1 && !hoffPeakPair) ? "截至 " + lastTs + " 只有一场可计算的比赛，无法组成两场不同比赛的二串一。" : (!hoffmanSignals.length && hoffPeakLeg1) ? "截至 " + lastTs + " 已串行扫描 " + tickRecords.length + " 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=" + pk73Fmt(hoffPeakLeg1.pO, 4) + "（" + hoffPeakLeg1.no + hoffPeakLeg1.side + " @" + hoffPeakLeg1.O_tc + "），最优配对合 pO=" + pk73Fmt(hoffPeakPair.comb_pO, 4) + "（未达 1.00），继续盘中监控至 22:50。" : (hoffmanSignals.length ? "已触发慢漂移 2串1。" : "暂无有效对照帧，继续盘中监控至 22:50。") };
