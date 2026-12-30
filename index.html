@@ -1122,6 +1122,148 @@ const ARCHIVE_OLD6 = {"archived_at_bj": "2026-12-27 12:00:00", "as_of_settled_da
 const PREREG_V2 = {"version": "PK2_RACERS_V2", "registered_at_bj": "2026-12-27 12:00:00", "approved_by": "lacun (t763u)", "lock_start_date": "2026-12-27", "lock_end_date": "2027-01-09", "lock_days": 14, "min_sample_gate": 8, "min_sample_rule": "14 天结束时已结算票数 < 8 张强制标记「样本不足」，不参与任何排名，只做定性观察。", "primary_eval_metric": "CLV (p_close × O_exec)", "real_buying_paused": true, "real_bankroll_reference": 324.9, "serial_mutex_rule": "单帧严格串行：每读取一帧 2 分钟雷达数据，先完整跑完Gaspar Noé并写入 (match_no, side) 互斥锁，再运行Philip Seymour Hoffman；同帧同场同边冲突时固定Gaspar Noé 优先、Philip Seymour Hoffman 跳过并写日志。", "racers": [{"id": "yangdechang", "name": "Edward Yang", "role": "保留标尺 1（早盘正期望）", "tier": "ruler", "start_bankroll": 400, "rule_plain": "早盘只买真有正期望（p×O ≥ 1.00）的选项，半凯利下注；没机会就坚决空仓。", "params": {"scan": "morning", "min_pO": 1, "sizing": "half_kelly"}}, {"id": "gaspar_noe", "name": "Gaspar Noé", "role": "保留标尺 2（盘中 15 分钟急拉蒸汽）", "tier": "ruler", "start_bankroll": 400, "rule_plain": "盯住 15 分钟内平博突然急拉（≥+2.5 个百分点）而体彩没跟上的急刹车窗，+4 分钟模拟成交，优先级高于 Philip Seymour Hoffman。", "params": {"scan": "2min_radar", "cutoff_bj": "22:50", "delta_p_min": 0.025, "c_flow_max": -0.025, "lambda": 0.8, "delay_min": 4, "min_ev": 1.005, "mutex_priority": 1}}, {"id": "philip_hoffman", "name": "Philip Seymour Hoffman", "role": "主假设 1（盘中慢漂移 2串1）", "tier": "primary", "start_bankroll": 400, "rule_plain": "专门抓平博慢慢漂移、体彩懒得调赔的滞后窗（15 分钟变动 <2.5pp），配同帧异场最优锚腿凑成合 pO ≥ 1.00 的 2串1，+6 分钟模拟成交；1/4 凯利封顶 2%（最高 8 元），14 天只看 CLV 不看短期盈亏。", "params": {"scan": "2min_radar", "cutoff_bj": "22:50", "leg1_min_pO": 1, "delta_p_max": 0.025, "comb_min_pO": 1, "anchor_tie_eps": 0.001, "delay_min": 6, "sizing": "quarter_kelly_cap_2pct", "max_stake_rmb": 8, "min_stake_rmb": 2, "eval_mode": "CLV_only", "mutex_priority": 2}}, {"id": "sol_kyung_gu", "name": "Sul Kyung-gu", "role": "主假设 2（总进球单关 B1）", "tier": "primary", "start_bankroll": 400, "rule_plain": "完全不碰胜平负：只用平博大小球主盘反解总进球泊松参数 Λ，算 0–7+ 球概率去打体彩总进球单关（限赔率 ≤ 6.0 防尾部噪声），每天最多 1 张最高 pO ≥ 0.90，固定 20 元。", "params": {"market": "总进球单关", "lambda_source": "pinnacle_total_main_power_devig", "max_tc_odds": 6, "min_pO": 0.9, "max_tickets_per_day": 1, "stake_rmb": 20, "log_goal_bin": true}}, {"id": "miki_manojlovic", "name": "Miki Manojlović", "role": "对照组 3（纯体彩高胜率低赔）", "tier": "control", "start_bankroll": 400, "rule_plain": "零平博信息！只用体彩自身去水概率 ≥ 60% 的高命中腿凑合赔 [1.50, 2.10] 的 2串1，每天 1 张最高命中率，固定 20 元，正面测试彩经网式连红打法在抽水下的真实表现。", "params": {"p_source": "pure_sporttery_power_devig", "min_leg_p_tc": 0.6, "comb_O_min": 1.5, "comb_O_max": 2.1, "rank_by": "p_tc1_times_p_tc2", "max_tickets_per_day": 1, "stake_rmb": 20}}, {"id": "jeremy_irons", "name": "Jeremy Irons", "role": "对照组 4（旧规 20 元小注标尺）", "tier": "control", "start_bankroll": 400, "rule_plain": "完全照搬旧 Theo Angelopoulos的早盘选票规则（保护腿合赔 [2, 4]、pO ≥ 0.85），注码改成固定 20 元（5%），当老规则对照组。", "params": {"rule": "old_anzhe_morning", "comb_O_min": 2, "comb_O_max": 4, "min_pO": 0.85, "stake_rmb": 20}}]};
 const SAT_REVIEW = {"date": "2026-12-26", "summary": "周六 7 条签发腿中 4 中 3 错（周六005、009、004、008 命中；周六014、017、001 落空），2串1 需两腿全中，最终仅 Shinzo Abe 票 2 命中。", "legs": [{"leg": "周六005 让负(-1)", "open_p": "50.00%", "close_p": "46.07% (22:58)", "delta": "-3.93pp", "res": "中"}, {"leg": "周六014 负", "open_p": "50.20%", "close_p": "47.25% (22:58)", "delta": "-2.95pp", "res": "错"}, {"leg": "周六009 让负(-1)", "open_p": "57.77%", "close_p": "56.47% (21:45)", "delta": "-1.30pp", "res": "中"}, {"leg": "周六017 让胜(+1)", "open_p": "50.00%", "close_p": "52.15% (23:58)", "delta": "+2.15pp", "res": "错"}, {"leg": "周六004 胜", "open_p": "41.33%", "close_p": "43.99% (20:28)", "delta": "+2.66pp", "res": "中"}, {"leg": "周六001 让负(-1)", "open_p": "43.15%", "close_p": "45.13% (16:10)", "delta": "+1.98pp", "res": "错"}, {"leg": "周六008 让负(-1)", "open_p": "64.37%", "close_p": "65.74% (21:45)", "delta": "+1.37pp", "res": "中"}], "missed_causes": [{"match": "周六014 林肯城 0-0 西布罗姆", "cause": "赛前平博客胜概率跌近 3pp、平局升至 28.16%；西布罗姆 74.3% 控球仅 13 射 3 正且 88′ 吃红牌，单边客胜遇平即黑。"}, {"match": "周六017 纽卡斯尔 1-2 曼城", "cause": "市场虽朝纽卡受让走强、射门 12–12 均势，但最终恰好输一球落进「让平」（赛前平博让平概率 23.2%）。"}, {"match": "周六001 西悉尼 4-2 纽喷气机", "cause": "本身即 43.15% 弱腿，西悉尼全场 28 射 14 正，85′ 与 89′ 连进两球直接打穿让球。"}]};
 
+
+// ===== PK87: radar access with same-origin mirror fallback (for networks that cannot reach *.workers.dev) =====
+const PK87_RADAR = {
+  directDownUntil: 0, timeoutMs: 4000, mirrorTimeoutMs: 20000,
+  mirrorBase: "data/radar/",
+  cdnBase: "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/radar/",
+  days: new Map(),
+  source: "", mirrorLatestTs: "", mirrorDay: "",
+};
+async function pk87TimedFetch(url, ms, opts) {
+  const ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, ms);
+  try {
+    return await fetch(url, Object.assign({ cache: "no-store" }, opts || {}, ctl ? { signal: ctl.signal } : {}));
+  } finally { clearTimeout(timer); }
+}
+function pk87RowsToHtml(rows) {
+  let h = "";
+  for (const r of (rows || [])) {
+    if (!r) continue;
+    const no = r[0] == null ? "" : String(r[0]);
+    h += '<tr class="bet-tb-tr" data-matchnum="' + no + '" data-homesxname="' + (r[1] || "") + '" data-awaysxname="' + (r[2] || "") +
+      '" data-simpleleague="' + (r[3] || "") + '" data-matchdate="' + (r[4] || "") + '" data-matchtime="' + (r[5] || "") +
+      '" data-rangqiu="' + (r[6] || "") + '" data-isend="' + (r[7] ? "1" : "0") + '" data-subactive="nspfdg:' + (r[8] || "0") + '">';
+    for (const o of (r[9] || [])) h += '<p data-type="' + o[0] + '" data-value="' + o[1] + '" data-sp="' + o[2] + '"></p>';
+    h += "</tr>";
+  }
+  return h;
+}
+function pk87ExpandDay(d) {
+  const dict = d.matchups || {};
+  const frames = new Map();
+  for (const f of (d.frames || [])) {
+    const mu = (f.ids || []).map(id => {
+      const m = dict[String(id)] || [];
+      return { id, startTime: m[0], league: m[1] || "", home: m[2], away: m[3] };
+    });
+    const mk = (f.mk || []).map(a => {
+      let o;
+      if (a[1] === 0) o = { matchupId: a[0], type: "moneyline", isAlternate: false, prices: [{ designation: "home", price: a[2] }, { designation: "draw", price: a[3] }, { designation: "away", price: a[4] }] };
+      else if (a[1] === 1) o = { matchupId: a[0], type: "spread", prices: [{ designation: "home", points: a[2], price: a[3] }, { designation: "away", price: a[4] }] };
+      else o = { matchupId: a[0], type: "total", isAlternate: false, prices: [{ designation: "over", points: a[2], price: a[3] }, { designation: "under", points: a[2], price: a[4] }] };
+      if (a.length > 5) o.period = a[5];
+      return o;
+    });
+    frames.set(f.key, { key: f.key, ts_bj: f.ts_bj, pin_matchups: mu, pin_markets: mk, tc_main_html: pk87RowsToHtml(f.tc), tc_jq_html: pk87RowsToHtml(f.jq) });
+  }
+  return { keys: (d.keys || []).slice(), latest_ts_bj: d.latest_ts_bj || "", frames };
+}
+async function pk87MirrorJson(path) {
+  // same-origin first (github.io), then jsDelivr only if same-origin fails
+  try {
+    const r = await pk87TimedFetch(PK87_RADAR.mirrorBase + path + "?_=" + Date.now(), PK87_RADAR.mirrorTimeoutMs);
+    if (r.ok) { const j = await r.json(); return { j, via: "mirror" }; }
+  } catch (e) {}
+  try {
+    const r = await pk87TimedFetch(PK87_RADAR.cdnBase + path, PK87_RADAR.mirrorTimeoutMs);
+    if (r.ok) { const j = await r.json(); return { j, via: "cdn" }; }
+  } catch (e) {}
+  return null;
+}
+async function pk87MirrorDay(day) {
+  const hit = PK87_RADAR.days.get(day);
+  if (hit && Date.now() - hit.at < 60000) return hit.p;
+  const p = (async () => {
+    const got = await pk87MirrorJson(day + ".json");
+    if (!got || !got.j || !Array.isArray(got.j.frames)) return null;
+    const d = pk87ExpandDay(got.j);
+    d.via = got.via;
+    return d;
+  })();
+  PK87_RADAR.days.set(day, { at: Date.now(), p });
+  const res = await p;
+  if (!res) PK87_RADAR.days.delete(day);
+  return res;
+}
+function pk87SetSource(src, day, ts) {
+  PK87_RADAR.source = src;
+  if (day) PK87_RADAR.mirrorDay = day;
+  if (ts) PK87_RADAR.mirrorLatestTs = ts;
+  pk87RenderSourceNote();
+}
+function pk87RenderSourceNote() {
+  const anchor = document.getElementById("pk73-frame-note") || document.getElementById("hero-headline");
+  if (!anchor) return;
+  let el = document.getElementById("pk87-source-note");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "pk87-source-note";
+    el.style.cssText = "margin-top:4px;font-size:12px;line-height:1.5;color:#CBBFA6;opacity:.9;";
+    anchor.parentNode.insertBefore(el, anchor.nextSibling);
+  }
+  const src = PK87_RADAR.source;
+  let txt = "";
+  if (src === "direct") txt = "平博数据：雷达直连";
+  else if (src === "mirror" || src === "cdn") {
+    const hm = (PK87_RADAR.mirrorLatestTs || "").slice(11, 16) || "--:--";
+    const day = PK87_RADAR.mirrorDay || "";
+    const today = bjNow().dayCompact;
+    const dayTxt = (day && day !== today) ? day.slice(4, 6) + "-" + day.slice(6, 8) + " " : "";
+    txt = src === "mirror" ? "平博数据：镜像（每约 10 分钟更新，最新 " + dayTxt + hm + "）"
+                           : "平博数据：备用镜像 jsDelivr（可能延迟数小时，最新 " + dayTxt + hm + "）";
+  } else if (src === "none") txt = "平博数据：暂时取不到（雷达直连和镜像都没有响应）";
+  el.textContent = txt;
+  el.style.display = txt ? "" : "none";
+}
+async function pk87RadarKeys(day) {
+  if (Date.now() >= PK87_RADAR.directDownUntil) {
+    try {
+      const r = await pk87TimedFetch(LIVE_CFG.radarBase + "/keys?day=" + day + "&_=" + Date.now(), PK87_RADAR.timeoutMs);
+      if (r.ok) {
+        const j = await r.json();
+        PK87_RADAR.directDownUntil = 0;
+        pk87SetSource("direct");
+        return j;
+      }
+    } catch (e) {}
+    PK87_RADAR.directDownUntil = Date.now() + 120000;
+  }
+  const d = await pk87MirrorDay(day);
+  if (d) {
+    pk87SetSource(d.via === "cdn" ? "cdn" : "mirror", day, d.latest_ts_bj);
+    return { ok: true, day, keys: d.keys, mirror: true };
+  }
+  pk87SetSource("none");
+  throw new Error("Failed to fetch");
+}
+async function pk87RadarTick(key) {
+  if (Date.now() >= PK87_RADAR.directDownUntil) {
+    try {
+      const r = await pk87TimedFetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(key), PK87_RADAR.timeoutMs);
+      if (r.ok) { const o = await r.json(); o.key = key; return o; }
+    } catch (e) {}
+    PK87_RADAR.directDownUntil = Date.now() + 120000;
+  }
+  const day = String(key).split(":")[1] || "";
+  const d = await pk87MirrorDay(day);
+  const f = d && d.frames.get(key);
+  if (!f) return null;
+  return Object.assign({}, f);
+}
+
 const LIVE_CFG = {
   radarBase: "https://pk2-radar.shisandian36.workers.dev",
   githubTodayUrl: "https://raw.githubusercontent.com/shisandian36-max/profit-queen-odds/main/today.json",
@@ -1913,7 +2055,7 @@ async function fetchEspnScores() {
     const reqs = [];
     for (const lg of LIVE_CFG.espnLeagues) {
       for (const dt of [d0, d1]) {
-        reqs.push(fetch(LIVE_CFG.espnBase + lg + "/scoreboard?dates=" + dt + "&_=" + Date.now(), { cache: "no-store" })
+        reqs.push(pk87TimedFetch(LIVE_CFG.espnBase + lg + "/scoreboard?dates=" + dt + "&_=" + Date.now(), 8000)
           .then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })));
       }
     }
@@ -2003,13 +2145,13 @@ async function refreshLiveData() {
   // 1) Try Cloudflare Radar Worker directly (auto-activates as soon as Worker enables CORS)
   let radarOk = false;
   try {
-    const rKeys = await fetch(LIVE_CFG.radarBase + "/keys?day=" + dayCompact + "&_=" + Date.now(), { cache: "no-store" });
+    const rKeys = { ok: true, json: async () => pk87RadarKeys(dayCompact) };
     if (rKeys.ok) {
       const kJson = await rKeys.json();
       const arr = Array.isArray(kJson) ? kJson : (kJson.keys || []);
       if (arr.length > 0) {
         const lastKey = arr[arr.length - 1];
-        const rTick = await fetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(lastKey), { cache: "no-store" });
+        const rTick = { ok: true, json: async () => { const o = await pk87RadarTick(lastKey); if (!o) throw new Error("tick missing"); return o; } };
         if (rTick.ok) {
           const tk = await rTick.json();
           radarOk = true;
@@ -2026,7 +2168,7 @@ async function refreshLiveData() {
 
   // 2) Try GitHub raw today.json (CORS * open!)
   try {
-    const rGh = await fetch(LIVE_CFG.githubTodayUrl + "?_=" + Date.now(), { cache: "no-store" });
+    const rGh = await pk87TimedFetch(LIVE_CFG.githubTodayUrl + "?_=" + Date.now(), 6000);
     if (rGh.ok) {
       const gh = await rGh.json();
       STATE.sourceNotes.github = "直连成功（date=" + gh.date + ", " + (gh.matches || []).length + " 场, 更新 " + (gh.updated_at || "") + "）";
@@ -2543,7 +2685,7 @@ document.getElementById("btn-load-url").addEventListener("click", async () => {
   const u = document.getElementById("custom-json-url").value.trim();
   if (!u) return;
   try {
-    const r = await fetch(u, { cache: "no-store" });
+    const r = await pk87TimedFetch(u, 10000);
     if (r.ok) applyLoadedDayJson(await r.json());
   } catch {}
 });
@@ -2729,7 +2871,7 @@ async function fetchEspnFundamentals() {
   try {
     const reqs = [];
     for (const lg of LIVE_CFG.espnLeagues) for (const dt of [d0, d1]) {
-      reqs.push(fetch(LIVE_CFG.espnBase + lg + "/scoreboard?dates=" + dt + "&_=" + Date.now(), { cache: "no-store" })
+      reqs.push(pk87TimedFetch(LIVE_CFG.espnBase + lg + "/scoreboard?dates=" + dt + "&_=" + Date.now(), 8000)
         .then(r => r.ok ? r.json().then(j => ({ lg, j })) : { lg, j: {} }).catch(() => ({ lg, j: {} })));
     }
     const payloads = await Promise.all(reqs);
@@ -2756,7 +2898,7 @@ async function fetchEspnFundamentals() {
       const cacheKey = hit.lg + ":" + hit.e.id;
       const sumReq = STATE.espnSummaryCache[cacheKey]
         ? Promise.resolve(STATE.espnSummaryCache[cacheKey])
-        : fetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/" + hit.lg + "/summary?event=" + hit.e.id, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { if (j) STATE.espnSummaryCache[cacheKey] = j; return j; });
+        : pk87TimedFetch("https://site.web.api.espn.com/apis/site/v2/sports/soccer/" + hit.lg + "/summary?event=" + hit.e.id, 8000).then(r => r.ok ? r.json() : null).then(j => { if (j) STATE.espnSummaryCache[cacheKey] = j; return j; });
       jobs.push(sumReq.then(s => {
         if (!s) return;
         info.summary = true;
@@ -6798,8 +6940,8 @@ async function pk73FetchTicks(keys) {
     while (idx < missing.length) {
       const k = missing[idx++];
       try {
-        const r = await fetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(k), { cache: "no-store" });
-        if (r.ok) { const o = await r.json(); o.key = k; PK73.cache.set(k, o); }
+        const o = await pk87RadarTick(k);
+        if (o) { o.key = k; PK73.cache.set(k, o); }
       } catch (e) {}
     }
   }
@@ -6838,7 +6980,7 @@ async function pk73RestoreDay(d) {
       }
     } catch (e) {}
     const compact = d.replace(/-/g, "");
-    const r = await fetch(LIVE_CFG.radarBase + "/keys?day=" + compact + "&_=" + Date.now(), { cache: "no-store" });
+    const r = { ok: true, json: async () => pk87RadarKeys(compact) };
     if (!r.ok) throw new Error("keys " + r.status);
     const j = await r.json();
     const keys = (Array.isArray(j) ? j : (j.keys || [])).filter(k => k.slice(-4) <= "2250").sort();
@@ -6851,9 +6993,8 @@ async function pk73RestoreDay(d) {
         let o = PK73.cache.get(k);
         for (let attempt = 0; !o && attempt < 2; attempt++) {
           try {
-            const resp = await fetch(LIVE_CFG.radarBase + "/get?key=" + encodeURIComponent(k), { cache: "no-store" });
-            if (!resp.ok) throw new Error("frame " + resp.status);
-            o = await resp.json();
+            o = await pk87RadarTick(k);
+            if (!o) throw new Error("frame missing");
             o.key = k;
           } catch (e) { o = null; }
         }
@@ -6949,7 +7090,7 @@ async function pk73AfterRefresh() {
   PK73.busy = true;
   try {
     const dayCompact = wantDate.replace(/-/g, "");
-    const rKeys = await fetch(LIVE_CFG.radarBase + "/keys?day=" + dayCompact + "&_=" + Date.now(), { cache: "no-store" });
+    const rKeys = { ok: true, json: async () => pk87RadarKeys(dayCompact) };
     if (!rKeys.ok) throw new Error("keys " + rKeys.status);
     const kJson = await rKeys.json();
     const keys = (Array.isArray(kJson) ? kJson : (kJson.keys || [])).slice().sort();
@@ -6999,7 +7140,13 @@ async function pk73AfterRefresh() {
     fetchEspnScores();
   } catch (e) {
     PK73.error = String(e && e.message || e);
-    PK73.status = "雷达帧读取失败（" + PK73.error + "），暂显示上一次的分析结果。";
+    const shownTick = String((STATE.data && STATE.data.latest_tick) || "");
+    const shownDay = shownTick.split(":")[1] || "";
+    if (shownDay && shownDay !== wantDate.replace(/-/g, "")) {
+      PK73.status = "今天的平博数据暂时读取失败（雷达直连和镜像都没有响应）。当前页面上的盘口分析不是今天的平博数据，请稍后刷新。";
+    } else {
+      PK73.status = "雷达帧读取失败（" + PK73.error + "），暂显示上一次的分析结果。";
+    }
     pk73Banner();
   } finally {
     PK73.busy = false;
