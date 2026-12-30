@@ -583,6 +583,7 @@
   .pk-num:hover, .pk-num:focus-visible, .pk-num.on { transform: scale(1.12); background: rgba(216,180,118,.24); color: #FBEBC8; box-shadow: 0 0 0 1px rgba(216,180,118,.45); outline: none; }
   .pk-detail { display: none; margin: 6px 0 2px; font-size: 12px; line-height: 1.65; color: #F3E3C4; background: rgba(216,180,118,.10); border-left: 2px solid var(--gold); border-radius: 0 6px 6px 0; padding: 6px 9px; }
   .pk-detail.show { display: block; animation: fadeIn .18s ease; }
+  .pm-fixedline { margin: -4px 2px 12px; font-size: 12px; line-height: 1.7; color: var(--muted); letter-spacing: .01em; }
   .pm-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
   .pm-pane { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: rgba(16,15,13,0.45); }
   .pm-pane h5 { font-size: 12px; letter-spacing: .04em; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
@@ -6853,6 +6854,8 @@ async function pk73AfterRefresh() {
       <div class="pm-sub">这是相对平博去水、负期望集合内的可复查排序。pO 在 0.85 与 1 之间，不代表正期望。</div>
     </div>
 
+    <div class="pm-fixedline" id="pm-fixed-three">全组合分位 100%　·　与第二名的pO差 0.0190　·　跨联赛相似场次 008 不足（5） / 009 不足（12）</div>
+
     <div class="card pm-card">
       <div class="section-kicker">FRAGILITY · 脆弱性</div>
       <h3>第一名和第二名差多少，换去水方法会不会换人</h3>
@@ -6932,13 +6935,14 @@ async function pk73AfterRefresh() {
             <h5>跨联赛</h5>
             <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x8" aria-expanded="false" aria-controls="pkd-x8">5 场</button></div>
             <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pm-sub">按距今天数：近30天 4 场，30-90天 1 场，更早 0 场。</div>
             <div class="pk-detail" id="pkd-x8" role="note">
               <ul class="pm-mini">
-                <li>欧罗巴 · 萨迪纳摩 vs 勒沃库森 · 未打穿</li>
-                <li>意甲 · 博洛尼亚 vs 罗马 · 打穿</li>
-                <li>德甲 · 沙尔克04 vs 多特蒙德 · 未打穿（让平）</li>
-                <li>英超 · 考文垂 vs 切尔西 · 未打穿</li>
-                <li>英冠 · 沃特福德 vs 伍尔弗汉普顿 · 打穿</li>
+                <li>英冠 · 沃特福德 vs 伍尔弗汉普顿 · 打穿 · 平博去水概率 0.3850 · 距今 1 天 · 近30天</li>
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
+                <li>德甲 · 沙尔克04 vs 多特蒙德 · 未打穿（让平） · 平博去水概率 0.3873 · 距今 24 天 · 近30天</li>
+                <li>意甲 · 博洛尼亚 vs 罗马 · 打穿 · 平博去水概率 0.4353 · 距今 26 天 · 近30天</li>
+                <li>欧罗巴 · 萨迪纳摩 vs 勒沃库森 · 未打穿 · 平博去水概率 0.4260 · 距今 34 天 · 30-90天</li>
               </ul>
             </div>
           </div>
@@ -6948,7 +6952,7 @@ async function pk73AfterRefresh() {
             <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
             <div class="pk-detail" id="pkd-y8" role="note">
               <ul class="pm-mini">
-                <li>英超 · 考文垂 vs 切尔西 · 未打穿</li>
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
               </ul>
             </div>
           </div>
@@ -6962,20 +6966,21 @@ async function pk73AfterRefresh() {
             <h5>跨联赛</h5>
             <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x9" aria-expanded="false" aria-controls="pkd-x9">12 场</button></div>
             <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pm-sub">按距今天数：近30天 11 场，30-90天 1 场，更早 0 场。</div>
             <div class="pk-detail" id="pkd-x9" role="note">
               <ul class="pm-mini">
-                <li>日乙 · 湘南海洋 vs 富山胜利 · 未打穿（让平）</li>
-                <li>欧冠 · 维京 vs 费耶诺德 · 打穿</li>
-                <li>欧冠 · 贝蒂斯 vs 科莫 · 打穿</li>
-                <li>欧冠 · 多特蒙德 vs 国际米兰 · 打穿</li>
-                <li>英冠 · 博尔顿 vs 雷克斯 · 打穿</li>
-                <li>英冠 · 斯托克城 vs 西布罗姆 · 打穿</li>
-                <li>挪超 · 利勒斯特 vs 特罗姆瑟 · 未打穿</li>
-                <li>西甲 · 西班牙人 vs 维戈塞尔塔 · 打穿</li>
-                <li>澳超 · 墨尔本城 vs 墨胜利 · 打穿</li>
-                <li>意甲 · AC米兰 vs 科莫 · 打穿</li>
-                <li>意甲 · 亚特兰大 vs 那不勒斯 · 打穿</li>
-                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿</li>
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
+                <li>意甲 · 亚特兰大 vs 那不勒斯 · 打穿 · 平博去水概率 0.6424 · 距今 10 天 · 近30天</li>
+                <li>澳超 · 墨尔本城 vs 墨胜利 · 打穿 · 平博去水概率 0.6673 · 距今 11 天 · 近30天</li>
+                <li>意甲 · AC米兰 vs 科莫 · 打穿 · 平博去水概率 0.6568 · 距今 11 天 · 近30天</li>
+                <li>西甲 · 西班牙人 vs 维戈塞尔塔 · 打穿 · 平博去水概率 0.6825 · 距今 16 天 · 近30天</li>
+                <li>挪超 · 利勒斯特 vs 特罗姆瑟 · 未打穿 · 平博去水概率 0.6387 · 距今 17 天 · 近30天</li>
+                <li>英冠 · 斯托克城 vs 西布罗姆 · 打穿 · 平博去水概率 0.6337 · 距今 18 天 · 近30天</li>
+                <li>英冠 · 博尔顿 vs 雷克斯 · 打穿 · 平博去水概率 0.6392 · 距今 19 天 · 近30天</li>
+                <li>欧冠 · 贝蒂斯 vs 科莫 · 打穿 · 平博去水概率 0.6353 · 距今 21 天 · 近30天</li>
+                <li>欧冠 · 多特蒙德 vs 国际米兰 · 打穿 · 平博去水概率 0.6433 · 距今 21 天 · 近30天</li>
+                <li>欧冠 · 维京 vs 费耶诺德 · 打穿 · 平博去水概率 0.6732 · 距今 22 天 · 近30天</li>
+                <li>日乙 · 湘南海洋 vs 富山胜利 · 未打穿（让平） · 平博去水概率 0.6430 · 距今 31 天 · 30-90天</li>
               </ul>
             </div>
           </div>
@@ -6985,11 +6990,17 @@ async function pk73AfterRefresh() {
             <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
             <div class="pk-detail" id="pkd-y9" role="note">
               <ul class="pm-mini">
-                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿</li>
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
               </ul>
             </div>
           </div>
         </div>
+      </div>
+      <div class="pm-leg" id="joint-similarity">
+        <h4>两腿联合相似</h4>
+        <div class="pm-lead">两条正式单腿同时满足相似条件的历史场次对 <button type="button" class="pk-num" data-pk="jp" aria-expanded="false" aria-controls="pkd-jp">60 对</button></div>
+        <div class="pk-detail" id="pkd-jp" role="note">一对 = 一场与周三008 跨联赛相似的历史场次，配一场与周三009 跨联赛相似的历史场次，两场是不同的历史场次。不要求它们曾组成历史串关。5 × 12 = 60。全部 60 对列在当日赛前记录第 6 节。</div>
+        <div class="pm-sub">更窄读法，只算同一个交付日出现的两场：1 对。2026-12-29，英冠 沃特福德 vs 伍尔弗汉普顿 配 葡超 卡萨皮亚 vs 法马利康。记录数用上面的 60 对。</div>
       </div>
     </div>
 
