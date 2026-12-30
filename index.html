@@ -583,6 +583,10 @@
   .pk-num:hover, .pk-num:focus-visible, .pk-num.on { transform: scale(1.12); background: rgba(216,180,118,.24); color: #FBEBC8; box-shadow: 0 0 0 1px rgba(216,180,118,.45); outline: none; }
   .pk-detail { display: none; margin: 6px 0 2px; font-size: 12px; line-height: 1.65; color: #F3E3C4; background: rgba(216,180,118,.10); border-left: 2px solid var(--gold); border-radius: 0 6px 6px 0; padding: 6px 9px; }
   .pk-detail.show { display: block; animation: fadeIn .18s ease; }
+  .pm-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 8px; }
+  .pm-pane { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: rgba(16,15,13,0.45); }
+  .pm-pane h5 { font-size: 12px; letter-spacing: .04em; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
+  .pm-mini { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; }
   @media (prefers-reduced-motion: reduce) { .pk-num { transition: none; } .pk-num:hover, .pk-num.on { transform: none; } }
 </style>
 </head>
@@ -6911,6 +6915,81 @@ async function pk73AfterRefresh() {
           <tbody><tr><td>2026-12-29</td><td>周二003</td><td>卡萨皮亚 vs 法马利康</td><td>1.48</td><td>0.6317</td><td>2-2</td><td>是（让胜）</td><td>是</td><td>否</td></tr></tbody>
         </table></div>
         <div class="pm-sub">2-2，主队受让 1 球后让胜成立，全场平局。概率差 2.94 个百分点，贴近 ±3 的边界。这一场和今日 009 的让球概率都是泊松回退值。比分来自 12-30 交付包的昨日复盘。</div>
+      </div>
+    </div>
+
+
+    <div class="card pm-card" id="cross-league-similarity">
+      <div class="section-kicker">CROSS-LEAGUE SIMILARITY · 跨联赛历史相似盘口</div>
+      <h3>跨联赛相似场次，和同一联赛子集并排对照</h3>
+      <div class="pm-tag">仅历史对照，不进入今日排序</div>
+      <div class="pm-sub">跨联赛定义：相同让球选项让胜(+1)；平博去水概率在当前值 ±3 个百分点以内；体彩赔率在当前值 ±0.10 以内；不限制联赛，但写出联赛名称；用当时交付的赛前记录；只取已结算场次。同一场只计一次。少于 15 场写样本不足，不显示比例。点一下或悬停数量，可以看到联赛名称和是否打穿。</div>
+
+      <div class="pm-leg">
+        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
+        <div class="pm-compare">
+          <div class="pm-pane">
+            <h5>跨联赛</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x8" aria-expanded="false" aria-controls="pkd-x8">5 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-x8" role="note">
+              <ul class="pm-mini">
+                <li>欧罗巴 · 萨迪纳摩 vs 勒沃库森 · 未打穿</li>
+                <li>意甲 · 博洛尼亚 vs 罗马 · 打穿</li>
+                <li>德甲 · 沙尔克04 vs 多特蒙德 · 未打穿（让平）</li>
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿</li>
+                <li>英冠 · 沃特福德 vs 伍尔弗汉普顿 · 打穿</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pm-pane">
+            <h5>同一联赛子集</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y8" aria-expanded="false" aria-controls="pkd-y8">1 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-y8" role="note">
+              <ul class="pm-mini">
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-leg">
+        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
+        <div class="pm-compare">
+          <div class="pm-pane">
+            <h5>跨联赛</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x9" aria-expanded="false" aria-controls="pkd-x9">12 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-x9" role="note">
+              <ul class="pm-mini">
+                <li>日乙 · 湘南海洋 vs 富山胜利 · 未打穿（让平）</li>
+                <li>欧冠 · 维京 vs 费耶诺德 · 打穿</li>
+                <li>欧冠 · 贝蒂斯 vs 科莫 · 打穿</li>
+                <li>欧冠 · 多特蒙德 vs 国际米兰 · 打穿</li>
+                <li>英冠 · 博尔顿 vs 雷克斯 · 打穿</li>
+                <li>英冠 · 斯托克城 vs 西布罗姆 · 打穿</li>
+                <li>挪超 · 利勒斯特 vs 特罗姆瑟 · 未打穿</li>
+                <li>西甲 · 西班牙人 vs 维戈塞尔塔 · 打穿</li>
+                <li>澳超 · 墨尔本城 vs 墨胜利 · 打穿</li>
+                <li>意甲 · AC米兰 vs 科莫 · 打穿</li>
+                <li>意甲 · 亚特兰大 vs 那不勒斯 · 打穿</li>
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pm-pane">
+            <h5>同一联赛子集</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y9" aria-expanded="false" aria-controls="pkd-y9">1 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-y9" role="note">
+              <ul class="pm-mini">
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
