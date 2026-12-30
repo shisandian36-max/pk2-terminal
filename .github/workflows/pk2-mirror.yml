@@ -1,0 +1,55 @@
+name: PK2 radar mirror
+
+on:
+  schedule:
+    # every 10 minutes, 03:00-15:59 UTC = 11:00-23:59 Beijing time
+    - cron: "*/10 3-15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: pk2-radar-mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/cache@v4
+        with:
+          path: .mirror-cache
+          key: pk2-mirror-frames-${{ github.run_id }}
+          restore-keys: |
+            pk2-mirror-frames-
+      - name: Run mirror
+        env:
+          PK2_REPO: ${{ github.workspace }}
+          PK2_CACHE: ${{ github.workspace }}/.mirror-cache
+          PK2_STATE: ${{ github.workspace }}/.mirror-cache/state.json
+          PK2_LOG: ${{ github.workspace }}/.mirror-cache/mirror.log
+          PK2_WRITER: actions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p .mirror-cache
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then python3 tools/pk2_mirror.py --force; else python3 tools/pk2_mirror.py; fi
+          tail -5 .mirror-cache/mirror.log || true
+      - name: Request Pages rebuild if the automatic build did not start
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 60
+          LAST=$(git log -1 --format=%H -- data || true)
+          BUILT=$(gh api repos/${{ github.repository }}/pages/builds/latest --jq '.commit' 2>/dev/null || echo "")
+          echo "latest data commit: $LAST ; latest pages build commit: $BUILT"
+          if [ -n "$LAST" ] && [ "$BUILT" != "$(git rev-parse HEAD)" ]; then
+            gh api -X POST repos/${{ github.repository }}/pages/builds && echo "requested Pages build" || echo "Pages build request failed"
+          fi

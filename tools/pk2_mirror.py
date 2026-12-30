@@ -8,7 +8,7 @@ Display/data only: does not touch ticket rules, tickets or RankScore.
 """
 import datetime as dt, json, os, re, subprocess, sys, time, urllib.request
 
-REPO = os.environ.get("PK2_REPO", "/tmp/pk2term_check")
+REPO = os.environ.get("PK2_REPO", "/workspace/pk2/china_fallback/mirror_repo")
 RADAR = "https://pk2-radar.shisandian36.workers.dev"
 OUT = os.path.join(REPO, "data", "radar")
 CACHE = os.environ.get("PK2_CACHE", "/workspace/pk2/china_fallback/cache")
@@ -114,6 +114,16 @@ def frame(key):
 def build_day(day):
     kj = get(RADAR + "/keys?day=" + day)
     keys = sorted(kj if isinstance(kj, list) else (kj.get("keys") or []))
+    missing = [k for k in keys if not os.path.exists(os.path.join(CACHE, k.replace(":", "_") + ".json"))]
+    if missing:
+        def prefetch(k):
+            try:
+                frame(k)
+            except Exception:
+                pass
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            list(pool.map(prefetch, missing))
     matchups, frames, failed = {}, [], []
     for key in keys:
         try:
@@ -207,12 +217,18 @@ def _espn_events(day):
     d0 = dt.datetime.strptime(day, "%Y%m%d")
     dates = [day, (d0 + dt.timedelta(days=1)).strftime("%Y%m%d")]
     events, ok, fail = [], 0, 0
-    for lg in ESPN_LEAGUES:
-        for d in dates:
+    def one(pair):
+        lg, d = pair
+        return get(ESPN + lg + "/scoreboard?dates=" + d, tries=2)
+    from concurrent.futures import ThreadPoolExecutor
+    pairs = [(lg, d) for lg in ESPN_LEAGUES for d in dates]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        futures = [pool.submit(one, pair) for pair in pairs]
+        for fut in futures:
             try:
-                j = get(ESPN + lg + "/scoreboard?dates=" + d, tries=2)
+                jdata = fut.result()
                 ok += 1
-                events.extend(j.get("events") or [])
+                events.extend(jdata.get("events") or [])
             except Exception:
                 fail += 1
     return events, ok, fail
@@ -387,14 +403,84 @@ def sync_with_remote():
     return True
 
 
+
+def rebase_onto_remote():
+    """Fetch and rebase the committed mirror data onto origin/main, resolving data conflicts by freshness."""
+    git("fetch", "-q", "origin")
+    if git("rev-parse", "HEAD").stdout.strip() == git("rev-parse", "origin/main").stdout.strip():
+        return
+    r = git("rebase", "-q", "origin/main", check=False)
+    def active():
+        for n in ("rebase-merge", "rebase-apply"):
+            d = git("rev-parse", "--git-path", n).stdout.strip()
+            if not os.path.isabs(d):
+                d = os.path.join(REPO, d)
+            if os.path.isdir(d):
+                return True
+        return False
+    def fresh(f, raw):
+        try:
+            d = json.loads(raw.decode("utf-8"))
+        except Exception:
+            return ""
+        if f.endswith("heartbeat.json"):
+            return d.get("run_at_bj") or ""
+        if f.endswith("index.json"):
+            return max([v.get("latest_key") or "" for v in (d.get("days") or {}).values()] or [""])
+        return d.get("latest_key") or d.get("updated_at_bj") or ""
+    env = dict(os.environ, GIT_EDITOR="true")
+    for _ in range(20):
+        if not active():
+            if r.returncode != 0 and git("merge-base", "--is-ancestor", "origin/main", "HEAD", check=False).returncode != 0:
+                raise RuntimeError("rebase failed: " + (r.stderr or r.stdout).strip()[:300])
+            return
+        files = [f for f in git("diff", "--name-only", "--diff-filter=U").stdout.splitlines() if f]
+        if not files:
+            break
+        for f in files:
+            if not (f.startswith("data/radar/") or f.startswith("data/scores/")):
+                git("rebase", "--abort", check=False)
+                raise RuntimeError("non-data conflict during rebase: " + f)
+            up = subprocess.run(["git", "-C", REPO, "show", ":2:" + f], capture_output=True)
+            mine = subprocess.run(["git", "-C", REPO, "show", ":3:" + f], capture_output=True)
+            a = up.stdout if up.returncode == 0 else None
+            b = mine.stdout if mine.returncode == 0 else None
+            if a is None:
+                chosen = b
+            elif b is None:
+                chosen = a
+            else:
+                chosen = b if fresh(f, b) > fresh(f, a) else a
+            dest = os.path.join(REPO, f)
+            if chosen is None:
+                git("rm", "-q", "-f", "--ignore-unmatch", "--", f, check=False)
+            else:
+                with open(dest, "wb") as out:
+                    out.write(chosen)
+                git("add", "--", f)
+        if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            r = subprocess.run(["git", "-C", REPO, "rebase", "--skip"], capture_output=True, text=True, env=env)
+        else:
+            r = subprocess.run(["git", "-C", REPO, "rebase", "--continue"], capture_output=True, text=True, env=env)
+    if active():
+        git("rebase", "--abort", check=False)
+        raise RuntimeError("could not rebase onto origin/main")
+
 def run(force=False):
     now = dt.datetime.now(BJ)
     if not force and not (11 <= now.hour <= 23):
         log("skip: outside 11:00-24:00 Beijing")
         return
     os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
-    if not sync_with_remote():
-        return
+    # Discard only unpublished mirror data generated by a previous run of the dedicated clone.
+    git("fetch", "-q", "origin")
+    git("reset", "-q")
+    for base in ("data/radar", "data/scores"):
+        if git("ls-files", "--", base).stdout.strip():
+            git("checkout", "HEAD", "--", base)
+        if os.path.isdir(os.path.join(REPO, base)):
+            git("clean", "-fq", "--", base)
+    rebase_onto_remote()
     st = {}
     if os.path.exists(STATE):
         try: st = json.load(open(STATE))
@@ -454,41 +540,35 @@ def run(force=False):
     git("fetch", "-q", "origin")
     last_ct = git("log", "-1", "--format=%ct", "origin/main", "--", "data", check=False).stdout.strip()
     gap = time.time() - int(last_ct) if last_ct.isdigit() else 1e9
-    if not force and gap < MIN_PUSH_GAP:
-        log(f"{'changed' if changed else 'heartbeat due'} but last data push {int(gap)}s ago (<600s); waiting")
+    required_gap = MIN_PUSH_GAP
+    if not force and gap < required_gap:
+        log(f"{'changed' if changed else 'heartbeat due'} but last data push {int(gap)}s ago (<{required_gap}s); waiting")
         return
-    if not sync_with_remote():
-        return
-    # rebuild after sync so the files reflect the merged state plus fresh radar data
-    write_heartbeat(now, today, WRITER)
+    write_heartbeat(dt.datetime.now(BJ), today, WRITER)
     git("add", "-A", "data/radar")
     if os.path.isdir(SCORE_OUT):
         git("add", "-A", "data/scores")
-    if git("diff", "--cached", "--quiet", check=False).returncode == 0:
-        log("nothing staged")
-        return
-    git("commit", "-q", "-m", f"PK2 radar mirror ({WRITER}): {days[0]} latest {today.get('latest_key')} ({today.get('n_frames')} frames)")
+    if git("diff", "--cached", "--quiet", check=False).returncode != 0:
+        git("commit", "-q", "-m", f"PK2 radar mirror ({WRITER}): {days[0]} latest {today.get('latest_key')} ({today.get('n_frames')} frames)")
     pushed = False
-    for attempt in range(3):
+    for attempt in range(4):
+        rebase_onto_remote()
+        if git("rev-parse", "HEAD").stdout.strip() == git("rev-parse", "origin/main").stdout.strip():
+            log("nothing to push")
+            return
         r = git("push", "-q", "origin", "HEAD:main", check=False)
         if r.returncode == 0:
             pushed = True
             break
-        log("push rejected, resyncing: " + (r.stderr or "").strip()[:200])
-        if not sync_with_remote():
-            break
-        git("add", "-A", "data/radar")
-        if os.path.isdir(SCORE_OUT):
-            git("add", "-A", "data/scores")
-        if git("diff", "--cached", "--quiet", check=False).returncode != 0:
-            git("commit", "-q", "-m", f"PK2 radar mirror ({WRITER}): resync")
+        log("push rejected, fetching and rebasing again: " + (r.stderr or "").strip()[:200])
+        time.sleep(2)
     h = git("rev-parse", "--short", "HEAD").stdout.strip()
     if pushed:
         st["last_push"] = time.time(); st["last_commit"] = h
         json.dump(st, open(STATE, "w"))
         log(f"pushed {h} by {WRITER}: today {days[0]} latest {today.get('latest_key')} frames {today.get('n_frames')}; scores: {sc_summary}")
     else:
-        log("push failed after retries")
+        raise RuntimeError("push failed after retries")
 
 if __name__ == "__main__":
     try:
