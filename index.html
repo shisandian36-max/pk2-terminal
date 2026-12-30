@@ -127,12 +127,12 @@
 
   /* Hero on Home */
   .hero {
-    display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+    display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start;
     margin-bottom: 18px;
   }
   .hero-headline { font-size: 20px; font-weight: 700; line-height: 1.42; margin: 6px 0 8px; }
   .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
 
   /* F1 Track Lanes */
   .track-card { margin-bottom: 18px; }
@@ -643,7 +643,7 @@
         <button class="btn" data-jump="parlays">多串关实验室 →</button>
         <button class="btn btn-gold" data-jump="sim">模拟投注窗口（¥1000）→</button>
         <button class="btn" data-jump="curves">盘口曲线 & CLV →</button>
-        <button class="btn" data-jump="archive">昨日复盘与旧车 →</button>
+        <button class="btn" data-jump="archive">12-26 复盘与旧车 →</button>
         <button class="btn btn-sm" data-jump="prematch">赛前记录 12-30 →</button>
         <button class="btn btn-ghost" id="btn-score-refresh">实时比分刷新 ↻</button>
       </div>
@@ -863,7 +863,7 @@
         <button class="btn btn-sm" data-jump="home">← 返回主页</button>
         <div>
           <div class="section-kicker">ARCHIVE, SATURDAY REVIEW & PERPETUAL LEDGER</div>
-          <div class="section-h2">昨日深度复盘 · 旧 6 车归档 · 永续数据管理</div>
+          <div class="section-h2">12-26 复盘 · 旧 6 车归档 · 永续数据管理</div>
         </div>
       </div>
       <button class="btn btn-sm" data-jump="racers">查看新 6 车 →</button>
@@ -918,6 +918,194 @@
       <div class="dropzone" id="dropzone">
         把以后任意日期生成的 <code>daily/YYYYMMDD.json</code> 或 <code>v2_summary_YYYYMMDD.json</code> 拖到这里（或点击选择文件），页面会立即切换到该日数据并持久化到浏览器本地账本。
         <input type="file" id="file-load-day" accept=".json" hidden />
+      </div>
+    </div>
+  </section>
+  <!-- ==================== VIEW: PRE-MATCH RECORD (PK-84, display only) ==================== -->
+  <section id="view-prematch" class="view">
+    <div class="sub-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-sm" data-jump="home">← 返回主页</button>
+        <div>
+          <div class="section-kicker">PRE-MATCH RECORD · 赛前记录（只展示，不改出票）</div>
+          <div class="section-h2">赛前记录 · 2026-12-30</div>
+        </div>
+      </div>
+      <span class="pill">交付后补写</span>
+    </div>
+
+    <div class="pm-note">这份记录写于 2026-12-30 下午（北京时间），在当日早盘交付之后。它不是出票当时留下的记录。数据来自当日交付包，体彩 11:09、雷达 11:10 的快照。锁死规则、RankScore 和正式单都没有改。点一下或把鼠标放到金色数字上，可以看到这一行的说明。</div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">FORMAL TICKET · 今日正式单</div>
+      <h3>周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33 × 周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42</h3>
+      <div class="pm-lead">合赔 3.3086，联合平博概率 0.2716，pO <button type="button" class="pk-num" data-pk="po" aria-expanded="false" aria-controls="pkd-po">0.8985</button>。</div>
+      <div class="pk-detail" id="pkd-po" role="note">pO = 体彩合赔 × 联合平博去水概率 = 3.3086 × 0.2716 ≈ 0.8985。低于 1，表示按平博去水概率算，这张票是负期望。</div>
+      <div class="pm-sub">这是相对平博去水、负期望集合内的可复查排序。pO 在 0.85 与 1 之间，不代表正期望。</div>
+    </div>
+
+    <div class="pm-fixedline" id="pm-fixed-three">全组合分位 100%　·　与第二名的pO差 0.0190　·　跨联赛相似场次 008 不足（5） / 009 不足（12）</div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">FRAGILITY · 脆弱性</div>
+      <h3>第一名和第二名差多少，换去水方法会不会换人</h3>
+      <div class="pm-grid">
+        <div class="pm-cell"><div class="k">第一名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="r1" aria-expanded="false" aria-controls="pkd-r1">0.8985</button></div><div class="pk-detail" id="pkd-r1" role="note">第一名：周三008 让胜(+1) @2.33 × 周三009 让胜(+1) @1.42。</div></div>
+        <div class="pm-cell"><div class="k">第二名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="r2" aria-expanded="false" aria-controls="pkd-r2">0.8795</button></div><div class="pk-detail" id="pkd-r2" role="note">第二名：周三007 让胜(+1) @1.45 × 周三008 让胜(+1) @2.33。</div></div>
+        <div class="pm-cell"><div class="k">第一名与第二名的 pO 差</div><div class="v"><button type="button" class="pk-num" data-pk="gap" aria-expanded="false" aria-controls="pkd-gap">0.0190</button></div><div class="pk-detail" id="pkd-gap" role="note">0.8985 − 0.8795 = 0.0190。差距越小，第一名越容易被第二名换掉。</div></div>
+        <div class="pm-cell"><div class="k">换成比例去水后的第一名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="prop" aria-expanded="false" aria-controls="pkd-prop">0.8957</button></div><div class="pk-detail" id="pkd-prop" role="note">换成比例去水后，第一名仍是同一张，pO 0.8957。</div></div>
+      </div>
+      <div class="pm-sub">两种去水方法下，最高 pO 都在 0.85 以上，没有因为换去水方法而跨过门槛。这些数字只说明排序有多容易换人，不说明找到了更稳的票。</div>
+    </div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">POSITION · 正式单在全部合法 2 串 1 中的位置</div>
+      <h3>同一天保护腿、不同场次、合赔在 2 到 4 之间，共 <button type="button" class="pk-num" data-pk="n96" aria-expanded="false" aria-controls="pkd-n96">96</button> 组</h3>
+      <div class="pk-detail" id="pkd-n96" role="note">范围：同一天保护腿、不同场次、合赔在 2 到 4 之间的全部 2 串 1，共 96 组。</div>
+      <div class="pm-grid">
+        <div class="pm-cell"><div class="k">中位数</div><div class="v">0.8013</div></div>
+        <div class="pm-cell"><div class="k">75 分位</div><div class="v">0.8263</div></div>
+        <div class="pm-cell"><div class="k">90 分位</div><div class="v">0.8559</div></div>
+        <div class="pm-cell"><div class="k">正式单分位（包含自身）</div><div class="v"><button type="button" class="pk-num" data-pk="pct" aria-expanded="false" aria-controls="pkd-pct">100%</button></div><div class="pk-detail" id="pkd-pct" role="note">正式单 pO 0.8985 是这 96 组里的最高值，包含自身的分位是 100%。</div></div>
+      </div>
+      <div class="pm-sub">这只说明它在这批报价组合里相对靠前，不是正期望。</div>
+    </div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">LAG RACERS · 滞后类赛车触发强度</div>
+      <h3>三辆滞后类赛车今天都没有触发</h3>
+      <ul class="pm-list">
+        <li>Gaspar Noé：未触发。15 分钟 Δp 峰值 +0.00 个百分点，低于 2.5。扫描窗 10:35–11:10。</li>
+        <li>Philip Seymour Hoffman：未触发。延迟 6 分钟后的最优合 pO 0.8986，低于 1.00。</li>
+        <li>Denis Villeneuve：未触发。Δp 最大 +0.13 个百分点，低于 2.0。</li>
+      </ul>
+      <div class="pm-sub">三辆都没有触发，所以没有触发当时的强度可标，也没有触发后 6 分钟是否跟价可补。</div>
+    </div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">HISTORICAL SIMILARITY · 历史相似盘口对照</div>
+      <h3>两条腿各找到 1 场相似的已结算场次</h3>
+      <div class="pm-tag">仅历史对照，不进入今日排序</div>
+      <div class="pm-sub">相似必须同时满足：相同让球方向与让球数；平博去水概率在当前值 ±3 个百分点以内；体彩赔率在当前值 ±0.10 以内；同一联赛名称；已结算，且交付的赛前记录同时有平博去水概率和体彩赔率。历史赔率用该日交付的赛前记录，不用收盘价。检索范围是 2026-11-26 至 2026-12-29 的交付包，同一场比赛只计一次。</div>
+
+      <div class="pm-leg">
+        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
+        <div class="pm-lead">英超。当前平博去水概率 0.4108，体彩 2.33。相似场次 <button type="button" class="pk-num" data-pk="s8" aria-expanded="false" aria-controls="pkd-s8">1 场</button>，样本不足（少于 15 场），不显示比例。</div>
+        <div class="pk-detail" id="pkd-s8" role="note">同联赛、同为让胜(+1) 的历史场次共 21 场，满足全部五条的有 1 场。窗口：概率 0.3808 到 0.4408，赔率 2.23 到 2.43。</div>
+        <div class="pm-scroll"><table class="pm-table">
+          <thead><tr><th>交付日</th><th>编号</th><th>对阵</th><th>当时体彩</th><th>当时平博去水概率</th><th>最终比分</th><th>让胜(+1) 是否赢</th><th>全场平局</th><th>让平</th></tr></thead>
+          <tbody><tr><td>2026-12-27</td><td>周日003</td><td>考文垂 vs 切尔西</td><td>2.27</td><td>0.4160</td><td>1-3</td><td>否（让负）</td><td>否</td><td>否</td></tr></tbody>
+        </table></div>
+        <div class="pm-sub">考文垂 1-3 切尔西，主队受让 1 球后仍负，让胜(+1) 没有赢。比分来自 12-28 交付包的昨日复盘。</div>
+      </div>
+
+      <div class="pm-leg">
+        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
+        <div class="pm-lead">葡超。当前平博去水概率 0.6611，体彩 1.42。相似场次 <button type="button" class="pk-num" data-pk="s9" aria-expanded="false" aria-controls="pkd-s9">1 场</button>，样本不足（少于 15 场），不显示比例。</div>
+        <div class="pk-detail" id="pkd-s9" role="note">同联赛、同为让胜(+1) 的历史场次共 8 场，满足全部五条的有 1 场。窗口：概率 0.6311 到 0.6911，赔率 1.32 到 1.52。</div>
+        <div class="pm-scroll"><table class="pm-table">
+          <thead><tr><th>交付日</th><th>编号</th><th>对阵</th><th>当时体彩</th><th>当时平博去水概率</th><th>最终比分</th><th>让胜(+1) 是否赢</th><th>全场平局</th><th>让平</th></tr></thead>
+          <tbody><tr><td>2026-12-29</td><td>周二003</td><td>卡萨皮亚 vs 法马利康</td><td>1.48</td><td>0.6317</td><td>2-2</td><td>是（让胜）</td><td>是</td><td>否</td></tr></tbody>
+        </table></div>
+        <div class="pm-sub">2-2，主队受让 1 球后让胜成立，全场平局。概率差 2.94 个百分点，贴近 ±3 的边界。这一场和今日 009 的让球概率都是泊松回退值。比分来自 12-30 交付包的昨日复盘。</div>
+      </div>
+    </div>
+
+
+    <div class="card pm-card" id="cross-league-similarity">
+      <div class="section-kicker">CROSS-LEAGUE SIMILARITY · 跨联赛历史相似盘口</div>
+      <h3>跨联赛相似场次，和同一联赛子集并排对照</h3>
+      <div class="pm-tag">仅历史对照，不进入今日排序</div>
+      <div class="pm-sub">跨联赛定义：相同让球选项让胜(+1)；平博去水概率在当前值 ±3 个百分点以内；体彩赔率在当前值 ±0.10 以内；不限制联赛，但写出联赛名称；用当时交付的赛前记录；只取已结算场次。同一场只计一次。少于 15 场写样本不足，不显示比例。点一下或悬停数量，可以看到联赛名称和是否打穿。</div>
+
+      <div class="pm-leg">
+        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
+        <div class="pm-compare">
+          <div class="pm-pane">
+            <h5>跨联赛</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x8" aria-expanded="false" aria-controls="pkd-x8">5 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pm-sub">按距今天数：近30天 4 场，30-90天 1 场，更早 0 场。</div>
+            <div class="pk-detail" id="pkd-x8" role="note">
+              <ul class="pm-mini">
+                <li>英冠 · 沃特福德 vs 伍尔弗汉普顿 · 打穿 · 平博去水概率 0.3850 · 距今 1 天 · 近30天</li>
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
+                <li>德甲 · 沙尔克04 vs 多特蒙德 · 未打穿（让平） · 平博去水概率 0.3873 · 距今 24 天 · 近30天</li>
+                <li>意甲 · 博洛尼亚 vs 罗马 · 打穿 · 平博去水概率 0.4353 · 距今 26 天 · 近30天</li>
+                <li>欧罗巴 · 萨迪纳摩 vs 勒沃库森 · 未打穿 · 平博去水概率 0.4260 · 距今 34 天 · 30-90天</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pm-pane">
+            <h5>同一联赛子集</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y8" aria-expanded="false" aria-controls="pkd-y8">1 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-y8" role="note">
+              <ul class="pm-mini">
+                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-leg">
+        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
+        <div class="pm-compare">
+          <div class="pm-pane">
+            <h5>跨联赛</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x9" aria-expanded="false" aria-controls="pkd-x9">12 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pm-sub">按距今天数：近30天 11 场，30-90天 1 场，更早 0 场。</div>
+            <div class="pk-detail" id="pkd-x9" role="note">
+              <ul class="pm-mini">
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
+                <li>意甲 · 亚特兰大 vs 那不勒斯 · 打穿 · 平博去水概率 0.6424 · 距今 10 天 · 近30天</li>
+                <li>澳超 · 墨尔本城 vs 墨胜利 · 打穿 · 平博去水概率 0.6673 · 距今 11 天 · 近30天</li>
+                <li>意甲 · AC米兰 vs 科莫 · 打穿 · 平博去水概率 0.6568 · 距今 11 天 · 近30天</li>
+                <li>西甲 · 西班牙人 vs 维戈塞尔塔 · 打穿 · 平博去水概率 0.6825 · 距今 16 天 · 近30天</li>
+                <li>挪超 · 利勒斯特 vs 特罗姆瑟 · 未打穿 · 平博去水概率 0.6387 · 距今 17 天 · 近30天</li>
+                <li>英冠 · 斯托克城 vs 西布罗姆 · 打穿 · 平博去水概率 0.6337 · 距今 18 天 · 近30天</li>
+                <li>英冠 · 博尔顿 vs 雷克斯 · 打穿 · 平博去水概率 0.6392 · 距今 19 天 · 近30天</li>
+                <li>欧冠 · 贝蒂斯 vs 科莫 · 打穿 · 平博去水概率 0.6353 · 距今 21 天 · 近30天</li>
+                <li>欧冠 · 多特蒙德 vs 国际米兰 · 打穿 · 平博去水概率 0.6433 · 距今 21 天 · 近30天</li>
+                <li>欧冠 · 维京 vs 费耶诺德 · 打穿 · 平博去水概率 0.6732 · 距今 22 天 · 近30天</li>
+                <li>日乙 · 湘南海洋 vs 富山胜利 · 未打穿（让平） · 平博去水概率 0.6430 · 距今 31 天 · 30-90天</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pm-pane">
+            <h5>同一联赛子集</h5>
+            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y9" aria-expanded="false" aria-controls="pkd-y9">1 场</button></div>
+            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
+            <div class="pk-detail" id="pkd-y9" role="note">
+              <ul class="pm-mini">
+                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pm-leg" id="joint-similarity">
+        <h4>两腿联合相似</h4>
+        <div class="pm-lead">两条正式单腿同时满足相似条件的历史场次对 <button type="button" class="pk-num" data-pk="jp" aria-expanded="false" aria-controls="pkd-jp">60 对</button></div>
+        <div class="pk-detail" id="pkd-jp" role="note">一对 = 一场与周三008 跨联赛相似的历史场次，配一场与周三009 跨联赛相似的历史场次，两场是不同的历史场次。不要求它们曾组成历史串关。5 × 12 = 60。全部 60 对列在当日赛前记录第 6 节。</div>
+        <div class="pm-sub">更窄读法，只算同一个交付日出现的两场：1 对。2026-12-29，英冠 沃特福德 vs 伍尔弗汉普顿 配 葡超 卡萨皮亚 vs 法马利康。记录数用上面的 60 对。</div>
+      </div>
+    </div>
+
+    <div class="card pm-card">
+      <div class="section-kicker">PLAIN NOTES · 人话说明</div>
+      <h3>这两条腿是什么样的盘口</h3>
+      <div class="pm-leg">
+        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
+        <div class="pm-plain">英超，主队伊普斯维奇受让 1 球。让胜(+1) 要主队不败才算赢：伊普斯维奇赢球或打平都可以，切尔西只赢 1 球时这一腿算让平、不算赢。本场常规胜平负仅过关，不可单关。交付记录没有单列让球玩法的单关状态，这里不据此推断让球能否单关。平博给这一腿的去水概率约 41.1%，体彩赔率 2.33，单腿 pO <button type="button" class="pk-num" data-pk="l8" aria-expanded="false" aria-controls="pkd-l8">0.9572</button>，在今日 18 条保护腿里单腿 pO 排第 1。今日 96 组合赔在 2 到 4 之间的合法 2 串 1 里，有 22 组包含这一腿，其中排第 1、第 2、第 3 的三组都包含它。这一腿的平博概率来自平博客端多档亚盘。</div>
+        <div class="pk-detail" id="pkd-l8" role="note">单腿 pO = 体彩赔率 × 平博去水概率。0.9572 仍低于 1。</div>
+      </div>
+      <div class="pm-leg">
+        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
+        <div class="pm-plain">葡超，主队埃斯托里尔受让 1 球。让胜(+1) 要主队不败才算赢：埃斯托里尔赢球或打平都可以，阿尔维卡只赢 1 球时这一腿算让平、不算赢。本场常规胜平负仅过关，不可单关。交付记录没有单列让球玩法的单关状态，这里不据此推断让球能否单关。平博给这一腿的去水概率约 66.1%，体彩赔率 1.42，单腿 pO <button type="button" class="pk-num" data-pk="l9" aria-expanded="false" aria-controls="pkd-l9">0.9388</button>，在今日 18 条保护腿里单腿 pO 排第 2。今日 96 组合赔在 2 到 4 之间的合法 2 串 1 里，有 20 组包含这一腿，其中最好的一组排全场第 1，就是正式单。这一腿的平博概率是泊松回退值：雷达没有对应副线，用 1X2 和大小球推算，只作观察口径。</div>
+        <div class="pk-detail" id="pkd-l9" role="note">单腿 pO = 体彩赔率 × 平博去水概率。0.9388 仍低于 1。</div>
       </div>
     </div>
   </section>
@@ -1261,7 +1449,7 @@ function pk76EvBadgesHtml(pO, paperThr) {
   const ev = p - 1;
   const evTxt = (ev >= 0 ? "+" : "") + ev.toFixed(3);
   return '<span class="ev-badge ' + (paperOk ? "paper-ok" : "ev-neg") + '">纸面门槛 ' + (paperOk ? "过" : "未过") + "（≥" + thr.toFixed(2) + "）</span>" +
-    '<span class="ev-badge ' + (evPos ? "ev-pos" : "ev-neg") + '">相对平博' + (evPos ? "有正期望" : "无正期望") + "（pO≥1）</span>" +
+    '<span class="ev-badge ' + (evPos ? "ev-pos" : "ev-neg") + '">相对平博' + (evPos ? "有正期望" : "无正期望") + "（正期望门槛 pO≥1）</span>" +
     '<span class="ev-badge ' + (evPos ? "ev-pos" : "ev-neg") + '">期望/元 ' + evTxt + "</span>";
 }
 function pk76ClvHtml(clv) {
@@ -6861,194 +7049,6 @@ async function pk73AfterRefresh() {
 
   
 <script>try { acctBindUi(); /* post-modal */ refreshAccountPill(); } catch (e) { console.warn(e); }</script>
-  <!-- ==================== VIEW: PRE-MATCH RECORD (PK-84, display only) ==================== -->
-  <section id="view-prematch" class="view">
-    <div class="sub-head">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-sm" data-jump="home">← 返回主页</button>
-        <div>
-          <div class="section-kicker">PRE-MATCH RECORD · 赛前记录（只展示，不改出票）</div>
-          <div class="section-h2">赛前记录 · 2026-12-30</div>
-        </div>
-      </div>
-      <span class="pill">交付后补写</span>
-    </div>
-
-    <div class="pm-note">这份记录写于 2026-12-30 下午（北京时间），在当日早盘交付之后。它不是出票当时留下的记录。数据来自当日交付包，体彩 11:09、雷达 11:10 的快照。锁死规则、RankScore 和正式单都没有改。点一下或把鼠标放到金色数字上，可以看到这一行的说明。</div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">FORMAL TICKET · 今日正式单</div>
-      <h3>周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33 × 周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42</h3>
-      <div class="pm-lead">合赔 3.3086，联合平博概率 0.2716，pO <button type="button" class="pk-num" data-pk="po" aria-expanded="false" aria-controls="pkd-po">0.8985</button>。</div>
-      <div class="pk-detail" id="pkd-po" role="note">pO = 体彩合赔 × 联合平博去水概率 = 3.3086 × 0.2716 ≈ 0.8985。低于 1，表示按平博去水概率算，这张票是负期望。</div>
-      <div class="pm-sub">这是相对平博去水、负期望集合内的可复查排序。pO 在 0.85 与 1 之间，不代表正期望。</div>
-    </div>
-
-    <div class="pm-fixedline" id="pm-fixed-three">全组合分位 100%　·　与第二名的pO差 0.0190　·　跨联赛相似场次 008 不足（5） / 009 不足（12）</div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">FRAGILITY · 脆弱性</div>
-      <h3>第一名和第二名差多少，换去水方法会不会换人</h3>
-      <div class="pm-grid">
-        <div class="pm-cell"><div class="k">第一名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="r1" aria-expanded="false" aria-controls="pkd-r1">0.8985</button></div><div class="pk-detail" id="pkd-r1" role="note">第一名：周三008 让胜(+1) @2.33 × 周三009 让胜(+1) @1.42。</div></div>
-        <div class="pm-cell"><div class="k">第二名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="r2" aria-expanded="false" aria-controls="pkd-r2">0.8795</button></div><div class="pk-detail" id="pkd-r2" role="note">第二名：周三007 让胜(+1) @1.45 × 周三008 让胜(+1) @2.33。</div></div>
-        <div class="pm-cell"><div class="k">第一名与第二名的 pO 差</div><div class="v"><button type="button" class="pk-num" data-pk="gap" aria-expanded="false" aria-controls="pkd-gap">0.0190</button></div><div class="pk-detail" id="pkd-gap" role="note">0.8985 − 0.8795 = 0.0190。差距越小，第一名越容易被第二名换掉。</div></div>
-        <div class="pm-cell"><div class="k">换成比例去水后的第一名 pO</div><div class="v"><button type="button" class="pk-num" data-pk="prop" aria-expanded="false" aria-controls="pkd-prop">0.8957</button></div><div class="pk-detail" id="pkd-prop" role="note">换成比例去水后，第一名仍是同一张，pO 0.8957。</div></div>
-      </div>
-      <div class="pm-sub">两种去水方法下，最高 pO 都在 0.85 以上，没有因为换去水方法而跨过门槛。这些数字只说明排序有多容易换人，不说明找到了更稳的票。</div>
-    </div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">POSITION · 正式单在全部合法 2 串 1 中的位置</div>
-      <h3>同一天保护腿、不同场次、合赔在 2 到 4 之间，共 <button type="button" class="pk-num" data-pk="n96" aria-expanded="false" aria-controls="pkd-n96">96</button> 组</h3>
-      <div class="pk-detail" id="pkd-n96" role="note">范围：同一天保护腿、不同场次、合赔在 2 到 4 之间的全部 2 串 1，共 96 组。</div>
-      <div class="pm-grid">
-        <div class="pm-cell"><div class="k">中位数</div><div class="v">0.8013</div></div>
-        <div class="pm-cell"><div class="k">75 分位</div><div class="v">0.8263</div></div>
-        <div class="pm-cell"><div class="k">90 分位</div><div class="v">0.8559</div></div>
-        <div class="pm-cell"><div class="k">正式单分位（包含自身）</div><div class="v"><button type="button" class="pk-num" data-pk="pct" aria-expanded="false" aria-controls="pkd-pct">100%</button></div><div class="pk-detail" id="pkd-pct" role="note">正式单 pO 0.8985 是这 96 组里的最高值，包含自身的分位是 100%。</div></div>
-      </div>
-      <div class="pm-sub">这只说明它在这批报价组合里相对靠前，不是正期望。</div>
-    </div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">LAG RACERS · 滞后类赛车触发强度</div>
-      <h3>三辆滞后类赛车今天都没有触发</h3>
-      <ul class="pm-list">
-        <li>Gaspar Noé：未触发。15 分钟 Δp 峰值 +0.00 个百分点，低于 2.5。扫描窗 10:35–11:10。</li>
-        <li>Philip Seymour Hoffman：未触发。延迟 6 分钟后的最优合 pO 0.8986，低于 1.00。</li>
-        <li>Denis Villeneuve：未触发。Δp 最大 +0.13 个百分点，低于 2.0。</li>
-      </ul>
-      <div class="pm-sub">三辆都没有触发，所以没有触发当时的强度可标，也没有触发后 6 分钟是否跟价可补。</div>
-    </div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">HISTORICAL SIMILARITY · 历史相似盘口对照</div>
-      <h3>两条腿各找到 1 场相似的已结算场次</h3>
-      <div class="pm-tag">仅历史对照，不进入今日排序</div>
-      <div class="pm-sub">相似必须同时满足：相同让球方向与让球数；平博去水概率在当前值 ±3 个百分点以内；体彩赔率在当前值 ±0.10 以内；同一联赛名称；已结算，且交付的赛前记录同时有平博去水概率和体彩赔率。历史赔率用该日交付的赛前记录，不用收盘价。检索范围是 2026-11-26 至 2026-12-29 的交付包，同一场比赛只计一次。</div>
-
-      <div class="pm-leg">
-        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
-        <div class="pm-lead">英超。当前平博去水概率 0.4108，体彩 2.33。相似场次 <button type="button" class="pk-num" data-pk="s8" aria-expanded="false" aria-controls="pkd-s8">1 场</button>，样本不足（少于 15 场），不显示比例。</div>
-        <div class="pk-detail" id="pkd-s8" role="note">同联赛、同为让胜(+1) 的历史场次共 21 场，满足全部五条的有 1 场。窗口：概率 0.3808 到 0.4408，赔率 2.23 到 2.43。</div>
-        <div class="pm-scroll"><table class="pm-table">
-          <thead><tr><th>交付日</th><th>编号</th><th>对阵</th><th>当时体彩</th><th>当时平博去水概率</th><th>最终比分</th><th>让胜(+1) 是否赢</th><th>全场平局</th><th>让平</th></tr></thead>
-          <tbody><tr><td>2026-12-27</td><td>周日003</td><td>考文垂 vs 切尔西</td><td>2.27</td><td>0.4160</td><td>1-3</td><td>否（让负）</td><td>否</td><td>否</td></tr></tbody>
-        </table></div>
-        <div class="pm-sub">考文垂 1-3 切尔西，主队受让 1 球后仍负，让胜(+1) 没有赢。比分来自 12-28 交付包的昨日复盘。</div>
-      </div>
-
-      <div class="pm-leg">
-        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
-        <div class="pm-lead">葡超。当前平博去水概率 0.6611，体彩 1.42。相似场次 <button type="button" class="pk-num" data-pk="s9" aria-expanded="false" aria-controls="pkd-s9">1 场</button>，样本不足（少于 15 场），不显示比例。</div>
-        <div class="pk-detail" id="pkd-s9" role="note">同联赛、同为让胜(+1) 的历史场次共 8 场，满足全部五条的有 1 场。窗口：概率 0.6311 到 0.6911，赔率 1.32 到 1.52。</div>
-        <div class="pm-scroll"><table class="pm-table">
-          <thead><tr><th>交付日</th><th>编号</th><th>对阵</th><th>当时体彩</th><th>当时平博去水概率</th><th>最终比分</th><th>让胜(+1) 是否赢</th><th>全场平局</th><th>让平</th></tr></thead>
-          <tbody><tr><td>2026-12-29</td><td>周二003</td><td>卡萨皮亚 vs 法马利康</td><td>1.48</td><td>0.6317</td><td>2-2</td><td>是（让胜）</td><td>是</td><td>否</td></tr></tbody>
-        </table></div>
-        <div class="pm-sub">2-2，主队受让 1 球后让胜成立，全场平局。概率差 2.94 个百分点，贴近 ±3 的边界。这一场和今日 009 的让球概率都是泊松回退值。比分来自 12-30 交付包的昨日复盘。</div>
-      </div>
-    </div>
-
-
-    <div class="card pm-card" id="cross-league-similarity">
-      <div class="section-kicker">CROSS-LEAGUE SIMILARITY · 跨联赛历史相似盘口</div>
-      <h3>跨联赛相似场次，和同一联赛子集并排对照</h3>
-      <div class="pm-tag">仅历史对照，不进入今日排序</div>
-      <div class="pm-sub">跨联赛定义：相同让球选项让胜(+1)；平博去水概率在当前值 ±3 个百分点以内；体彩赔率在当前值 ±0.10 以内；不限制联赛，但写出联赛名称；用当时交付的赛前记录；只取已结算场次。同一场只计一次。少于 15 场写样本不足，不显示比例。点一下或悬停数量，可以看到联赛名称和是否打穿。</div>
-
-      <div class="pm-leg">
-        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
-        <div class="pm-compare">
-          <div class="pm-pane">
-            <h5>跨联赛</h5>
-            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x8" aria-expanded="false" aria-controls="pkd-x8">5 场</button></div>
-            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
-            <div class="pm-sub">按距今天数：近30天 4 场，30-90天 1 场，更早 0 场。</div>
-            <div class="pk-detail" id="pkd-x8" role="note">
-              <ul class="pm-mini">
-                <li>英冠 · 沃特福德 vs 伍尔弗汉普顿 · 打穿 · 平博去水概率 0.3850 · 距今 1 天 · 近30天</li>
-                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
-                <li>德甲 · 沙尔克04 vs 多特蒙德 · 未打穿（让平） · 平博去水概率 0.3873 · 距今 24 天 · 近30天</li>
-                <li>意甲 · 博洛尼亚 vs 罗马 · 打穿 · 平博去水概率 0.4353 · 距今 26 天 · 近30天</li>
-                <li>欧罗巴 · 萨迪纳摩 vs 勒沃库森 · 未打穿 · 平博去水概率 0.4260 · 距今 34 天 · 30-90天</li>
-              </ul>
-            </div>
-          </div>
-          <div class="pm-pane">
-            <h5>同一联赛子集</h5>
-            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y8" aria-expanded="false" aria-controls="pkd-y8">1 场</button></div>
-            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
-            <div class="pk-detail" id="pkd-y8" role="note">
-              <ul class="pm-mini">
-                <li>英超 · 考文垂 vs 切尔西 · 未打穿 · 平博去水概率 0.4160 · 距今 3 天 · 近30天</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pm-leg">
-        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
-        <div class="pm-compare">
-          <div class="pm-pane">
-            <h5>跨联赛</h5>
-            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="x9" aria-expanded="false" aria-controls="pkd-x9">12 场</button></div>
-            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
-            <div class="pm-sub">按距今天数：近30天 11 场，30-90天 1 场，更早 0 场。</div>
-            <div class="pk-detail" id="pkd-x9" role="note">
-              <ul class="pm-mini">
-                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
-                <li>意甲 · 亚特兰大 vs 那不勒斯 · 打穿 · 平博去水概率 0.6424 · 距今 10 天 · 近30天</li>
-                <li>澳超 · 墨尔本城 vs 墨胜利 · 打穿 · 平博去水概率 0.6673 · 距今 11 天 · 近30天</li>
-                <li>意甲 · AC米兰 vs 科莫 · 打穿 · 平博去水概率 0.6568 · 距今 11 天 · 近30天</li>
-                <li>西甲 · 西班牙人 vs 维戈塞尔塔 · 打穿 · 平博去水概率 0.6825 · 距今 16 天 · 近30天</li>
-                <li>挪超 · 利勒斯特 vs 特罗姆瑟 · 未打穿 · 平博去水概率 0.6387 · 距今 17 天 · 近30天</li>
-                <li>英冠 · 斯托克城 vs 西布罗姆 · 打穿 · 平博去水概率 0.6337 · 距今 18 天 · 近30天</li>
-                <li>英冠 · 博尔顿 vs 雷克斯 · 打穿 · 平博去水概率 0.6392 · 距今 19 天 · 近30天</li>
-                <li>欧冠 · 贝蒂斯 vs 科莫 · 打穿 · 平博去水概率 0.6353 · 距今 21 天 · 近30天</li>
-                <li>欧冠 · 多特蒙德 vs 国际米兰 · 打穿 · 平博去水概率 0.6433 · 距今 21 天 · 近30天</li>
-                <li>欧冠 · 维京 vs 费耶诺德 · 打穿 · 平博去水概率 0.6732 · 距今 22 天 · 近30天</li>
-                <li>日乙 · 湘南海洋 vs 富山胜利 · 未打穿（让平） · 平博去水概率 0.6430 · 距今 31 天 · 30-90天</li>
-              </ul>
-            </div>
-          </div>
-          <div class="pm-pane">
-            <h5>同一联赛子集</h5>
-            <div class="pm-lead">相似场次 <button type="button" class="pk-num" data-pk="y9" aria-expanded="false" aria-controls="pkd-y9">1 场</button></div>
-            <div class="pm-sub">样本不足（少于 15 场），不显示比例。</div>
-            <div class="pk-detail" id="pkd-y9" role="note">
-              <ul class="pm-mini">
-                <li>葡超 · 卡萨皮亚 vs 法马利康 · 打穿 · 平博去水概率 0.6317 · 距今 1 天 · 近30天</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="pm-leg" id="joint-similarity">
-        <h4>两腿联合相似</h4>
-        <div class="pm-lead">两条正式单腿同时满足相似条件的历史场次对 <button type="button" class="pk-num" data-pk="jp" aria-expanded="false" aria-controls="pkd-jp">60 对</button></div>
-        <div class="pk-detail" id="pkd-jp" role="note">一对 = 一场与周三008 跨联赛相似的历史场次，配一场与周三009 跨联赛相似的历史场次，两场是不同的历史场次。不要求它们曾组成历史串关。5 × 12 = 60。全部 60 对列在当日赛前记录第 6 节。</div>
-        <div class="pm-sub">更窄读法，只算同一个交付日出现的两场：1 对。2026-12-29，英冠 沃特福德 vs 伍尔弗汉普顿 配 葡超 卡萨皮亚 vs 法马利康。记录数用上面的 60 对。</div>
-      </div>
-    </div>
-
-    <div class="card pm-card">
-      <div class="section-kicker">PLAIN NOTES · 人话说明</div>
-      <h3>这两条腿是什么样的盘口</h3>
-      <div class="pm-leg">
-        <h4>周三008 伊普斯维奇 vs 切尔西 让胜(+1)</h4>
-        <div class="pm-plain">英超，主队伊普斯维奇受让 1 球。让胜(+1) 要主队不败才算赢：伊普斯维奇赢球或打平都可以，切尔西只赢 1 球时这一腿算让平、不算赢。本场常规胜平负仅过关，不可单关。交付记录没有单列让球玩法的单关状态，这里不据此推断让球能否单关。平博给这一腿的去水概率约 41.1%，体彩赔率 2.33，单腿 pO <button type="button" class="pk-num" data-pk="l8" aria-expanded="false" aria-controls="pkd-l8">0.9572</button>，在今日 18 条保护腿里单腿 pO 排第 1。今日 96 组合赔在 2 到 4 之间的合法 2 串 1 里，有 22 组包含这一腿，其中排第 1、第 2、第 3 的三组都包含它。这一腿的平博概率来自平博客端多档亚盘。</div>
-        <div class="pk-detail" id="pkd-l8" role="note">单腿 pO = 体彩赔率 × 平博去水概率。0.9572 仍低于 1。</div>
-      </div>
-      <div class="pm-leg">
-        <h4>周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1)</h4>
-        <div class="pm-plain">葡超，主队埃斯托里尔受让 1 球。让胜(+1) 要主队不败才算赢：埃斯托里尔赢球或打平都可以，阿尔维卡只赢 1 球时这一腿算让平、不算赢。本场常规胜平负仅过关，不可单关。交付记录没有单列让球玩法的单关状态，这里不据此推断让球能否单关。平博给这一腿的去水概率约 66.1%，体彩赔率 1.42，单腿 pO <button type="button" class="pk-num" data-pk="l9" aria-expanded="false" aria-controls="pkd-l9">0.9388</button>，在今日 18 条保护腿里单腿 pO 排第 2。今日 96 组合赔在 2 到 4 之间的合法 2 串 1 里，有 20 组包含这一腿，其中最好的一组排全场第 1，就是正式单。这一腿的平博概率是泊松回退值：雷达没有对应副线，用 1X2 和大小球推算，只作观察口径。</div>
-        <div class="pk-detail" id="pkd-l9" role="note">单腿 pO = 体彩赔率 × 平博去水概率。0.9388 仍低于 1。</div>
-      </div>
-    </div>
-  </section>
 
 <nav class="bottom-nav" aria-label="底部主导航">
     <button class="bnav-btn active" data-view="home">
