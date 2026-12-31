@@ -8389,6 +8389,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     return { label: lab, p: p[i], O: odds, side: ["胜", "平", "负"][i] };
   }
   function valuePick(m) {
+    if (window.pk92ExactTop) return window.pk92ExactTop(m);
     var m4 = m.mainline_4opt || {};
     return m4.top_pick || null;
   }
@@ -8403,7 +8404,10 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     var h = '<div class="pk91-lines">';
     if (ml) h += '<div class="pk91-line"><span class="k">最可能</span><span class="v">' + esc(ml.label) + '<small> · 平博 ' + pct(ml.p) + (ml.O ? ' · 体彩 @' + esc(ml.O) : '') + '</small></span></div>';
     if (vp) h += '<div class="pk91-line"><span class="k alt">最划算</span><span class="v">' + esc(vp.pick) + ' @' + esc(vp.O) + '<small> · 平博 ' + pct(vp.p) + ' · pO ' + Number(vp.pO).toFixed(3) + ' · 离公允价最近，不代表最可能</small></span></div>';
+    else if (window.pk92EstTop && window.pk92EstTop(m)) h += '<div class="pk91-line"><span class="k alt">最划算</span><span class="v">平博精确盘口里没有可选方向</span></div>';
     else h += '<div class="pk91-line"><span class="k alt">最划算</span><span class="v">可选方向都被避雷拦下</span></div>';
+    var eo = window.pk92EstTop ? window.pk92EstTop(m) : null;
+    if (eo) h += '<div class="pk91-line pk92-estline"><span class="k alt">估算参考</span><span class="v">' + esc(eo.pick) + ' @' + esc(eo.O) + '<span class="pk92-est">估算</span><small> · pO ' + Number(eo.pO).toFixed(3) + ' · 缺平博对应亚盘，由模型推算，不参与最划算排序</small></span></div>';
     return h + '</div>';
   }
 
@@ -8866,7 +8870,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         var ri = await fetch("data/radar/index.json?_=" + Date.now(), { cache: "no-store" });
         if (ri.ok) { var ij = await ri.json(); days = Object.keys(ij.days || {}).sort().reverse(); }
       } catch (e) {}
-      ["20261231", "20261230"].forEach(function (x) { if (days.indexOf(x) < 0) days.push(x); });
+      [t.replace(/-/g, ""), "20261231", "20261230"].forEach(function (x) { if (days.indexOf(x) < 0) days.push(x); });
       var tc = t.replace(/-/g, "");
       days = days.filter(function (x) { return x <= tc; });
       for (var i = 0; i < days.length; i++) {
@@ -8912,6 +8916,286 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
   setInterval(schedule, 4000);
   setTimeout(fallbackLatest, 12000);
+})();
+</script>
+<style id="pk92-style">
+.pk92-est { display:inline-block; font-size:10px; line-height:1.4; color:var(--muted); border:1px solid var(--border); border-radius:4px; padding:0 4px; margin-left:4px; font-weight:500; white-space:nowrap; vertical-align:baseline; opacity:.85; }
+.pk92-estline .v { color: var(--muted); }
+.pk92-note { font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.5; display:block; }
+.pk92-date { position:relative; display:inline-flex; align-items:center; }
+.pk92-date input { color: transparent !important; min-width: 124px; }
+.pk92-date input::-webkit-datetime-edit, .pk92-date input::-webkit-datetime-edit-fields-wrapper, .pk92-date input::-webkit-datetime-edit-text, .pk92-date input::-webkit-datetime-edit-month-field, .pk92-date input::-webkit-datetime-edit-day-field, .pk92-date input::-webkit-datetime-edit-year-field { color: transparent !important; }
+.pk92-date-txt { position:absolute; left:10px; top:50%; transform:translateY(-50%); pointer-events:none; font-family:var(--mono); font-size:12px; color:var(--text); white-space:nowrap; }
+.pk92-nw { white-space: nowrap; }
+#view-sim .sim-metric .muted.pk92-simlbl { font-size: 11px; line-height: 1.35; }
+</style>
+<script id="pk92-est">
+(function () {
+  "use strict";
+  function matches() { try { return (STATE && STATE.data && STATE.data.matches) || []; } catch (e) { return []; } }
+  function byNo(no) { return matches().find(function (m) { return m.no === no; }) || null; }
+  function ahKeys(m) { return Object.keys((m && m.ah_lines) || {}).map(Number).filter(function (x) { return isFinite(x); }); }
+  function hasLine(m, L) { return ahKeys(m).some(function (k) { return Math.abs(k - L) < 1e-6; }); }
+  function estPick(m, pick, market) {
+    var s = String(pick || ""), mk = String(market || "");
+    if (mk.indexOf("总进球") >= 0 || (/^\d\+?球$/.test(s))) return true;
+    if (!m) return false;
+    if (s.indexOf("让") < 0) {
+      var p = m.pin_1x2_p;
+      return !(p && p.some(function (x) { return x > 0; }));
+    }
+    var rq = Math.trunc(Number(m.rq || 0));
+    var need;
+    if (s.indexOf("让胜") >= 0) need = [rq - 0.5];
+    else if (s.indexOf("让负") >= 0) need = [rq + 0.5];
+    else if (s.indexOf("让平") >= 0) need = [rq - 0.5, rq + 0.5];
+    else return false;
+    if (!ahKeys(m).length) return /泊松|poisson/i.test(String(((m.hcap || {}).p_src) || m.ah_src || ""));
+    return !need.every(function (n) { return hasLine(m, n); });
+  }
+  function opts(m) { return ((m && m.mainline_4opt) || {}).options || []; }
+  function exactTop(m) {
+    var o = opts(m).filter(function (x) { return !x.vetoed && !estPick(m, x.pick, x.market); });
+    o.sort(function (a, b) { return b.rank_score - a.rank_score; });
+    return o[0] || null;
+  }
+  function estTop(m) {
+    var tp = ((m && m.mainline_4opt) || {}).top_pick;
+    if (!tp || !estPick(m, tp.pick, tp.market)) return null;
+    return tp;
+  }
+  window.pk92EstPick = estPick; window.pk92ExactTop = exactTop; window.pk92EstTop = estTop;
+
+  if (typeof p72top === "function") { p72top = function (m) { return exactTop(m); }; }
+  if (typeof p72best4 === "function") {
+    var _b4 = p72best4;
+    p72best4 = function () {
+      var r = _b4(); var best = null;
+      matches().forEach(function (m) {
+        if (!m.mainline_4opt) return;
+        var t = exactTop(m);
+        if (t && (!best || t.rank_score > best.tp.rank_score)) best = { m: m, tp: t };
+      });
+      return { best: best, vetoed: r.vetoed };
+    };
+  }
+  if (typeof p72matchConcl === "function") {
+    p72matchConcl = function (m) {
+      var m4 = (m && m.mainline_4opt) || {};
+      var mp = getMarketProfile(m);
+      var tp = m4.top_pick, ex = exactTop(m), parts = [];
+      if (ex) parts.push("最值得看「" + ex.pick + "」@" + ex.O + "，" + p72worth(ex.pO));
+      else if (tp) parts.push("平博精确盘口里没有可选方向");
+      else parts.push("可选方向都被避雷拦下");
+      if (tp && estPick(m, tp.pick, tp.market)) parts.push("原排序第一「" + tp.pick + "」@" + tp.O + "为估算（缺平博对应亚盘），不参与最划算排序");
+      if (mp && mp.sm_side) parts.push("大资金偏向「" + mp.sm_side + "」" + (mp.sm_dp ? "（" + (mp.sm_dp >= 0 ? "+" : "") + Number(mp.sm_dp).toFixed(1) + "%）" : ""));
+      if (m4.n_vetoed) parts.push("有 " + m4.n_vetoed + " 项逆势方向已避雷");
+      if (mp && mp.action_tag) parts.push(mp.action_tag);
+      return parts.join("；") + "。";
+    };
+  }
+  if (typeof p72optLine === "function") {
+    var _ol = p72optLine;
+    p72optLine = function (m, o) {
+      var h = _ol(m, o);
+      if (o && estPick(m, o.pick, o.market)) h += TAG + (Number(o.pO) >= 1 ? '<span class="pk92-est">不计入正期望</span>' : "");
+      return h;
+    };
+  }
+  var TAG = '<span class="pk92-est">估算</span>';
+  function tag(el) { if (el && !el.querySelector(".pk92-est")) el.insertAdjacentHTML("beforeend", TAG); }
+
+  function matchOf(el) {
+    var n = el;
+    while (n && n !== document.body) {
+      var head = n.querySelector && n.querySelector(".rs-top .mono, .pk91-match .t, .score-top, .ts-title");
+      var t = head ? head.textContent : "";
+      var mm = (t || "").match(/周.\d{3}/);
+      if (mm && byNo(mm[0])) return byNo(mm[0]);
+      n = n.parentElement;
+    }
+    return null;
+  }
+
+  function fixTables() {
+    document.querySelectorAll("table.prob-mini").forEach(function (tb) {
+      var m = null;
+      if (tb.closest("#view-ask")) {
+        var scope = tb.closest(".qa-turn") || tb.parentElement;
+        var pre = "";
+        var w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = w.nextNode())) { if (node.compareDocumentPosition(tb) & Node.DOCUMENT_POSITION_FOLLOWING) pre += node.textContent + " "; else break; }
+        var all = pre.match(/周.\d{3}/g) || [];
+        for (var q = all.length - 1; q >= 0 && !m; q--) m = byNo(all[q]);
+      }
+      if (!m) m = matchOf(tb);
+      if (!m) {
+        var card = tb.closest(".card, .qa-turn, details") || tb.parentElement;
+        var mm = card && (card.textContent.match(/周.\d{3}/) || [])[0];
+        m = mm ? byNo(mm) : null;
+      }
+      if (!m) return;
+      tb.querySelectorAll("tbody tr").forEach(function (tr) {
+        var td = tr.children[0]; if (!td) return;
+        var pick = td.textContent.replace("估算", "").trim();
+        if (!/^让/.test(pick) && !/^(胜|平|负)$/.test(pick)) return;
+        if (!estPick(m, pick)) return;
+        tag(td);
+        var last = tr.children[tr.children.length - 1];
+        if (last) { last.classList.remove("good"); if (/超过回本线/.test(last.textContent) && !/不计入/.test(last.textContent)) last.textContent = last.textContent + "（估算，不计入正期望）"; }
+      });
+      var strip = tb.nextElementSibling;
+      if (strip && strip.classList.contains("div-strip") && !strip.querySelector(".pk92-est")) {
+        var q = (strip.textContent.match(/「(让[^」]+)」/) || [])[1];
+        if (q && estPick(m, q)) strip.insertAdjacentHTML("beforeend", TAG);
+      }
+    });
+    document.querySelectorAll("#view-curves table").forEach(function (tb) {
+      var m = null;
+      try { m = byNo(STATE.curveMatch); } catch (e) {}
+      if (!m) return;
+      tb.querySelectorAll("tbody tr").forEach(function (tr) {
+        var c = tr.children; if (c.length < 5) return;
+        var mk = c[0].textContent, pick = c[1].textContent.trim(), src = c[4];
+        if (/^让球/.test(mk) && /^让/.test(pick) && estPick(m, pick)) tag(src);
+        if (/总进球/.test(mk) && /泊松/.test(src.textContent)) tag(src);
+        if (/胜平负/.test(mk) && /无平博/.test(src.textContent)) tag(src);
+      });
+    });
+  }
+
+  function fixConclusions() {
+    document.querySelectorAll(".plain-concl").forEach(function (el) {
+      var card = el.closest(".rs-card"); if (!card) return;
+      var k = ((card.querySelector(".rs-top .mono") || {}).textContent || "").match(/周.\d{3}/);
+      var m = k && byNo(k[0]); if (!m) return;
+      var tp = (m.mainline_4opt || {}).top_pick;
+      if (!tp || !estPick(m, tp.pick, tp.market)) return;
+      if (el.getAttribute("data-pk92") === m.no + tp.pick) return;
+      if (/原排序第一/.test(el.textContent)) { el.setAttribute("data-pk92", m.no + tp.pick); return; }
+      var ex = exactTop(m);
+      var txt = el.textContent;
+      var re = new RegExp("最划算「" + tp.pick.replace(/[()+\-]/g, "\\$&") + "」@[^，,；;]+，[^；;]*");
+      var rep = ex ? ("最划算「" + ex.pick + "」@" + ex.O + "，" + (typeof p72worth === "function" ? p72worth(ex.pO) : "")) : "平博精确盘口里没有可选方向";
+      if (re.test(txt)) el.textContent = txt.replace(re, rep);
+      el.insertAdjacentHTML("beforeend", '<span class="pk92-note">原排序第一「' + tp.pick + "」@" + tp.O + " 为估算值（缺平博对应亚盘），不参与最划算排序。</span>");
+      el.setAttribute("data-pk92", m.no + tp.pick);
+    });
+  }
+
+  function fixTickets() {
+    var all = ((STATE.data && STATE.data.racers) || []).concat((STATE.data && STATE.data.wildcard_racers) || []);
+    document.querySelectorAll(".ticket-leg").forEach(function (leg) {
+      var b = leg.querySelectorAll("b"); if (b.length < 2) return;
+      var no = b[0].textContent.trim(), pick = b[1].textContent.trim();
+      var m = byNo(no); if (!m) return;
+      var isTot = /球/.test(pick) && pick.indexOf("让") < 0;
+      var miki = false;
+      var rc = leg.closest(".racer-card, .rc-card, [data-racer], details, .card");
+      var rcTxt = rc ? rc.textContent : "";
+      all.forEach(function (r) {
+        if (r.id !== "miki_manojlovic") return;
+        if (!/Miki|米基/.test(rcTxt)) return;
+        (r.tickets || []).concat(r.tickets_live || []).forEach(function (t) {
+          [t.leg1, t.leg2, t].forEach(function (l) { if (l && typeof l === "object" && l.no === no) miki = true; });
+        });
+      });
+      var est = isTot || miki || estPick(m, pick, /让/.test(pick) ? "让球胜平负" : "胜平负");
+      if (!est) return;
+      var srcBox = leg.querySelector(".src-badge");
+      if (srcBox && !leg.querySelector(".pk92-est")) srcBox.insertAdjacentHTML("afterend", TAG);
+      else if (!srcBox && !leg.querySelector(".pk92-est")) leg.insertAdjacentHTML("beforeend", TAG);
+      var blk = leg.closest(".ticket-block");
+      if (blk && !blk.querySelector(".pk92-evnote")) {
+        blk.querySelectorAll(".ev-badge").forEach(function (bd) {
+          if (/正期望|期望\/元/.test(bd.textContent)) { bd.classList.remove("ev-pos"); bd.classList.add("ev-neg"); }
+        });
+        var row = blk.querySelector(".ev-badge");
+        if (row && row.parentElement) row.parentElement.insertAdjacentHTML("beforeend", '<span class="pk92-est pk92-evnote">含估算腿，不计入正期望</span>');
+      }
+    });
+    document.querySelectorAll(".ticket-leg").forEach(function (leg) {
+      var b = leg.querySelectorAll("b"); if (b.length < 2) return;
+      var no = b[0].textContent.trim(), pick = b[1].textContent.trim();
+      var m = byNo(no); if (!m || pick.indexOf("让") < 0) return;
+      if (estPick(m, pick)) return;
+      leg.querySelectorAll(".src-badge").forEach(function (bd) {
+        if (/泊松/.test(bd.textContent)) { bd.textContent = "相邻盘换算"; bd.classList.remove("pois"); bd.classList.add("adj"); bd.setAttribute("title", "该方向所需的平博亚盘线存在，按精确盘口换算"); }
+        if (/仅观察/.test(bd.textContent)) bd.remove();
+      });
+    });
+    document.querySelectorAll(".ts-card.wc").forEach(function (card) {
+      card.querySelectorAll("b").forEach(function (el) {
+        var t = el.textContent;
+        var mm = t.match(/^\s*(周.\d{3})\s+(让\S+)\s*$/);
+        if (!mm || el.querySelector(".pk92-est")) return;
+        var m = byNo(mm[1]); if (m && estPick(m, mm[2])) tag(el);
+      });
+    });
+    document.querySelectorAll(".pk91-formal .legs > div > span:first-child").forEach(function (sp) {
+      if (sp.querySelector(".pk92-est")) return;
+      var t = sp.textContent;
+      var no = (t.match(/周.\d{3}/) || [])[0];
+      var pm = t.match(/(让胜|让负|让平)(?:\([+\-]?\d+\))?|\s(胜|平|负)\s@/);
+      if (!no || !pm) return;
+      var pk = (pm[1] || pm[2]);
+      var m = byNo(no);
+      if (!m) return;
+      if (estPick(m, pk)) tag(sp);
+    });
+  }
+
+  function fixWraps() {
+    document.querySelectorAll(".pk89-clv-leg .m > span:first-child").forEach(function (sp) {
+      if (sp.querySelector(".pk92-nw")) return;
+      var t = sp.textContent;
+      var i = t.lastIndexOf(" · ");
+      if (i < 0) return;
+      var html = sp.innerHTML;
+      var j = html.lastIndexOf(" · ");
+      if (j < 0) return;
+      sp.innerHTML = html.slice(0, j) + '<span class="pk92-nw">' + html.slice(j) + '</span>';
+    });
+    document.querySelectorAll("#view-sim .sim-metric .muted").forEach(function (el) {
+      if (el.classList.contains("pk92-simlbl")) return;
+      if (el.textContent.indexOf("总盈亏（含未结算按成本）") >= 0) {
+        el.innerHTML = '总盈亏<br><span class="pk92-nw">（含未结算按成本）</span>';
+        el.classList.add("pk92-simlbl");
+      }
+    });
+  }
+
+  function fixDate() {
+    var inp = document.getElementById("date-picker");
+    if (!inp) return;
+    if (!inp.parentElement.classList.contains("pk92-date")) {
+      var w = document.createElement("span"); w.className = "pk92-date";
+      inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+      var lab = document.createElement("span"); lab.className = "pk92-date-txt"; w.appendChild(lab);
+    }
+    var lab2 = inp.parentElement.querySelector(".pk92-date-txt");
+    var v = inp.value || "";
+    if (lab2 && lab2.textContent !== v) lab2.textContent = v;
+  }
+
+  var busy = false;
+  function run() {
+    if (busy) return; busy = true;
+    try { fixDate(); } catch (e) { console.warn("pk92 date", e); }
+    try { fixTables(); } catch (e) { console.warn("pk92 tables", e); }
+    try { fixConclusions(); } catch (e) { console.warn("pk92 concl", e); }
+    try { fixTickets(); } catch (e) { console.warn("pk92 tickets", e); }
+    try { fixWraps(); } catch (e) { console.warn("pk92 wraps", e); }
+    busy = false;
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; run(); }, 120); }
+  if (typeof renderAll === "function") { var _r = renderAll; renderAll = function () { var x = _r.apply(this, arguments); schedule(); return x; }; }
+  document.addEventListener("click", schedule, true);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
+  if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  setInterval(schedule, 3000);
 })();
 </script>
 </body>
