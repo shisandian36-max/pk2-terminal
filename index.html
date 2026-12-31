@@ -8136,5 +8136,163 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   setInterval(() => { try { pk87ReadHeartbeat(); } catch (e) {} }, 5 * 60000);
 })();
 </script>
+<style id="pk90-shadow-style">
+#pk90-shadow { margin-top: 10px; }
+#pk90-shadow .pk90-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#pk90-shadow .pk90-cell { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 6px; text-align: center; min-width: 0; }
+#pk90-shadow .pk90-cell .v { font-size: 15px; font-weight: 600; line-height: 1.3; word-break: break-word; }
+#pk90-shadow .pk90-cell .l { font-size: 11px; color: var(--muted, #9aa); margin-top: 3px; }
+#pk90-shadow .pk90-sub { font-size: 11.5px; color: var(--muted, #9aa); margin-top: 6px; line-height: 1.5; }
+#pk90-shadow .pk90-diag { font-size: 13px; margin-top: 8px; line-height: 1.5; }
+#pk90-shadow details { margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 6px; }
+#pk90-shadow summary { cursor: pointer; font-size: 13px; list-style: none; }
+#pk90-shadow summary::-webkit-details-marker { display: none; }
+#pk90-shadow summary::after { content: " ▾"; color: var(--muted, #9aa); }
+#pk90-shadow details[open] summary::after { content: " ▴"; }
+#pk90-shadow .pk90-line { font-size: 12.5px; margin-top: 6px; line-height: 1.55; }
+#pk90-shadow .pk90-line b { display: block; }
+</style>
+<script id="pk90-shadow-js">
+(function () {
+  var DATA = null, loading = false, failed = false, openState = false;
+  var URLS = [
+    "data/shadow/shadow_daily.json",
+    "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/shadow/shadow_daily.json"
+  ];
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function load() {
+    if (loading || DATA || failed) return;
+    loading = true;
+    (function next(i) {
+      if (i >= URLS.length) { loading = false; failed = true; render(); return; }
+      fetch(URLS[i] + "?_=" + Date.now(), { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (j) { DATA = j; loading = false; render(); }).catch(function () { next(i + 1); });
+    })(0);
+  }
+  function bjToday() {
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function lineHtml(name, t) {
+    if (!t) return '<div class="pk90-line"><b>' + name + '</b>未记录</div>';
+    if (t.empty) return '<div class="pk90-line"><b>' + name + '</b>' + esc(t.reason || "空") + '</div>';
+    var clv = (t.clv || []).map(function (c) { return c && c.available ? (c.delta_pp > 0 ? "+" : "") + Number(c.delta_pp).toFixed(2) + "pp" : "无雷达"; }).join(" / ");
+    return '<div class="pk90-line"><b>' + name + (t.issued ? "（已出票）" : "（影子，不下注）") + '</b>' +
+      esc((t.legs || []).join(" × ")) + '<br>合赔 ' + esc(t.O == null ? "—" : Number(t.O).toFixed(3)) +
+      ' · 联合 p ' + esc(t.joint_p == null ? "—" : Number(t.joint_p).toFixed(4)) +
+      ' · pO ' + esc(t.pO == null ? "—" : Number(t.pO).toFixed(4)) +
+      ' · 结果 ' + esc(t.result || "待结算") + (clv ? ' · CLV ' + esc(clv) : '') + '</div>';
+  }
+  function html(day) {
+    var head = '<div class="pk88-k"><span>这张票有多孤立 · ' + esc(day.slice(5)) + '</span><span class="pill">只记录</span></div>';
+    if (!DATA) {
+      return head + '<div class="pk90-sub">' + (failed ? "影子线数据暂时读不到。" : "正在读取影子线数据…") + '</div>';
+    }
+    var e = (DATA.days || {})[day];
+    var dens = (DATA.density || {})[day] || {};
+    var dg = (DATA.diagnostic_10d || {})[day];
+    if (!dg) {
+      var ks = Object.keys(DATA.diagnostic_10d || {}).filter(function (k) { return k <= day; }).sort();
+      dg = ks.length ? DATA.diagnostic_10d[ks[ks.length - 1]] : null;
+    }
+    var body = "";
+    if (!e) {
+      var why = day > (DATA.latest_day || "") ? "当日记录尚未生成" : "当日没有影子线记录";
+      body += '<div class="pk90-three">' +
+        '<div class="pk90-cell"><div class="v">—</div><div class="l">全组合分位</div></div>' +
+        '<div class="pk90-cell"><div class="v">—</div><div class="l">与第二名 pO 差</div></div>' +
+        '<div class="pk90-cell"><div class="v">—</div><div class="l">相似场次</div></div></div>' +
+        '<div class="pk90-sub">' + esc(day) + ' ' + why + '。正式单、影子线 A/B 暂无。</div>';
+    } else {
+      var pct = "—", gap = "—", sim = "—", sub = [];
+      if (dens.has_formal) {
+        if (dens.percentile != null) pct = Math.round(dens.percentile * 100) + "%";
+        if (dens.gap_to_rank2_pO != null) gap = Number(dens.gap_to_rank2_pO).toFixed(4);
+        if (dens.cross_league && dens.cross_league.length) {
+          sim = dens.cross_league.map(function (l) { return l.count; }).join(" / ");
+          sub.push("跨联赛相似：" + dens.cross_league.map(function (l) {
+            return esc(l.leg) + " " + esc(l.count) + " 场（" + esc(l.sample_status) + "），同一联赛 " + esc(l.same_league == null ? "—" : l.same_league);
+          }).join("；"));
+          if (dens.joint_similar_pairs != null) sub.push("两腿联合相似场次对：" + esc(dens.joint_similar_pairs));
+        } else {
+          sim = "待检索";
+        }
+      } else {
+        sub.push(esc(dens.status || (e.formal && e.formal[0] && e.formal[0].reason) || "当日无正式单") + "：分位、pO 差、相似场次不适用。");
+      }
+      var dd = dens.data_delay;
+      if (dd && dd.data_delay_min != null) sub.push("数据延迟 " + esc(dd.data_delay_min) + " 分钟（镜像最新雷达帧 " + esc(dd.latest_ts_bj) + "）");
+      body += '<div class="pk90-three">' +
+        '<div class="pk90-cell"><div class="v">' + pct + '</div><div class="l">全组合分位</div></div>' +
+        '<div class="pk90-cell"><div class="v">' + gap + '</div><div class="l">与第二名 pO 差</div></div>' +
+        '<div class="pk90-cell"><div class="v">' + sim + '</div><div class="l">相似场次</div></div></div>' +
+        (sub.length ? '<div class="pk90-sub">' + sub.join("<br>") + '</div>' : "");
+    }
+    if (dg && dg.formal) {
+      body += '<div class="pk90-diag">' + esc(dg.formal.plain) + '（正式单，近 ' + esc(dg.n_delivery_days) + ' 个交付日）' +
+        '<div class="pk90-sub">影子线 A：' + esc((dg.A || {}).plain || "—") + '　·　影子线 B：' + esc((dg.B || {}).plain || "—") + '。只显示偏差，不改规则。</div></div>';
+    }
+    var ex = "";
+    if (e) {
+      ex = (e.formal || []).map(function (t, i) { return lineHtml("正式单" + ((e.formal.length > 1) ? (i + 1) : ""), t); }).join("") +
+        lineHtml("影子线 A（过门组合中联合概率最高）", e.A) + lineHtml("影子线 B（pO≥0.90 中 pO 最高）", e.B);
+    } else {
+      ex = '<div class="pk90-line">当日没有影子线记录。</div>';
+    }
+    var td = bjToday();
+    if (td !== day && (DATA.days || {})[td]) {
+      var te = DATA.days[td];
+      var tf = (te.formal || [])[0] || {};
+      body += '<div class="pk90-sub">今天 ' + esc(td.slice(5)) + '：' + esc(tf.empty ? (tf.reason || '当日无正式单') : '正式单已记录') +
+        ((DATA.density || {})[td] && DATA.density[td].data_delay && DATA.density[td].data_delay.data_delay_min != null ? '；数据延迟 ' + esc(DATA.density[td].data_delay.data_delay_min) + ' 分钟' : '') + '</div>';
+    }
+    body += '<details id="pk90-shadow-details"' + (openState ? " open" : "") + '><summary>展开当日影子线 A/B</summary>' + ex + '</details>';
+    return head + body;
+  }
+  function render() {
+    var home = document.getElementById("view-home");
+    if (!home) return;
+    var anchor = document.getElementById("pk88-home-formal") || home.querySelector(".pk88-formal");
+    if (!anchor) {
+      var cards = home.querySelectorAll(".pk88-card");
+      for (var ci = 0; ci < cards.length; ci++) {
+        if (cards[ci].id !== "pk90-shadow" && /^\s*正式票/.test(cards[ci].textContent || "")) { anchor = cards[ci]; break; }
+      }
+    }
+    if (!anchor) anchor = home.querySelector(".pk88-hero");
+    if (!anchor) return;
+    var day = bjToday();
+    try {
+      var rh = document.querySelector("#view-prematch .section-h2") || document.querySelector("#view-ticket .section-h2");
+      var rm = rh && (rh.textContent || "").match(/\d{4}-\d{2}-\d{2}/);
+      var formalEl = document.getElementById("pk88-home-formal");
+      if (rm && formalEl) day = rm[0];
+      else if (!formalEl && anchor && anchor.id !== "pk90-shadow") { var pm = (anchor.textContent || "").match(/(\d{4}-\d{2}-\d{2}) 的正式票记录尚未写入/); if (pm) day = pm[1]; }
+    } catch (e) {}
+    var box = document.getElementById("pk90-shadow");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "pk90-shadow";
+      box.className = "pk88-card";
+      box.addEventListener("toggle", function (ev) { if (ev.target && ev.target.id === "pk90-shadow-details") openState = ev.target.open; }, true);
+    }
+    if (anchor.nextElementSibling !== box) anchor.insertAdjacentElement("afterend", box);
+    var h = html(day);
+    if (box.getAttribute("data-h") !== h) { box.innerHTML = h; box.setAttribute("data-h", h); }
+    load();
+  }
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; try { render(); } catch (e) { console.warn("pk90", e); } }, 50); }
+  function start() {
+    schedule();
+    if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("click", schedule, true);
+    setInterval(schedule, 5000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,6101 @@
+{
+ "v": 1,
+ "generated_at_bj": "2026-12-31 10:54:17",
+ "latest_day": "2026-12-31",
+ "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
+ "days": {
+  "2026-11-26": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周四001 淡宾尼士 vs 上海申花 负 @1.28",
+      "周四008 桑德兰 vs 比亚韦 让负(-2) @2.30"
+     ],
+     "leg_keys": [
+      [
+       "周四001",
+       "负"
+      ],
+      [
+       "周四008",
+       "让负"
+      ]
+     ],
+     "O": 2.944,
+     "joint_p": 0.3175,
+     "pO": 0.9349,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-7",
+      "1-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.944
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周四005 塞尔塔 vs 伯恩茅斯 让胜(+1) @1.82",
+      "周四011 弗赖堡 vs 特温特 让负(-1) @1.76"
+     ],
+     "leg_keys": [
+      [
+       "周四005",
+       "让胜"
+      ],
+      [
+       "周四011",
+       "让负"
+      ]
+     ],
+     "O": 3.2032,
+     "joint_p": 0.2856,
+     "pO": 0.9148,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "2-1"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周四005 塞尔塔 vs 伯恩茅斯 让胜(+1) @1.82",
+     "周四009 霍芬海姆 vs 格风暴 胜 @1.20"
+    ],
+    "leg_keys": [
+     [
+      "周四005",
+      "让胜"
+     ],
+     [
+      "周四009",
+      "胜"
+     ]
+    ],
+    "O": 2.184,
+    "joint_p": 0.3993,
+    "pO": 0.8721,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-2",
+     "3-1"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周四001 淡宾尼士 vs 上海申花 负 @1.28",
+     "周四008 桑德兰 vs 比亚韦 让负(-2) @2.30"
+    ],
+    "leg_keys": [
+     [
+      "周四001",
+      "负"
+     ],
+     [
+      "周四008",
+      "让负"
+     ]
+    ],
+    "O": 2.944,
+    "joint_p": 0.3175,
+    "pO": 0.9349,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-7",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.944
+   },
+   "same_day_fixtures": 12,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-11-27": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周五007 布雷斯特 vs 巴黎FC 让胜(+1) @1.70",
+      "周五009 南安普敦 vs 米堡 让胜(+1) @1.62"
+     ],
+     "leg_keys": [
+      [
+       "周五007",
+       "让胜"
+      ],
+      [
+       "周五009",
+       "让胜"
+      ]
+     ],
+     "O": 2.754,
+     "joint_p": 0.3344,
+     "pO": 0.9208,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-0",
+      "2-0"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.754
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周五001 麦克阿瑟FC vs 墨尔本城 负 @2.02",
+      "周五011 哥伦布 vs 迈阿密国际 让胜(+1) @1.51"
+     ],
+     "leg_keys": [
+      [
+       "周五001",
+       "负"
+      ],
+      [
+       "周五011",
+       "让胜"
+      ]
+     ],
+     "O": 3.0502,
+     "joint_p": 0.2851,
+     "pO": 0.8695,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-0",
+      "1-0"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周五003 格罗宁根 vs 威廉二世 胜 @1.27",
+     "周五009 南安普敦 vs 米堡 让胜(+1) @1.62"
+    ],
+    "leg_keys": [
+     [
+      "周五003",
+      "胜"
+     ],
+     [
+      "周五009",
+      "让胜"
+     ]
+    ],
+    "O": 2.0574,
+    "joint_p": 0.4142,
+    "pO": 0.8522,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-1",
+     "2-0"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周五007 布雷斯特 vs 巴黎FC 让胜(+1) @1.70",
+     "周五009 南安普敦 vs 米堡 让胜(+1) @1.62"
+    ],
+    "leg_keys": [
+     [
+      "周五007",
+      "让胜"
+     ],
+     [
+      "周五009",
+      "让胜"
+     ]
+    ],
+    "O": 2.754,
+    "joint_p": 0.3344,
+    "pO": 0.9208,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "2-0"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.754
+   },
+   "same_day_fixtures": 10,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-11-28": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周六009 汉堡 vs 拜仁 让胜(+2) @2.08",
+      "周六015 都灵 vs 拉齐奥 让胜(+1) @1.71"
+     ],
+     "leg_keys": [
+      [
+       "周六009",
+       "让胜"
+      ],
+      [
+       "周六015",
+       "让胜"
+      ]
+     ],
+     "O": 3.5568,
+     "joint_p": 0.2609,
+     "pO": 0.9278,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-0",
+      "1-2"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六011 曼联 vs 布伦特 让负(-1) @1.65",
+      "周六021 勒芒 vs 里尔 让胜(+1) @1.78"
+     ],
+     "leg_keys": [
+      [
+       "周六011",
+       "让负"
+      ],
+      [
+       "周六021",
+       "让胜"
+      ]
+     ],
+     "O": 2.937,
+     "joint_p": 0.311,
+     "pO": 0.9133,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-4",
+      "2-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.937
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六014 摩雷伦斯 vs 圣克拉拉 让胜(+1) @1.50",
+      "周六018 斯图加特 vs 法兰克福 让负(-1) @2.04"
+     ],
+     "leg_keys": [
+      [
+       "周六014",
+       "让胜"
+      ],
+      [
+       "周六018",
+       "让负"
+      ]
+     ],
+     "O": 3.06,
+     "joint_p": 0.2894,
+     "pO": 0.8855,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-2",
+      "2-2"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周六006 弗洛西诺 vs 帕尔马 胜 @1.36",
+     "周六011 曼联 vs 布伦特 让负(-1) @1.65"
+    ],
+    "leg_keys": [
+     [
+      "周六006",
+      "胜"
+     ],
+     [
+      "周六011",
+      "让负"
+     ]
+    ],
+    "O": 2.244,
+    "joint_p": 0.3809,
+    "pO": 0.8547,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "3-0",
+     "0-4"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.244
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周六009 汉堡 vs 拜仁 让胜(+2) @2.08",
+     "周六015 都灵 vs 拉齐奥 让胜(+1) @1.71"
+    ],
+    "leg_keys": [
+     [
+      "周六009",
+      "让胜"
+     ],
+     [
+      "周六015",
+      "让胜"
+     ]
+    ],
+    "O": 3.5568,
+    "joint_p": 0.2609,
+    "pO": 0.9278,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-0",
+     "1-2"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 23,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-11-29": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周日011 富勒姆 vs 伯恩茅斯 让负(-1) @1.42",
+      "周日013 水晶宫 vs 赫尔城 让负(-1) @1.90"
+     ],
+     "leg_keys": [
+      [
+       "周日011",
+       "让负"
+      ],
+      [
+       "周日013",
+       "让负"
+      ]
+     ],
+     "O": 2.698,
+     "joint_p": 0.3409,
+     "pO": 0.9196,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "2-3"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.698
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周日001 湘南海洋 vs 富山胜利 胜 @2.44",
+      "周日021 里昂 vs 摩纳哥 让负(-1) @1.54"
+     ],
+     "leg_keys": [
+      [
+       "周日001",
+       "胜"
+      ],
+      [
+       "周日021",
+       "让负"
+      ]
+     ],
+     "O": 3.7576,
+     "joint_p": 0.232,
+     "pO": 0.8719,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-1",
+      "1-3"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周日012 桑德兰 vs 热刺 负 @1.86",
+      "周日019 多特蒙德 vs 勒沃库森 让负(-1) @1.67"
+     ],
+     "leg_keys": [
+      [
+       "周日012",
+       "负"
+      ],
+      [
+       "周日019",
+       "让负"
+      ]
+     ],
+     "O": 3.1062,
+     "joint_p": 0.2771,
+     "pO": 0.8606,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-2",
+      "1-2"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.1062
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周日001 湘南海洋 vs 富山胜利 让胜(+1) @1.41",
+     "周日011 富勒姆 vs 伯恩茅斯 让负(-1) @1.42"
+    ],
+    "leg_keys": [
+     [
+      "周日001",
+      "让胜"
+     ],
+     [
+      "周日011",
+      "让负"
+     ]
+    ],
+    "O": 2.0022,
+    "joint_p": 0.4366,
+    "pO": 0.8742,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-1",
+     "1-2"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周日011 富勒姆 vs 伯恩茅斯 让负(-1) @1.42",
+     "周日013 水晶宫 vs 赫尔城 让负(-1) @1.90"
+    ],
+    "leg_keys": [
+     [
+      "周日011",
+      "让负"
+     ],
+     [
+      "周日013",
+      "让负"
+     ]
+    ],
+    "O": 2.698,
+    "joint_p": 0.3409,
+    "pO": 0.9196,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-2",
+     "2-3"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.698
+   },
+   "same_day_fixtures": 23,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-11-30": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周一001 莱切 vs 亚特兰大 让胜(+1) @1.95",
+      "周一004 西班牙人 vs 赫塔费 胜 @2.00"
+     ],
+     "leg_keys": [
+      [
+       "周一001",
+       "让胜"
+      ],
+      [
+       "周一004",
+       "胜"
+      ]
+     ],
+     "O": 3.9,
+     "joint_p": 0.2327,
+     "pO": 0.9074,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "0-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周一004 西班牙人 vs 赫塔费 胜 @2.00",
+     "周一005 卡萨皮亚 vs 布拉加 负 @1.36"
+    ],
+    "leg_keys": [
+     [
+      "周一004",
+      "胜"
+     ],
+     [
+      "周一005",
+      "负"
+     ]
+    ],
+    "O": 2.72,
+    "joint_p": 0.3251,
+    "pO": 0.8841,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-0",
+     "1-1"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周一001 莱切 vs 亚特兰大 让胜(+1) @1.95",
+     "周一004 西班牙人 vs 赫塔费 胜 @2.00"
+    ],
+    "leg_keys": [
+     [
+      "周一001",
+      "让胜"
+     ],
+     [
+      "周一004",
+      "胜"
+     ]
+    ],
+    "O": 3.9,
+    "joint_p": 0.2327,
+    "pO": 0.9074,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-2",
+     "0-0"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 6,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-01": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周二001 浦项制铁 vs 上海海港 让胜(+1) @1.48",
+      "周二005 威廉二世 vs SBV精英 让胜(+1) @1.76"
+     ],
+     "leg_keys": [
+      [
+       "周二001",
+       "让胜"
+      ],
+      [
+       "周二005",
+       "让胜"
+      ]
+     ],
+     "O": 2.6048,
+     "joint_p": 0.3351,
+     "pO": 0.8728,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-1",
+      "1-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.6048
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周二005 威廉二世 vs SBV精英 让胜(+1) @1.76",
+     "周二007 国际米兰 vs 热那亚 胜 @1.14"
+    ],
+    "leg_keys": [
+     [
+      "周二005",
+      "让胜"
+     ],
+     [
+      "周二007",
+      "胜"
+     ]
+    ],
+    "O": 2.0064,
+    "joint_p": 0.428,
+    "pO": 0.8587,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-1",
+     "1-0"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.0064
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 7,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-02": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周三001 全北现代 vs 大阪钢巴 让负(-1) @1.56",
+      "周三006 曼城 vs 利兹联 让负(-1) @2.38"
+     ],
+     "leg_keys": [
+      [
+       "周三001",
+       "让负"
+      ],
+      [
+       "周三006",
+       "让负"
+      ]
+     ],
+     "O": 3.7128,
+     "joint_p": 0.2456,
+     "pO": 0.9118,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-0",
+      "2-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周三007 法兰克福 vs 多特蒙德 让胜(+1) @1.80",
+      "周三009 布伦特 vs 阿森纳 让胜(+1) @1.86"
+     ],
+     "leg_keys": [
+      [
+       "周三007",
+       "让胜"
+      ],
+      [
+       "周三009",
+       "让胜"
+      ]
+     ],
+     "O": 3.348,
+     "joint_p": 0.2688,
+     "pO": 0.8999,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "5-2",
+      "1-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.348
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周三001 全北现代 vs 大阪钢巴 让负(-1) @1.56",
+     "周三007 法兰克福 vs 多特蒙德 让胜(+1) @1.80"
+    ],
+    "leg_keys": [
+     [
+      "周三001",
+      "让负"
+     ],
+     [
+      "周三007",
+      "让胜"
+     ]
+    ],
+    "O": 2.808,
+    "joint_p": 0.3145,
+    "pO": 0.883,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "5-2"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周三001 全北现代 vs 大阪钢巴 让负(-1) @1.56",
+     "周三006 曼城 vs 利兹联 让负(-1) @2.38"
+    ],
+    "leg_keys": [
+     [
+      "周三001",
+      "让负"
+     ],
+     [
+      "周三006",
+      "让负"
+     ]
+    ],
+    "O": 3.7128,
+    "joint_p": 0.2456,
+    "pO": 0.9118,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "2-0"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 11,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-03": {
+   "formal": [
+    {
+     "line": "formal",
+     "empty": true,
+     "reason": "当日无正式单",
+     "issued": false
+    }
+   ],
+   "A": {
+    "line": "A",
+    "empty": true,
+    "reason": "当日无过门组合",
+    "issued": false
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 4,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-04": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周五007 博洛尼亚 vs 罗马 让胜(+1) @2.28",
+      "周五009 谢菲联 vs 西汉姆联 让胜(+1) @1.62"
+     ],
+     "leg_keys": [
+      [
+       "周五007",
+       "让胜"
+      ],
+      [
+       "周五009",
+       "让胜"
+      ]
+     ],
+     "O": 3.6936,
+     "joint_p": 0.2623,
+     "pO": 0.9688,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-0",
+      "1-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.6936
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周五003 莫尔德 vs 维京 让胜(+1) @1.93",
+      "周五004 特尔斯达 vs 格罗宁根 让胜(+1) @1.65"
+     ],
+     "leg_keys": [
+      [
+       "周五003",
+       "让胜"
+      ],
+      [
+       "周五004",
+       "让胜"
+      ]
+     ],
+     "O": 3.1845,
+     "joint_p": 0.2679,
+     "pO": 0.8531,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "3-5",
+      "1-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周五001 东京FC vs 川崎前锋 胜 @1.52",
+     "周五009 谢菲联 vs 西汉姆联 让胜(+1) @1.62"
+    ],
+    "leg_keys": [
+     [
+      "周五001",
+      "胜"
+     ],
+     [
+      "周五009",
+      "让胜"
+     ]
+    ],
+    "O": 2.4624,
+    "joint_p": 0.3491,
+    "pO": 0.8597,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.4624
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周五007 博洛尼亚 vs 罗马 让胜(+1) @2.28",
+     "周五009 谢菲联 vs 西汉姆联 让胜(+1) @1.62"
+    ],
+    "leg_keys": [
+     [
+      "周五007",
+      "让胜"
+     ],
+     [
+      "周五009",
+      "让胜"
+     ]
+    ],
+    "O": 3.6936,
+    "joint_p": 0.2623,
+    "pO": 0.9688,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.6936
+   },
+   "same_day_fixtures": 10,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-05": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周六020 阿尔克马 vs 埃因霍温 让胜(+1) @1.63",
+      "周六023 布伦特 vs 曼城 让胜(+1) @1.76"
+     ],
+     "leg_keys": [
+      [
+       "周六020",
+       "让胜"
+      ],
+      [
+       "周六023",
+       "让胜"
+      ]
+     ],
+     "O": 2.8688,
+     "joint_p": 0.3141,
+     "pO": 0.9011,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "1-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六002 札幌冈萨 vs 新潟天鹅 让负(-1) @1.52",
+      "周六008 莱红牛 vs 美因茨 让负(-1) @2.58"
+     ],
+     "leg_keys": [
+      [
+       "周六002",
+       "让负"
+      ],
+      [
+       "周六008",
+       "让负"
+      ]
+     ],
+     "O": 3.9216,
+     "joint_p": 0.2284,
+     "pO": 0.8956,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-1",
+      "1-3"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.9216
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六012 利兹联 vs 伊普斯 胜 @1.36",
+      "周六013 曼联 vs 考文垂 让负(-1) @2.50"
+     ],
+     "leg_keys": [
+      [
+       "周六012",
+       "胜"
+      ],
+      [
+       "周六013",
+       "让负"
+      ]
+     ],
+     "O": 3.4,
+     "joint_p": 0.2591,
+     "pO": 0.8809,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-1",
+      "3-1"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周六002 札幌冈萨 vs 新潟天鹅 让负(-1) @1.52",
+     "周六012 利兹联 vs 伊普斯 胜 @1.36"
+    ],
+    "leg_keys": [
+     [
+      "周六002",
+      "让负"
+     ],
+     [
+      "周六012",
+      "胜"
+     ]
+    ],
+    "O": 2.0672,
+    "joint_p": 0.4141,
+    "pO": 0.8561,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-1",
+     "2-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.0672
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周六020 阿尔克马 vs 埃因霍温 让胜(+1) @1.63",
+     "周六023 布伦特 vs 曼城 让胜(+1) @1.76"
+    ],
+    "leg_keys": [
+     [
+      "周六020",
+      "让胜"
+     ],
+     [
+      "周六023",
+      "让胜"
+     ]
+    ],
+    "O": 2.8688,
+    "joint_p": 0.3141,
+    "pO": 0.9011,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-2",
+     "1-1"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 23,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-06": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周日013 特鲁瓦 vs 里昂 让胜(+1) @1.87",
+      "周日021 马赛 vs 尼斯 让负(-1) @1.82"
+     ],
+     "leg_keys": [
+      [
+       "周日013",
+       "让胜"
+      ],
+      [
+       "周日021",
+       "让负"
+      ]
+     ],
+     "O": 3.4034,
+     "joint_p": 0.2678,
+     "pO": 0.9115,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "1-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周日012 拉齐奥 vs 亚特兰大 让负(-1) @1.77",
+      "周日020 AC米兰 vs 帕尔马 让负(-2) @2.15"
+     ],
+     "leg_keys": [
+      [
+       "周日012",
+       "让负"
+      ],
+      [
+       "周日020",
+       "让负"
+      ]
+     ],
+     "O": 3.8055,
+     "joint_p": 0.2238,
+     "pO": 0.8518,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-2",
+      "1-0"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.8055
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周日015 阿马多拉 vs 吉维森特 让胜(+1) @1.46",
+     "周日021 马赛 vs 尼斯 让负(-1) @1.82"
+    ],
+    "leg_keys": [
+     [
+      "周日015",
+      "让胜"
+     ],
+     [
+      "周日021",
+      "让负"
+     ]
+    ],
+    "O": 2.6572,
+    "joint_p": 0.3227,
+    "pO": 0.8575,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "1-0"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周日013 特鲁瓦 vs 里昂 让胜(+1) @1.87",
+     "周日021 马赛 vs 尼斯 让负(-1) @1.82"
+    ],
+    "leg_keys": [
+     [
+      "周日013",
+      "让胜"
+     ],
+     [
+      "周日021",
+      "让负"
+     ]
+    ],
+    "O": 3.4034,
+    "joint_p": 0.2678,
+    "pO": 0.9115,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-2",
+     "1-0"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 22,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-07": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周一002 佛罗伦萨 vs 卡利亚里 让负(-1) @2.18",
+      "周一003 罗德兹 vs 兰斯 让胜(+1) @1.53"
+     ],
+     "leg_keys": [
+      [
+       "周一002",
+       "让负"
+      ],
+      [
+       "周一003",
+       "让胜"
+      ]
+     ],
+     "O": 3.3354,
+     "joint_p": 0.2575,
+     "pO": 0.8588,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "3-1",
+      "0-1"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周一002 佛罗伦萨 vs 卡利亚里 让负(-1) @2.18",
+     "周一003 罗德兹 vs 兰斯 让胜(+1) @1.53"
+    ],
+    "leg_keys": [
+     [
+      "周一002",
+      "让负"
+     ],
+     [
+      "周一003",
+      "让胜"
+     ]
+    ],
+    "O": 3.3354,
+    "joint_p": 0.2575,
+    "pO": 0.8588,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "3-1",
+     "0-1"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 5,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-08": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周二008 阿斯顿维拉 vs 巴黎圣日耳曼 让胜(+1) @1.95",
+      "周二009 雅典AEK vs 加拉塔萨雷 让胜(+1) @1.54"
+     ],
+     "leg_keys": [
+      [
+       "周二008",
+       "让胜"
+      ],
+      [
+       "周二009",
+       "让胜"
+      ]
+     ],
+     "O": 3.003,
+     "joint_p": 0.3153,
+     "pO": 0.9468,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-1",
+      "3-3"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.003
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周二002 维京 vs 费耶诺德 让胜(+1) @1.42",
+      "周二007 那不勒斯 vs 布鲁日 让负(-1) @2.00"
+     ],
+     "leg_keys": [
+      [
+       "周二002",
+       "让胜"
+      ],
+      [
+       "周二007",
+       "让负"
+      ]
+     ],
+     "O": 2.84,
+     "joint_p": 0.3154,
+     "pO": 0.8957,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "3-2",
+      "2-1"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周二002 维京 vs 费耶诺德 让胜(+1) @1.42",
+     "周二009 雅典AEK vs 加拉塔萨雷 让胜(+1) @1.54"
+    ],
+    "leg_keys": [
+     [
+      "周二002",
+      "让胜"
+     ],
+     [
+      "周二009",
+      "让胜"
+     ]
+    ],
+    "O": 2.1868,
+    "joint_p": 0.4286,
+    "pO": 0.9373,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "3-2",
+     "3-3"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.1868
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周二008 阿斯顿维拉 vs 巴黎圣日耳曼 让胜(+1) @1.95",
+     "周二009 雅典AEK vs 加拉塔萨雷 让胜(+1) @1.54"
+    ],
+    "leg_keys": [
+     [
+      "周二008",
+      "让胜"
+     ],
+     [
+      "周二009",
+      "让胜"
+     ]
+    ],
+    "O": 3.003,
+    "joint_p": 0.3153,
+    "pO": 0.9468,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-1",
+     "3-3"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.003
+   },
+   "same_day_fixtures": 10,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-09": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周三007 斯图加特 vs 里尔 让负(-1) @1.94",
+      "周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49"
+     ],
+     "leg_keys": [
+      [
+       "周三007",
+       "让负"
+      ],
+      [
+       "周三009",
+       "让胜"
+      ]
+     ],
+     "O": 2.8906,
+     "joint_p": 0.317,
+     "pO": 0.9162,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-1",
+      "2-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.8906
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周三002 贝蒂斯 vs 科莫 胜 @2.48",
+      "周三005 LASK林茨 vs 费内巴切 让胜(+1) @1.59"
+     ],
+     "leg_keys": [
+      [
+       "周三002",
+       "胜"
+      ],
+      [
+       "周三005",
+       "让胜"
+      ]
+     ],
+     "O": 3.9432,
+     "joint_p": 0.2276,
+     "pO": 0.8975,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-0",
+      "2-2"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周三002 贝蒂斯 vs 科莫 让胜(+1) @1.49",
+     "周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49"
+    ],
+    "leg_keys": [
+     [
+      "周三002",
+      "让胜"
+     ],
+     [
+      "周三009",
+      "让胜"
+     ]
+    ],
+    "O": 2.2201,
+    "joint_p": 0.4087,
+    "pO": 0.9073,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-0",
+     "2-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.2201
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周三007 斯图加特 vs 里尔 让负(-1) @1.94",
+     "周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49"
+    ],
+    "leg_keys": [
+     [
+      "周三007",
+      "让负"
+     ],
+     [
+      "周三009",
+      "让胜"
+     ]
+    ],
+    "O": 2.8906,
+    "joint_p": 0.317,
+    "pO": 0.9162,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-1",
+     "2-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.8906
+   },
+   "same_day_fixtures": 10,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-10": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周四001 马赛 vs 塞尔塔 让负(-1) @1.63",
+      "周四007 里昂 vs 圣吉卢瓦斯 让负(-1) @1.61"
+     ],
+     "leg_keys": [
+      [
+       "周四001",
+       "让负"
+      ],
+      [
+       "周四007",
+       "让负"
+      ]
+     ],
+     "O": 2.6243,
+     "joint_p": 0.3634,
+     "pO": 0.9538,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-1",
+      "2-2"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.6243
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周四003 安德莱赫特 vs 霍芬海姆 让胜(+1) @1.49",
+      "周四006 AC米兰 vs 桑德兰 让负(-1) @2.08"
+     ],
+     "leg_keys": [
+      [
+       "周四003",
+       "让胜"
+      ],
+      [
+       "周四006",
+       "让负"
+      ]
+     ],
+     "O": 3.0992,
+     "joint_p": 0.2908,
+     "pO": 0.9014,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-4",
+      "3-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周四007 里昂 vs 圣吉卢瓦斯 让负(-1) @1.61",
+     "周四008 勒沃库森 vs 贝西克塔斯 胜 @1.31"
+    ],
+    "leg_keys": [
+     [
+      "周四007",
+      "让负"
+     ],
+     [
+      "周四008",
+      "胜"
+     ]
+    ],
+    "O": 2.1091,
+    "joint_p": 0.405,
+    "pO": 0.8542,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-2",
+     "4-0"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.1091
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周四001 马赛 vs 塞尔塔 让负(-1) @1.63",
+     "周四007 里昂 vs 圣吉卢瓦斯 让负(-1) @1.61"
+    ],
+    "leg_keys": [
+     [
+      "周四001",
+      "让负"
+     ],
+     [
+      "周四007",
+      "让负"
+     ]
+    ],
+    "O": 2.6243,
+    "joint_p": 0.3634,
+    "pO": 0.9538,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-1",
+     "2-2"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.6243
+   },
+   "same_day_fixtures": 10,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-11": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周五003 马格德堡 vs 纽伦堡 胜 @1.78",
+      "周五006 欧塞尔 vs 图卢兹 让胜(+1) @1.91"
+     ],
+     "leg_keys": [
+      [
+       "周五003",
+       "胜"
+      ],
+      [
+       "周五006",
+       "让胜"
+      ]
+     ],
+     "O": 3.3998,
+     "joint_p": 0.2528,
+     "pO": 0.8596,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-1",
+      "1-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周五003 马格德堡 vs 纽伦堡 胜 @1.78",
+     "周五006 欧塞尔 vs 图卢兹 让胜(+1) @1.91"
+    ],
+    "leg_keys": [
+     [
+      "周五003",
+      "胜"
+     ],
+     [
+      "周五006",
+      "让胜"
+     ]
+    ],
+    "O": 3.3998,
+    "joint_p": 0.2528,
+    "pO": 0.8596,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-1",
+     "1-1"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 8,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-12": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周六001 清水鼓动 vs 神户胜利 让胜(+1) @1.81",
+      "周六012 利物浦 vs 利兹联 让负(-1) @1.90"
+     ],
+     "leg_keys": [
+      [
+       "周六001",
+       "让胜"
+      ],
+      [
+       "周六012",
+       "让负"
+      ]
+     ],
+     "O": 3.439,
+     "joint_p": 0.2671,
+     "pO": 0.9184,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "3-2",
+      "0-0"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.439
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六007 卡利亚里 vs 威尼斯 让负(-1) @1.38",
+      "周六008 多特蒙德 vs 奥格斯堡 让负(-1) @2.65"
+     ],
+     "leg_keys": [
+      [
+       "周六007",
+       "让负"
+      ],
+      [
+       "周六008",
+       "让负"
+      ]
+     ],
+     "O": 3.657,
+     "joint_p": 0.2493,
+     "pO": 0.9118,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-0",
+      "4-2"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六004 墨胜利 vs 纽喷气机 让负(-1) @1.72",
+      "周六019 吉维森特 vs 里斯本 让胜(+1) @2.16"
+     ],
+     "leg_keys": [
+      [
+       "周六004",
+       "让负"
+      ],
+      [
+       "周六019",
+       "让胜"
+      ]
+     ],
+     "O": 3.7152,
+     "joint_p": 0.2374,
+     "pO": 0.882,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-1",
+      "0-4"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周六007 卡利亚里 vs 威尼斯 让负(-1) @1.38",
+     "周六009 帕德博恩 vs 埃沃斯堡 让负(-1) @1.52"
+    ],
+    "leg_keys": [
+     [
+      "周六007",
+      "让负"
+     ],
+     [
+      "周六009",
+      "让负"
+     ]
+    ],
+    "O": 2.0976,
+    "joint_p": 0.4082,
+    "pO": 0.8562,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-0",
+     "1-4"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.0976
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周六001 清水鼓动 vs 神户胜利 让胜(+1) @1.81",
+     "周六012 利物浦 vs 利兹联 让负(-1) @1.90"
+    ],
+    "leg_keys": [
+     [
+      "周六001",
+      "让胜"
+     ],
+     [
+      "周六012",
+      "让负"
+     ]
+    ],
+    "O": 3.439,
+    "joint_p": 0.2671,
+    "pO": 0.9184,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "3-2",
+     "0-0"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.439
+   },
+   "same_day_fixtures": 20,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-13": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周日014 利勒斯特 vs 特罗姆瑟 让胜(+1) @1.50",
+      "周日016 霍芬海姆 vs 拜仁 让胜(+1) @2.00"
+     ],
+     "leg_keys": [
+      [
+       "周日014",
+       "让胜"
+      ],
+      [
+       "周日016",
+       "让胜"
+      ]
+     ],
+     "O": 3.0,
+     "joint_p": 0.3133,
+     "pO": 0.9398,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-3",
+      "3-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周日008 阿森纳 vs 伯恩茅斯 让负(-1) @2.30",
+      "周日020 里昂 vs 马赛 让负(-1) @1.68"
+     ],
+     "leg_keys": [
+      [
+       "周日008",
+       "让负"
+      ],
+      [
+       "周日020",
+       "让负"
+      ]
+     ],
+     "O": 3.864,
+     "joint_p": 0.2309,
+     "pO": 0.892,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "4-1",
+      "1-2"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周日010 洛里昂 vs 里尔 让胜(+1) @1.45",
+     "周日014 利勒斯特 vs 特罗姆瑟 让胜(+1) @1.50"
+    ],
+    "leg_keys": [
+     [
+      "周日010",
+      "让胜"
+     ],
+     [
+      "周日014",
+      "让胜"
+     ]
+    ],
+    "O": 2.175,
+    "joint_p": 0.4016,
+    "pO": 0.8735,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-0",
+     "0-3"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周日014 利勒斯特 vs 特罗姆瑟 让胜(+1) @1.50",
+     "周日016 霍芬海姆 vs 拜仁 让胜(+1) @2.00"
+    ],
+    "leg_keys": [
+     [
+      "周日014",
+      "让胜"
+     ],
+     [
+      "周日016",
+      "让胜"
+     ]
+    ],
+    "O": 3.0,
+    "joint_p": 0.3133,
+    "pO": 0.9398,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-3",
+     "3-1"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 20,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-14": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周一004 赫尔城 vs 托特纳姆热刺 让胜(+1) @2.00",
+      "周一005 西班牙人 vs 维戈塞尔塔 让胜(+1) @1.37"
+     ],
+     "leg_keys": [
+      [
+       "周一004",
+       "让胜"
+      ],
+      [
+       "周一005",
+       "让胜"
+      ]
+     ],
+     "O": 2.74,
+     "joint_p": 0.3204,
+     "pO": 0.878,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-0",
+      "1-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.74
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周一004 赫尔城 vs 托特纳姆热刺 让胜(+1) @2.00",
+     "周一005 西班牙人 vs 维戈塞尔塔 让胜(+1) @1.37"
+    ],
+    "leg_keys": [
+     [
+      "周一004",
+      "让胜"
+     ],
+     [
+      "周一005",
+      "让胜"
+     ]
+    ],
+    "O": 2.74,
+    "joint_p": 0.3204,
+    "pO": 0.878,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-0",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.74
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 6,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-15": {
+   "formal": [
+    {
+     "line": "formal",
+     "empty": true,
+     "reason": "今日无合法组合（仅 1 场）",
+     "issued": false
+    }
+   ],
+   "A": {
+    "line": "A",
+    "empty": true,
+    "reason": "今日无合法组合（仅 1 场）",
+    "issued": false
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "今日无合法组合（仅 1 场）",
+    "issued": false
+   },
+   "same_day_fixtures": 1,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-16": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周三001 大阪钢巴 vs 柏太阳神 让胜(+1) @1.91",
+      "周三005 利物浦 vs 伯恩茅斯 让负(-1) @1.87"
+     ],
+     "leg_keys": [
+      [
+       "周三001",
+       "让胜"
+      ],
+      [
+       "周三005",
+       "让负"
+      ]
+     ],
+     "O": 3.5717,
+     "joint_p": 0.2452,
+     "pO": 0.8758,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-0",
+      "4-2"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周三001 大阪钢巴 vs 柏太阳神 让胜(+1) @1.91",
+     "周三004 水晶宫 vs 桑德兰 让负(-1) @1.67"
+    ],
+    "leg_keys": [
+     [
+      "周三001",
+      "让胜"
+     ],
+     [
+      "周三004",
+      "让负"
+     ]
+    ],
+    "O": 3.1897,
+    "joint_p": 0.2673,
+    "pO": 0.8525,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "1-0",
+     "1-0"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 7,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-17": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周四003 中日德兰 vs 斯海杜克 胜 @1.50",
+      "周四004 亚特兰大 vs 米亚尔比 让负(-2) @2.63"
+     ],
+     "leg_keys": [
+      [
+       "周四003",
+       "胜"
+      ],
+      [
+       "周四004",
+       "让负"
+      ]
+     ],
+     "O": 3.945,
+     "joint_p": 0.2233,
+     "pO": 0.881,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-0",
+      "4-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周四001 贝红星 vs 特拉布宗 胜 @2.10",
+     "周四003 中日德兰 vs 斯海杜克 胜 @1.50"
+    ],
+    "leg_keys": [
+     [
+      "周四001",
+      "胜"
+     ],
+     [
+      "周四003",
+      "胜"
+     ]
+    ],
+    "O": 3.15,
+    "joint_p": 0.2774,
+    "pO": 0.8738,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-1",
+     "0-0"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 8,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-18": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周五005 格拉夫 vs 赫拉克勒 让胜(+1) @2.17",
+      "周五007 西布罗姆 vs 谢菲联 让负(-1) @1.79"
+     ],
+     "leg_keys": [
+      [
+       "周五005",
+       "让胜"
+      ],
+      [
+       "周五007",
+       "让负"
+      ]
+     ],
+     "O": 3.8843,
+     "joint_p": 0.2291,
+     "pO": 0.8898,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-3",
+      "2-0"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周五007 西布罗姆 vs 谢菲联 让负(-1) @1.79",
+     "周五008 温哥华 vs 新英格兰 胜 @1.43"
+    ],
+    "leg_keys": [
+     [
+      "周五007",
+      "让负"
+     ],
+     [
+      "周五008",
+      "胜"
+     ]
+    ],
+    "O": 2.5597,
+    "joint_p": 0.3373,
+    "pO": 0.8634,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-0",
+     "1-0"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 8,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-19": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周六009 美因茨 vs 科隆 让负(-1) @1.87",
+      "周六017 莱红牛 vs 多特蒙德 胜 @1.95"
+     ],
+     "leg_keys": [
+      [
+       "周六009",
+       "让负"
+      ],
+      [
+       "周六017",
+       "胜"
+      ]
+     ],
+     "O": 3.6465,
+     "joint_p": 0.2632,
+     "pO": 0.9599,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-2",
+      "2-0"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.6465
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六005 墨尔本城 vs 墨胜利 让胜(+1) @1.42",
+      "周六007 伯明翰 vs 西汉姆联 让胜(+1) @1.52"
+     ],
+     "leg_keys": [
+      [
+       "周六005",
+       "让胜"
+      ],
+      [
+       "周六007",
+       "让胜"
+      ]
+     ],
+     "O": 2.1584,
+     "joint_p": 0.4191,
+     "pO": 0.9047,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-0",
+      "0-2"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周六005 墨尔本城 vs 墨胜利 让胜(+1) @1.42",
+     "周六015 AC米兰 vs 科莫 让胜(+1) @1.41"
+    ],
+    "leg_keys": [
+     [
+      "周六005",
+      "让胜"
+     ],
+     [
+      "周六015",
+      "让胜"
+     ]
+    ],
+    "O": 2.0022,
+    "joint_p": 0.4383,
+    "pO": 0.8775,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-0",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.0022
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周六009 美因茨 vs 科隆 让负(-1) @1.87",
+     "周六017 莱红牛 vs 多特蒙德 胜 @1.95"
+    ],
+    "leg_keys": [
+     [
+      "周六009",
+      "让负"
+     ],
+     [
+      "周六017",
+      "胜"
+     ]
+    ],
+    "O": 3.6465,
+    "joint_p": 0.2632,
+    "pO": 0.9599,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-2",
+     "2-0"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.6465
+   },
+   "same_day_fixtures": 19,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-20": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周日007 诺丁汉 vs 埃弗顿 让负(-1) @1.67",
+      "周日011 塞尔塔 vs 马竞 让胜(+1) @1.79"
+     ],
+     "leg_keys": [
+      [
+       "周日007",
+       "让负"
+      ],
+      [
+       "周日011",
+       "让胜"
+      ]
+     ],
+     "O": 2.9893,
+     "joint_p": 0.3082,
+     "pO": 0.9213,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "2-1",
+      "0-2"
+     ],
+     "leg_hits": [
+      0,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周日008 威尼斯 vs 蒙扎 让负(-1) @1.56",
+      "周日010 弗赖堡 vs 斯图加特 让负(-1) @1.77"
+     ],
+     "leg_keys": [
+      [
+       "周日008",
+       "让负"
+      ],
+      [
+       "周日010",
+       "让负"
+      ]
+     ],
+     "O": 2.7612,
+     "joint_p": 0.3086,
+     "pO": 0.852,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "1-2",
+      "2-1"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周日005 里昂 vs 南锡 胜 @1.23",
+     "周日011 塞尔塔 vs 马竞 让胜(+1) @1.79"
+    ],
+    "leg_keys": [
+     [
+      "周日005",
+      "胜"
+     ],
+     [
+      "周日011",
+      "让胜"
+     ]
+    ],
+    "O": 2.2017,
+    "joint_p": 0.3923,
+    "pO": 0.8636,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-2",
+     "0-2"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周日007 诺丁汉 vs 埃弗顿 让负(-1) @1.67",
+     "周日011 塞尔塔 vs 马竞 让胜(+1) @1.79"
+    ],
+    "leg_keys": [
+     [
+      "周日007",
+      "让负"
+     ],
+     [
+      "周日011",
+      "让胜"
+     ]
+    ],
+    "O": 2.9893,
+    "joint_p": 0.3082,
+    "pO": 0.9213,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "2-1",
+     "0-2"
+    ],
+    "leg_hits": [
+     0,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 15,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-21": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周一003 切尔西 vs 维拉 让负(-1) @1.69",
+      "周一004 毕尔巴鄂 vs 贝蒂斯 胜 @1.87"
+     ],
+     "leg_keys": [
+      [
+       "周一003",
+       "让负"
+      ],
+      [
+       "周一004",
+       "胜"
+      ]
+     ],
+     "O": 3.1603,
+     "joint_p": 0.2755,
+     "pO": 0.8706,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      },
+      {
+       "available": false,
+       "note": "当日无雷达逐帧数据"
+      }
+     ],
+     "scores": [
+      "0-2",
+      "2-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 2.1603
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周一003 切尔西 vs 维拉 让负(-1) @1.69",
+     "周一004 毕尔巴鄂 vs 贝蒂斯 胜 @1.87"
+    ],
+    "leg_keys": [
+     [
+      "周一003",
+      "让负"
+     ],
+     [
+      "周一004",
+      "胜"
+     ]
+    ],
+    "O": 3.1603,
+    "joint_p": 0.2755,
+    "pO": 0.8706,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     },
+     {
+      "available": false,
+      "note": "当日无雷达逐帧数据"
+     }
+    ],
+    "scores": [
+     "0-2",
+     "2-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.1603
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 5,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-22": {
+   "formal": [
+    {
+     "line": "formal",
+     "empty": true,
+     "reason": "当日无正式单",
+     "issued": false
+    }
+   ],
+   "A": {
+    "line": "A",
+    "empty": true,
+    "reason": "当日无过门组合",
+    "issued": false
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 3,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-26": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周六005 埃弗顿 vs 桑德兰 让负(-1) @1.95",
+      "周六014 林肯城 vs 西布罗姆 负 @1.93"
+     ],
+     "leg_keys": [
+      [
+       "周六005",
+       "让负"
+      ],
+      [
+       "周六014",
+       "负"
+      ]
+     ],
+     "O": 3.7635,
+     "joint_p": 0.251,
+     "pO": 0.9446,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.5023,
+       "last_p": 0.4929,
+       "delta_pp": -0.94,
+       "first_bj": "16:10",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      },
+      {
+       "available": true,
+       "first_p": 0.4824,
+       "last_p": 0.4795,
+       "delta_pp": -0.29,
+       "first_bj": "16:10",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      }
+     ],
+     "scores": [
+      "0-2",
+      "0-0"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周六009 斯托克城 vs 雷克斯 让负(-1) @1.62",
+      "周六017 纽卡斯尔 vs 曼城 让胜(+1) @1.92"
+     ],
+     "leg_keys": [
+      [
+       "周六009",
+       "让负"
+      ],
+      [
+       "周六017",
+       "让胜"
+      ]
+     ],
+     "O": 3.1104,
+     "joint_p": 0.2889,
+     "pO": 0.8985,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.5646,
+       "last_p": 0.562,
+       "delta_pp": -0.26,
+       "first_bj": "16:10",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      },
+      {
+       "available": true,
+       "first_p": 0.507,
+       "last_p": 0.522,
+       "delta_pp": 1.5,
+       "first_bj": "16:10",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": true
+      }
+     ],
+     "scores": [
+      "1-2",
+      "1-2"
+     ],
+     "leg_hits": [
+      1,
+      0
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周六008 普雷斯顿 vs 德比郡 让负(-1) @1.44",
+     "周六009 斯托克城 vs 雷克斯 让负(-1) @1.62"
+    ],
+    "leg_keys": [
+     [
+      "周六008",
+      "让负"
+     ],
+     [
+      "周六009",
+      "让负"
+     ]
+    ],
+    "O": 2.3328,
+    "joint_p": 0.3719,
+    "pO": 0.8675,
+    "issued": false,
+    "clv": [
+     {
+      "available": true,
+      "first_p": 0.6409,
+      "last_p": 0.6502,
+      "delta_pp": 0.93,
+      "first_bj": "16:10",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": true
+     },
+     {
+      "available": true,
+      "first_p": 0.5646,
+      "last_p": 0.562,
+      "delta_pp": -0.26,
+      "first_bj": "16:10",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     }
+    ],
+    "scores": [
+     "1-1",
+     "1-2"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 1.3328
+   },
+   "B": {
+    "line": "B",
+    "legs": [
+     "周六005 埃弗顿 vs 桑德兰 让负(-1) @1.95",
+     "周六014 林肯城 vs 西布罗姆 负 @1.93"
+    ],
+    "leg_keys": [
+     [
+      "周六005",
+      "让负"
+     ],
+     [
+      "周六014",
+      "负"
+     ]
+    ],
+    "O": 3.7635,
+    "joint_p": 0.251,
+    "pO": 0.9446,
+    "issued": false,
+    "clv": [
+     {
+      "available": true,
+      "first_p": 0.5023,
+      "last_p": 0.4929,
+      "delta_pp": -0.94,
+      "first_bj": "16:10",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     },
+     {
+      "available": true,
+      "first_p": 0.4824,
+      "last_p": 0.4795,
+      "delta_pp": -0.29,
+      "first_bj": "16:10",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     }
+    ],
+    "scores": [
+     "0-2",
+     "0-0"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "same_day_fixtures": 17,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-27": {
+   "formal": [
+    {
+     "line": "formal",
+     "empty": true,
+     "reason": "当日无正式单",
+     "issued": false
+    }
+   ],
+   "A": {
+    "line": "A",
+    "empty": true,
+    "reason": "当日无过门组合",
+    "issued": false
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 6,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-28": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周一002 马里迪莫 vs 布拉加 让胜(+1) @2.14",
+      "周一003 吉维森特 vs 阿罗卡 让负(-1) @1.68"
+     ],
+     "leg_keys": [
+      [
+       "周一002",
+       "让胜"
+      ],
+      [
+       "周一003",
+       "让负"
+      ]
+     ],
+     "O": 3.5952,
+     "joint_p": 0.241,
+     "pO": 0.8665,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.4357,
+       "last_p": 0.3954,
+       "delta_pp": -4.03,
+       "first_bj": "13:15",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      },
+      {
+       "available": true,
+       "first_p": 0.5522,
+       "last_p": 0.5417,
+       "delta_pp": -1.05,
+       "first_bj": "13:15",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      }
+     ],
+     "scores": [
+      "0-2",
+      "1-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周一001 悉尼FC vs 麦克阿瑟FC 让负(-1) @1.91",
+     "周一003 吉维森特 vs 阿罗卡 让负(-1) @1.68"
+    ],
+    "leg_keys": [
+     [
+      "周一001",
+      "让负"
+     ],
+     [
+      "周一003",
+      "让负"
+     ]
+    ],
+    "O": 3.2088,
+    "joint_p": 0.2655,
+    "pO": 0.8518,
+    "issued": false,
+    "clv": [
+     {
+      "available": true,
+      "first_p": 0.4827,
+      "last_p": 0.4645,
+      "delta_pp": -1.82,
+      "first_bj": "11:00",
+      "last_pre_ko_bj": "13:20",
+      "moved_toward_leg": false
+     },
+     {
+      "available": true,
+      "first_p": 0.5522,
+      "last_p": 0.5417,
+      "delta_pp": -1.05,
+      "first_bj": "13:15",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     }
+    ],
+    "scores": [
+     "1-1",
+     "1-1"
+    ],
+    "leg_hits": [
+     1,
+     1
+    ],
+    "settled": true,
+    "result": "中",
+    "flat_pnl": 2.2088
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 4,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-29": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周二003 卡萨皮亚 vs 法马利康 让胜(+1) @1.48",
+      "周二016 本菲卡 vs 里斯本 胜 @1.55"
+     ],
+     "leg_keys": [
+      [
+       "周二003",
+       "让胜"
+      ],
+      [
+       "周二016",
+       "胜"
+      ]
+     ],
+     "O": 2.294,
+     "joint_p": 0.3836,
+     "pO": 0.8799,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.6261,
+       "last_p": 0.6257,
+       "delta_pp": -0.05,
+       "first_bj": "13:17",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      },
+      {
+       "available": true,
+       "first_p": 0.6072,
+       "last_p": 0.5709,
+       "delta_pp": -3.63,
+       "first_bj": "11:00",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": false
+      }
+     ],
+     "scores": [
+      "2-2",
+      "3-1"
+     ],
+     "leg_hits": [
+      1,
+      1
+     ],
+     "settled": true,
+     "result": "中",
+     "flat_pnl": 1.294
+    },
+    {
+     "line": "formal",
+     "legs": [
+      "周二008 斯旺西 vs 女王巡游 胜 @2.00",
+      "周二011 米尔沃尔 vs 朴次茅斯 胜 @1.93"
+     ],
+     "leg_keys": [
+      [
+       "周二008",
+       "胜"
+      ],
+      [
+       "周二011",
+       "胜"
+      ]
+     ],
+     "O": 3.86,
+     "joint_p": 0.2238,
+     "pO": 0.864,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.4662,
+       "last_p": 0.4851,
+       "delta_pp": 1.89,
+       "first_bj": "11:00",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": true
+      },
+      {
+       "available": true,
+       "first_p": 0.4801,
+       "last_p": 0.5242,
+       "delta_pp": 4.41,
+       "first_bj": "11:00",
+       "last_pre_ko_bj": "21:45",
+       "moved_toward_leg": true
+      }
+     ],
+     "scores": [
+      "2-2",
+      "4-2"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周二003 卡萨皮亚 vs 法马利康 让胜(+1) @1.48",
+     "周二014 埃弗顿 vs 曼城 负 @1.51"
+    ],
+    "leg_keys": [
+     [
+      "周二003",
+      "让胜"
+     ],
+     [
+      "周二014",
+      "负"
+     ]
+    ],
+    "O": 2.2348,
+    "joint_p": 0.3836,
+    "pO": 0.8573,
+    "issued": false,
+    "clv": [
+     {
+      "available": true,
+      "first_p": 0.6261,
+      "last_p": 0.6257,
+      "delta_pp": -0.05,
+      "first_bj": "13:17",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     },
+     {
+      "available": true,
+      "first_p": 0.6073,
+      "last_p": 0.5392,
+      "delta_pp": -6.81,
+      "first_bj": "11:00",
+      "last_pre_ko_bj": "21:45",
+      "moved_toward_leg": false
+     }
+    ],
+    "scores": [
+     "2-2",
+     "0-0"
+    ],
+    "leg_hits": [
+     1,
+     0
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 16,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-30": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33",
+      "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42"
+     ],
+     "leg_keys": [
+      [
+       "周三008",
+       "让胜"
+      ],
+      [
+       "周三009",
+       "让胜"
+      ]
+     ],
+     "O": 3.3086,
+     "joint_p": 0.2716,
+     "pO": 0.8985,
+     "issued": true,
+     "clv": [
+      {
+       "available": true,
+       "first_p": 0.4141,
+       "last_p": 0.4215,
+       "delta_pp": 0.74,
+       "first_bj": "10:35",
+       "last_pre_ko_bj": "17:10",
+       "moved_toward_leg": true
+      },
+      {
+       "available": true,
+       "first_p": 0.6528,
+       "last_p": 0.6522,
+       "delta_pp": -0.06,
+       "first_bj": "10:35",
+       "last_pre_ko_bj": "17:10",
+       "moved_toward_leg": false
+      }
+     ],
+     "scores": [
+      "0-4",
+      "1-1"
+     ],
+     "leg_hits": [
+      0,
+      1
+     ],
+     "settled": true,
+     "result": "不中",
+     "flat_pnl": -1
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周三007 阿斯顿维拉 vs 利物浦 让胜(+1) @1.45",
+     "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42"
+    ],
+    "leg_keys": [
+     [
+      "周三007",
+      "让胜"
+     ],
+     [
+      "周三009",
+      "让胜"
+     ]
+    ],
+    "O": 2.059,
+    "joint_p": 0.4189,
+    "pO": 0.8626,
+    "issued": false,
+    "clv": [
+     {
+      "available": true,
+      "first_p": 0.6275,
+      "last_p": 0.6257,
+      "delta_pp": -0.18,
+      "first_bj": "10:35",
+      "last_pre_ko_bj": "17:10",
+      "moved_toward_leg": false
+     },
+     {
+      "available": true,
+      "first_p": 0.6528,
+      "last_p": 0.6522,
+      "delta_pp": -0.06,
+      "first_bj": "10:35",
+      "last_pre_ko_bj": "17:10",
+      "moved_toward_leg": false
+     }
+    ],
+    "scores": [
+     "2-5",
+     "1-1"
+    ],
+    "leg_hits": [
+     0,
+     1
+    ],
+    "settled": true,
+    "result": "不中",
+    "flat_pnl": -1
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 9,
+   "delivery_day": true,
+   "pending": false
+  },
+  "2026-12-31": {
+   "formal": [
+    {
+     "line": "formal",
+     "empty": true,
+     "reason": "今日无合法组合（仅 1 场）",
+     "issued": false
+    }
+   ],
+   "A": {
+    "line": "A",
+    "empty": true,
+    "reason": "今日无合法组合（仅 1 场）",
+    "issued": false
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "今日无合法组合（仅 1 场）",
+    "issued": false
+   },
+   "same_day_fixtures": 1,
+   "delivery_day": false,
+   "pending": false
+  }
+ },
+ "density": {
+  "2026-11-26": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 135,
+   "gap_to_rank2_pO": 0.0097
+  },
+  "2026-11-27": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 136,
+   "gap_to_rank2_pO": 0.0198
+  },
+  "2026-11-28": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 737,
+   "gap_to_rank2_pO": 0.0016
+  },
+  "2026-11-29": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 777,
+   "gap_to_rank2_pO": 0.001
+  },
+  "2026-11-30": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 34,
+   "gap_to_rank2_pO": 0.0233
+  },
+  "2026-12-01": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 57,
+   "gap_to_rank2_pO": 0.0052
+  },
+  "2026-12-02": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 146,
+   "gap_to_rank2_pO": 0.0119
+  },
+  "2026-12-03": {
+   "has_formal": false,
+   "status": "当日无正式单"
+  },
+  "2026-12-04": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 111,
+   "gap_to_rank2_pO": 0.0459
+  },
+  "2026-12-05": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 600,
+   "gap_to_rank2_pO": 0.0055
+  },
+  "2026-12-06": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 680,
+   "gap_to_rank2_pO": 0.0165
+  },
+  "2026-12-07": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 26,
+   "gap_to_rank2_pO": 0.0051
+  },
+  "2026-12-08": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 97,
+   "gap_to_rank2_pO": 0.0095
+  },
+  "2026-12-09": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 34,
+   "gap_to_rank2_pO": 0.0019
+  },
+  "2026-12-10": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 71,
+   "gap_to_rank2_pO": 0.0058
+  },
+  "2026-12-11": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 47,
+   "gap_to_rank2_pO": 0.0119
+  },
+  "2026-12-12": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 326,
+   "gap_to_rank2_pO": 0.0021
+  },
+  "2026-12-13": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 164,
+   "gap_to_rank2_pO": 0.0156
+  },
+  "2026-12-14": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 21,
+   "gap_to_rank2_pO": 0.0407
+  },
+  "2026-12-15": {
+   "has_formal": false,
+   "status": "今日无合法组合（仅 1 场）"
+  },
+  "2026-12-16": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 32,
+   "gap_to_rank2_pO": 0.0234
+  },
+  "2026-12-17": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 21,
+   "gap_to_rank2_pO": 0.0072
+  },
+  "2026-12-18": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 57,
+   "gap_to_rank2_pO": 0.0091
+  },
+  "2026-12-19": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 342,
+   "gap_to_rank2_pO": 0.0228
+  },
+  "2026-12-20": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 238,
+   "gap_to_rank2_pO": 0.0163
+  },
+  "2026-12-21": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 19,
+   "gap_to_rank2_pO": 0.0115
+  },
+  "2026-12-22": {
+   "has_formal": false,
+   "status": "当日无正式单"
+  },
+  "2026-12-26": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 442,
+   "gap_to_rank2_pO": 0.0086
+  },
+  "2026-12-27": {
+   "has_formal": false,
+   "status": "当日无正式单"
+  },
+  "2026-12-28": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 10,
+   "gap_to_rank2_pO": 0.0146
+  },
+  "2026-12-29": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 352,
+   "gap_to_rank2_pO": 0.0024
+  },
+  "2026-12-30": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 96,
+   "gap_to_rank2_pO": 0.019,
+   "cross_league": [
+    {
+     "leg": "周三008",
+     "count": 5,
+     "same_league": 1,
+     "sample_status": "样本不足"
+    },
+    {
+     "leg": "周三009",
+     "count": 12,
+     "same_league": 1,
+     "sample_status": "样本不足"
+    }
+   ],
+   "joint_similar_pairs": 60
+  },
+  "2026-12-31": {
+   "has_formal": false,
+   "status": "今日无合法组合（仅 1 场）",
+   "data_delay": {
+    "mirror_used": true,
+    "heartbeat_url": "https://shisandian36-max.github.io/pk2-terminal/data/radar/heartbeat.json",
+    "latest_tick": "tick:20261230:2330",
+    "latest_ts_bj": "2026-12-30 23:30:02",
+    "heartbeat_run_at_bj": "2026-12-30 23:32:32",
+    "writer": "actions",
+    "data_delay_min": 684.3,
+    "heartbeat_age_min": 681.8,
+    "checked_at_bj": "2026-12-31 10:54:17"
+   }
+  }
+ },
+ "diagnostic_10d": {
+  "2026-11-26": {
+   "window_delivery_days": [
+    "20261126"
+   ],
+   "n_delivery_days": 1,
+   "formal": {
+    "tickets": 2,
+    "actual_hits": 1,
+    "expected_hits": 0.603,
+    "poisson_binomial_P_le_actual": 0.9093,
+    "z": 0.612,
+    "plain": "近10天 实际中 1 / 期望 0.60，P=0.909",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 1,
+    "actual_hits": 0,
+    "expected_hits": 0.399,
+    "poisson_binomial_P_le_actual": 0.6007,
+    "z": -0.815,
+    "plain": "近10天 实际中 0 / 期望 0.40，P=0.601",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 1,
+    "actual_hits": 1,
+    "expected_hits": 0.318,
+    "poisson_binomial_P_le_actual": 1.0,
+    "z": 1.466,
+    "plain": "近10天 实际中 1 / 期望 0.32，P=1.000",
+    "days_empty": 0
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-11-27": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127"
+   ],
+   "n_delivery_days": 2,
+   "formal": {
+    "tickets": 4,
+    "actual_hits": 2,
+    "expected_hits": 1.223,
+    "poisson_binomial_P_le_actual": 0.9123,
+    "z": 0.845,
+    "plain": "近10天 实际中 2 / 期望 1.22，P=0.912",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 2,
+    "actual_hits": 0,
+    "expected_hits": 0.814,
+    "poisson_binomial_P_le_actual": 0.3519,
+    "z": -1.171,
+    "plain": "近10天 实际中 0 / 期望 0.81，P=0.352",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 2,
+    "actual_hits": 2,
+    "expected_hits": 0.652,
+    "poisson_binomial_P_le_actual": 1.0,
+    "z": 2.034,
+    "plain": "近10天 实际中 2 / 期望 0.65，P=1.000",
+    "days_empty": 0
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-11-28": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128"
+   ],
+   "n_delivery_days": 3,
+   "formal": {
+    "tickets": 7,
+    "actual_hits": 3,
+    "expected_hits": 2.084,
+    "poisson_binomial_P_le_actual": 0.8772,
+    "z": 0.758,
+    "plain": "近10天 实际中 3 / 期望 2.08，P=0.877",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 1.194,
+    "poisson_binomial_P_le_actual": 0.6507,
+    "z": -0.229,
+    "plain": "近10天 实际中 1 / 期望 1.19，P=0.651",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 2,
+    "expected_hits": 0.913,
+    "poisson_binomial_P_le_actual": 0.9723,
+    "z": 1.367,
+    "plain": "近10天 实际中 2 / 期望 0.91，P=0.972",
+    "days_empty": 0
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-11-29": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129"
+   ],
+   "n_delivery_days": 4,
+   "formal": {
+    "tickets": 10,
+    "actual_hits": 5,
+    "expected_hits": 2.934,
+    "poisson_binomial_P_le_actual": 0.9578,
+    "z": 1.438,
+    "plain": "近10天 实际中 5 / 期望 2.93，P=0.958",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 4,
+    "actual_hits": 1,
+    "expected_hits": 1.631,
+    "poisson_binomial_P_le_actual": 0.4617,
+    "z": -0.643,
+    "plain": "近10天 实际中 1 / 期望 1.63，P=0.462",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 4,
+    "actual_hits": 3,
+    "expected_hits": 1.254,
+    "poisson_binomial_P_le_actual": 0.9906,
+    "z": 1.887,
+    "plain": "近10天 实际中 3 / 期望 1.25，P=0.991",
+    "days_empty": 0
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-11-30": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130"
+   ],
+   "n_delivery_days": 5,
+   "formal": {
+    "tickets": 11,
+    "actual_hits": 5,
+    "expected_hits": 3.167,
+    "poisson_binomial_P_le_actual": 0.9354,
+    "z": 1.225,
+    "plain": "近10天 实际中 5 / 期望 3.17，P=0.935",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 5,
+    "actual_hits": 1,
+    "expected_hits": 1.956,
+    "poisson_binomial_P_le_actual": 0.3515,
+    "z": -0.879,
+    "plain": "近10天 实际中 1 / 期望 1.96，P=0.352",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 5,
+    "actual_hits": 3,
+    "expected_hits": 1.486,
+    "poisson_binomial_P_le_actual": 0.971,
+    "z": 1.488,
+    "plain": "近10天 实际中 3 / 期望 1.49，P=0.971",
+    "days_empty": 0
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-01": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201"
+   ],
+   "n_delivery_days": 6,
+   "formal": {
+    "tickets": 12,
+    "actual_hits": 6,
+    "expected_hits": 3.502,
+    "poisson_binomial_P_le_actual": 0.9672,
+    "z": 1.591,
+    "plain": "近10天 实际中 6 / 期望 3.50，P=0.967",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 6,
+    "actual_hits": 2,
+    "expected_hits": 2.384,
+    "poisson_binomial_P_le_actual": 0.5498,
+    "z": -0.321,
+    "plain": "近10天 实际中 2 / 期望 2.38，P=0.550",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 5,
+    "actual_hits": 3,
+    "expected_hits": 1.486,
+    "poisson_binomial_P_le_actual": 0.971,
+    "z": 1.488,
+    "plain": "近10天 实际中 3 / 期望 1.49，P=0.971",
+    "days_empty": 1
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-02": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202"
+   ],
+   "n_delivery_days": 7,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 7,
+    "expected_hits": 4.016,
+    "poisson_binomial_P_le_actual": 0.9763,
+    "z": 1.769,
+    "plain": "近10天 实际中 7 / 期望 4.02，P=0.976",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 7,
+    "actual_hits": 2,
+    "expected_hits": 2.699,
+    "poisson_binomial_P_le_actual": 0.4513,
+    "z": -0.545,
+    "plain": "近10天 实际中 2 / 期望 2.70，P=0.451",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 6,
+    "actual_hits": 3,
+    "expected_hits": 1.732,
+    "poisson_binomial_P_le_actual": 0.9392,
+    "z": 1.148,
+    "plain": "近10天 实际中 3 / 期望 1.73，P=0.939",
+    "days_empty": 1
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-03": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203"
+   ],
+   "n_delivery_days": 8,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 7,
+    "expected_hits": 4.016,
+    "poisson_binomial_P_le_actual": 0.9763,
+    "z": 1.769,
+    "plain": "近10天 实际中 7 / 期望 4.02，P=0.976",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 7,
+    "actual_hits": 2,
+    "expected_hits": 2.699,
+    "poisson_binomial_P_le_actual": 0.4513,
+    "z": -0.545,
+    "plain": "近10天 实际中 2 / 期望 2.70，P=0.451",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 6,
+    "actual_hits": 3,
+    "expected_hits": 1.732,
+    "poisson_binomial_P_le_actual": 0.9392,
+    "z": 1.148,
+    "plain": "近10天 实际中 3 / 期望 1.73，P=0.939",
+    "days_empty": 2
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-04": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204"
+   ],
+   "n_delivery_days": 9,
+   "formal": {
+    "tickets": 16,
+    "actual_hits": 8,
+    "expected_hits": 4.546,
+    "poisson_binomial_P_le_actual": 0.9823,
+    "z": 1.92,
+    "plain": "近10天 实际中 8 / 期望 4.55，P=0.982",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 3,
+    "expected_hits": 3.048,
+    "poisson_binomial_P_le_actual": 0.6383,
+    "z": -0.035,
+    "plain": "近10天 实际中 3 / 期望 3.05，P=0.638",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 4,
+    "expected_hits": 1.994,
+    "poisson_binomial_P_le_actual": 0.9776,
+    "z": 1.687,
+    "plain": "近10天 实际中 4 / 期望 1.99，P=0.978",
+    "days_empty": 2
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-05": {
+   "window_delivery_days": [
+    "20261126",
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 19,
+    "actual_hits": 9,
+    "expected_hits": 5.348,
+    "poisson_binomial_P_le_actual": 0.9794,
+    "z": 1.869,
+    "plain": "近10天 实际中 9 / 期望 5.35，P=0.979",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.462,
+    "poisson_binomial_P_le_actual": 0.7655,
+    "z": 0.37,
+    "plain": "近10天 实际中 4 / 期望 3.46，P=0.766",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.308,
+    "poisson_binomial_P_le_actual": 0.9513,
+    "z": 1.325,
+    "plain": "近10天 实际中 4 / 期望 2.31，P=0.951",
+    "days_empty": 2
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-06": {
+   "window_delivery_days": [
+    "20261127",
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 19,
+    "actual_hits": 9,
+    "expected_hits": 5.236,
+    "poisson_binomial_P_le_actual": 0.9823,
+    "z": 1.939,
+    "plain": "近10天 实际中 9 / 期望 5.24，P=0.982",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.385,
+    "poisson_binomial_P_le_actual": 0.7823,
+    "z": 0.425,
+    "plain": "近10天 实际中 4 / 期望 3.39，P=0.782",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 8,
+    "actual_hits": 3,
+    "expected_hits": 2.259,
+    "poisson_binomial_P_le_actual": 0.8376,
+    "z": 0.584,
+    "plain": "近10天 实际中 3 / 期望 2.26，P=0.838",
+    "days_empty": 2
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-07": {
+   "window_delivery_days": [
+    "20261128",
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 18,
+    "actual_hits": 8,
+    "expected_hits": 4.874,
+    "poisson_binomial_P_le_actual": 0.9683,
+    "z": 1.663,
+    "plain": "近10天 实际中 8 / 期望 4.87，P=0.968",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.228,
+    "poisson_binomial_P_le_actual": 0.815,
+    "z": 0.54,
+    "plain": "近10天 实际中 4 / 期望 3.23，P=0.815",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 2,
+    "expected_hits": 1.924,
+    "poisson_binomial_P_le_actual": 0.7036,
+    "z": 0.064,
+    "plain": "近10天 实际中 2 / 期望 1.92，P=0.704",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-08": {
+   "window_delivery_days": [
+    "20261129",
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 17,
+    "actual_hits": 8,
+    "expected_hits": 4.644,
+    "poisson_binomial_P_le_actual": 0.9781,
+    "z": 1.833,
+    "plain": "近10天 实际中 8 / 期望 4.64，P=0.978",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.276,
+    "poisson_binomial_P_le_actual": 0.8057,
+    "z": 0.505,
+    "plain": "近10天 实际中 4 / 期望 3.28，P=0.806",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 3,
+    "expected_hits": 1.979,
+    "poisson_binomial_P_le_actual": 0.8962,
+    "z": 0.86,
+    "plain": "近10天 实际中 3 / 期望 1.98，P=0.896",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-09": {
+   "window_delivery_days": [
+    "20261130",
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 16,
+    "actual_hits": 7,
+    "expected_hits": 4.338,
+    "poisson_binomial_P_le_actual": 0.9575,
+    "z": 1.502,
+    "plain": "近10天 实际中 7 / 期望 4.34，P=0.958",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 5,
+    "expected_hits": 3.248,
+    "poisson_binomial_P_le_actual": 0.9396,
+    "z": 1.225,
+    "plain": "近10天 实际中 5 / 期望 3.25，P=0.940",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 3,
+    "expected_hits": 1.955,
+    "poisson_binomial_P_le_actual": 0.8999,
+    "z": 0.883,
+    "plain": "近10天 实际中 3 / 期望 1.95，P=0.900",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-10": {
+   "window_delivery_days": [
+    "20261201",
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 17,
+    "actual_hits": 8,
+    "expected_hits": 4.76,
+    "poisson_binomial_P_le_actual": 0.9744,
+    "z": 1.757,
+    "plain": "近10天 实际中 8 / 期望 4.76，P=0.974",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 6,
+    "expected_hits": 3.328,
+    "poisson_binomial_P_le_actual": 0.9851,
+    "z": 1.858,
+    "plain": "近10天 实际中 6 / 期望 3.33，P=0.985",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 4,
+    "expected_hits": 2.086,
+    "poisson_binomial_P_le_actual": 0.9726,
+    "z": 1.588,
+    "plain": "近10天 实际中 4 / 期望 2.09，P=0.973",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-11": {
+   "window_delivery_days": [
+    "20261202",
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 17,
+    "actual_hits": 7,
+    "expected_hits": 4.678,
+    "poisson_binomial_P_le_actual": 0.9333,
+    "z": 1.266,
+    "plain": "近10天 实际中 7 / 期望 4.68，P=0.933",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 5,
+    "expected_hits": 3.153,
+    "poisson_binomial_P_le_actual": 0.948,
+    "z": 1.302,
+    "plain": "近10天 实际中 5 / 期望 3.15，P=0.948",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 4,
+    "expected_hits": 2.086,
+    "poisson_binomial_P_le_actual": 0.9726,
+    "z": 1.588,
+    "plain": "近10天 实际中 4 / 期望 2.09，P=0.973",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-12": {
+   "window_delivery_days": [
+    "20261203",
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 18,
+    "actual_hits": 7,
+    "expected_hits": 4.917,
+    "poisson_binomial_P_le_actual": 0.9111,
+    "z": 1.106,
+    "plain": "近10天 实际中 7 / 期望 4.92，P=0.911",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 6,
+    "expected_hits": 3.247,
+    "poisson_binomial_P_le_actual": 0.9874,
+    "z": 1.929,
+    "plain": "近10天 实际中 6 / 期望 3.25，P=0.987",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 5,
+    "expected_hits": 2.107,
+    "poisson_binomial_P_le_actual": 0.9962,
+    "z": 2.391,
+    "plain": "近10天 实际中 5 / 期望 2.11，P=0.996",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-13": {
+   "window_delivery_days": [
+    "20261204",
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 20,
+    "actual_hits": 7,
+    "expected_hits": 5.461,
+    "poisson_binomial_P_le_actual": 0.8479,
+    "z": 0.775,
+    "plain": "近10天 实际中 7 / 期望 5.46，P=0.848",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 10,
+    "actual_hits": 6,
+    "expected_hits": 3.648,
+    "poisson_binomial_P_le_actual": 0.9684,
+    "z": 1.558,
+    "plain": "近10天 实际中 6 / 期望 3.65，P=0.968",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 8,
+    "actual_hits": 5,
+    "expected_hits": 2.42,
+    "poisson_binomial_P_le_actual": 0.9884,
+    "z": 1.99,
+    "plain": "近10天 实际中 5 / 期望 2.42，P=0.988",
+    "days_empty": 2
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-14": {
+   "window_delivery_days": [
+    "20261205",
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 19,
+    "actual_hits": 7,
+    "expected_hits": 5.251,
+    "poisson_binomial_P_le_actual": 0.875,
+    "z": 0.901,
+    "plain": "近10天 实际中 7 / 期望 5.25，P=0.875",
+    "days_empty": 0
+   },
+   "A": {
+    "tickets": 10,
+    "actual_hits": 6,
+    "expected_hits": 3.62,
+    "poisson_binomial_P_le_actual": 0.9699,
+    "z": 1.58,
+    "plain": "近10天 实际中 6 / 期望 3.62，P=0.970",
+    "days_empty": 0
+   },
+   "B": {
+    "tickets": 7,
+    "actual_hits": 4,
+    "expected_hits": 2.158,
+    "poisson_binomial_P_le_actual": 0.968,
+    "z": 1.511,
+    "plain": "近10天 实际中 4 / 期望 2.16，P=0.968",
+    "days_empty": 3
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-15": {
+   "window_delivery_days": [
+    "20261206",
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 16,
+    "actual_hits": 6,
+    "expected_hits": 4.45,
+    "poisson_binomial_P_le_actual": 0.8731,
+    "z": 0.868,
+    "plain": "近10天 实际中 6 / 期望 4.45，P=0.873",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 5,
+    "expected_hits": 3.206,
+    "poisson_binomial_P_le_actual": 0.9437,
+    "z": 1.261,
+    "plain": "近10天 实际中 5 / 期望 3.21，P=0.944",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 6,
+    "actual_hits": 4,
+    "expected_hits": 1.844,
+    "poisson_binomial_P_le_actual": 0.988,
+    "z": 1.913,
+    "plain": "近10天 实际中 4 / 期望 1.84，P=0.988",
+    "days_empty": 4
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-16": {
+   "window_delivery_days": [
+    "20261207",
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 15,
+    "actual_hits": 5,
+    "expected_hits": 4.203,
+    "poisson_binomial_P_le_actual": 0.7783,
+    "z": 0.46,
+    "plain": "近10天 实际中 5 / 期望 4.20，P=0.778",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 5,
+    "expected_hits": 3.15,
+    "poisson_binomial_P_le_actual": 0.9486,
+    "z": 1.307,
+    "plain": "近10天 实际中 5 / 期望 3.15，P=0.949",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 5,
+    "actual_hits": 4,
+    "expected_hits": 1.576,
+    "poisson_binomial_P_le_actual": 0.997,
+    "z": 2.338,
+    "plain": "近10天 实际中 4 / 期望 1.58，P=0.997",
+    "days_empty": 5
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-17": {
+   "window_delivery_days": [
+    "20261208",
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 15,
+    "actual_hits": 5,
+    "expected_hits": 4.169,
+    "poisson_binomial_P_le_actual": 0.7845,
+    "z": 0.481,
+    "plain": "近10天 实际中 5 / 期望 4.17，P=0.784",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 5,
+    "expected_hits": 3.17,
+    "poisson_binomial_P_le_actual": 0.9468,
+    "z": 1.29,
+    "plain": "近10天 实际中 5 / 期望 3.17，P=0.947",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 5,
+    "actual_hits": 4,
+    "expected_hits": 1.576,
+    "poisson_binomial_P_le_actual": 0.997,
+    "z": 2.338,
+    "plain": "近10天 实际中 4 / 期望 1.58，P=0.997",
+    "days_empty": 5
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-18": {
+   "window_delivery_days": [
+    "20261209",
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 4,
+    "expected_hits": 3.768,
+    "poisson_binomial_P_le_actual": 0.6841,
+    "z": 0.141,
+    "plain": "近10天 实际中 4 / 期望 3.77，P=0.684",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.079,
+    "poisson_binomial_P_le_actual": 0.8436,
+    "z": 0.653,
+    "plain": "近10天 实际中 4 / 期望 3.08，P=0.844",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 4,
+    "actual_hits": 3,
+    "expected_hits": 1.261,
+    "poisson_binomial_P_le_actual": 0.9904,
+    "z": 1.877,
+    "plain": "近10天 实际中 3 / 期望 1.26，P=0.990",
+    "days_empty": 6
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-19": {
+   "window_delivery_days": [
+    "20261210",
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 4,
+    "expected_hits": 3.905,
+    "poisson_binomial_P_le_actual": 0.6532,
+    "z": 0.057,
+    "plain": "近10天 实际中 4 / 期望 3.91，P=0.653",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.108,
+    "poisson_binomial_P_le_actual": 0.8385,
+    "z": 0.631,
+    "plain": "近10天 实际中 4 / 期望 3.11，P=0.838",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 4,
+    "actual_hits": 3,
+    "expected_hits": 1.207,
+    "poisson_binomial_P_le_actual": 0.992,
+    "z": 1.961,
+    "plain": "近10天 实际中 3 / 期望 1.21，P=0.992",
+    "days_empty": 6
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-20": {
+   "window_delivery_days": [
+    "20261211",
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 3,
+    "expected_hits": 3.868,
+    "poisson_binomial_P_le_actual": 0.4301,
+    "z": -0.522,
+    "plain": "近10天 实际中 3 / 期望 3.87，P=0.430",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 3,
+    "expected_hits": 3.096,
+    "poisson_binomial_P_le_actual": 0.6247,
+    "z": -0.068,
+    "plain": "近10天 实际中 3 / 期望 3.10，P=0.625",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 4,
+    "actual_hits": 2,
+    "expected_hits": 1.152,
+    "poisson_binomial_P_le_actual": 0.9255,
+    "z": 0.938,
+    "plain": "近10天 实际中 2 / 期望 1.15，P=0.925",
+    "days_empty": 6
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-21": {
+   "window_delivery_days": [
+    "20261212",
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 14,
+    "actual_hits": 4,
+    "expected_hits": 3.891,
+    "poisson_binomial_P_le_actual": 0.6565,
+    "z": 0.066,
+    "plain": "近10天 实际中 4 / 期望 3.89，P=0.656",
+    "days_empty": 1
+   },
+   "A": {
+    "tickets": 9,
+    "actual_hits": 4,
+    "expected_hits": 3.118,
+    "poisson_binomial_P_le_actual": 0.8363,
+    "z": 0.623,
+    "plain": "近10天 实际中 4 / 期望 3.12，P=0.836",
+    "days_empty": 1
+   },
+   "B": {
+    "tickets": 4,
+    "actual_hits": 2,
+    "expected_hits": 1.152,
+    "poisson_binomial_P_le_actual": 0.9255,
+    "z": 0.938,
+    "plain": "近10天 实际中 2 / 期望 1.15，P=0.925",
+    "days_empty": 6
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-22": {
+   "window_delivery_days": [
+    "20261213",
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 11,
+    "actual_hits": 3,
+    "expected_hits": 3.137,
+    "poisson_binomial_P_le_actual": 0.6134,
+    "z": -0.092,
+    "plain": "近10天 实际中 3 / 期望 3.14，P=0.613",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 3,
+    "expected_hits": 2.71,
+    "poisson_binomial_P_le_actual": 0.7317,
+    "z": 0.218,
+    "plain": "近10天 实际中 3 / 期望 2.71，P=0.732",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.885,
+    "poisson_binomial_P_le_actual": 0.7907,
+    "z": 0.146,
+    "plain": "近10天 实际中 1 / 期望 0.88，P=0.791",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-26": {
+   "window_delivery_days": [
+    "20261214",
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 11,
+    "actual_hits": 3,
+    "expected_hits": 3.132,
+    "poisson_binomial_P_le_actual": 0.6146,
+    "z": -0.089,
+    "plain": "近10天 实际中 3 / 期望 3.13，P=0.615",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.68,
+    "poisson_binomial_P_le_actual": 0.9121,
+    "z": 0.996,
+    "plain": "近10天 实际中 4 / 期望 2.68，P=0.912",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-27": {
+   "window_delivery_days": [
+    "20261215",
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 10,
+    "actual_hits": 2,
+    "expected_hits": 2.812,
+    "poisson_binomial_P_le_actual": 0.4333,
+    "z": -0.575,
+    "plain": "近10天 实际中 2 / 期望 2.81，P=0.433",
+    "days_empty": 3
+   },
+   "A": {
+    "tickets": 7,
+    "actual_hits": 3,
+    "expected_hits": 2.36,
+    "poisson_binomial_P_le_actual": 0.823,
+    "z": 0.516,
+    "plain": "近10天 实际中 3 / 期望 2.36，P=0.823",
+    "days_empty": 3
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-28": {
+   "window_delivery_days": [
+    "20261216",
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227",
+    "20261228"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 11,
+    "actual_hits": 2,
+    "expected_hits": 3.053,
+    "poisson_binomial_P_le_actual": 0.3719,
+    "z": -0.714,
+    "plain": "近10天 实际中 2 / 期望 3.05，P=0.372",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.626,
+    "poisson_binomial_P_le_actual": 0.9193,
+    "z": 1.044,
+    "plain": "近10天 实际中 4 / 期望 2.63，P=0.919",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-29": {
+   "window_delivery_days": [
+    "20261217",
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227",
+    "20261228",
+    "20261229"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 12,
+    "actual_hits": 3,
+    "expected_hits": 3.415,
+    "poisson_binomial_P_le_actual": 0.5402,
+    "z": -0.268,
+    "plain": "近10天 实际中 3 / 期望 3.42，P=0.540",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.742,
+    "poisson_binomial_P_le_actual": 0.9041,
+    "z": 0.945,
+    "plain": "近10天 实际中 4 / 期望 2.74，P=0.904",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-30": {
+   "window_delivery_days": [
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227",
+    "20261228",
+    "20261229",
+    "20261230"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 12,
+    "actual_hits": 3,
+    "expected_hits": 3.464,
+    "poisson_binomial_P_le_actual": 0.5275,
+    "z": -0.298,
+    "plain": "近10天 实际中 3 / 期望 3.46，P=0.527",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.883,
+    "poisson_binomial_P_le_actual": 0.8835,
+    "z": 0.829,
+    "plain": "近10天 实际中 4 / 期望 2.88，P=0.883",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2026-12-31": {
+   "window_delivery_days": [
+    "20261218",
+    "20261219",
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227",
+    "20261228",
+    "20261229",
+    "20261230"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 12,
+    "actual_hits": 3,
+    "expected_hits": 3.464,
+    "poisson_binomial_P_le_actual": 0.5275,
+    "z": -0.298,
+    "plain": "近10天 实际中 3 / 期望 3.46，P=0.527",
+    "days_empty": 2
+   },
+   "A": {
+    "tickets": 8,
+    "actual_hits": 4,
+    "expected_hits": 2.883,
+    "poisson_binomial_P_le_actual": 0.8835,
+    "z": 0.829,
+    "plain": "近10天 实际中 4 / 期望 2.88，P=0.883",
+    "days_empty": 2
+   },
+   "B": {
+    "tickets": 3,
+    "actual_hits": 1,
+    "expected_hits": 0.822,
+    "poisson_binomial_P_le_actual": 0.8162,
+    "z": 0.23,
+    "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
+    "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  }
+ }
+}
