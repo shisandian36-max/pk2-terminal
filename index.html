@@ -8317,7 +8317,9 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   function render() {
     var home = document.getElementById("view-home");
     if (!home) return;
-    var anchor = document.getElementById("pk88-home-formal") || home.querySelector(".pk88-formal");
+    // The redesigned homepage puts the formal cards inside #pk91-formal-host; anchor on the host so this
+    // box lands after it (same place pk91 tidyShadow expects) instead of between the cards inside it.
+    var anchor = document.getElementById("pk91-formal-host") || document.getElementById("pk88-home-formal") || home.querySelector(".pk88-formal");
     if (!anchor) {
       var cards = home.querySelectorAll(".pk88-card");
       for (var ci = 0; ci < cards.length; ci++) {
@@ -8593,7 +8595,10 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     if (pd) html += ticketHtml(pd, dayWord(pd, day) + "正式票");
     var host = document.getElementById("pk91-formal-host");
     if (!host) { host = document.createElement("div"); host.id = "pk91-formal-host"; }
-    if (a.previousElementSibling !== host) a.insertAdjacentElement("beforebegin", host);
+    // Already in place if the host sits right before the anchor, or right before the shadow box that sits before the anchor.
+    var nx = host.nextElementSibling;
+    var inPlace = host.parentNode === a.parentNode && (nx === a || (nx && nx.id === "pk90-shadow" && nx.nextElementSibling === a));
+    if (!inPlace && a.previousElementSibling !== host) a.insertAdjacentElement("beforebegin", host);
     if (host.getAttribute("data-h") !== html) { host.innerHTML = html; host.setAttribute("data-h", html); }
     a.style.display = "none";
   }
@@ -8800,7 +8805,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         if (d.date && rd !== d.date) {
           var fl2 = formalList(d.date);
           var why = fl2 && fl2[0] && fl2[0].empty ? fl2[0].reason : "正式票记录尚未写入";
-          note.textContent = d.date + "：" + why + "。下面是 " + rd + " 的正式票记录。";
+          var nt = d.date + "：" + why + "。下面是 " + rd + " 的正式票记录。";
+          if (note.textContent !== nt) note.textContent = nt;
           note.style.display = "";
         } else note.style.display = "none";
       }
@@ -8855,13 +8861,15 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
 
   // ---------- fallback when live data is missing ----------
-  var fbBusy = false, fbDone = "";
+  var fbBusy = false, fbDone = "", fbShown = null, fbShownDay = "";
   async function fallbackLatest() {
     if (fbBusy) return;
     var d = STATE.data || {};
     var t = today();
     if (STATE.activeDate !== t) return;
     if (d.date === t && (d.matches || []).length) { fbDone = t; return; }
+    // Already showing the saved fallback for today: do not reload and re-render (prevents a render loop).
+    if (fbShown && fbShownDay === t && STATE.data === fbShown && STATE.dataMode === "snapshot") return;
     if (STATE.dataMode === "custom_file") return;
     fbBusy = true;
     try {
@@ -8885,6 +8893,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
           if (STATE.data && STATE.data.date === t && STATE.data.matches.length) return;
           STATE.data = got;
           STATE.dataMode = "snapshot";
+          fbShown = got; fbShownDay = t; fbDone = t;
           PK73.status = (iso === t ? "实时盘口暂时读不到，下面是 " + iso + " 交付时保存的分析。" : "今天（" + t + "）的实时盘口暂时读不到，下面显示最近一天 " + iso + " 的记录，不是今天的。");
           try { pk73Banner(); } catch (e) {}
           renderAll();
