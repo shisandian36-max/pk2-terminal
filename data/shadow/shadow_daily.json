@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at_bj": "2026-12-31 17:52:58",
+ "generated_at_bj": "2026-12-31 17:54:29",
  "latest_day": "2026-12-31",
  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
  "days": {
@@ -4716,9 +4716,9 @@
     "latest_ts_bj": "2026-12-31 17:46:02",
     "heartbeat_run_at_bj": "2026-12-31 17:46:27",
     "writer": "box",
-    "data_delay_min": 6.9,
-    "heartbeat_age_min": 6.5,
-    "checked_at_bj": "2026-12-31 17:52:58"
+    "data_delay_min": 8.5,
+    "heartbeat_age_min": 8.0,
+    "checked_at_bj": "2026-12-31 17:54:29"
    }
   }
  },
