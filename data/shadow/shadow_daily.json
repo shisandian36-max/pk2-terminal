@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at_bj": "2026-12-31 10:54:17",
+ "generated_at_bj": "2026-12-31 11:15:54",
  "latest_day": "2026-12-31",
  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
  "days": {
@@ -4446,7 +4446,7 @@
     "issued": false
    },
    "same_day_fixtures": 1,
-   "delivery_day": false,
+   "delivery_day": true,
    "pending": false
   }
  },
@@ -4712,13 +4712,13 @@
    "data_delay": {
     "mirror_used": true,
     "heartbeat_url": "https://shisandian36-max.github.io/pk2-terminal/data/radar/heartbeat.json",
-    "latest_tick": "tick:20261230:2330",
-    "latest_ts_bj": "2026-12-30 23:30:02",
-    "heartbeat_run_at_bj": "2026-12-30 23:32:32",
-    "writer": "actions",
-    "data_delay_min": 684.3,
-    "heartbeat_age_min": 681.8,
-    "checked_at_bj": "2026-12-31 10:54:17"
+    "latest_tick": "tick:20261231:1108",
+    "latest_ts_bj": "2026-12-31 11:08:02",
+    "heartbeat_run_at_bj": "2026-12-31 11:10:01",
+    "writer": "box",
+    "data_delay_min": 7.9,
+    "heartbeat_age_min": 5.9,
+    "checked_at_bj": "2026-12-31 11:15:54"
    }
   }
  },
@@ -6056,7 +6056,6 @@
   },
   "2026-12-31": {
    "window_delivery_days": [
-    "20261218",
     "20261219",
     "20261220",
     "20261221",
@@ -6065,26 +6064,27 @@
     "20261227",
     "20261228",
     "20261229",
-    "20261230"
+    "20261230",
+    "20261231"
    ],
    "n_delivery_days": 10,
    "formal": {
-    "tickets": 12,
+    "tickets": 11,
     "actual_hits": 3,
-    "expected_hits": 3.464,
-    "poisson_binomial_P_le_actual": 0.5275,
-    "z": -0.298,
-    "plain": "近10天 实际中 3 / 期望 3.46，P=0.527",
-    "days_empty": 2
+    "expected_hits": 3.234,
+    "poisson_binomial_P_le_actual": 0.5873,
+    "z": -0.156,
+    "plain": "近10天 实际中 3 / 期望 3.23，P=0.587",
+    "days_empty": 3
    },
    "A": {
-    "tickets": 8,
+    "tickets": 7,
     "actual_hits": 4,
-    "expected_hits": 2.883,
-    "poisson_binomial_P_le_actual": 0.8835,
-    "z": 0.829,
-    "plain": "近10天 实际中 4 / 期望 2.88，P=0.883",
-    "days_empty": 2
+    "expected_hits": 2.546,
+    "poisson_binomial_P_le_actual": 0.9367,
+    "z": 1.152,
+    "plain": "近10天 实际中 4 / 期望 2.55，P=0.937",
+    "days_empty": 3
    },
    "B": {
     "tickets": 3,
