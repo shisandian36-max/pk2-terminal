@@ -7680,7 +7680,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
 <script id="pk88-redesign">
 /* ===== PK-88: multi-page layout. Display only: no rule, ticket, RankScore or computed value is changed. ===== */
 (function () {
-  const VIEWS = ["home", "today", "ticket", "curves", "clv", "scores", "racers", "parlays", "ask", "sim", "archive", "story", "prematch"];
+  const VIEWS = ["home", "today", "ticket", "curves", "clv", "scores", "racers", "parlays", "ask", "sim", "archive", "story", "prematch", "insight", "plain"];
   const PARENT = { today: "home", ticket: "home", curves: "home", clv: "curves", scores: "home", racers: "home", parlays: "home", ask: "home", sim: "home", archive: "home", story: "home", prematch: "ticket" };
   const TITLE = { today: "今日比赛", ticket: "正式票详情", curves: "平博盘口 · 资金动向", clv: "CLV · 收盘价验收", scores: "实时赛果", racers: "赛车赛道 · 支线实验", parlays: "多串关", ask: "问一场", sim: "模拟投注", archive: "历史与归档", story: "每日黑天鹅", prematch: "赛前记录" };
   const SUB = { today: "每场一句结论，数字在「数学细节」里", ticket: "赛前记录 · 只展示，不改出票", curves: "2 分钟平博走势", clv: "买入价与收盘 / 最新平博价对比", scores: "比分自动刷新", racers: "14 天 6 车锁仓对照 · 纸面", parlays: "独立展示区", ask: "", sim: "纯模拟 · 与本金隔离", archive: "", story: "", prematch: "" };
@@ -7858,6 +7858,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         tile("sim", "模拟投注", "¥1000 纸面") +
         tile("parlays", "多串关", "3串1 等") +
         tile("archive", "历史归档", "复盘 · 旧车") +
+        tile("insight", "对照与风险", "记分板 · 抽水 · 三句说明") +
+        tile("plain", "逐场白话", "每场六句 · 组合点评") +
       '</div>' +
       '<div class="pk88-card"><div class="pk88-k"><span>支线 · 赛车今日出票</span><button class="btn btn-sm" data-jump="racers">赛道 ›</button></div><div class="pk88-racer-mini">' +
         racers.map(r => { const x = racerTicketText(r); return '<div class="r"><span class="nm">' + esc(r.name) + '</span><span class="tk' + (x.yes ? " yes" : "") + '">' + esc(x.t) + '</span></div>'; }).join("") +
@@ -9205,6 +9207,456 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
   if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   setInterval(schedule, 3000);
+})();
+</script>
+<!-- PK93 splash -->
+<div id="pk2-splash" hidden>
+  <button type="button" id="pk2-splash-close" aria-label="关闭">关闭</button>
+  <div class="pk2-splash-frame" aria-hidden="true"></div>
+  <div class="pk2-splash-inner">
+    <p class="pk2-splash-kicker">PK2</p>
+    <div class="pk2-splash-words"><span>尖锐</span><span>深度</span><span>发散</span></div>
+    <div class="pk2-splash-rule" aria-hidden="true"></div>
+    <p class="pk2-splash-sub">赛前给出的是可复查的排序，不是已经可靠的判断。</p>
+    <p class="pk2-splash-sub">事后能解释的差别，不能反过来制造赛前优势。</p>
+  </div>
+</div>
+<style id="pk93-style">
+#pk2-splash { position: fixed; inset: 0; z-index: 5000; background: #0B0A08; color: #F7F1E4; display: flex; align-items: center; justify-content: center; padding: 28px 22px 36px; box-sizing: border-box; }
+#pk2-splash[hidden] { display: none; }
+#pk2-splash .pk2-splash-frame { position: absolute; inset: 14px; border: 1px solid rgba(216,180,118,.55); pointer-events: none; }
+#pk2-splash .pk2-splash-inner { position: relative; width: min(100%, 420px); text-align: center; }
+#pk2-splash .pk2-splash-kicker { margin: 0 0 28px; color: #D8B476; letter-spacing: .42em; font-size: 13px; font-weight: 600; }
+#pk2-splash .pk2-splash-words { display: flex; flex-direction: column; gap: 6px; font-family: "Songti SC","STSong","Noto Serif SC","PingFang SC",serif; }
+#pk2-splash .pk2-splash-words span { display: block; font-size: clamp(64px, 22vw, 92px); line-height: 1.05; font-weight: 700; letter-spacing: .18em; text-indent: .18em; color: #F7F1E4; }
+#pk2-splash .pk2-splash-words span:nth-child(2) { color: #E4C48A; }
+#pk2-splash .pk2-splash-rule { width: 72px; height: 1px; margin: 28px auto 18px; background: #D8B476; }
+#pk2-splash .pk2-splash-sub { margin: 0; color: #C8BBA6; font-size: 13px; line-height: 1.7; letter-spacing: .02em; }
+#pk2-splash-close { position: absolute; top: 26px; right: 26px; z-index: 2; appearance: none; border: 1px solid rgba(216,180,118,.7); background: transparent; color: #F7F1E4; border-radius: 999px; padding: 6px 14px; font-size: 13px; line-height: 1.2; }
+
+#pk2-panels, #pk2-plain-cards, #pk2-plain-matches, #pk93-ticket-combo { color: #F4EFE6; font-family: "PingFang SC","Hiragino Sans GB",sans-serif; }
+#pk2-panels { margin: 0 0 14px; }
+#pk2-panels .pk2p-card, #pk2-plain-cards details, #pk2-plain-matches .pk2m-card, #pk93-ticket-combo .pk2m-card { background: #171512; border: 1px solid rgba(216,180,118,.28); border-radius: 16px; padding: 14px; margin: 0 0 12px; }
+#pk2-panels h2, #pk2-plain-matches h2 { margin: 0 0 8px; font-size: 17px; color: #D8B476; font-weight: 650; }
+#pk2-panels h3 { margin: 12px 0 6px; font-size: 14px; color: #F4EFE6; }
+#pk2-panels p, #pk2-panels li { font-size: 13.5px; line-height: 1.6; margin: 0 0 6px; }
+#pk2-panels .muted, .pk2m-muted { color: #A9A195; font-size: 12px; line-height: 1.55; }
+#pk2-panels .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#pk2-panels .cell { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 8px 6px; text-align: center; min-width: 0; }
+#pk2-panels .cell .v { font-size: 16px; font-weight: 650; }
+#pk2-panels .cell .l { font-size: 11px; color: #A9A195; margin-top: 3px; }
+#pk2-panels .row { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.08); padding: 7px 0; font-size: 13px; }
+#pk2-panels .row span:last-child { text-align: right; white-space: nowrap; }
+#pk2-panels details { margin-top: 8px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 6px; }
+#pk2-panels summary, #pk2-plain-cards summary, #pk2-plain-matches summary { cursor: pointer; font-size: 13px; color: #D8B476; }
+#pk2-panels svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+#pk2-panels .neg { color: #E06C75; }
+#pk2-panels table { width: 100%; border-collapse: collapse; font-size: 12px; }
+#pk2-panels th, #pk2-panels td { text-align: left; padding: 5px 3px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+#pk2-panels th { color: #A9A195; font-weight: 500; }
+#pk2-panels .pk93-delay { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid rgba(216,180,118,.4); color: #D8B476; margin-left: 4px; }
+#pk2-panels .pk93-delay.stale { background: #E5484D; color: #fff; border-color: #E5484D; }
+#pk2-panels .big { font-size: 15px; font-weight: 600; }
+
+#pk2-plain-cards { margin: 0 0 12px; }
+#pk2-plain-cards details { padding: 12px 14px 6px; }
+#pk2-plain-cards summary { font-size: 15px; font-weight: 600; list-style: none; margin-bottom: 8px; }
+#pk2-plain-cards summary::-webkit-details-marker { display: none; }
+#pk2-plain-cards summary::after { content: " ▴"; }
+#pk2-plain-cards details:not([open]) summary::after { content: " ▾"; }
+#pk2-plain-cards article { border-top: 1px solid rgba(255,255,255,.08); padding: 12px 0 10px; }
+#pk2-plain-cards article p { margin: 0; font-size: 19px; line-height: 1.55; font-weight: 600; }
+#pk2-plain-cards small { display: block; margin-top: 8px; color: #A9A195; font-size: 12px; line-height: 1.4; }
+
+#pk2-plain-matches .pk93-days { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+#pk2-plain-matches .pk93-days button { appearance: none; border: 1px solid rgba(216,180,118,.35); background: transparent; color: #F4EFE6; border-radius: 99px; padding: 5px 12px; font-size: 13px; }
+#pk2-plain-matches .pk93-days button.on { background: #D8B476; color: #171512; }
+#pk2-plain-matches .m { border-top: 1px solid rgba(255,255,255,.08); padding: 10px 0 6px; }
+#pk2-plain-matches .m:first-of-type { border-top: 0; }
+#pk2-plain-matches .no { color: #D8B476; font-size: 13.5px; font-weight: 600; }
+#pk2-plain-matches p, #pk93-ticket-combo p { margin: 5px 0 0; font-size: 15px; line-height: 1.65; }
+#pk2-plain-matches .combo { border-color: rgba(216,180,118,.55); }
+#pk2-plain-matches .tag { display: inline-block; font-size: 11px; color: #A9A195; border: 1px solid rgba(255,255,255,.12); border-radius: 99px; padding: 0 7px; margin-left: 6px; }
+.pk93-ask-plain { border-left: 3px solid #D8B476; padding: 6px 10px; margin: 0 0 10px; background: rgba(216,180,118,.06); border-radius: 8px; }
+.pk93-ask-plain p { margin: 4px 0; font-size: 14.5px; line-height: 1.65; }
+.pk93-ask-plain .pk93-ask-num { color: var(--muted, #A9A195); font-size: 12.5px; }
+.pk93-ask-plain .k { color: #D8B476; font-size: 12px; letter-spacing: .1em; }
+</style>
+<script id="pk93-additions">
+/* PK93 display-only additions: splash, insight page, plain comments page, plain Q&A lead. No rule/ticket/RankScore change. Renders once per data load; no observers. */
+(function () {
+  if (window.__pk93) return; window.__pk93 = true;
+  var CDN = "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function pct(x) { return x == null ? "—" : (x * 100).toFixed(1) + "%"; }
+  function num(x, d) { return x == null ? "—" : Number(x).toFixed(d == null ? 2 : d); }
+  function $(id) { return document.getElementById(id); }
+  function bjDay() {
+    var bj = new Date(Date.now() + 8 * 3600000);
+    return bj.getUTCFullYear() + String(bj.getUTCMonth() + 1).padStart(2, "0") + String(bj.getUTCDate()).padStart(2, "0");
+  }
+  function getJson(path) {
+    return fetch(path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); })
+      .catch(function () { return fetch(CDN + path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); }); });
+  }
+
+  /* ---------- splash ---------- */
+  (function () {
+    var root = $("pk2-splash"); if (!root) return;
+    var key = "pk2_splash_closed_" + bjDay();
+    var closed = false;
+    try { closed = localStorage.getItem(key) === "1"; } catch (e) {}
+    root.hidden = closed;
+    var btn = $("pk2-splash-close");
+    if (btn) btn.addEventListener("click", function () { root.hidden = true; try { localStorage.setItem(key, "1"); } catch (e) {} });
+  })();
+
+  /* ---------- pages ---------- */
+  var NEW = { insight: ["对照与风险", "记分板 · 资金风险 · 抽水 · 三句说明"], plain: ["逐场白话", "每场六句说明 · 组合单独点评"] };
+  function mkView(id) {
+    if ($("view-" + id)) return;
+    var app = document.querySelector(".app"); if (!app) return;
+    var s = document.createElement("section");
+    s.id = "view-" + id; s.className = "view";
+    s.innerHTML = '<div class="pk88-subhead"><button class="bk" type="button" data-jump="home" aria-label="返回">‹</button><div><h2>' + NEW[id][0] + '</h2><div class="sub">' + NEW[id][1] + '</div></div></div>' +
+      (id === "insight" ? '<div id="pk2-plain-cards"><details open><summary>三句说明</summary>' +
+        '<article><p>专门挑更划算的一边，实际中的概率比挑最可能中的一边低了将近15个百分点。两场都这么挑，一起中的机会大概少掉一半。</p><small>334场 55.4% vs 40.7%</small></article>' +
+        '<article><p>把门槛从0.85抬到0.90，能出的票少了一半多，但这些票真正更容易中的程度只提高了一点点，不划算。</p><small>49张→22张, 0.280→0.297</small></article>' +
+        '<article><p>用平博的概率来看，现在这些正式票全部是不该下的；按公式算，最好的做法是一张都不买。</p><small>49张正式票全部 pO&lt;1, Kelly=0</small></article>' +
+        '</details></div><section id="pk2-panels" aria-live="off"><article class="pk2p-card"><p class="muted">面板数据读取中…</p></article></section>'
+        : '<section id="pk2-plain-matches"><p class="pk2m-muted">逐场说明读取中…</p></section>');
+    app.appendChild(s);
+  }
+  function showView(v) {
+    mkView("insight"); mkView("plain");
+    STATE.view = v;
+    document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("active", el.id === "view-" + v); });
+    document.querySelectorAll(".nav-tab, .bnav-btn").forEach(function (el) { el.classList.toggle("active", el.dataset.view === v); });
+    document.body.classList.toggle("subpage", true);
+    if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+    window.scrollTo({ top: 0 });
+    if (v === "insight") loadPanels();
+    if (v === "plain") loadPlain(null);
+  }
+  document.addEventListener("click", function (e) {
+    var j = e.target.closest("[data-jump]");
+    if (j && NEW[j.dataset.jump]) { e.stopPropagation(); e.preventDefault(); showView(j.dataset.jump); return; }
+    var t = e.target.closest(".nav-tab, .bnav-btn, [data-jump]");
+    if (t && NEW[STATE.view]) {
+      // leaving our page: base router toggles classes itself
+      document.querySelectorAll("#view-insight, #view-plain").forEach(function (el) { el.classList.remove("active"); });
+    }
+  }, true);
+  window.addEventListener("hashchange", function () { var h = (location.hash || "").replace("#", ""); if (NEW[h]) showView(h); });
+
+  function tile(v, n, d) {
+    return '<button class="pk88-tile" type="button" data-jump="' + v + '"><span class="ic"><svg viewBox="0 0 24 24" style="width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg></span><span><span class="n">' + n + '</span><span class="d" style="display:block;">' + d + '</span></span></button>';
+  }
+  function ensureTiles() {
+    var box = document.querySelector("#pk88-home .pk88-tiles"); if (!box) return;
+    if (!box.querySelector('[data-jump="insight"]')) box.insertAdjacentHTML("beforeend", tile("insight", "对照与风险", "记分板 · 抽水 · 三句说明"));
+    if (!box.querySelector('[data-jump="plain"]')) box.insertAdjacentHTML("beforeend", tile("plain", "逐场白话", "每场六句 · 组合点评"));
+  }
+  function ensureTicketCombo() {
+    var t = $("view-ticket"); if (!t) return;
+    var host = $("pk93-ticket-combo");
+    if (!host) { host = document.createElement("div"); host.id = "pk93-ticket-combo"; t.appendChild(host); }
+    else if (host.parentNode !== t) t.appendChild(host);
+    if (host.dataset.loaded === "1") return;
+    host.dataset.loaded = "1";
+    plainForTicket().then(function (res) {
+      if (!res) { host.innerHTML = ""; return; }
+      var cs = res.doc.combinations || [];
+      if (!cs.length) { host.innerHTML = ""; return; }
+      host.innerHTML = '<div class="pk2m-card combo"><div class="no" style="color:#D8B476;font-size:13.5px;font-weight:600">正式组合 · 白话点评（' + esc(fmtDay(res.day)) + '）</div>' + comboHtml(cs) + '</div>';
+    }).catch(function () { host.innerHTML = ""; });
+  }
+  function afterAny() {
+    try { ensureTiles(); ensureTicketCombo(); } catch (e) { console.warn("pk93", e); }
+    if (NEW[STATE.view]) { var v = STATE.view; document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("active", el.id === "view-" + v); }); }
+  }
+  if (typeof renderAll === "function") { var _r = renderAll; renderAll = function () { var x = _r.apply(this, arguments); afterAny(); return x; }; }
+
+  /* ---------- panels ---------- */
+  var panelsLoaded = false;
+  function delayBadge() {
+    try {
+      if (typeof pk87DelayState !== "function") return "";
+      var st = pk87DelayState();
+      if (!st) {
+        var d = STATE.data || {};
+        if (d.date && d.date !== bjDay().replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")) return '<span class="pk93-delay">赛前最后盘口 · ' + esc(d.date) + '</span>';
+        return "";
+      }
+      return '<span class="pk93-delay' + (st.stale ? " stale" : "") + '">' + (st.stale ? "⚠ " : "") + '数据延迟 ' + st.delay + ' 分钟</span>';
+    } catch (e) { return ""; }
+  }
+  function chart(bands, start) {
+    if (!bands || !bands.length) return "";
+    var w = 340, h = 150, pad = 28, ys = [];
+    bands.forEach(function (b) { ys.push(b.p05, b.p95, b.p50); });
+    ys.push(start);
+    var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    if (ymax === ymin) ymax = ymin + 1;
+    function X(day) { return pad + (w - pad - 8) * day / 90; }
+    function Y(v) { return 8 + (h - 28) * (1 - (v - ymin) / (ymax - ymin)); }
+    function area(lo, hi) {
+      var a = bands.map(function (b) { return X(b.day).toFixed(1) + "," + Y(b[hi]).toFixed(1); });
+      var c = bands.slice().reverse().map(function (b) { return X(b.day).toFixed(1) + "," + Y(b[lo]).toFixed(1); });
+      return a.concat(c).join(" ");
+    }
+    var mid = bands.map(function (b) { return X(b.day).toFixed(1) + "," + Y(b.p50).toFixed(1); }).join(" ");
+    var y0 = Y(start).toFixed(1);
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="90天本金路径分位">' +
+      '<polygon points="' + area("p05", "p95") + '" fill="rgba(216,180,118,.16)"></polygon>' +
+      '<polygon points="' + area("p25", "p75") + '" fill="rgba(216,180,118,.28)"></polygon>' +
+      '<polyline points="' + mid + '" fill="none" stroke="#D8B476" stroke-width="1.6"></polyline>' +
+      '<line x1="' + pad + '" x2="' + (w - 8) + '" y1="' + y0 + '" y2="' + y0 + '" stroke="rgba(244,239,230,.35)" stroke-dasharray="3 3"></line>' +
+      '<text x="4" y="14" fill="#A9A195" font-size="9">' + Math.round(ymax) + '</text>' +
+      '<text x="4" y="' + (h - 16) + '" fill="#A9A195" font-size="9">' + Math.round(ymin) + '</text>' +
+      '<text x="' + pad + '" y="' + (h - 4) + '" fill="#A9A195" font-size="9">第0天</text>' +
+      '<text x="' + (w - 46) + '" y="' + (h - 4) + '" fill="#A9A195" font-size="9">第90天</text></svg>';
+  }
+  function fmtDay(d) { d = String(d || "").replace(/-/g, ""); return d.length === 8 ? d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6) : d; }
+
+  function renderPanels(data) {
+    var root = $("pk2-panels"); if (!root) return;
+    var S = data.scoreboard || {}, R = data.risk || {}, Q = data.quality || {}, E = data.extra || {}, SH = data.shadow || {};
+    var cum = S.cumulative || {};
+    var dl = delayBadge();
+    var html = "";
+
+    html += '<article class="pk2p-card" id="pk2-scoreboard"><h2>最可能 vs 最划算 · 记分板</h2>';
+    html += '<p class="muted">最可能：四个选项里平博概率最高的一项。最划算：去掉估算项后，平博概率乘体彩赔率最高的一项。只展示，不改出票。</p>';
+    html += '<div class="grid"><div class="cell"><div class="v">' + (cum.ml_hits || 0) + '/' + (cum.n || 0) + '</div><div class="l">最可能 ' + pct(cum.ml_rate) + '</div></div>';
+    html += '<div class="cell"><div class="v">' + (cum.hv_hits || 0) + '/' + (cum.hv_n || 0) + '</div><div class="l">最划算 ' + pct(cum.hv_rate) + '</div></div>';
+    html += '<div class="cell"><div class="v">' + (cum.agree || 0) + '/' + (cum.hv_n || 0) + '</div><div class="l">两边一致 ' + pct(cum.agree_rate) + '</div></div></div>';
+    var pr = E.paired_hit_rate || {};
+    if (pr.diff_pp != null) html += '<p>历史累计：最划算命中率比最可能低 ' + Math.abs(pr.diff_pp) + ' 个百分点，95% 区间 [' + pr.ci95_pp[0] + ', ' + pr.ci95_pp[1] + ']（配对 ' + pr.n + ' 场）。</p>';
+    var sf = E.scoreboard_formal || {};
+    html += '<h3>当前正式单两条腿与「最可能」</h3>';
+    var legsShown = null, legDay = "";
+    if (sf.has_formal && (sf.tickets || []).length) { legsShown = sf.tickets; legDay = sf.display_day; }
+    if (!legsShown) {
+      html += '<p>今日无正式单' + (sf.display_day ? '（' + esc(fmtDay(sf.display_day)) + '）' : '') + '</p>';
+      var la = E.latest_formal_agreement;
+      if (la) { html += '<p class="muted">最近一张正式单（' + esc(fmtDay(la.day)) + ' 第' + esc(la.ticket) + '张）</p>'; legsShown = [la]; }
+    }
+    (legsShown || []).forEach(function (t) {
+      (t.legs || []).forEach(function (lg) {
+        html += '<div class="row"><span>' + esc(lg.text || (lg.no + " " + lg.pick)) + (lg.match_ml ? '<br><span class="muted">该场最可能：「' + esc(lg.match_ml) + '」</span>' : '') + '</span><span>与最可能' + esc(lg.agree_text || "无法判定") + '</span></div>';
+      });
+    });
+    var dv = E.latest_deviation;
+    html += '<h3>最划算 vs 最可能 · 偏离幅度</h3>';
+    if (dv && dv.available) {
+      html += '<p class="big">最近一张正式单（' + esc(fmtDay(dv.day)) + ' 第' + esc(dv.ticket) + '张）整票偏离 ' + esc(dv.mean_leg_deviation_pp) + ' 个百分点；两腿联合概率之差 ' + esc(dv.joint_deviation_pp) + ' 个百分点。</p>';
+      (dv.legs || []).forEach(function (lg) {
+        html += '<div class="row"><span>' + esc(lg.no + " " + lg.pick) + '，该场最可能是「' + esc(lg.ml) + '」</span><span>' + esc(lg.deviation_pp) + ' 个百分点</span></div>';
+      });
+      html += '<p class="muted">偏离 = 这条腿的平博概率 − 该场最可能选项的平博概率（百分点）；整票取两条腿平均。负数表示比两场都选最可能更不像热门。</p>';
+    } else html += '<p>这张正式单的偏离算不出来。</p>';
+    html += '</article>';
+
+    html += '<article class="pk2p-card" id="pk2-risk"><h2>资金风险模拟</h2>';
+    html += '<p>起点 ' + esc(R.start_bankroll) + '（' + esc(R.start_label || "实买本金") + '）。' + esc(R.stake_rule || "") + '</p>';
+    var M = R.model || {}, Emp = R.empirical || {};
+    html += '<div class="grid"><div class="cell"><div class="v">' + num(M.median_end, 0) + '</div><div class="l">平博概率 90天中位</div></div>';
+    html += '<div class="cell"><div class="v">' + pct(M.prob_end_loss) + '</div><div class="l">期末低于起点</div></div>';
+    html += '<div class="cell"><div class="v">' + num(Emp.median_end, 0) + '</div><div class="l">历史重抽 90天中位</div></div></div>';
+    html += chart(M.bands, R.start_bankroll || 324.9);
+    html += '<p class="muted">图：按平博概率模拟 90 天。浅色 5%–95%，深色 25%–75%，金线是中位数，虚线是起点。</p>';
+    html += '<p class="muted">' + esc(Emp.caveat || "") + ' 历史重抽期末低于起点的比例 ' + pct(Emp.prob_end_loss) + '。</p>';
+    var ev = E.risk_ev || {};
+    if (ev.day) html += '<p>' + (ev.labelled_as_latest ? "最近一张正式单（" + esc(fmtDay(ev.day)) + "）" : "当前正式单") + '：按平博概率，期望值 <span class="neg">' + esc(ev.expected_value_yuan) + ' 元</span>（注码 ' + esc(ev.stake) + ' ×（' + esc(ev.pO) + ' − 1））。</p>';
+    html += '<p class="big">按平博概率，最优 Kelly 比例为 0</p>';
+    html += '<p class="muted">' + esc(R.disclaimer || "风险展示，不是交易建议。") + '</p></article>';
+
+    html += '<article class="pk2p-card" id="pk2-vig"><h2>抽水可视化</h2>';
+    var vig = E.vig || {};
+    (vig.show || []).forEach(function (t) {
+      html += '<h3>' + (vig.labelled_as_latest ? "最近一张正式单（" + esc(fmtDay(t.day)) + "）" : esc(fmtDay(t.day))) + ' 第' + esc(t.ticket) + '张</h3>';
+      html += '<table><thead><tr><th>腿</th><th>平博概率</th><th>体彩 1/赔率</th><th>体彩多抽</th></tr></thead><tbody>';
+      (t.legs || []).forEach(function (lg) {
+        html += '<tr><td>' + esc(lg.no + " " + lg.pick) + '<br><span class="muted">' + esc(lg.market || "") + '</span></td><td>' + pct(lg.pinnacle_devig_p) + '</td><td>' + pct(lg.tc_implied_p) + '</td><td>' + (lg.extra_margin_pp == null ? "—" : "+" + esc(lg.extra_margin_pp) + " 个百分点") + '</td></tr>';
+      });
+      html += '</tbody></table>';
+    });
+    html += '<p class="muted">平博概率已去掉平博自己的抽水；体彩 1/赔率含体彩抽水。「体彩多抽」= 体彩该玩法返还扣掉的比例 − 平博对应市场扣掉的比例。</p></article>';
+
+    html += '<article class="pk2p-card" id="pk2-quality"><h2>质量控制</h2>';
+    var ft = (Q.formal_tickets || []).slice(-1)[0];
+    if (ft) html += '<p>最近一张正式单（' + esc(fmtDay(ft.day)) + '）记录值 ' + esc(ft.pO_recorded) + ' ' + dl + '</p>';
+    html += '<p class="muted">接近门槛：正式单记录值在 0.85 到 0.88 之间。列出比例、Power、Shin 三种算法的范围。</p>';
+    (Q.near_gate_tickets || []).slice(-6).forEach(function (f) {
+      var rg = f.pO_range ? (f.pO_range[0] + " 至 " + f.pO_range[1]) : "范围算不出";
+      html += '<div class="row"><span>' + esc(fmtDay(f.day)) + ' 正式单' + esc(f.ticket) + '，记录 ' + esc(f.pO_recorded) + (f.range_crosses_gate ? '<br><span class="muted">三种算法对是否过门槛结论不一致</span>' : '') + '</span><span>' + esc(rg) + '</span></div>';
+    });
+    var cxDay = (E.latest_formal_agreement && E.latest_formal_agreement.day) || "";
+    var cx = (E.cross_league || {})[cxDay] || {};
+    html += '<details open><summary>正式单固定展开：跨联赛相似场次</summary><p>' + esc(cx.text || "跨联赛相似场次：未记录") + (cx.insufficient ? ' <b class="neg">样本不足</b>' : '') + (cxDay ? '（' + esc(fmtDay(cxDay)) + '）' : '') + '</p></details>';
+    var qdays = {};
+    (Q.matches || []).forEach(function (m) { qdays[m.day] = 1; });
+    var qd = Object.keys(qdays).sort().pop();
+    html += '<details><summary>逐场：最可能 / 最划算 / 是否一致（' + esc(fmtDay(qd)) + '）</summary><table><thead><tr><th>场次</th><th>最可能</th><th>最划算</th><th>一致</th></tr></thead><tbody>';
+    (Q.matches || []).filter(function (m) { return m.day === qd; }).forEach(function (m) {
+      var ml = m.most_likely || {}, hv = m.best_value || {};
+      html += '<tr><td>' + esc(m.no) + '<br><span class="muted">' + esc(m.home || "") + '</span></td><td>' + esc(ml.pick || "—") + ' ' + pct(ml.p) + '</td><td>' + esc(hv.pick || "—") + (hv.estimated ? ' <span class="muted">估算</span>' : '') + '<br><span class="muted">@' + esc(hv.O == null ? "—" : hv.O) + ' · ' + esc(hv.pO == null ? "—" : hv.pO) + ' ' + dl + '</span></td><td>' + esc(m.agree_text || "") + '</td></tr>';
+    });
+    html += '</tbody></table><p class="muted">估算项只标注，不参与最划算排名。</p></details></article>';
+
+    html += '<article class="pk2p-card" id="pk2-shadow-panel"><h2>影子线 A/B</h2>';
+    html += '<p class="muted">只记录，不下注。最近记录日 ' + esc(SH.latest_day || "未知") + '。</p><details><summary>展开最近一天</summary>';
+    var day = SH.latest_day && SH.days ? SH.days[SH.latest_day] : null;
+    if (!day) html += '<p>影子线数据暂时读不到。</p>';
+    else {
+      var line = function (name, t) {
+        if (!t) return '<p>' + name + '：未记录</p>';
+        if (t.empty) return '<p>' + name + '：' + esc(t.reason || "空") + '</p>';
+        return '<p>' + name + '：' + esc((t.legs || []).join(" × ")) + '，记录 ' + esc(t.pO) + '</p>';
+      };
+      var formal = day.formal;
+      if (Array.isArray(formal)) formal.forEach(function (t, i) { html += line("正式单" + (i + 1), t); }); else html += line("正式单", formal);
+      html += line("影子线 A", day.A); html += line("影子线 B", day.B);
+    }
+    html += '</details></article>';
+    if (root.innerHTML !== html) root.innerHTML = html;
+  }
+  function loadPanels() {
+    if (panelsLoaded) return;
+    panelsLoaded = true;
+    var urls = { scoreboard: "data/display/scoreboard.json", risk: "data/display/risk.json", quality: "data/display/quality.json", extra: "data/display/display_extra.json", shadow: "data/shadow/shadow_daily.json" };
+    Promise.all(Object.keys(urls).map(function (k) { return getJson(urls[k]).then(function (j) { return [k, j]; }, function () { return [k, null]; }); })).then(function (pairs) {
+      var data = {}, missing = [];
+      pairs.forEach(function (p) { data[p[0]] = p[1] || {}; if (!p[1]) missing.push(p[0]); });
+      if (missing.length === pairs.length) { panelsLoaded = false; var r = $("pk2-panels"); if (r) r.innerHTML = '<article class="pk2p-card"><p>面板数据暂时读不到。</p></article>'; return; }
+      renderPanels(data);
+    });
+  }
+
+  /* ---------- plain comments ---------- */
+  var plainCache = {};
+  var plainIndex = null;
+  function fmtDay2(d) { return fmtDay(d); }
+  function comboHtml(cs) {
+    return cs.map(function (c) {
+      var legs = ((c.numbers || {}).legs || []).map(function (l) { return l.no + " " + l.pick + (l.O != null ? " @" + l.O : ""); }).join(" × ");
+      return '<div class="m"><div class="no">正式单' + esc(c.ticket || "") + (legs ? '：' + esc(legs) : '') + '</div>' + (c.lines || []).map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>';
+    }).join("");
+  }
+  function getPlain(day) {
+    if (plainCache[day]) return Promise.resolve(plainCache[day]);
+    return getJson("data/plain/" + day + ".json").then(function (j) { plainCache[day] = j; return j; });
+  }
+  function getIndex() {
+    if (plainIndex) return Promise.resolve(plainIndex);
+    return getJson("data/plain/index.json").then(function (j) { plainIndex = j; return j; }, function () { plainIndex = { days: [] }; return plainIndex; });
+  }
+  function plainForTicket() {
+    return getIndex().then(function (ix) {
+      var days = (ix.days || []).slice().sort().reverse();
+      var i = 0;
+      function next() {
+        if (i >= days.length) return null;
+        var d = days[i++];
+        return getPlain(d).then(function (doc) { return (doc.combinations || []).length ? { day: d, doc: doc } : next(); }, next);
+      }
+      return next();
+    });
+  }
+  var plainShown = null;
+  function loadPlain(day) {
+    getIndex().then(function (ix) {
+      var days = (ix.days || []).slice().sort();
+      var want = day;
+      if (!want) {
+        var sd = String((STATE.data && STATE.data.date) || "").replace(/-/g, "");
+        var today = bjDay();
+        want = days.indexOf(today) >= 0 ? today : (days.indexOf(sd) >= 0 ? sd : days[days.length - 1]);
+      }
+      if (!want) throw new Error("nodays");
+      if (plainShown === want && day == null) return;
+      return getPlain(want).then(function (doc) { plainShown = want; renderPlain(want, doc, days); });
+    }).catch(function () { var r = $("pk2-plain-matches"); if (r) r.innerHTML = '<p class="pk2m-muted">逐场说明暂时读不到。</p>'; });
+  }
+  function renderPlain(day, doc, days) {
+    var root = $("pk2-plain-matches"); if (!root) return;
+    var html = '<div class="pk93-days">' + days.slice().reverse().map(function (d) { return '<button type="button" data-pk93-day="' + d + '" class="' + (d === day ? "on" : "") + '">' + esc(fmtDay2(d)) + '</button>'; }).join("") + '</div>';
+    var ms = doc.matches || {};
+    var keys = Object.keys(ms).sort();
+    html += '<div class="pk2m-card"><h2 style="margin:0 0 4px;font-size:17px;color:#D8B476">' + esc(fmtDay2(day)) + ' · ' + keys.length + ' 场</h2><p class="pk2m-muted">每场六句白话，只根据已有赔率数字。生成于 ' + esc(doc.generated_at_bj || "") + '（北京时间）。</p>';
+    keys.forEach(function (no) {
+      var m = ms[no];
+      var ss = (m.lines && m.lines.length ? m.lines : m.sentences) || [];
+      html += '<div class="m"><div class="no">' + esc(no) + ' ' + esc(m.home || "") + (m.away ? ' vs ' + esc(m.away) : '') + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + '</div>' + ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>';
+    });
+    if (!keys.length) html += '<p class="pk2m-muted">这一天还没有可说明的比赛。</p>';
+    html += '</div>';
+    var cs = doc.combinations || [];
+    html += '<div class="pk2m-card combo"><h2 style="margin:0 0 4px;font-size:17px;color:#D8B476">组合点评</h2>';
+    html += cs.length ? comboHtml(cs) : '<p class="pk2m-muted">这一天没有正式组合，所以没有组合点评。</p>';
+    html += '</div>';
+    root.innerHTML = html;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-pk93-day]");
+    if (b) { e.stopPropagation(); loadPlain(b.dataset.pk93Day); plainShown = null; }
+  }, true);
+
+  /* ---------- Q&A: plain lead ---------- */
+  function plainLead(q) {
+    return getIndex().then(function (ix) {
+      var days = (ix.days || []).slice().sort().reverse();
+      var sd = String((STATE.data && STATE.data.date) || "").replace(/-/g, "");
+      days.sort(function (a, b) { return (b === sd) - (a === sd); });
+      return Promise.all(days.slice(0, 4).map(function (d) { return getPlain(d).catch(function () { return null; }); }));
+    }).then(function (docs) {
+      var hits = [];
+      docs.forEach(function (doc) {
+        if (!doc) return;
+        Object.keys(doc.matches || {}).forEach(function (no) {
+          var m = doc.matches[no];
+          var num3 = no.replace(/^周./, "");
+          var wd = (q.match(/周[一二三四五六日]/) || [null])[0];
+          var byNo = q.indexOf(no) >= 0 || (!wd && new RegExp("(^|[^\\d])" + num3 + "([^\\d]|$)").test(q));
+          var byName = (m.home && q.indexOf(m.home) >= 0) || (m.away && q.indexOf(m.away) >= 0);
+          if (byNo || byName) hits.push({ day: doc.day, m: m, doc: doc });
+        });
+      });
+      if (!hits.length) return "";
+      var h = hits[0], m = h.m, n = m.numbers || {};
+      var ss = (m.lines && m.lines.length ? m.lines : m.sentences) || [];
+      var out = '<div class="pk93-ask-plain"><div class="k">先说人话 · ' + esc(m.no) + ' ' + esc(m.home || "") + ' vs ' + esc(m.away || "") + '（' + esc(fmtDay(h.day)) + '）</div>';
+      out += ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("");
+      out += '<p class="pk93-ask-num">数字：让球 ' + esc(n.rq == null ? "—" : n.rq) + '；主队赢的平博概率 ' + pct(n.home_win_p) + '；体彩主胜赔率 ' + esc(n.home_win_odds == null ? "—" : n.home_win_odds) + '。最可能「' + esc(n.ml || "—") + '」' + pct(n.ml_p) + '；最划算「' + esc(n.hv || "—") + '」' + pct(n.hv_p) + '，体彩赔率 ' + esc(n.hv_O == null ? "—" : n.hv_O) + '。</p>';
+      var cs = (h.doc.combinations || []).filter(function (c) { return ((c.numbers || {}).legs || []).some(function (l) { return l.no === m.no; }); });
+      if (cs.length && /正式|票|组合|串/.test(q)) {
+        cs.forEach(function (c) { out += '<div class="k" style="margin-top:6px">组合点评</div>' + (c.lines || []).map(function (s) { return '<p>' + esc(s) + '</p>'; }).join(""); });
+      }
+      return out + '</div>';
+    });
+  }
+  if (typeof askSubmit === "function") {
+    var _ask = askSubmit;
+    askSubmit = function (q) {
+      var x = _ask.apply(this, arguments);
+      var qq = String(q || "");
+      plainLead(qq).then(function (lead) {
+        if (!lead) return;
+        var box = $("ask-reply"); if (!box) return;
+        if (($("ask-input") || {}).value && $("ask-input").value.trim() !== qq.trim()) return;
+        var old = box.querySelector(".pk93-ask-plain"); if (old) old.remove();
+        box.insertAdjacentHTML("afterbegin", lead);
+      }).catch(function () {});
+      return x;
+    };
+  }
+
+  /* ---------- start ---------- */
+  mkView("insight"); mkView("plain");
+  afterAny();
+  var h0 = (location.hash || "").replace("#", "");
+  if (NEW[h0]) showView(h0);
 })();
 </script>
 </body>

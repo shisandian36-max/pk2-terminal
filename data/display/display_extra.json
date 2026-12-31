@@ -1,0 +1,4652 @@
+{
+ "v": 1,
+ "generated_at_bj": "2027-01-01 01:02:09",
+ "display_only": true,
+ "paired_hit_rate": {
+  "n": 325,
+  "days": 32,
+  "diff_hv_minus_ml": -0.1477,
+  "diff_pp": -14.8,
+  "ci95_pp": [
+   -22.6,
+   -7.5
+  ],
+  "method": "按交付日整日重抽 4000 次（与 20270101 研究报告同一方法，随机种子 20270101）",
+  "text": "历史累计：最划算命中率 − 最可能命中率 = -14.8 个百分点，95% 区间 [-22.6, -7.5]（配对 325 场）"
+ },
+ "scoreboard_formal": {
+  "display_day": "20261231",
+  "requested_day": "20270101",
+  "has_formal": false,
+  "status": "今日无正式单",
+  "tickets": []
+ },
+ "latest_formal_agreement": {
+  "day": "20261230",
+  "ticket": 1,
+  "legs": [
+   {
+    "no": "周三008",
+    "pick": "让胜",
+    "text": "周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33",
+    "agree_text": "不一致",
+    "label": "最划算",
+    "match_ml": "负"
+   },
+   {
+    "no": "周三009",
+    "pick": "让胜",
+    "text": "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42",
+    "agree_text": "一致",
+    "label": "最可能",
+    "match_ml": "让胜"
+   }
+  ]
+ },
+ "deviations": [
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周四001",
+     "pick": "负",
+     "leg_p": 0.73,
+     "ml": "负",
+     "ml_p": 0.73,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周四008",
+     "pick": "让负",
+     "unavailable": true
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261126",
+   "ticket": 1,
+   "pO": 0.9349,
+   "O": 2.944
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周四005",
+     "pick": "让胜",
+     "leg_p": 0.541,
+     "ml": "让胜",
+     "ml_p": 0.541,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周四011",
+     "pick": "让负",
+     "leg_p": 0.521,
+     "ml": "让负",
+     "ml_p": 0.521,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2819,
+   "joint_ml_p": 0.2819,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261126",
+   "ticket": 2,
+   "pO": 0.9148,
+   "O": 3.2032
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五007",
+     "pick": "让胜",
+     "leg_p": 0.555,
+     "ml": "让胜",
+     "ml_p": 0.555,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周五009",
+     "pick": "让胜",
+     "leg_p": 0.59,
+     "ml": "让胜",
+     "ml_p": 0.59,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3275,
+   "joint_ml_p": 0.3275,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261127",
+   "ticket": 1,
+   "pO": 0.9208,
+   "O": 2.754
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五001",
+     "pick": "负",
+     "leg_p": 0.462,
+     "ml": "让胜",
+     "ml_p": 0.538,
+     "deviation_pp": -7.6,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周五011",
+     "pick": "让胜",
+     "leg_p": 0.61,
+     "ml": "让胜",
+     "ml_p": 0.61,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.8,
+   "joint_ticket_p": 0.2818,
+   "joint_ml_p": 0.3282,
+   "joint_deviation_pp": -4.6,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261127",
+   "ticket": 2,
+   "pO": 0.8695,
+   "O": 3.0502
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六009",
+     "pick": "让胜",
+     "leg_p": 0.4282,
+     "ml": "负",
+     "ml_p": 0.764,
+     "deviation_pp": -33.6,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周六015",
+     "pick": "让胜",
+     "leg_p": 0.558,
+     "ml": "让胜",
+     "ml_p": 0.558,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -16.8,
+   "joint_ticket_p": 0.2389,
+   "joint_ml_p": 0.4263,
+   "joint_deviation_pp": -18.7,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261128",
+   "ticket": 1,
+   "pO": 0.9278,
+   "O": 3.5568
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六011",
+     "pick": "让负",
+     "leg_p": 0.574,
+     "ml": "让负",
+     "ml_p": 0.574,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周六021",
+     "pick": "让胜",
+     "leg_p": 0.535,
+     "ml": "让胜",
+     "ml_p": 0.535,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3071,
+   "joint_ml_p": 0.3071,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261128",
+   "ticket": 2,
+   "pO": 0.9133,
+   "O": 2.937
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六014",
+     "pick": "让胜",
+     "leg_p": 0.616,
+     "ml": "让胜",
+     "ml_p": 0.616,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六018",
+     "pick": "让负",
+     "leg_p": 0.464,
+     "ml": "胜",
+     "ml_p": 0.536,
+     "deviation_pp": -7.2,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.6,
+   "joint_ticket_p": 0.2858,
+   "joint_ml_p": 0.3302,
+   "joint_deviation_pp": -4.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261128",
+   "ticket": 3,
+   "pO": 0.8855,
+   "O": 3.06
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日011",
+     "pick": "让负",
+     "leg_p": 0.673,
+     "ml": "让负",
+     "ml_p": 0.673,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周日013",
+     "pick": "让负",
+     "leg_p": 0.498,
+     "ml": "胜",
+     "ml_p": 0.501,
+     "deviation_pp": -0.3,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    }
+   ],
+   "mean_leg_deviation_pp": -0.1,
+   "joint_ticket_p": 0.3352,
+   "joint_ml_p": 0.3372,
+   "joint_deviation_pp": -0.2,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261129",
+   "ticket": 1,
+   "pO": 0.9196,
+   "O": 2.698
+  },
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周日001",
+     "pick": "胜",
+     "unavailable": true
+    },
+    {
+     "no": "周日021",
+     "pick": "让负",
+     "leg_p": 0.594,
+     "ml": "让负",
+     "ml_p": 0.594,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261129",
+   "ticket": 2,
+   "pO": 0.8719,
+   "O": 3.7576
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日012",
+     "pick": "负",
+     "leg_p": 0.501,
+     "ml": "负",
+     "ml_p": 0.501,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周日019",
+     "pick": "让负",
+     "leg_p": 0.549,
+     "ml": "让负",
+     "ml_p": 0.549,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.275,
+   "joint_ml_p": 0.275,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261129",
+   "ticket": 3,
+   "pO": 0.8606,
+   "O": 3.1062
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周一001",
+     "pick": "让胜",
+     "leg_p": 0.468,
+     "ml": "负",
+     "ml_p": 0.533,
+     "deviation_pp": -6.5,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周一004",
+     "pick": "胜",
+     "leg_p": 0.494,
+     "ml": "让负",
+     "ml_p": 0.506,
+     "deviation_pp": -1.2,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.9,
+   "joint_ticket_p": 0.2312,
+   "joint_ml_p": 0.2697,
+   "joint_deviation_pp": -3.9,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261130",
+   "ticket": 1,
+   "pO": 0.9074,
+   "O": 3.9
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周二001",
+     "pick": "让胜",
+     "leg_p": 0.617,
+     "ml": "让胜",
+     "ml_p": 0.617,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周二005",
+     "pick": "让胜",
+     "leg_p": 0.536,
+     "ml": "让胜",
+     "ml_p": 0.536,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3307,
+   "joint_ml_p": 0.3307,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261201",
+   "ticket": 1,
+   "pO": 0.8728,
+   "O": 2.6048
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周三001",
+     "pick": "让负",
+     "leg_p": 0.593,
+     "ml": "让负",
+     "ml_p": 0.593,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周三006",
+     "pick": "让负",
+     "leg_p": 0.409,
+     "ml": "胜",
+     "ml_p": 0.591,
+     "deviation_pp": -18.2,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    }
+   ],
+   "mean_leg_deviation_pp": -9.1,
+   "joint_ticket_p": 0.2425,
+   "joint_ml_p": 0.3505,
+   "joint_deviation_pp": -10.8,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261202",
+   "ticket": 1,
+   "pO": 0.9118,
+   "O": 3.7128
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周三007",
+     "pick": "让胜",
+     "leg_p": 0.521,
+     "ml": "让胜",
+     "ml_p": 0.521,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周三009",
+     "pick": "让胜",
+     "leg_p": 0.511,
+     "ml": "让胜",
+     "ml_p": 0.511,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2662,
+   "joint_ml_p": 0.2662,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261202",
+   "ticket": 2,
+   "pO": 0.8999,
+   "O": 3.348
+  },
+  {
+   "day": "20261203",
+   "ticket": null,
+   "empty": true,
+   "reason": "当日无正式单"
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五007",
+     "pick": "让胜",
+     "leg_p": 0.434,
+     "ml": "负",
+     "ml_p": 0.566,
+     "deviation_pp": -13.2,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周五009",
+     "pick": "让胜",
+     "leg_p": 0.597,
+     "ml": "让胜",
+     "ml_p": 0.597,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": -6.6,
+   "joint_ticket_p": 0.2591,
+   "joint_ml_p": 0.3379,
+   "joint_deviation_pp": -7.9,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261204",
+   "ticket": 1,
+   "pO": 0.9688,
+   "O": 3.6936
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五003",
+     "pick": "让胜",
+     "leg_p": 0.47,
+     "ml": "负",
+     "ml_p": 0.529,
+     "deviation_pp": -5.9,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周五004",
+     "pick": "让胜",
+     "leg_p": 0.56,
+     "ml": "让胜",
+     "ml_p": 0.56,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.0,
+   "joint_ticket_p": 0.2632,
+   "joint_ml_p": 0.2962,
+   "joint_deviation_pp": -3.3,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261204",
+   "ticket": 2,
+   "pO": 0.8531,
+   "O": 3.1845
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六020",
+     "pick": "让胜",
+     "leg_p": 0.58,
+     "ml": "让胜",
+     "ml_p": 0.58,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周六023",
+     "pick": "让胜",
+     "leg_p": 0.532,
+     "ml": "让胜",
+     "ml_p": 0.532,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3086,
+   "joint_ml_p": 0.3086,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261205",
+   "ticket": 1,
+   "pO": 0.9011,
+   "O": 2.8688
+  },
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周六002",
+     "pick": "让负",
+     "unavailable": true
+    },
+    {
+     "no": "周六008",
+     "pick": "让负",
+     "leg_p": 0.376,
+     "ml": "胜",
+     "ml_p": 0.624,
+     "deviation_pp": -24.8,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261205",
+   "ticket": 2,
+   "pO": 0.8956,
+   "O": 3.9216
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六012",
+     "pick": "胜",
+     "leg_p": 0.68,
+     "ml": "胜",
+     "ml_p": 0.68,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六013",
+     "pick": "让负",
+     "leg_p": 0.38,
+     "ml": "胜",
+     "ml_p": 0.62,
+     "deviation_pp": -24.0,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -12.0,
+   "joint_ticket_p": 0.2584,
+   "joint_ml_p": 0.4216,
+   "joint_deviation_pp": -16.3,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261205",
+   "ticket": 3,
+   "pO": 0.8809,
+   "O": 3.4
+  },
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周日013",
+     "pick": "让胜",
+     "unavailable": true
+    },
+    {
+     "no": "周日021",
+     "pick": "让负",
+     "leg_p": 0.515,
+     "ml": "让负",
+     "ml_p": 0.515,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261206",
+   "ticket": 1,
+   "pO": 0.9115,
+   "O": 3.4034
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日012",
+     "pick": "让负",
+     "leg_p": 0.518,
+     "ml": "让负",
+     "ml_p": 0.518,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周日020",
+     "pick": "让负",
+     "leg_p": 0.4075,
+     "ml": "让负",
+     "ml_p": 0.4075,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2111,
+   "joint_ml_p": 0.2111,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261206",
+   "ticket": 2,
+   "pO": 0.8518,
+   "O": 3.8055
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周一002",
+     "pick": "让负",
+     "leg_p": 0.431,
+     "ml": "胜",
+     "ml_p": 0.569,
+     "deviation_pp": -13.8,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周一003",
+     "pick": "让胜",
+     "leg_p": 0.59,
+     "ml": "让胜",
+     "ml_p": 0.59,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -6.9,
+   "joint_ticket_p": 0.2543,
+   "joint_ml_p": 0.3357,
+   "joint_deviation_pp": -8.1,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261207",
+   "ticket": 1,
+   "pO": 0.8588,
+   "O": 3.3354
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周二008",
+     "pick": "让胜",
+     "leg_p": 0.4933,
+     "ml": "负",
+     "ml_p": 0.5067,
+     "deviation_pp": -1.3,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周二009",
+     "pick": "让胜",
+     "leg_p": 0.6286,
+     "ml": "让胜",
+     "ml_p": 0.6286,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -0.7,
+   "joint_ticket_p": 0.3101,
+   "joint_ml_p": 0.3185,
+   "joint_deviation_pp": -0.8,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261208",
+   "ticket": 1,
+   "pO": 0.9468,
+   "O": 3.003
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周二002",
+     "pick": "让胜",
+     "leg_p": 0.6655,
+     "ml": "让胜",
+     "ml_p": 0.6655,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周二007",
+     "pick": "让负",
+     "leg_p": 0.467,
+     "ml": "胜",
+     "ml_p": 0.5329,
+     "deviation_pp": -6.6,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.3,
+   "joint_ticket_p": 0.3108,
+   "joint_ml_p": 0.3546,
+   "joint_deviation_pp": -4.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261208",
+   "ticket": 2,
+   "pO": 0.8957,
+   "O": 2.84
+  },
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周三007",
+     "pick": "让负",
+     "unavailable": true
+    },
+    {
+     "no": "周三009",
+     "pick": "让胜",
+     "unavailable": true
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261209",
+   "ticket": 1,
+   "pO": 0.9162,
+   "O": 2.8906
+  },
+  {
+   "available": false,
+   "legs": [
+    {
+     "no": "周三002",
+     "pick": "胜",
+     "unavailable": true
+    },
+    {
+     "no": "周三005",
+     "pick": "让胜",
+     "unavailable": true
+    }
+   ],
+   "reason": "腿概率或最可能概率缺失",
+   "day": "20261209",
+   "ticket": 2,
+   "pO": 0.8975,
+   "O": 3.9432
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周四001",
+     "pick": "让负",
+     "leg_p": 0.5936,
+     "ml": "让负",
+     "ml_p": 0.5936,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周四007",
+     "pick": "让负",
+     "leg_p": 0.6005,
+     "ml": "让负",
+     "ml_p": 0.6005,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3564,
+   "joint_ml_p": 0.3565,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261210",
+   "ticket": 1,
+   "pO": 0.9538,
+   "O": 2.6243
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周四003",
+     "pick": "让胜",
+     "leg_p": 0.6171,
+     "ml": "让胜",
+     "ml_p": 0.6171,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周四006",
+     "pick": "让负",
+     "leg_p": 0.4635,
+     "ml": "胜",
+     "ml_p": 0.5365,
+     "deviation_pp": -7.3,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -3.6,
+   "joint_ticket_p": 0.286,
+   "joint_ml_p": 0.3311,
+   "joint_deviation_pp": -4.5,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261210",
+   "ticket": 2,
+   "pO": 0.9014,
+   "O": 3.0992
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五003",
+     "pick": "胜",
+     "leg_p": 0.5207,
+     "ml": "胜",
+     "ml_p": 0.5207,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周五006",
+     "pick": "让胜",
+     "leg_p": 0.4841,
+     "ml": "让胜",
+     "ml_p": 0.4841,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2521,
+   "joint_ml_p": 0.2521,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261211",
+   "ticket": 1,
+   "pO": 0.8596,
+   "O": 3.3998
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六001",
+     "pick": "让胜",
+     "leg_p": 0.5154,
+     "ml": "让胜",
+     "ml_p": 0.5154,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六012",
+     "pick": "让负",
+     "leg_p": 0.5106,
+     "ml": "让负",
+     "ml_p": 0.5106,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2632,
+   "joint_ml_p": 0.2632,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261212",
+   "ticket": 1,
+   "pO": 0.9184,
+   "O": 3.439
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六007",
+     "pick": "让负",
+     "leg_p": 0.6722,
+     "ml": "让负",
+     "ml_p": 0.6722,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六008",
+     "pick": "让负",
+     "leg_p": 0.3666,
+     "ml": "胜",
+     "ml_p": 0.6334,
+     "deviation_pp": -26.7,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -13.3,
+   "joint_ticket_p": 0.2464,
+   "joint_ml_p": 0.4258,
+   "joint_deviation_pp": -17.9,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261212",
+   "ticket": 2,
+   "pO": 0.9118,
+   "O": 3.657
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六004",
+     "pick": "让负",
+     "leg_p": 0.5344,
+     "ml": "让负",
+     "ml_p": 0.5344,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六019",
+     "pick": "让胜",
+     "leg_p": 0.4382,
+     "ml": "让胜",
+     "ml_p": 0.4382,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2342,
+   "joint_ml_p": 0.2342,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261212",
+   "ticket": 3,
+   "pO": 0.882,
+   "O": 3.7152
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日014",
+     "pick": "让胜",
+     "leg_p": 0.6306,
+     "ml": "让胜",
+     "ml_p": 0.6306,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周日016",
+     "pick": "让胜",
+     "leg_p": 0.4872,
+     "ml": "让胜",
+     "ml_p": 0.4872,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3073,
+   "joint_ml_p": 0.3072,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261213",
+   "ticket": 1,
+   "pO": 0.9398,
+   "O": 3.0
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日008",
+     "pick": "让负",
+     "leg_p": 0.4108,
+     "ml": "让负",
+     "ml_p": 0.4108,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周日020",
+     "pick": "让负",
+     "leg_p": 0.5575,
+     "ml": "让负",
+     "ml_p": 0.5575,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.229,
+   "joint_ml_p": 0.229,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261213",
+   "ticket": 2,
+   "pO": 0.892,
+   "O": 3.864
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周一004",
+     "pick": "让胜",
+     "leg_p": 0.4672,
+     "ml": "让胜",
+     "ml_p": 0.4672,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周一005",
+     "pick": "让胜",
+     "leg_p": 0.6758,
+     "ml": "让胜",
+     "ml_p": 0.6758,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3157,
+   "joint_ml_p": 0.3157,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261214",
+   "ticket": 1,
+   "pO": 0.878,
+   "O": 2.74
+  },
+  {
+   "day": "20261215",
+   "ticket": null,
+   "empty": true,
+   "reason": "今日无合法组合（仅 1 场）"
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周三001",
+     "pick": "让胜",
+     "leg_p": 0.4939,
+     "ml": "让胜",
+     "ml_p": 0.4939,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周三005",
+     "pick": "让负",
+     "leg_p": 0.4908,
+     "ml": "胜",
+     "ml_p": 0.5092,
+     "deviation_pp": -1.8,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -0.9,
+   "joint_ticket_p": 0.2424,
+   "joint_ml_p": 0.2515,
+   "joint_deviation_pp": -0.9,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261216",
+   "ticket": 1,
+   "pO": 0.8758,
+   "O": 3.5717
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周四003",
+     "pick": "胜",
+     "leg_p": 0.6296,
+     "ml": "胜",
+     "ml_p": 0.6296,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周四004",
+     "pick": "让负",
+     "leg_p": 0.3655,
+     "ml": "让胜",
+     "ml_p": 0.4185,
+     "deviation_pp": -5.3,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -2.6,
+   "joint_ticket_p": 0.2301,
+   "joint_ml_p": 0.2635,
+   "joint_deviation_pp": -3.3,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261217",
+   "ticket": 1,
+   "pO": 0.881,
+   "O": 3.945
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周五005",
+     "pick": "让胜",
+     "leg_p": 0.4324,
+     "ml": "让胜",
+     "ml_p": 0.4324,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周五007",
+     "pick": "让负",
+     "leg_p": 0.5223,
+     "ml": "让负",
+     "ml_p": 0.5223,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2258,
+   "joint_ml_p": 0.2258,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261218",
+   "ticket": 1,
+   "pO": 0.8898,
+   "O": 3.8843
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六009",
+     "pick": "让负",
+     "leg_p": 0.5226,
+     "ml": "让负",
+     "ml_p": 0.5226,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六017",
+     "pick": "胜",
+     "leg_p": 0.5015,
+     "ml": "胜",
+     "ml_p": 0.5015,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.2621,
+   "joint_ml_p": 0.2621,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261219",
+   "ticket": 1,
+   "pO": 0.9599,
+   "O": 3.6465
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六005",
+     "pick": "让胜",
+     "leg_p": 0.6607,
+     "ml": "让胜",
+     "ml_p": 0.6607,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周六007",
+     "pick": "让胜",
+     "leg_p": 0.6226,
+     "ml": "让胜",
+     "ml_p": 0.6226,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.4113,
+   "joint_ml_p": 0.4114,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261219",
+   "ticket": 2,
+   "pO": 0.9047,
+   "O": 2.1584
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日007",
+     "pick": "让负",
+     "leg_p": 0.5597,
+     "ml": "让负",
+     "ml_p": 0.5597,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周日011",
+     "pick": "让胜",
+     "leg_p": 0.5434,
+     "ml": "让胜",
+     "ml_p": 0.5434,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.3042,
+   "joint_ml_p": 0.3041,
+   "joint_deviation_pp": 0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261220",
+   "ticket": 1,
+   "pO": 0.9213,
+   "O": 2.9893
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周日008",
+     "pick": "让负",
+     "leg_p": 0.587,
+     "ml": "让负",
+     "ml_p": 0.587,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周日010",
+     "pick": "让负",
+     "leg_p": 0.5179,
+     "ml": "让负",
+     "ml_p": 0.5179,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.304,
+   "joint_ml_p": 0.304,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261220",
+   "ticket": 2,
+   "pO": 0.852,
+   "O": 2.7612
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周一003",
+     "pick": "让负",
+     "leg_p": 0.0054,
+     "ml": "让胜",
+     "ml_p": 0.1162,
+     "deviation_pp": -11.1,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周一004",
+     "pick": "胜",
+     "leg_p": 0.0051,
+     "ml": "让胜",
+     "ml_p": 0.1165,
+     "deviation_pp": -11.1,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -11.1,
+   "joint_ticket_p": 0.0,
+   "joint_ml_p": 0.0135,
+   "joint_deviation_pp": -1.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261221",
+   "ticket": 1,
+   "pO": 0.8706,
+   "O": 3.1603
+  },
+  {
+   "day": "20261222",
+   "ticket": null,
+   "empty": true,
+   "reason": "当日无正式单"
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六005",
+     "pick": "让负",
+     "leg_p": 0.4959,
+     "ml": "胜",
+     "ml_p": 0.5041,
+     "deviation_pp": -0.8,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周六014",
+     "pick": "负",
+     "leg_p": 0.502,
+     "ml": "负",
+     "ml_p": 0.502,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    }
+   ],
+   "mean_leg_deviation_pp": -0.4,
+   "joint_ticket_p": 0.2489,
+   "joint_ml_p": 0.2531,
+   "joint_deviation_pp": -0.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261226",
+   "ticket": 1,
+   "pO": 0.9446,
+   "O": 3.7635
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周六009",
+     "pick": "让负",
+     "leg_p": 0.5737,
+     "ml": "让负",
+     "ml_p": 0.5737,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "两者"
+    },
+    {
+     "no": "周六017",
+     "pick": "让胜",
+     "leg_p": 0.4984,
+     "ml": "负",
+     "ml_p": 0.5016,
+     "deviation_pp": -0.3,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    }
+   ],
+   "mean_leg_deviation_pp": -0.1,
+   "joint_ticket_p": 0.2859,
+   "joint_ml_p": 0.2878,
+   "joint_deviation_pp": -0.2,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261226",
+   "ticket": 2,
+   "pO": 0.8985,
+   "O": 3.1104
+  },
+  {
+   "day": "20261227",
+   "ticket": null,
+   "empty": true,
+   "reason": "当日无正式单"
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周一002",
+     "pick": "让胜",
+     "leg_p": 0.4328,
+     "ml": "负",
+     "ml_p": 0.5672,
+     "deviation_pp": -13.4,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周一003",
+     "pick": "让负",
+     "leg_p": 0.5494,
+     "ml": "让负",
+     "ml_p": 0.5494,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": -6.7,
+   "joint_ticket_p": 0.2378,
+   "joint_ml_p": 0.3116,
+   "joint_deviation_pp": -7.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261228",
+   "ticket": 1,
+   "pO": 0.8665,
+   "O": 3.5952
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周二003",
+     "pick": "让胜",
+     "leg_p": 0.6258,
+     "ml": "让胜",
+     "ml_p": 0.6258,
+     "deviation_pp": -0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    },
+    {
+     "no": "周二016",
+     "pick": "胜",
+     "leg_p": 0.6072,
+     "ml": "胜",
+     "ml_p": 0.6072,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": 0.0,
+   "joint_ticket_p": 0.38,
+   "joint_ml_p": 0.38,
+   "joint_deviation_pp": -0.0,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261229",
+   "ticket": 1,
+   "pO": 0.8799,
+   "O": 2.294
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周二008",
+     "pick": "胜",
+     "leg_p": 0.4662,
+     "ml": "让负",
+     "ml_p": 0.5339,
+     "deviation_pp": -6.8,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "都不是"
+    },
+    {
+     "no": "周二011",
+     "pick": "胜",
+     "leg_p": 0.4801,
+     "ml": "让负",
+     "ml_p": 0.5199,
+     "deviation_pp": -4.0,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    }
+   ],
+   "mean_leg_deviation_pp": -5.4,
+   "joint_ticket_p": 0.2238,
+   "joint_ml_p": 0.2776,
+   "joint_deviation_pp": -5.4,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261229",
+   "ticket": 2,
+   "pO": 0.864,
+   "O": 3.86
+  },
+  {
+   "available": true,
+   "legs": [
+    {
+     "no": "周三008",
+     "pick": "让胜",
+     "leg_p": 0.4094,
+     "ml": "负",
+     "ml_p": 0.5906,
+     "deviation_pp": -18.1,
+     "agrees_with_ml": false,
+     "agree_text": "不一致",
+     "label": "最划算"
+    },
+    {
+     "no": "周三009",
+     "pick": "让胜",
+     "leg_p": 0.6543,
+     "ml": "让胜",
+     "ml_p": 0.6543,
+     "deviation_pp": 0.0,
+     "agrees_with_ml": true,
+     "agree_text": "一致",
+     "label": "最可能"
+    }
+   ],
+   "mean_leg_deviation_pp": -9.1,
+   "joint_ticket_p": 0.2679,
+   "joint_ml_p": 0.3864,
+   "joint_deviation_pp": -11.9,
+   "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+   "day": "20261230",
+   "ticket": 1,
+   "pO": 0.8985,
+   "O": 3.3086
+  },
+  {
+   "day": "20261231",
+   "ticket": null,
+   "empty": true,
+   "reason": "今日无合法组合（仅 1 场）"
+  }
+ ],
+ "latest_deviation": {
+  "available": true,
+  "legs": [
+   {
+    "no": "周三008",
+    "pick": "让胜",
+    "leg_p": 0.4094,
+    "ml": "负",
+    "ml_p": 0.5906,
+    "deviation_pp": -18.1,
+    "agrees_with_ml": false,
+    "agree_text": "不一致",
+    "label": "最划算"
+   },
+   {
+    "no": "周三009",
+    "pick": "让胜",
+    "leg_p": 0.6543,
+    "ml": "让胜",
+    "ml_p": 0.6543,
+    "deviation_pp": 0.0,
+    "agrees_with_ml": true,
+    "agree_text": "一致",
+    "label": "最可能"
+   }
+  ],
+  "mean_leg_deviation_pp": -9.1,
+  "joint_ticket_p": 0.2679,
+  "joint_ml_p": 0.3864,
+  "joint_deviation_pp": -11.9,
+  "definition": "每条腿的偏差 = 这条腿的平博去水概率 − 该场「最可能」选项的平博去水概率，单位是百分点。整票偏差取两条腿偏差的平均。负数表示这张正式单比两场都选最可能更不像热门。另列整票联合概率之差，供对照。",
+  "day": "20261230",
+  "ticket": 1,
+  "pO": 0.8985,
+  "O": 3.3086
+ },
+ "risk_ev": {
+  "day": "20261230",
+  "ticket": 1,
+  "labelled_as_latest": true,
+  "stake": 32.0,
+  "stake_source": "交付表记录的纸面注码",
+  "pO": 0.8985,
+  "O": 3.3086,
+  "expected_value_yuan": -3.25,
+  "formula": "期望值 = 注码 × (pO − 1)，pO 用交付记录的平博口径整票 pO",
+  "legs": [
+   "周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33",
+   "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42"
+  ],
+  "kelly_text": "最优 Kelly = 0",
+  "kelly_sentence": "按平博概率，最优 Kelly 比例为 0"
+ },
+ "rule_stake_from_324_90": 32,
+ "cross_league": {
+  "20261126": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261127": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261128": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261129": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261130": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261201": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261202": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261204": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261205": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261206": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261207": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261208": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261209": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261210": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261211": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261212": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261213": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261214": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261216": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261217": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261218": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261219": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261220": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261221": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261226": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261228": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261229": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  },
+  "20261230": {
+   "available": true,
+   "insufficient": true,
+   "text": "跨联赛相似场次：008 不足（5） / 009 不足（12）",
+   "items": [
+    {
+     "leg": "周三008",
+     "count": 5,
+     "sample_status": "样本不足",
+     "same_league": 1
+    },
+    {
+     "leg": "周三009",
+     "count": 12,
+     "sample_status": "样本不足",
+     "same_league": 1
+    }
+   ]
+  },
+  "20261231": {
+   "available": false,
+   "text": "跨联赛相似场次：未记录",
+   "items": []
+  }
+ },
+ "vig": {
+  "definition": "每条正式单腿并排看三个数：平博去水概率；体彩隐含概率 = 1/体彩赔率；体彩归一化概率 = 该隐含概率 ÷ 同一玩法各项 1/赔率 之和。额外抽水（百分点）=（体彩该玩法 Σ1/赔率 − 平博对应市场 Σ1/赔率）×100。正数表示体彩这一市场的返还扣得比平博更多。让球腿若平博一侧只有亚盘两边，会标明「平博亚盘两边」，这时两边市场的选项个数不同，差值只作参考。",
+  "show": [
+   {
+    "day": "20261230",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周三008",
+      "pick": "让胜",
+      "text": "周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.33,
+      "pinnacle_devig_p": 0.4094,
+      "tc_implied_p": 0.4292,
+      "tc_normalized_p": 0.3769,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       2.33,
+       3.5,
+       2.36
+      ],
+      "pin_overround": 1.0342,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.92,
+       4.36,
+       1.6623
+      ],
+      "extra_margin_pp": 10.44,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周三009",
+      "pick": "让胜",
+      "text": "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.42,
+      "pinnacle_devig_p": 0.6543,
+      "tc_implied_p": 0.7042,
+      "tc_normalized_p": 0.6181,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.42,
+       4.0,
+       5.4
+      ],
+      "pin_overround": 1.0342,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.6,
+       3.42,
+       2.8
+      ],
+      "extra_margin_pp": 10.53,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   }
+  ],
+  "labelled_as_latest": true,
+  "all": [
+   {
+    "day": "20261126",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周四001",
+      "pick": "负",
+      "text": "周四001 淡宾尼士 vs 上海申花 负 @1.28",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.28,
+      "pinnacle_devig_p": 0.7299,
+      "tc_implied_p": 0.7812,
+      "tc_normalized_p": 0.6861,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       6.2,
+       5.1,
+       1.28
+      ],
+      "pin_overround": 1.0976,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       7.68,
+       4.76,
+       1.3205
+      ],
+      "extra_margin_pp": 4.1,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周四008",
+      "pick": "让负",
+      "text": "周四008 桑德兰 vs 比亚韦 让负(-2) @2.30",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     }
+    ]
+   },
+   {
+    "day": "20261126",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周四005",
+      "pick": "让胜",
+      "text": "周四005 塞尔塔 vs 伯恩茅斯 让胜(+1) @1.82",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.82,
+      "pinnacle_devig_p": 0.5445,
+      "tc_implied_p": 0.5495,
+      "tc_normalized_p": 0.4821,
+      "tc_overround": 1.1397,
+      "tc_market_odds": [
+       1.82,
+       3.6,
+       3.2
+      ],
+      "pin_overround": 1.0305,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.56,
+       3.57,
+       2.13
+      ],
+      "extra_margin_pp": 10.92,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周四011",
+      "pick": "让负",
+      "text": "周四011 弗赖堡 vs 特温特 让负(-1) @1.76",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.76,
+      "pinnacle_devig_p": 0.5247,
+      "tc_implied_p": 0.5682,
+      "tc_normalized_p": 0.4988,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       3.25,
+       3.8,
+       1.76
+      ],
+      "pin_overround": 1.0424,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.03,
+       3.98,
+       3.35
+      ],
+      "extra_margin_pp": 9.67,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261127",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周五007",
+      "pick": "让胜",
+      "text": "周五007 布雷斯特 vs 巴黎FC 让胜(+1) @1.70",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.7,
+      "pinnacle_devig_p": 0.5608,
+      "tc_implied_p": 0.5882,
+      "tc_normalized_p": 0.5165,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.7,
+       3.52,
+       3.75
+      ],
+      "pin_overround": 1.0303,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.54,
+       3.41,
+       2.2
+      ],
+      "extra_margin_pp": 10.87,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周五009",
+      "pick": "让胜",
+      "text": "周五009 南安普敦 vs 米堡 让胜(+1) @1.62",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.62,
+      "pinnacle_devig_p": 0.596,
+      "tc_implied_p": 0.6173,
+      "tc_normalized_p": 0.5417,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.62,
+       3.97,
+       3.7
+      ],
+      "pin_overround": 1.0361,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.89,
+       3.73,
+       2.37
+      ],
+      "extra_margin_pp": 10.34,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261127",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周五001",
+      "pick": "负",
+      "text": "周五001 麦克阿瑟FC vs 墨尔本城 负 @2.02",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 2.02,
+      "pinnacle_devig_p": 0.4615,
+      "tc_implied_p": 0.495,
+      "tc_normalized_p": 0.4349,
+      "tc_overround": 1.1384,
+      "tc_market_odds": [
+       2.9,
+       3.35,
+       2.02
+      ],
+      "pin_overround": 1.0304,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.36,
+       3.83,
+       2.12
+      ],
+      "extra_margin_pp": 10.8,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周五011",
+      "pick": "让胜",
+      "text": "周五011 哥伦布 vs 迈阿密国际 让胜(+1) @1.51",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.51,
+      "pinnacle_devig_p": 0.6173,
+      "tc_implied_p": 0.6623,
+      "tc_normalized_p": 0.5811,
+      "tc_overround": 1.1397,
+      "tc_market_odds": [
+       1.51,
+       4.25,
+       4.13
+      ],
+      "pin_overround": 1.0362,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.6,
+       4.0,
+       2.49
+      ],
+      "extra_margin_pp": 10.35,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261128",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周六009",
+      "pick": "让胜",
+      "text": "周六009 汉堡 vs 拜仁 让胜(+2) @2.08",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.08,
+      "pinnacle_devig_p": 0.4653,
+      "tc_implied_p": 0.4808,
+      "tc_normalized_p": 0.4219,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       2.08,
+       4.13,
+       2.4
+      ],
+      "pin_overround": 1.0412,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       8.73,
+       6.63,
+       1.289
+      ],
+      "extra_margin_pp": 9.84,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六015",
+      "pick": "让胜",
+      "text": "周六015 都灵 vs 拉齐奥 让胜(+1) @1.71",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.71,
+      "pinnacle_devig_p": 0.5608,
+      "tc_implied_p": 0.5848,
+      "tc_normalized_p": 0.5132,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       1.71,
+       3.6,
+       3.61
+      ],
+      "pin_overround": 1.0305,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.46,
+       3.46,
+       2.21
+      ],
+      "extra_margin_pp": 10.91,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261128",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周六011",
+      "pick": "让负",
+      "text": "周六011 曼联 vs 布伦特 让负(-1) @1.65",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.65,
+      "pinnacle_devig_p": 0.5777,
+      "tc_implied_p": 0.6061,
+      "tc_normalized_p": 0.5319,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       3.7,
+       3.8,
+       1.65
+      ],
+      "pin_overround": 1.0307,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.29,
+       3.82,
+       3.01
+      ],
+      "extra_margin_pp": 10.88,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六021",
+      "pick": "让胜",
+      "text": "周六021 勒芒 vs 里尔 让胜(+1) @1.78",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.78,
+      "pinnacle_devig_p": 0.5382,
+      "tc_implied_p": 0.5618,
+      "tc_normalized_p": 0.493,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       1.78,
+       3.35,
+       3.58
+      ],
+      "pin_overround": 1.0322,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.87,
+       3.36,
+       2.1
+      ],
+      "extra_margin_pp": 10.74,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261128",
+    "ticket": 3,
+    "legs": [
+     {
+      "no": "周六014",
+      "pick": "让胜",
+      "text": "周六014 摩雷伦斯 vs 圣克拉拉 让胜(+1) @1.50",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.5,
+      "pinnacle_devig_p": 0.6153,
+      "tc_implied_p": 0.6667,
+      "tc_normalized_p": 0.5855,
+      "tc_overround": 1.1387,
+      "tc_market_odds": [
+       1.5,
+       3.65,
+       5.05
+      ],
+      "pin_overround": 1.036,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.19,
+       3.07,
+       2.52
+      ],
+      "extra_margin_pp": 10.26,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六018",
+      "pick": "让负",
+      "text": "周六018 斯图加特 vs 法兰克福 让负(-1) @2.04",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.04,
+      "pinnacle_devig_p": 0.4635,
+      "tc_implied_p": 0.4902,
+      "tc_normalized_p": 0.4302,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       2.6,
+       3.78,
+       2.04
+      ],
+      "pin_overround": 1.0337,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.8264,
+       4.68,
+       3.67
+      ],
+      "extra_margin_pp": 10.57,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261129",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周日011",
+      "pick": "让负",
+      "text": "周日011 富勒姆 vs 伯恩茅斯 让负(-1) @1.42",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.42,
+      "pinnacle_devig_p": 0.6794,
+      "tc_implied_p": 0.7042,
+      "tc_normalized_p": 0.618,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       5.0,
+       4.25,
+       1.42
+      ],
+      "pin_overround": 1.0318,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.96,
+       3.52,
+       2.44
+      ],
+      "extra_margin_pp": 10.78,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日013",
+      "pick": "让负",
+      "text": "周日013 水晶宫 vs 赫尔城 让负(-1) @1.90",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.9,
+      "pinnacle_devig_p": 0.5024,
+      "tc_implied_p": 0.5263,
+      "tc_normalized_p": 0.4622,
+      "tc_overround": 1.1388,
+      "tc_market_odds": [
+       3.1,
+       3.45,
+       1.9
+      ],
+      "pin_overround": 1.0327,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.9524,
+       3.74,
+       3.95
+      ],
+      "extra_margin_pp": 10.6,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261129",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周日001",
+      "pick": "胜",
+      "text": "周日001 湘南海洋 vs 富山胜利 胜 @2.44",
+      "market": "胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周日021",
+      "pick": "让负",
+      "text": "周日021 里昂 vs 摩纳哥 让负(-1) @1.54",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.54,
+      "pinnacle_devig_p": 0.5976,
+      "tc_implied_p": 0.6494,
+      "tc_normalized_p": 0.5705,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       4.5,
+       3.75,
+       1.54
+      ],
+      "pin_overround": 1.0309,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.4,
+       3.37,
+       3.15
+      ],
+      "extra_margin_pp": 10.74,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261129",
+    "ticket": 3,
+    "legs": [
+     {
+      "no": "周日012",
+      "pick": "负",
+      "text": "周日012 桑德兰 vs 热刺 负 @1.86",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.86,
+      "pinnacle_devig_p": 0.5015,
+      "tc_implied_p": 0.5376,
+      "tc_normalized_p": 0.4717,
+      "tc_overround": 1.1398,
+      "tc_market_odds": [
+       3.5,
+       3.16,
+       1.86
+      ],
+      "pin_overround": 1.0324,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.25,
+       3.51,
+       1.9524
+      ],
+      "extra_margin_pp": 10.74,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日019",
+      "pick": "让负",
+      "text": "周日019 多特蒙德 vs 勒沃库森 让负(-1) @1.67",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.67,
+      "pinnacle_devig_p": 0.5493,
+      "tc_implied_p": 0.5988,
+      "tc_normalized_p": 0.5255,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       3.55,
+       3.86,
+       1.67
+      ],
+      "pin_overround": 1.03,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.17,
+       4.09,
+       3.08
+      ],
+      "extra_margin_pp": 10.96,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261130",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周一001",
+      "pick": "让胜",
+      "text": "周一001 莱切 vs 亚特兰大 让胜(+1) @1.95",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.95,
+      "pinnacle_devig_p": 0.4706,
+      "tc_implied_p": 0.5128,
+      "tc_normalized_p": 0.4505,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       1.95,
+       3.45,
+       2.98
+      ],
+      "pin_overround": 1.033,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.24,
+       3.94,
+       1.8403
+      ],
+      "extra_margin_pp": 10.52,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周一004",
+      "pick": "胜",
+      "text": "周一004 西班牙人 vs 赫塔费 胜 @2.00",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 2.0,
+      "pinnacle_devig_p": 0.4941,
+      "tc_implied_p": 0.5,
+      "tc_normalized_p": 0.4386,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       2.0,
+       2.85,
+       3.46
+      ],
+      "pin_overround": 1.0324,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.9804,
+       3.23,
+       4.59
+      ],
+      "extra_margin_pp": 10.75,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261201",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周二001",
+      "pick": "让胜",
+      "text": "周二001 浦项制铁 vs 上海海港 让胜(+1) @1.48",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.48,
+      "pinnacle_devig_p": 0.624,
+      "tc_implied_p": 0.6757,
+      "tc_normalized_p": 0.593,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.48,
+       3.95,
+       4.75
+      ],
+      "pin_overround": 1.044,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.52,
+       4.02,
+       2.51
+      ],
+      "extra_margin_pp": 9.54,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周二005",
+      "pick": "让胜",
+      "text": "周二005 威廉二世 vs SBV精英 让胜(+1) @1.76",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.76,
+      "pinnacle_devig_p": 0.5365,
+      "tc_implied_p": 0.5682,
+      "tc_normalized_p": 0.4985,
+      "tc_overround": 1.1397,
+      "tc_market_odds": [
+       1.76,
+       3.45,
+       3.55
+      ],
+      "pin_overround": 1.0647,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.36,
+       3.55,
+       2.06
+      ],
+      "extra_margin_pp": 7.5,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261202",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周三001",
+      "pick": "让负",
+      "text": "周三001 全北现代 vs 大阪钢巴 让负(-1) @1.56",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.56,
+      "pinnacle_devig_p": 0.5992,
+      "tc_implied_p": 0.641,
+      "tc_normalized_p": 0.5626,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       4.25,
+       3.8,
+       1.56
+      ],
+      "pin_overround": 1.0441,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.37,
+       3.72,
+       2.83
+      ],
+      "extra_margin_pp": 9.54,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周三006",
+      "pick": "让负",
+      "text": "周三006 曼城 vs 利兹联 让负(-1) @2.38",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.38,
+      "pinnacle_devig_p": 0.4099,
+      "tc_implied_p": 0.4202,
+      "tc_normalized_p": 0.369,
+      "tc_overround": 1.1388,
+      "tc_market_odds": [
+       2.31,
+       3.5,
+       2.38
+      ],
+      "pin_overround": 1.0335,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.6623,
+       4.29,
+       5.03
+      ],
+      "extra_margin_pp": 10.53,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261202",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周三007",
+      "pick": "让胜",
+      "text": "周三007 法兰克福 vs 多特蒙德 让胜(+1) @1.80",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.8,
+      "pinnacle_devig_p": 0.5248,
+      "tc_implied_p": 0.5556,
+      "tc_normalized_p": 0.4874,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       1.8,
+       3.82,
+       3.1
+      ],
+      "pin_overround": 1.038,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.35,
+       4.05,
+       2.03
+      ],
+      "extra_margin_pp": 10.19,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周三009",
+      "pick": "让胜",
+      "text": "周三009 布伦特 vs 阿森纳 让胜(+1) @1.86",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.86,
+      "pinnacle_devig_p": 0.512,
+      "tc_implied_p": 0.5376,
+      "tc_normalized_p": 0.4718,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.86,
+       3.4,
+       3.25
+      ],
+      "pin_overround": 1.0307,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.85,
+       3.69,
+       2.0
+      ],
+      "extra_margin_pp": 10.87,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261204",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周五007",
+      "pick": "让胜",
+      "text": "周五007 博洛尼亚 vs 罗马 让胜(+1) @2.28",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.28,
+      "pinnacle_devig_p": 0.4353,
+      "tc_implied_p": 0.4386,
+      "tc_normalized_p": 0.3849,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       2.28,
+       3.24,
+       2.55
+      ],
+      "pin_overround": 1.0326,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.79,
+       4.04,
+       1.7353
+      ],
+      "extra_margin_pp": 10.68,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周五009",
+      "pick": "让胜",
+      "text": "周五009 谢菲联 vs 西汉姆联 让胜(+1) @1.62",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.62,
+      "pinnacle_devig_p": 0.6033,
+      "tc_implied_p": 0.6173,
+      "tc_normalized_p": 0.5423,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       1.62,
+       3.65,
+       4.05
+      ],
+      "pin_overround": 1.0359,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.02,
+       3.45,
+       2.41
+      ],
+      "extra_margin_pp": 10.23,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261204",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周五003",
+      "pick": "让胜",
+      "text": "周五003 莫尔德 vs 维京 让胜(+1) @1.93",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.93,
+      "pinnacle_devig_p": 0.4754,
+      "tc_implied_p": 0.5181,
+      "tc_normalized_p": 0.4552,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       1.93,
+       3.9,
+       2.75
+      ],
+      "pin_overround": 1.0488,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.37,
+       4.84,
+       1.8333
+      ],
+      "extra_margin_pp": 8.94,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周五004",
+      "pick": "让胜",
+      "text": "周五004 特尔斯达 vs 格罗宁根 让胜(+1) @1.65",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.65,
+      "pinnacle_devig_p": 0.5637,
+      "tc_implied_p": 0.6061,
+      "tc_normalized_p": 0.5317,
+      "tc_overround": 1.1398,
+      "tc_market_odds": [
+       1.65,
+       3.85,
+       3.65
+      ],
+      "pin_overround": 1.0368,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.05,
+       3.9,
+       2.21
+      ],
+      "extra_margin_pp": 10.3,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261205",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周六020",
+      "pick": "让胜",
+      "text": "周六020 阿尔克马 vs 埃因霍温 让胜(+1) @1.63",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.63,
+      "pinnacle_devig_p": 0.5857,
+      "tc_implied_p": 0.6135,
+      "tc_normalized_p": 0.5388,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       1.63,
+       4.15,
+       3.52
+      ],
+      "pin_overround": 1.0376,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.8,
+       4.04,
+       2.31
+      ],
+      "extra_margin_pp": 10.1,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六023",
+      "pick": "让胜",
+      "text": "周六023 布伦特 vs 曼城 让胜(+1) @1.76",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.76,
+      "pinnacle_devig_p": 0.5361,
+      "tc_implied_p": 0.5682,
+      "tc_normalized_p": 0.4988,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.76,
+       3.8,
+       3.25
+      ],
+      "pin_overround": 1.0326,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.33,
+       3.94,
+       2.09
+      ],
+      "extra_margin_pp": 10.65,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261205",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周六002",
+      "pick": "让负",
+      "text": "周六002 札幌冈萨 vs 新潟天鹅 让负(-1) @1.52",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周六008",
+      "pick": "让负",
+      "text": "周六008 莱红牛 vs 美因茨 让负(-1) @2.58",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.58,
+      "pinnacle_devig_p": 0.3754,
+      "tc_implied_p": 0.3876,
+      "tc_normalized_p": 0.3401,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       2.01,
+       3.93,
+       2.58
+      ],
+      "pin_overround": 1.0342,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.5747,
+       4.86,
+       5.17
+      ],
+      "extra_margin_pp": 10.53,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261205",
+    "ticket": 3,
+    "legs": [
+     {
+      "no": "周六012",
+      "pick": "胜",
+      "text": "周六012 利兹联 vs 伊普斯 胜 @1.36",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.36,
+      "pinnacle_devig_p": 0.6797,
+      "tc_implied_p": 0.7353,
+      "tc_normalized_p": 0.6457,
+      "tc_overround": 1.1387,
+      "tc_market_odds": [
+       1.36,
+       4.2,
+       6.05
+      ],
+      "pin_overround": 1.0351,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.4484,
+       4.74,
+       7.48
+      ],
+      "extra_margin_pp": 10.36,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六013",
+      "pick": "让负",
+      "text": "周六013 曼联 vs 考文垂 让负(-1) @2.50",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.5,
+      "pinnacle_devig_p": 0.3805,
+      "tc_implied_p": 0.4,
+      "tc_normalized_p": 0.3514,
+      "tc_overround": 1.1383,
+      "tc_market_odds": [
+       2.19,
+       3.55,
+       2.5
+      ],
+      "pin_overround": 1.035,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.5848,
+       4.6,
+       5.36
+      ],
+      "extra_margin_pp": 10.34,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261206",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周日013",
+      "pick": "让胜",
+      "text": "周日013 特鲁瓦 vs 里昂 让胜(+1) @1.87",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周日021",
+      "pick": "让负",
+      "text": "周日021 马赛 vs 尼斯 让负(-1) @1.82",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.82,
+      "pinnacle_devig_p": 0.5179,
+      "tc_implied_p": 0.5495,
+      "tc_normalized_p": 0.4825,
+      "tc_overround": 1.1387,
+      "tc_market_odds": [
+       3.1,
+       3.75,
+       1.82
+      ],
+      "pin_overround": 1.0312,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.02,
+       3.87,
+       3.6
+      ],
+      "extra_margin_pp": 10.75,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261206",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周日012",
+      "pick": "让负",
+      "text": "周日012 拉齐奥 vs 亚特兰大 让负(-1) @1.77",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.77,
+      "pinnacle_devig_p": 0.5226,
+      "tc_implied_p": 0.565,
+      "tc_normalized_p": 0.4957,
+      "tc_overround": 1.1397,
+      "tc_market_odds": [
+       3.3,
+       3.68,
+       1.77
+      ],
+      "pin_overround": 1.0321,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.03,
+       3.98,
+       3.47
+      ],
+      "extra_margin_pp": 10.77,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日020",
+      "pick": "让负",
+      "text": "周日020 AC米兰 vs 帕尔马 让负(-2) @2.15",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.15,
+      "pinnacle_devig_p": 0.4278,
+      "tc_implied_p": 0.4651,
+      "tc_normalized_p": 0.4086,
+      "tc_overround": 1.1384,
+      "tc_market_odds": [
+       2.38,
+       3.95,
+       2.15
+      ],
+      "pin_overround": 1.0405,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.2331,
+       6.68,
+       12.53
+      ],
+      "extra_margin_pp": 9.8,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261207",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周一002",
+      "pick": "让负",
+      "text": "周一002 佛罗伦萨 vs 卡利亚里 让负(-1) @2.18",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.18,
+      "pinnacle_devig_p": 0.4315,
+      "tc_implied_p": 0.4587,
+      "tc_normalized_p": 0.4028,
+      "tc_overround": 1.1389,
+      "tc_market_odds": [
+       2.62,
+       3.35,
+       2.18
+      ],
+      "pin_overround": 1.0333,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.7246,
+       4.01,
+       4.9
+      ],
+      "extra_margin_pp": 10.56,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周一003",
+      "pick": "让胜",
+      "text": "周一003 罗德兹 vs 兰斯 让胜(+1) @1.53",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.53,
+      "pinnacle_devig_p": 0.596,
+      "tc_implied_p": 0.6536,
+      "tc_normalized_p": 0.574,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       1.53,
+       3.88,
+       4.4
+      ],
+      "pin_overround": 1.0415,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.99,
+       3.53,
+       2.36
+      ],
+      "extra_margin_pp": 9.71,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261208",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周二008",
+      "pick": "让胜",
+      "text": "周二008 阿斯顿维拉 vs 巴黎圣日耳曼 让胜(+1) @1.95",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.95,
+      "pinnacle_devig_p": 0.4952,
+      "tc_implied_p": 0.5128,
+      "tc_normalized_p": 0.4503,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.95,
+       3.7,
+       2.81
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     },
+     {
+      "no": "周二009",
+      "pick": "让胜",
+      "text": "周二009 雅典AEK vs 加拉塔萨雷 让胜(+1) @1.54",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.54,
+      "pinnacle_devig_p": 0.6367,
+      "tc_implied_p": 0.6494,
+      "tc_normalized_p": 0.5701,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.54,
+       3.85,
+       4.35
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     }
+    ]
+   },
+   {
+    "day": "20261208",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周二002",
+      "pick": "让胜",
+      "text": "周二002 维京 vs 费耶诺德 让胜(+1) @1.42",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.42,
+      "pinnacle_devig_p": 0.6732,
+      "tc_implied_p": 0.7042,
+      "tc_normalized_p": 0.6182,
+      "tc_overround": 1.1392,
+      "tc_market_odds": [
+       1.42,
+       4.5,
+       4.7
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     },
+     {
+      "no": "周二007",
+      "pick": "让负",
+      "text": "周二007 那不勒斯 vs 布鲁日 让负(-1) @2.00",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.0,
+      "pinnacle_devig_p": 0.4671,
+      "tc_implied_p": 0.5,
+      "tc_normalized_p": 0.4389,
+      "tc_overround": 1.1393,
+      "tc_market_odds": [
+       2.71,
+       3.7,
+       2.0
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     }
+    ]
+   },
+   {
+    "day": "20261209",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周三007",
+      "pick": "让负",
+      "text": "周三007 斯图加特 vs 里尔 让负(-1) @1.94",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周三009",
+      "pick": "让胜",
+      "text": "周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     }
+    ]
+   },
+   {
+    "day": "20261209",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周三002",
+      "pick": "胜",
+      "text": "周三002 贝蒂斯 vs 科莫 胜 @2.48",
+      "market": "胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周三005",
+      "pick": "让胜",
+      "text": "周三005 LASK林茨 vs 费内巴切 让胜(+1) @1.59",
+      "market": "让球胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     }
+    ]
+   },
+   {
+    "day": "20261210",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周四001",
+      "pick": "让负",
+      "text": "周四001 马赛 vs 塞尔塔 让负(-1) @1.63",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.63,
+      "pinnacle_devig_p": 0.5936,
+      "tc_implied_p": 0.6135,
+      "tc_normalized_p": 0.539,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       4.05,
+       3.6,
+       1.63
+      ],
+      "pin_overround": 1.0304,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.4,
+       3.64,
+       2.95
+      ],
+      "extra_margin_pp": 10.78,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周四007",
+      "pick": "让负",
+      "text": "周四007 里昂 vs 圣吉卢瓦斯 让负(-1) @1.61",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.61,
+      "pinnacle_devig_p": 0.6005,
+      "tc_implied_p": 0.6211,
+      "tc_normalized_p": 0.5449,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       4.15,
+       3.6,
+       1.61
+      ],
+      "pin_overround": 1.0357,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.43,
+       3.55,
+       2.92
+      ],
+      "extra_margin_pp": 10.42,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261210",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周四003",
+      "pick": "让胜",
+      "text": "周四003 安德莱赫特 vs 霍芬海姆 让胜(+1) @1.49",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.49,
+      "pinnacle_devig_p": 0.6171,
+      "tc_implied_p": 0.6711,
+      "tc_normalized_p": 0.5892,
+      "tc_overround": 1.1391,
+      "tc_market_odds": [
+       1.49,
+       4.2,
+       4.35
+      ],
+      "pin_overround": 1.0366,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.63,
+       3.83,
+       2.53
+      ],
+      "extra_margin_pp": 10.25,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周四006",
+      "pick": "让负",
+      "text": "周四006 AC米兰 vs 桑德兰 让负(-1) @2.08",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.08,
+      "pinnacle_devig_p": 0.4635,
+      "tc_implied_p": 0.4808,
+      "tc_normalized_p": 0.4223,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       2.88,
+       3.22,
+       2.08
+      ],
+      "pin_overround": 1.0335,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.8264,
+       3.75,
+       4.56
+      ],
+      "extra_margin_pp": 10.51,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261211",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周五003",
+      "pick": "胜",
+      "text": "周五003 马格德堡 vs 纽伦堡 胜 @1.78",
+      "market": "胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周五006",
+      "pick": "让胜",
+      "text": "周五006 欧塞尔 vs 图卢兹 让胜(+1) @1.91",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.91,
+      "pinnacle_devig_p": 0.4841,
+      "tc_implied_p": 0.5236,
+      "tc_normalized_p": 0.4595,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.91,
+       3.41,
+       3.1
+      ],
+      "pin_overround": 1.031,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.09,
+       3.84,
+       1.9009
+      ],
+      "extra_margin_pp": 10.84,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261212",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周六001",
+      "pick": "让胜",
+      "text": "周六001 清水鼓动 vs 神户胜利 让胜(+1) @1.81",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.81,
+      "pinnacle_devig_p": 0.5154,
+      "tc_implied_p": 0.5525,
+      "tc_normalized_p": 0.4849,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.81,
+       3.32,
+       3.5
+      ],
+      "pin_overround": 1.0315,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.95,
+       3.53,
+       2.02
+      ],
+      "extra_margin_pp": 10.79,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六012",
+      "pick": "让负",
+      "text": "周六012 利物浦 vs 利兹联 让负(-1) @1.90",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.9,
+      "pinnacle_devig_p": 0.5106,
+      "tc_implied_p": 0.5263,
+      "tc_normalized_p": 0.4617,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       3.13,
+       3.4,
+       1.9
+      ],
+      "pin_overround": 1.0319,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.0,
+       3.75,
+       3.77
+      ],
+      "extra_margin_pp": 10.8,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261212",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周六007",
+      "pick": "让负",
+      "text": "周六007 卡利亚里 vs 威尼斯 让负(-1) @1.38",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.38,
+      "pinnacle_devig_p": 0.6722,
+      "tc_implied_p": 0.7246,
+      "tc_normalized_p": 0.6359,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       5.95,
+       4.05,
+       1.38
+      ],
+      "pin_overround": 1.0301,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.96,
+       3.22,
+       2.62
+      ],
+      "extra_margin_pp": 10.95,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六008",
+      "pick": "让负",
+      "text": "周六008 多特蒙德 vs 奥格斯堡 让负(-1) @2.65",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.65,
+      "pinnacle_devig_p": 0.3666,
+      "tc_implied_p": 0.3774,
+      "tc_normalized_p": 0.3314,
+      "tc_overround": 1.1388,
+      "tc_market_odds": [
+       1.98,
+       3.9,
+       2.65
+      ],
+      "pin_overround": 1.0343,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.5525,
+       4.87,
+       5.41
+      ],
+      "extra_margin_pp": 10.45,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261212",
+    "ticket": 3,
+    "legs": [
+     {
+      "no": "周六004",
+      "pick": "让负",
+      "text": "周六004 墨胜利 vs 纽喷气机 让负(-1) @1.72",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.72,
+      "pinnacle_devig_p": 0.5344,
+      "tc_implied_p": 0.5814,
+      "tc_normalized_p": 0.5106,
+      "tc_overround": 1.1387,
+      "tc_market_odds": [
+       3.4,
+       3.8,
+       1.72
+      ],
+      "pin_overround": 1.0317,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.1,
+       3.99,
+       3.28
+      ],
+      "extra_margin_pp": 10.7,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六019",
+      "pick": "让胜",
+      "text": "周六019 吉维森特 vs 里斯本 让胜(+1) @2.16",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.16,
+      "pinnacle_devig_p": 0.4382,
+      "tc_implied_p": 0.463,
+      "tc_normalized_p": 0.4066,
+      "tc_overround": 1.1388,
+      "tc_market_odds": [
+       2.16,
+       3.4,
+       2.62
+      ],
+      "pin_overround": 1.0391,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.66,
+       4.0,
+       1.7407
+      ],
+      "extra_margin_pp": 9.97,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261213",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周日014",
+      "pick": "让胜",
+      "text": "周日014 利勒斯特 vs 特罗姆瑟 让胜(+1) @1.50",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.5,
+      "pinnacle_devig_p": 0.6306,
+      "tc_implied_p": 0.6667,
+      "tc_normalized_p": 0.5848,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       1.5,
+       4.1,
+       4.36
+      ],
+      "pin_overround": 1.045,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.54,
+       3.75,
+       2.6
+      ],
+      "extra_margin_pp": 9.49,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日016",
+      "pick": "让胜",
+      "text": "周日016 霍芬海姆 vs 拜仁 让胜(+1) @2.00",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.0,
+      "pinnacle_devig_p": 0.4872,
+      "tc_implied_p": 0.5,
+      "tc_normalized_p": 0.4388,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       2.0,
+       3.9,
+       2.61
+      ],
+      "pin_overround": 1.0334,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.61,
+       4.3,
+       1.9091
+      ],
+      "extra_margin_pp": 10.62,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261213",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周日008",
+      "pick": "让负",
+      "text": "周日008 阿森纳 vs 伯恩茅斯 让负(-1) @2.30",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.3,
+      "pinnacle_devig_p": 0.4108,
+      "tc_implied_p": 0.4348,
+      "tc_normalized_p": 0.3816,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       2.49,
+       3.3,
+       2.3
+      ],
+      "pin_overround": 1.0335,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.6667,
+       4.09,
+       5.29
+      ],
+      "extra_margin_pp": 10.59,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日020",
+      "pick": "让负",
+      "text": "周日020 里昂 vs 马赛 让负(-1) @1.68",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.68,
+      "pinnacle_devig_p": 0.5575,
+      "tc_implied_p": 0.5952,
+      "tc_normalized_p": 0.5224,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       3.7,
+       3.65,
+       1.68
+      ],
+      "pin_overround": 1.0298,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.21,
+       3.52,
+       3.41
+      ],
+      "extra_margin_pp": 10.96,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261214",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周一004",
+      "pick": "让胜",
+      "text": "周一004 赫尔城 vs 托特纳姆热刺 让胜(+1) @2.00",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.0,
+      "pinnacle_devig_p": 0.4672,
+      "tc_implied_p": 0.5,
+      "tc_normalized_p": 0.4386,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       2.0,
+       3.25,
+       3.01
+      ],
+      "pin_overround": 1.0322,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.53,
+       3.73,
+       1.8403
+      ],
+      "extra_margin_pp": 10.77,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周一005",
+      "pick": "让胜",
+      "text": "周一005 西班牙人 vs 维戈塞尔塔 让胜(+1) @1.37",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.37,
+      "pinnacle_devig_p": 0.6758,
+      "tc_implied_p": 0.7299,
+      "tc_normalized_p": 0.6407,
+      "tc_overround": 1.1393,
+      "tc_market_odds": [
+       1.37,
+       4.12,
+       6.0
+      ],
+      "pin_overround": 1.0306,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.62,
+       3.18,
+       2.99
+      ],
+      "extra_margin_pp": 10.87,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261216",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周三001",
+      "pick": "让胜",
+      "text": "周三001 大阪钢巴 vs 柏太阳神 让胜(+1) @1.91",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.91,
+      "pinnacle_devig_p": 0.4939,
+      "tc_implied_p": 0.5236,
+      "tc_normalized_p": 0.46,
+      "tc_overround": 1.1382,
+      "tc_market_odds": [
+       1.91,
+       3.4,
+       3.12
+      ],
+      "pin_overround": 1.0326,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.72,
+       4.05,
+       1.9346
+      ],
+      "extra_margin_pp": 10.56,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周三005",
+      "pick": "让负",
+      "text": "周三005 利物浦 vs 伯恩茅斯 让负(-1) @1.87",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.87,
+      "pinnacle_devig_p": 0.4908,
+      "tc_implied_p": 0.5348,
+      "tc_normalized_p": 0.4695,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       3.1,
+       3.55,
+       1.87
+      ],
+      "pin_overround": 1.0374,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.9174,
+       3.99,
+       3.77
+      ],
+      "extra_margin_pp": 10.16,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261217",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周四003",
+      "pick": "胜",
+      "text": "周四003 中日德兰 vs 斯海杜克 胜 @1.50",
+      "market": "胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     },
+     {
+      "no": "周四004",
+      "pick": "让负",
+      "text": "周四004 亚特兰大 vs 米亚尔比 让负(-2) @2.63",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.63,
+      "pinnacle_devig_p": 0.3547,
+      "tc_implied_p": 0.3802,
+      "tc_normalized_p": 0.3337,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       1.94,
+       4.1,
+       2.63
+      ],
+      "pin_overround": 1.0524,
+      "pin_market": "平博亚盘 -1.5 两边",
+      "pin_odds": [
+       1.4975,
+       2.6
+      ],
+      "extra_margin_pp": 8.72,
+      "comparable_same_outcome_count": false
+     }
+    ]
+   },
+   {
+    "day": "20261218",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周五005",
+      "pick": "让胜",
+      "text": "周五005 格拉夫 vs 赫拉克勒 让胜(+1) @2.17",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.17,
+      "pinnacle_devig_p": 0.4324,
+      "tc_implied_p": 0.4608,
+      "tc_normalized_p": 0.4045,
+      "tc_overround": 1.1393,
+      "tc_market_odds": [
+       2.17,
+       3.7,
+       2.45
+      ],
+      "pin_overround": 1.0542,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.01,
+       4.55,
+       1.7092
+      ],
+      "extra_margin_pp": 8.5,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周五007",
+      "pick": "让负",
+      "text": "周五007 西布罗姆 vs 谢菲联 让负(-1) @1.79",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.79,
+      "pinnacle_devig_p": 0.5223,
+      "tc_implied_p": 0.5587,
+      "tc_normalized_p": 0.4908,
+      "tc_overround": 1.1384,
+      "tc_market_odds": [
+       3.45,
+       3.45,
+       1.79
+      ],
+      "pin_overround": 1.0375,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.04,
+       3.43,
+       3.91
+      ],
+      "extra_margin_pp": 10.09,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261219",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周六009",
+      "pick": "让负",
+      "text": "周六009 美因茨 vs 科隆 让负(-1) @1.87",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.87,
+      "pinnacle_devig_p": 0.5226,
+      "tc_implied_p": 0.5348,
+      "tc_normalized_p": 0.4692,
+      "tc_overround": 1.1398,
+      "tc_market_odds": [
+       3.0,
+       3.68,
+       1.87
+      ],
+      "pin_overround": 1.0311,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.05,
+       3.87,
+       3.51
+      ],
+      "extra_margin_pp": 10.87,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六017",
+      "pick": "胜",
+      "text": "周六017 莱红牛 vs 多特蒙德 胜 @1.95",
+      "market": "胜平负",
+      "available": false,
+      "reason": "体彩该玩法三项赔率不全"
+     }
+    ]
+   },
+   {
+    "day": "20261219",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周六005",
+      "pick": "让胜",
+      "text": "周六005 墨尔本城 vs 墨胜利 让胜(+1) @1.42",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.42,
+      "pinnacle_devig_p": 0.6607,
+      "tc_implied_p": 0.7042,
+      "tc_normalized_p": 0.6182,
+      "tc_overround": 1.1392,
+      "tc_market_odds": [
+       1.42,
+       3.95,
+       5.5
+      ],
+      "pin_overround": 1.0307,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.59,
+       3.39,
+       2.86
+      ],
+      "extra_margin_pp": 10.85,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周六007",
+      "pick": "让胜",
+      "text": "周六007 伯明翰 vs 西汉姆联 让胜(+1) @1.52",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.52,
+      "pinnacle_devig_p": 0.6226,
+      "tc_implied_p": 0.6579,
+      "tc_normalized_p": 0.5776,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.52,
+       3.9,
+       4.45
+      ],
+      "pin_overround": 1.0303,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.77,
+       3.55,
+       2.58
+      ],
+      "extra_margin_pp": 10.87,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261220",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周日007",
+      "pick": "让负",
+      "text": "周日007 诺丁汉 vs 埃弗顿 让负(-1) @1.67",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.67,
+      "pinnacle_devig_p": 0.5597,
+      "tc_implied_p": 0.5988,
+      "tc_normalized_p": 0.5255,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       3.86,
+       3.55,
+       1.67
+      ],
+      "pin_overround": 1.0303,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.22,
+       3.31,
+       3.6
+      ],
+      "extra_margin_pp": 10.92,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日011",
+      "pick": "让胜",
+      "text": "周日011 塞尔塔 vs 马竞 让胜(+1) @1.79",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.79,
+      "pinnacle_devig_p": 0.5434,
+      "tc_implied_p": 0.5587,
+      "tc_normalized_p": 0.4901,
+      "tc_overround": 1.1398,
+      "tc_market_odds": [
+       1.79,
+       3.28,
+       3.62
+      ],
+      "pin_overround": 1.0321,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       3.73,
+       3.37,
+       2.14
+      ],
+      "extra_margin_pp": 10.77,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261220",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周日008",
+      "pick": "让负",
+      "text": "周日008 威尼斯 vs 蒙扎 让负(-1) @1.56",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.56,
+      "pinnacle_devig_p": 0.587,
+      "tc_implied_p": 0.641,
+      "tc_normalized_p": 0.5629,
+      "tc_overround": 1.1389,
+      "tc_market_odds": [
+       4.2,
+       3.85,
+       1.56
+      ],
+      "pin_overround": 1.0318,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.36,
+       3.35,
+       3.23
+      ],
+      "extra_margin_pp": 10.7,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周日010",
+      "pick": "让负",
+      "text": "周日010 弗赖堡 vs 斯图加特 让负(-1) @1.77",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.77,
+      "pinnacle_devig_p": 0.5179,
+      "tc_implied_p": 0.565,
+      "tc_normalized_p": 0.4959,
+      "tc_overround": 1.1393,
+      "tc_market_odds": [
+       3.25,
+       3.75,
+       1.77
+      ],
+      "pin_overround": 1.0317,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.03,
+       3.7,
+       3.72
+      ],
+      "extra_margin_pp": 10.76,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261221",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周一003",
+      "pick": "让负",
+      "text": "周一003 切尔西 vs 维拉 让负(-1) @1.69",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.69,
+      "pinnacle_devig_p": 0.5361,
+      "tc_implied_p": 0.5917,
+      "tc_normalized_p": 0.5192,
+      "tc_overround": 1.1398,
+      "tc_market_odds": [
+       3.51,
+       3.8,
+       1.69
+      ],
+      "pin_overround": 1.03,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.11,
+       3.87,
+       3.36
+      ],
+      "extra_margin_pp": 10.98,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周一004",
+      "pick": "胜",
+      "text": "周一004 毕尔巴鄂 vs 贝蒂斯 胜 @1.87",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.87,
+      "pinnacle_devig_p": 0.5108,
+      "tc_implied_p": 0.5348,
+      "tc_normalized_p": 0.4695,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       1.87,
+       3.3,
+       3.32
+      ],
+      "pin_overround": 1.0325,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.9174,
+       3.97,
+       3.86
+      ],
+      "extra_margin_pp": 10.65,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261226",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周六005",
+      "pick": "让负",
+      "text": "周六005 埃弗顿 vs 桑德兰 让负(-1) @1.95",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.95,
+      "pinnacle_devig_p": 0.5,
+      "tc_implied_p": 0.5128,
+      "tc_normalized_p": 0.4505,
+      "tc_overround": 1.1384,
+      "tc_market_odds": [
+       3.3,
+       3.1,
+       1.95
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     },
+     {
+      "no": "周六014",
+      "pick": "负",
+      "text": "周六014 林肯城 vs 西布罗姆 负 @1.93",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.93,
+      "pinnacle_devig_p": 0.502,
+      "tc_implied_p": 0.5181,
+      "tc_normalized_p": 0.455,
+      "tc_overround": 1.1388,
+      "tc_market_odds": [
+       3.55,
+       2.95,
+       1.93
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     }
+    ]
+   },
+   {
+    "day": "20261226",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周六009",
+      "pick": "让负",
+      "text": "周六009 斯托克城 vs 雷克斯 让负(-1) @1.62",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.62,
+      "pinnacle_devig_p": 0.5777,
+      "tc_implied_p": 0.6173,
+      "tc_normalized_p": 0.5417,
+      "tc_overround": 1.1396,
+      "tc_market_odds": [
+       4.35,
+       3.42,
+       1.62
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     },
+     {
+      "no": "周六017",
+      "pick": "让胜",
+      "text": "周六017 纽卡斯尔 vs 曼城 让胜(+1) @1.92",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.92,
+      "pinnacle_devig_p": 0.5,
+      "tc_implied_p": 0.5208,
+      "tc_normalized_p": 0.4569,
+      "tc_overround": 1.1399,
+      "tc_market_odds": [
+       1.92,
+       3.6,
+       2.93
+      ],
+      "pin_overround": null,
+      "extra_margin_pp": null,
+      "pin_market": "平博原始赔率不足"
+     }
+    ]
+   },
+   {
+    "day": "20261228",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周一002",
+      "pick": "让胜",
+      "text": "周一002 马里迪莫 vs 布拉加 让胜(+1) @2.14",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.14,
+      "pinnacle_devig_p": 0.4328,
+      "tc_implied_p": 0.4673,
+      "tc_normalized_p": 0.4101,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       2.14,
+       3.2,
+       2.78
+      ],
+      "pin_overround": 1.039,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.98,
+       3.87,
+       1.7246
+      ],
+      "extra_margin_pp": 10.05,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周一003",
+      "pick": "让负",
+      "text": "周一003 吉维森特 vs 阿罗卡 让负(-1) @1.68",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.68,
+      "pinnacle_devig_p": 0.5494,
+      "tc_implied_p": 0.5952,
+      "tc_normalized_p": 0.5224,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       4.0,
+       3.4,
+       1.68
+      ],
+      "pin_overround": 1.0371,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.16,
+       3.34,
+       3.64
+      ],
+      "extra_margin_pp": 10.23,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261229",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周二003",
+      "pick": "让胜",
+      "text": "周二003 卡萨皮亚 vs 法马利康 让胜(+1) @1.48",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.48,
+      "pinnacle_devig_p": 0.6258,
+      "tc_implied_p": 0.6757,
+      "tc_normalized_p": 0.5938,
+      "tc_overround": 1.1379,
+      "tc_market_odds": [
+       1.48,
+       3.68,
+       5.25
+      ],
+      "pin_overround": 1.0356,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.91,
+       3.27,
+       2.59
+      ],
+      "extra_margin_pp": 10.23,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周二016",
+      "pick": "胜",
+      "text": "周二016 本菲卡 vs 里斯本 胜 @1.55",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.55,
+      "pinnacle_devig_p": 0.6072,
+      "tc_implied_p": 0.6452,
+      "tc_normalized_p": 0.5663,
+      "tc_overround": 1.1393,
+      "tc_market_odds": [
+       1.55,
+       3.95,
+       4.15
+      ],
+      "pin_overround": 1.0396,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       1.6135,
+       4.28,
+       5.37
+      ],
+      "extra_margin_pp": 9.97,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261229",
+    "ticket": 2,
+    "legs": [
+     {
+      "no": "周二008",
+      "pick": "胜",
+      "text": "周二008 斯旺西 vs 女王巡游 胜 @2.00",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 2.0,
+      "pinnacle_devig_p": 0.4662,
+      "tc_implied_p": 0.5,
+      "tc_normalized_p": 0.439,
+      "tc_overround": 1.139,
+      "tc_market_odds": [
+       2.0,
+       3.32,
+       2.96
+      ],
+      "pin_overround": 1.0369,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.09,
+       3.7,
+       3.47
+      ],
+      "extra_margin_pp": 10.21,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周二011",
+      "pick": "胜",
+      "text": "周二011 米尔沃尔 vs 朴次茅斯 胜 @1.93",
+      "market": "胜平负",
+      "available": true,
+      "tc_odds": 1.93,
+      "pinnacle_devig_p": 0.4801,
+      "tc_implied_p": 0.5181,
+      "tc_normalized_p": 0.4547,
+      "tc_overround": 1.1395,
+      "tc_market_odds": [
+       1.93,
+       3.04,
+       3.42
+      ],
+      "pin_overround": 1.0376,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.03,
+       3.45,
+       3.92
+      ],
+      "extra_margin_pp": 10.19,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   },
+   {
+    "day": "20261230",
+    "ticket": 1,
+    "legs": [
+     {
+      "no": "周三008",
+      "pick": "让胜",
+      "text": "周三008 伊普斯维奇 vs 切尔西 让胜(+1) @2.33",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 2.33,
+      "pinnacle_devig_p": 0.4094,
+      "tc_implied_p": 0.4292,
+      "tc_normalized_p": 0.3769,
+      "tc_overround": 1.1386,
+      "tc_market_odds": [
+       2.33,
+       3.5,
+       2.36
+      ],
+      "pin_overround": 1.0342,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       4.92,
+       4.36,
+       1.6623
+      ],
+      "extra_margin_pp": 10.44,
+      "comparable_same_outcome_count": true
+     },
+     {
+      "no": "周三009",
+      "pick": "让胜",
+      "text": "周三009 埃斯托里尔 vs 阿尔维卡 让胜(+1) @1.42",
+      "market": "让球胜平负",
+      "available": true,
+      "tc_odds": 1.42,
+      "pinnacle_devig_p": 0.6543,
+      "tc_implied_p": 0.7042,
+      "tc_normalized_p": 0.6181,
+      "tc_overround": 1.1394,
+      "tc_market_odds": [
+       1.42,
+       4.0,
+       5.4
+      ],
+      "pin_overround": 1.0342,
+      "pin_market": "平博胜平负三项",
+      "pin_odds": [
+       2.6,
+       3.42,
+       2.8
+      ],
+      "extra_margin_pp": 10.53,
+      "comparable_same_outcome_count": true
+     }
+    ]
+   }
+  ]
+ },
+ "shadow": {
+  "latest_day": "2026-12-31",
+  "generated_at_bj": "2026-12-31 20:03:25",
+  "page_reads": "data/shadow/shadow_daily.json",
+  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。"
+ }
+}
