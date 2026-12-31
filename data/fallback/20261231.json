@@ -1,0 +1,756 @@
+{
+  "date": "2026-12-31",
+  "generated_at_bj": "2026-12-31 11:12:50",
+  "lock_day": 5,
+  "lock_total_days": 14,
+  "lock_range": "2026-12-27 ~ 2027-01-09",
+  "real_buying_paused": true,
+  "real_bankroll": 324.9,
+  "ticks_loaded": 7,
+  "ticks_valid_day": 4,
+  "latest_tick": "tick:20261231:1112",
+  "racers": [
+    {
+      "id": "yangdechang",
+      "name": "杨德昌",
+      "role": "保留标尺 1 · 早盘正期望",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "peak_leg": {
+        "no": "周四001",
+        "match": "中央海岸-墨尔本城",
+        "market": "胜平负",
+        "pick": "负",
+        "O": 1.55,
+        "p": 0.5792,
+        "pO": 0.8977
+      },
+      "note": "今日早盘全场最高单腿为 周四001 负 @1.55（pO=0.8977 < 1.00），坚决空仓。",
+      "empty_reason": "未触发：早盘峰值 pO 0.8977 < 1.00 门槛"
+    },
+    {
+      "id": "gaspar_noe",
+      "name": "加斯帕诺",
+      "role": "保留标尺 2 · 15分钟急拉蒸汽",
+      "bankroll": 400.0,
+      "status": "监控中（暂未触发）",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "ticks_scanned": 4,
+      "scan_window_bj": "11:06–11:12",
+      "peak_obs": null,
+      "note": "暂无有效对照帧，盘中继续监控至 22:50。",
+      "empty_reason": "未触发：15m Δp 不足（峰值 +0.00pp < 2.5pp）"
+    },
+    {
+      "id": "philip_hoffman",
+      "name": "菲利普·塞莫尔·霍夫曼",
+      "role": "主假设 1 · 盘中慢漂移 2串1（只看 CLV）",
+      "bankroll": 400.0,
+      "status": "监控中（暂未触发）",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "ticks_scanned": 4,
+      "scan_window_bj": "11:06–11:12",
+      "mutex_conflicts": 0,
+      "mutex_events": [],
+      "peak_leg1": {
+        "tick": "tick:20261231:1112",
+        "ts_bj": "2026-12-31 11:12:02",
+        "no": "周四001",
+        "side": "负",
+        "O_tc": 1.55,
+        "p_pin": 0.5792,
+        "pO": 0.8977,
+        "dp_pin_pp": 0.0
+      },
+      "peak_pair": null,
+      "note": "截至 11:12 已串行扫描 4 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=0.8977（周四001负 @1.55），今日无合法组合（仅 1 场），无法组成异场 2串1，继续盘中监控至 22:50。",
+      "empty_reason": "未触发：单腿峰值 pO 0.8977，未凑齐合 pO ≥ 1.00"
+    },
+    {
+      "id": "sol_kyung_gu",
+      "name": "薛景求",
+      "role": "主假设 2 · 总进球单关（B1）",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "stake": 0,
+      "tickets": [],
+      "selected_bin_log": null,
+      "matches_lambda": [
+        {
+          "no": "周四001",
+          "match": "中央海岸 vs 墨尔本城",
+          "total_line": 3.0,
+          "over_odds": 1.9709,
+          "under_odds": 1.9174,
+          "p_over_devig": 0.4928,
+          "lambda": 3.1339,
+          "best_allowed": {
+            "no": "周四001",
+            "match": "中央海岸 vs 墨尔本城",
+            "bin": "2球",
+            "g": 2,
+            "p_pois": 0.2138,
+            "O_tc": 3.9,
+            "pO": 0.834,
+            "allowed_le_6": true,
+            "lambda": 3.1339,
+            "total_line": 3.0
+          },
+          "bins": {
+            "0球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0435,
+              "O_tc": 17.0,
+              "pO": 0.7403,
+              "allowed_le_6": false,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "1球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1365,
+              "O_tc": 6.25,
+              "pO": 0.853,
+              "allowed_le_6": false,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "2球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2138,
+              "O_tc": 3.9,
+              "pO": 0.834,
+              "allowed_le_6": true,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "3球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2234,
+              "O_tc": 3.55,
+              "pO": 0.793,
+              "allowed_le_6": true,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "4球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.175,
+              "O_tc": 4.7,
+              "pO": 0.8226,
+              "allowed_le_6": true,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "5球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.1097,
+              "O_tc": 7.2,
+              "pO": 0.7898,
+              "allowed_le_6": false,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "6球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0573,
+              "O_tc": 12.0,
+              "pO": 0.6876,
+              "allowed_le_6": false,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            },
+            "7+球": {
+              "no": "周四001",
+              "match": "中央海岸 vs 墨尔本城",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0407,
+              "O_tc": 16.0,
+              "pO": 0.6515,
+              "allowed_le_6": false,
+              "lambda": 3.1339,
+              "total_line": 3.0
+            }
+          }
+        }
+      ],
+      "top5_candidates": [
+        {
+          "no": "周四001",
+          "match": "中央海岸 vs 墨尔本城",
+          "bin": "2球",
+          "g": 2,
+          "p_pois": 0.2138,
+          "O_tc": 3.9,
+          "pO": 0.834,
+          "allowed_le_6": true,
+          "lambda": 3.1339,
+          "total_line": 3.0
+        },
+        {
+          "no": "周四001",
+          "match": "中央海岸 vs 墨尔本城",
+          "bin": "4球",
+          "g": 4,
+          "p_pois": 0.175,
+          "O_tc": 4.7,
+          "pO": 0.8226,
+          "allowed_le_6": true,
+          "lambda": 3.1339,
+          "total_line": 3.0
+        },
+        {
+          "no": "周四001",
+          "match": "中央海岸 vs 墨尔本城",
+          "bin": "3球",
+          "g": 3,
+          "p_pois": 0.2234,
+          "O_tc": 3.55,
+          "pO": 0.793,
+          "allowed_le_6": true,
+          "lambda": 3.1339,
+          "total_line": 3.0
+        }
+      ],
+      "note": "今日 1 场总进球单关（赔率≤6.0）最高 pO=0.8340（周四001 2球 @3.9）< 0.90，今日空仓。",
+      "empty_reason": "未触发：当日无赔率 ≤6.0 且 pO ≥ 0.90 的总进球单关"
+    },
+    {
+      "id": "miki_manojlovic",
+      "name": "米基·马诺伊洛维奇",
+      "role": "对照组 3 · 纯体彩高胜率低赔",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "stake": 0,
+      "tickets": [],
+      "qualifying_legs": [
+        {
+          "no": "周四001",
+          "match": "中央海岸 vs 墨尔本城",
+          "market": "胜平负",
+          "pick": "负",
+          "rq": 0,
+          "O_tc": 1.55,
+          "p_tc": 0.6025
+        }
+      ],
+      "n_valid_pairs": 0,
+      "note": "今日仅 1 条纯体彩去水 p_tc≥60% 腿，无法组成合赔 [1.50, 2.10] 异场 2串1，今日空仓。",
+      "empty_reason": "未触发：当日不足 2 场可用最低赔组合"
+    },
+    {
+      "id": "jeremy_irons",
+      "name": "杰瑞米·艾恩斯",
+      "role": "对照组 4 · 旧规 20 元小注标尺",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "stake": 0,
+      "tickets": [],
+      "best_near_miss": null,
+      "note": "今日无合赔 [2,4] 组合，空仓。",
+      "empty_reason": "未触发：无满足 O∈[2,4] 且合 pO ≥ 0.85 的 2串1"
+    }
+  ],
+  "wildcard_racers": [
+    {
+      "id": "wc_villeneuve_hc",
+      "name": "维伦纽瓦 · 让球顺流",
+      "badge": "唯一外卡车 · 14天锁规",
+      "bankroll": 400.0,
+      "primary_metric": "CLV",
+      "rule": "只打让胜/让负；顺平博 1X2 30m≥+2.0pp 或累计≥+2.5pp 且 pO≥0.94；与加斯帕诺/霍夫曼硬互斥；+6m 延迟成交；合 pO ≥ 1.00 才出票（固定 20 元）。",
+      "status": "空仓",
+      "empty_reason": "未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）",
+      "n_tickets": 0,
+      "tickets": [],
+      "triggered_legs": [],
+      "mutex_skips": [],
+      "note": "扫描 4 帧，未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）。"
+    }
+  ],
+  "matches": [
+    {
+      "no": "周四001",
+      "league": "澳超",
+      "ko_bj": "12-31 16:00",
+      "home_cn": "中央海岸",
+      "away_cn": "墨尔本城",
+      "home_en": "Central Coast Mariners",
+      "away_en": "Melbourne City",
+      "rq": 1,
+      "nspf": {
+        "3": 4.47,
+        "1": 3.7,
+        "0": 1.55
+      },
+      "spf": {
+        "3": 2.06,
+        "1": 3.4,
+        "0": 2.78
+      },
+      "pin_1x2_p": [
+        0.1957,
+        0.2251,
+        0.5792
+      ],
+      "rangping_p": 0.2447,
+      "hcap": {
+        "win": 0.4223,
+        "draw": 0.2447,
+        "loss": 0.333,
+        "p_src": "multi_ah_live",
+        "lines": {
+          "让胜": 0.5,
+          "让胜+让平": 1.5
+        },
+        "rq": 1,
+        "desc": {
+          "让胜": "主队不败（主队胜或平局，即客队赢不了）",
+          "让平": "客队刚好净胜 1 球",
+          "让负": "客队净胜至少 2 球"
+        }
+      },
+      "clarity": "",
+      "total_line": 3.0,
+      "lambda_goals": 3.1339,
+      "jq_odds": {
+        "0": 17.0,
+        "1": 6.25,
+        "2": 3.9,
+        "3": 3.55,
+        "4": 4.7,
+        "5": 7.2,
+        "6": 12.0,
+        "7": 16.0
+      },
+      "best_prot_leg": {
+        "no": "周四001",
+        "match": "中央海岸-墨尔本城",
+        "home_en": "Central Coast Mariners",
+        "away_en": "Melbourne City",
+        "market": "胜平负",
+        "pick": "负",
+        "O": 1.55,
+        "p": 0.5791770205299275,
+        "pO": 0.8977243818213876
+      },
+      "ah_lines": {
+        "-0.25": [
+          4.24,
+          1.2513
+        ],
+        "0": [
+          3.72,
+          1.304
+        ],
+        "+0.25": [
+          2.75,
+          1.4975
+        ],
+        "+0.5": [
+          2.28,
+          1.6897
+        ],
+        "+0.75": [
+          2.03,
+          1.885
+        ],
+        "+1": [
+          1.7463,
+          2.19
+        ],
+        "+1.25": [
+          1.578,
+          2.51
+        ],
+        "+1.5": [
+          1.4651,
+          2.82
+        ],
+        "+1.75": [
+          1.3413,
+          3.44
+        ]
+      },
+      "ah_src": "multi_ah_live",
+      "series": [
+        {
+          "t": "11:06",
+          "pH": 0.1957,
+          "pD": 0.2251,
+          "pA": 0.5792,
+          "oH": 4.47,
+          "oD": 3.7,
+          "oA": 1.55,
+          "pO_H": 0.8749,
+          "pO_D": 0.8329,
+          "pO_A": 0.8977,
+          "best_pO": 0.8977,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:08",
+          "pH": 0.1957,
+          "pD": 0.2251,
+          "pA": 0.5792,
+          "oH": 4.47,
+          "oD": 3.7,
+          "oA": 1.55,
+          "pO_H": 0.8749,
+          "pO_D": 0.8329,
+          "pO_A": 0.8977,
+          "best_pO": 0.8977,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:10",
+          "pH": 0.1957,
+          "pD": 0.2251,
+          "pA": 0.5792,
+          "oH": 4.47,
+          "oD": 3.7,
+          "oA": 1.55,
+          "pO_H": 0.8749,
+          "pO_D": 0.8329,
+          "pO_A": 0.8977,
+          "best_pO": 0.8977,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:12",
+          "pH": 0.1957,
+          "pD": 0.2251,
+          "pA": 0.5792,
+          "oH": 4.47,
+          "oD": 3.7,
+          "oA": 1.55,
+          "pO_H": 0.8749,
+          "pO_D": 0.8329,
+          "pO_A": 0.8977,
+          "best_pO": 0.8977,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:12",
+        "tick_key": "tick:20261231:1112",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.1957,
+          "平": 0.2251,
+          "负": 0.5792,
+          "让胜": 0.4223,
+          "让平": 0.2447,
+          "让负": 0.333
+        },
+        "o_close": {
+          "胜": 4.47,
+          "平": 3.7,
+          "负": 1.55,
+          "让胜": 2.06,
+          "让平": 3.4,
+          "让负": 2.78
+        },
+        "spf_close": {
+          "让胜": 2.06,
+          "让平": 3.4,
+          "让负": 2.78
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:06"
+        },
+        "n_ticks": 4
+      },
+      "espn_live": {
+        "event_id": "401892110",
+        "league_slug": "aus.1",
+        "phase": "pre",
+        "status_detail": "Scheduled",
+        "score_h": 0,
+        "score_a": 0,
+        "venue": "Central Coast Stadium",
+        "city": "New South Wales",
+        "home_rec": "1-3-5",
+        "away_rec": "4-2-2",
+        "home_form": "LWLLD",
+        "away_form": "WDWLW",
+        "home_formation": null,
+        "away_formation": null,
+        "home_xi": [],
+        "away_xi": [],
+        "home_bench": [],
+        "away_bench": [],
+        "injuries": [],
+        "h2h": "MBC leads series 2-1-2",
+        "fetched_at_bj": "11:12"
+      },
+      "score_v2": {
+        "total": 45,
+        "value_score": 23.6,
+        "stability_score": 21.1,
+        "base_val": 16.1,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 2.1,
+        "tax_adj": -5.84,
+        "tax_pp_fav": 2.33,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "性价比偏低，建议回避",
+        "tone": "bad"
+      },
+      "market_profile": {
+        "consensus": "墨尔本城为明显占优（平博 57.9%，主客差 38.3pp）；预期总进球 Λ=3.13（开放对攻）。",
+        "smart_money": "Pinnacle 全天资金净流入「中央海岸胜」（+0.00pp，开盘 11:06 → 11:12）；最大 15m 异动为 11:06「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「墨尔本城胜」（体彩去水比平博高 +2.33pp，赔率被压低）；反向价值洼地在「中央海岸胜」（平博比体彩高 +1.86pp）。",
+        "sm_side": "中央海岸胜",
+        "sm_dp": 0.0,
+        "pub_side": "墨尔本城胜",
+        "pub_tax": 2.33,
+        "val_side": "中央海岸胜",
+        "val_pp": 1.86,
+        "action_tag": "盘面均衡 · 看赔率择优"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(+1)",
+            "O": 2.78,
+            "p": 0.333,
+            "pO": 0.9257,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9257,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 1.55,
+            "p": 0.5792,
+            "pO": 0.8977,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8977,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 4.47,
+            "p": 0.1957,
+            "pO": 0.8749,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8749,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(+1)",
+            "O": 2.06,
+            "p": 0.4223,
+            "pO": 0.8699,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8699,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(+1)",
+          "O": 2.78,
+          "p": 0.333,
+          "pO": 0.9257,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9257,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 4.47,
+            "p_pin": 0.1957,
+            "p_tc": 0.1771,
+            "diff_pp": 1.86,
+            "pO": 0.8749,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.7,
+            "p_pin": 0.2251,
+            "p_tc": 0.2204,
+            "diff_pp": 0.47,
+            "pO": 0.8329,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 1.55,
+            "p_pin": 0.5792,
+            "p_tc": 0.6025,
+            "diff_pp": -2.33,
+            "pO": 0.8977,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(+1)",
+            "O_tc": 2.06,
+            "p_pin": 0.4223,
+            "p_tc": 0.4393,
+            "diff_pp": -1.7,
+            "pO": 0.8699,
+            "signal": false
+          },
+          {
+            "pick": "让平(+1)",
+            "O_tc": 3.4,
+            "p_pin": 0.2447,
+            "p_tc": 0.2484,
+            "diff_pp": -0.37,
+            "pO": 0.832,
+            "signal": false
+          },
+          {
+            "pick": "让负(+1)",
+            "O_tc": 2.78,
+            "p_pin": 0.333,
+            "p_tc": 0.3123,
+            "diff_pp": 2.07,
+            "pO": 0.9257,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "让球",
+          "pick": "让负(+1)",
+          "diff_pp": 2.07,
+          "pO": 0.9257,
+          "O_tc": 2.78
+        },
+        "max_div_summary": "最大正向偏差：让球「让负(+1)」@2.78（平博较体彩去水高 +2.07pp，平博侧 pO=0.9257）"
+      }
+    }
+  ],
+  "parlay_lab": {
+    "disclaimer": "独立展示区 · 完全不计入 6 辆锁参赛车 14 天排名，仅基于当日真实验证赔率与平博概率计算。",
+    "avg_single_pO": 0.8977,
+    "vig_curve": [
+      {
+        "legs": 1,
+        "label": "单关",
+        "theory_088_pct": 88.0,
+        "today_avg_pO_pct": 89.8,
+        "house_edge_pct": 10.2
+      },
+      {
+        "legs": 2,
+        "label": "2串1",
+        "theory_088_pct": 77.4,
+        "today_avg_pO_pct": 80.6,
+        "house_edge_pct": 19.4
+      },
+      {
+        "legs": 3,
+        "label": "3串1",
+        "theory_088_pct": 68.1,
+        "today_avg_pO_pct": 72.3,
+        "house_edge_pct": 27.7
+      },
+      {
+        "legs": 4,
+        "label": "4串1",
+        "theory_088_pct": 60.0,
+        "today_avg_pO_pct": 64.9,
+        "house_edge_pct": 35.1
+      },
+      {
+        "legs": 5,
+        "label": "5串1",
+        "theory_088_pct": 52.8,
+        "today_avg_pO_pct": 58.3,
+        "house_edge_pct": 41.7
+      }
+    ],
+    "p3c1_top_pO": [],
+    "p3c1_top_hit": [],
+    "p3c2_top": [],
+    "p4c3_top": [],
+    "p5c1_top": []
+  }
+}
