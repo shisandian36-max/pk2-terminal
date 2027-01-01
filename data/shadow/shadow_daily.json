@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at_bj": "2027-01-01 11:13:01",
+ "generated_at_bj": "2027-01-01 20:03:28",
  "latest_day": "2027-01-01",
  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
  "days": {
@@ -4832,13 +4832,13 @@
    "data_delay": {
     "mirror_used": true,
     "heartbeat_url": "https://shisandian36-max.github.io/pk2-terminal/data/radar/heartbeat.json",
-    "latest_tick": "tick:20270101:1102",
-    "latest_ts_bj": "2027-01-01 11:02:02",
-    "heartbeat_run_at_bj": "2027-01-01 11:04:05",
-    "writer": "box",
-    "data_delay_min": 11.0,
-    "heartbeat_age_min": 8.9,
-    "checked_at_bj": "2027-01-01 11:13:00"
+    "latest_tick": "tick:20270101:1954",
+    "latest_ts_bj": "2027-01-01 19:54:02",
+    "heartbeat_run_at_bj": "2027-01-01 19:54:58",
+    "writer": "actions",
+    "data_delay_min": 9.4,
+    "heartbeat_age_min": 8.5,
+    "checked_at_bj": "2027-01-01 20:03:27"
    }
   }
  },
