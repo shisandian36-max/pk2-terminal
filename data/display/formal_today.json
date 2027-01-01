@@ -3,7 +3,7 @@
   "display_only": true,
   "date": "2027-01-01",
   "day": "20270101",
-  "generated_at_bj": "2027-01-01 16:37:51",
+  "generated_at_bj": "2027-01-01 16:40:22",
   "status": "issued",
   "status_label": "已出票（纸面）",
   "label": "正式单1（纸面）",
@@ -39,12 +39,12 @@
       "p": 0.5072,
       "ml": "让负",
       "ml_p": 0.5084,
-      "hv": "让负",
-      "hv_p": 0.5084,
-      "hv_O": 1.83,
+      "hv": "负",
+      "hv_p": 0.2355,
+      "hv_O": 4.05,
       "matches_ml": true,
-      "matches_hv": true,
-      "ml_equals_hv": true
+      "matches_hv": false,
+      "ml_equals_hv": false
     }
   ],
   "combined_O": 2.7816,
