@@ -1,8 +1,8 @@
 {
  "v": 1,
  "day": "20270101",
- "generated_at_bj": "2027-01-01 12:11:38",
- "note": "20270101 监视：体彩来源 500.com，列出 9 场。雷达 tick:20270101:1150，时间 2027-01-01 11:50:02。本轮更新 0 场，补缺 0 场，未变 9 场。",
+ "generated_at_bj": "2027-01-01 12:16:43",
+ "note": "20270101 监视：体彩来源 500.com，列出 9 场。雷达 tick:20270101:1210，时间 2027-01-01 12:10:02。本轮更新 0 场，补缺 0 场，未变 9 场。",
  "n": 9,
  "matches": {
   "周五001": {
@@ -46,10 +46,10 @@
       4.65,
       4.66
      ],
-     "ts": "2027-01-01 11:50:02"
+     "ts": "2027-01-01 12:12:02"
     }
    },
-   "fingerprint": "6e7c930ce486f368",
+   "fingerprint": "68c9e37cc7043118",
    "options": [
     {
      "pick": "胜",
@@ -74,19 +74,17 @@
     },
     {
      "pick": "让胜",
-     "p": 0.3609,
+     "p": 0.3623,
      "O": 2.4,
-     "value": 0.8662,
+     "value": 0.8694,
      "exact": true
     }
    ],
    "style_version": "rich7",
-   "trigger_bj": "2027-01-01 11:51:07",
+   "trigger_bj": "2027-01-01 12:14:41",
    "trigger_reason": "odds-changed",
    "has_odds": true,
    "forbidden_hits": [],
-   "gap_feel": "差得比较多",
-   "wording_salt": 0,
    "entropy": 0.871,
    "entropy_label": "一边倒"
   },
@@ -737,7 +735,7 @@
   }
  },
  "display_only": true,
- "radar_tick": "tick:20270101:1150",
+ "radar_tick": "tick:20270101:1210",
  "listing_source": "500.com",
  "combinations": [
   {
@@ -1055,7 +1053,7 @@
   }
  ],
  "quality_check": {
-  "checked_at_bj": "2027-01-01 12:11:41",
+  "checked_at_bj": "2027-01-01 12:16:46",
   "retries": 0,
   "passed": true,
   "issues": []
