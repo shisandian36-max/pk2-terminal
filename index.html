@@ -830,7 +830,7 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
     <div class="live-controls">
       <input type="date" id="date-picker" class="date-input" title="切换日期（北京时间）" />
       <button class="btn btn-sm" id="btn-today">今天</button>
-      <span class="pill" id="live-pill"><span class="dot pulse"></span><span id="live-pill-text">初始化中…</span></span>
+      <span class="pill" id="live-pill"><span class="dot pulse"></span><span id="live-pill-text">正在读取今日数据…</span></span>
       <button class="btn btn-sm btn-gold" id="btn-refresh">立即刷新</button>
     </div>
   </header>
@@ -844,7 +844,7 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
         <div class="hero-meta">
           <span class="acct-pill-wrap"><span class="pill gold" id="pill-real">实买暂停 · 未设个人本金</span><button class="btn btn-sm btn-gold" id="btn-account" type="button">个人账户</button></span>
           <span class="pill" id="pill-lock">支线实验：14天6车 第 1/14 天</span>
-          <span class="pill" id="pill-source">数据源核验中</span>
+          <span class="pill" id="pill-source">连接中…</span>
         </div>
       </div>
       <div class="hero-actions">
@@ -860,7 +860,7 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
 
     <form class="ask-inline" id="home-ask-form" autocomplete="off">
       <span style="color:var(--gold);font-size:13px;white-space:nowrap;">问一场</span>
-      <input id="home-ask-input" placeholder="例如：为什么曼联不被首推？ / 今天聪明钱站在哪边？ / 我想买曼联" />
+      <input id="home-ask-input" placeholder="例如：今天正式单为什么是这张？ / 这张票的蒙特卡洛结果 / 哪场分歧最大？" />
       <button class="btn btn-sm btn-gold" type="submit">问 →</button>
     </form>
     </div>
@@ -1038,7 +1038,7 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
     </div>
     <div class="card" style="margin-bottom:16px;">
       <form class="ask-main" id="ask-form" autocomplete="off">
-        <input id="ask-input" placeholder="例如：为什么曼联不被首推？ / 今天聪明钱站在哪边？ / 我想买曼联" />
+        <input id="ask-input" placeholder="例如：今天正式单为什么是这张？ / 这张票的蒙特卡洛结果 / 哪场分歧最大？" />
         <button class="btn btn-gold" type="submit">提问 →</button>
       </form>
       <div class="ask-chips" id="ask-chips"></div>
@@ -6150,7 +6150,7 @@ pk71ClvRobust = function() {
 
 
 // ===================== PK-72 free-form Q&A =====================
-const P72_CHIPS = ["今天怎么买最稳？", "曼联和阿森纳哪场更稳？", "50块怎么买？", "哪场容易爆冷？", "聪明钱砸了哪场？", "平博和体彩哪场分歧最大？", "为什么不推曼联？", "外卡车今天怎么看？"];
+const P72_CHIPS = ["今天正式单为什么是这张？", "这张票的蒙特卡洛结果", "正式单每一腿的机会", "最划算和最可能差多少？", "哪场最接近？", "哪场分歧最大？", "今天怎么买最稳？", "50块怎么买？"];
 STATE.p72Thread = STATE.p72Thread || [];
 
 function p72FindMatches(q) {
@@ -7859,7 +7859,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         tile("parlays", "多串关", "3串1 等") +
         tile("archive", "历史归档", "复盘 · 旧车") +
         tile("insight", "对照与风险", "记分板 · 抽水 · 三句说明") +
-        tile("plain", "逐场白话", "每场六句 · 组合点评") +
+        tile("plain", "逐场白话", "每场 3–4 句 · 组合点评") +
       '</div>' +
       '<div class="pk88-card"><div class="pk88-k"><span>支线 · 赛车今日出票</span><button class="btn btn-sm" data-jump="racers">赛道 ›</button></div><div class="pk88-racer-mini">' +
         racers.map(r => { const x = racerTicketText(r); return '<div class="r"><span class="nm">' + esc(r.name) + '</span><span class="tk' + (x.yes ? " yes" : "") + '">' + esc(x.t) + '</span></div>'; }).join("") +
@@ -8880,9 +8880,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         var ri = await fetch("data/radar/index.json?_=" + Date.now(), { cache: "no-store" });
         if (ri.ok) { var ij = await ri.json(); days = Object.keys(ij.days || {}).sort().reverse(); }
       } catch (e) {}
-      [t.replace(/-/g, ""), "20261231", "20261230"].forEach(function (x) { if (days.indexOf(x) < 0) days.push(x); });
       var tc = t.replace(/-/g, "");
-      days = days.filter(function (x) { return x <= tc; });
+      days = [tc];
       for (var i = 0; i < days.length; i++) {
         var iso = days[i].slice(0, 4) + "-" + days[i].slice(4, 6) + "-" + days[i].slice(6, 8);
         var got = null;
@@ -8922,6 +8921,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
   var pending = false;
   function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; run(); }, 80); }
+  if (typeof goView === "function") { var _origGV = goView; goView = function (v, opts) { var r = _origGV.apply(this, arguments); if (!v || v === "home") renderCleanHome(); if (v === "ticket") enhanceTicketView(); if (v === "archive") organizeArchive(); if (v === "ask") injectAskChips(); return r; }; }
   if (typeof renderAll === "function") { var _r = renderAll; renderAll = function () { var x = _r.apply(this, arguments); schedule(); return x; }; }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
   if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
@@ -9634,13 +9634,14 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     var ms = doc.matches || {};
     var keys = Object.keys(ms).sort();
     html += '<div class="pk2m-card"><h2 style="margin:0 0 4px;font-size:17px;color:#D8B476">' + esc(fmtDay2(day)) + ' · ' + keys.length + ' 场</h2><p class="pk2m-muted">每场白话，只根据已有赔率数字。生成于 ' + esc(doc.generated_at_bj || "") + '（北京时间）。</p>' +
-      '<p class="pk2m-muted pk97-basis">长期对照的依据（只在这里写一次）：过去三百多场里，按最可能选，大约十次中五次半；按最划算选，大约十次中四次。两场串在一起时，合赔在二到四之间的合法组合，两场都按最可能选大约十次中三次，两场都按最划算选大约十次中两次半多一点，少了大约一成；不限合赔时少了大约四成。</p>';
+      '';
     keys.forEach(function (no) {
       var m = ms[no];
       var ss = (m.lines && m.lines.length ? m.lines : m.sentences) || [];
       var hasCmp = ss.length && String(ss[ss.length - 1]).indexOf('这场最划算的一边和最可能的一边差得有多远') === 0;
       var feel = m.gap_feel || '';
-      html += '<div class="m"><div class="no">' + esc(no) + ' ' + esc(m.home || "") + (m.away ? ' vs ' + esc(m.away) : '') + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + (feel ? '<span class="tag pk97-feel">最划算与最可能：' + esc(feel) + '</span>' : '') + '</div>' + ss.map(function (s, i) { return '<p' + (hasCmp && i === ss.length - 1 ? ' class="pk95-cmp"' : '') + '>' + esc(s) + '</p>'; }).join("") + (hasCmp ? '' : '<p class="pk95-cmp">' + esc(compareSentence(m)) + '</p>') + '</div>';
+      var hdr = m.header || (no + ' ' + (m.home || '') + (m.away ? ' vs ' + m.away : '') + (m.league ? ' · ' + m.league : ''));
+      html += '<div class="m"><div class="no pk99-match-hdr"><strong>' + esc(hdr) + '</strong>' + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + (feel ? '<span class="tag pk97-feel">最划算与最可能：' + esc(feel) + '</span>' : '') + '</div>' + ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>';
     });
     if (!keys.length) html += '<p class="pk2m-muted">这一天还没有可说明的比赛。</p>';
     html += '</div>';
@@ -9750,6 +9751,582 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   afterAny();
   var h0 = (location.hash || "").replace("#", "");
   if (NEW[h0]) showView(h0);
+})();
+</script>
+
+<style id="pk99-style">
+/* PK-99: clean today-first homepage, formal ticket + Monte Carlo, prominent match headers, archive separation */
+.pk99-wrap { display: flex; flex-direction: column; gap: 14px; }
+.pk99-topbar { background: linear-gradient(135deg, rgba(216,180,118,0.12), rgba(20,24,33,0.92)); border: 1px solid rgba(216,180,118,0.28); border-radius: 16px; padding: 14px 16px; }
+.pk99-topbar-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pk99-date-badge { font-size: 15px; font-weight: 800; color: #E8C988; letter-spacing: 0.3px; }
+.pk99-status-pill { font-size: 11.5px; color: #B8C4D4; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 3px 10px; }
+.pk99-status-pill.ok { color: #8EE0B0; border-color: rgba(142,224,176,0.3); background: rgba(142,224,176,0.08); }
+.pk99-status-pill.empty { color: #F0C478; border-color: rgba(240,196,120,0.3); background: rgba(240,196,120,0.08); }
+.pk99-sub { margin-top: 6px; font-size: 12.5px; color: #9BA6B8; line-height: 1.5; }
+
+.pk99-card { background: rgba(18,22,30,0.94); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 15px 16px; }
+.pk99-card.formal { border-color: rgba(216,180,118,0.38); background: linear-gradient(180deg, rgba(216,180,118,0.08) 0%, rgba(18,22,30,0.96) 55%); }
+.pk99-card.mc { border-color: rgba(120,170,230,0.28); background: linear-gradient(180deg, rgba(120,170,230,0.06) 0%, rgba(18,22,30,0.96) 60%); }
+.pk99-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pk99-kicker { font-size: 12px; font-weight: 700; color: #D8B476; letter-spacing: 0.4px; }
+.pk99-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(216,180,118,0.14); color: #E8C988; border: 1px solid rgba(216,180,118,0.3); white-space: nowrap; }
+.pk99-badge.obs { background: rgba(120,170,230,0.14); color: #A9CCF8; border-color: rgba(120,170,230,0.32); }
+
+.pk99-legs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.pk99-leg { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; }
+.pk99-leg-title { font-size: 14px; font-weight: 800; color: #F2F5FA; line-height: 1.4; }
+.pk99-leg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pk99-tag { font-size: 11.5px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #C5D0DF; }
+.pk99-tag.yes { background: rgba(94,209,144,0.14); color: #8EE0B0; border: 1px solid rgba(94,209,144,0.28); }
+.pk99-tag.diff { background: rgba(240,180,90,0.14); color: #F4CA82; border: 1px solid rgba(240,180,90,0.28); }
+
+.pk99-why { font-size: 13.5px; color: #EDF2F8; line-height: 1.65; margin: 0 0 6px; font-weight: 600; }
+.pk99-honest { font-size: 12.5px; color: #AEB8C8; line-height: 1.6; margin: 0 0 6px; }
+.pk99-math { margin-top: 10px; }
+.pk99-math summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; font-weight: 600; color: #D8B476; background: rgba(216,180,118,0.10); border: 1px solid rgba(216,180,118,0.28); border-radius: 8px; padding: 4px 10px; list-style: none; }
+.pk99-math summary::-webkit-details-marker { display: none; }
+.pk99-math-body { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.07); font-size: 12px; color: #B8C4D4; line-height: 1.7; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.pk99-mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.pk99-mc-kpi { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 11px; padding: 10px 11px; }
+.pk99-mc-kpi .lb { font-size: 11.5px; color: #9BA6B8; }
+.pk99-mc-kpi .vl { font-size: 17px; font-weight: 800; color: #F2F5FA; margin-top: 3px; }
+.pk99-mc-kpi .vl.neg { color: #F08A8A; }
+.pk99-mc-kpi .vl.warn { color: #F4CA82; }
+.pk99-mc-note { font-size: 12px; color: #9BA6B8; line-height: 1.6; margin: 4px 0 0; }
+
+.pk99-sec-head { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 2px; }
+.pk99-sec-title { font-size: 14px; font-weight: 800; color: #E8C988; }
+.pk99-match-list { display: flex; flex-direction: column; gap: 10px; }
+.pk99-match-card { background: rgba(18,22,30,0.92); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 14px; }
+.pk99-match-hdr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.pk99-match-hdr strong { font-size: 14.5px; font-weight: 800; color: #F5E6C8; line-height: 1.4; }
+.pk99-match-hdr .ko { font-size: 11px; color: #9BA6B8; background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 999px; }
+.pk99-match-card p { margin: 0 0 6px; font-size: 13px; color: #D7DFEA; line-height: 1.65; }
+.pk99-match-card p:last-child { margin-bottom: 0; }
+.pk99-match-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(255,255,255,0.08); font-size: 11.5px; color: #9BA6B8; }
+
+.pk99-empty { text-align: center; padding: 32px 18px; background: rgba(18,22,30,0.92); border: 1px solid rgba(216,180,118,0.22); border-radius: 16px; }
+.pk99-empty h3 { margin: 0 0 8px; font-size: 17px; color: #E8C988; }
+.pk99-empty p { margin: 0 0 14px; font-size: 13px; color: #9BA6B8; line-height: 1.65; }
+
+.pk99-nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pk99-nav-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 10px 11px; color: #E9EEF5; cursor: pointer; text-align: left; font-family: inherit; }
+.pk99-nav-btn:hover { border-color: rgba(216,180,118,0.4); }
+.pk99-nav-btn .t { font-size: 13px; font-weight: 700; color: #F2F5FA; }
+.pk99-nav-btn .d { font-size: 11px; color: #8F9CAE; }
+</style>
+<script id="pk99-t868">
+/* PK-99: Today-first homepage, formal ticket + Monte Carlo, prominent 3-4 line match comments, archive separation, broadened Q&A. Display only. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); };
+
+  function bjDateIso() {
+    var d = new Date(Date.now() + 8 * 3600000);
+    return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+  }
+  function bjCompact() { return bjDateIso().replace(/-/g, ""); }
+
+  // Fetch JSON with same-origin first, then jsDelivr fallback (China-friendly)
+  var CDN = "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/";
+  function fetchJson(rel) {
+    var q = rel + "?_=" + Math.floor(Date.now() / 60000);
+    return fetch(q, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().then(function (j) { return { data: j, src: "同源" }; }); })
+      .catch(function () {
+        return fetch(CDN + q, { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().then(function (j) { return { data: j, src: "镜像CDN" }; }); });
+      });
+  }
+
+  // Deterministic Mulberry32 PRNG for client-side Monte Carlo (10,000 runs x 30 tickets)
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function runMonteCarlo(p, O, stake, horizon, runs, seed) {
+    var rng = mulberry32(seed || 20270101);
+    var pnls = new Float64Array(runs);
+    var losses = 0, streak5 = 0, streak7 = 0;
+    for (var i = 0; i < runs; i++) {
+      var pnl = 0, st = 0, maxSt = 0;
+      for (var t = 0; t < horizon; t++) {
+        if (rng() < p) { pnl += stake * (O - 1); st = 0; }
+        else { pnl -= stake; st++; if (st > maxSt) maxSt = st; }
+      }
+      pnls[i] = pnl;
+      if (pnl < 0) losses++;
+      if (maxSt >= 5) streak5++;
+      if (maxSt >= 7) streak7++;
+    }
+    pnls.sort();
+    var med = (pnls[runs / 2 - 1] + pnls[runs / 2]) / 2;
+    return {
+      runs: runs, horizon: horizon, stake: stake, totalStake: stake * horizon,
+      singleMissPct: (1 - p) * 100,
+      median: med,
+      lossPct: (losses / runs) * 100,
+      streak5Pct: (streak5 / runs) * 100,
+      streak7Pct: (streak7 / runs) * 100,
+      p10: pnls[Math.floor(runs * 0.1)],
+      p90: pnls[Math.floor(runs * 0.9)]
+    };
+  }
+
+  var store = {
+    todayIso: bjDateIso(),
+    todayDay: bjCompact(),
+    loaded: false,
+    srcLabel: "",
+    updatedAt: "",
+    plainDoc: null,
+    formalDoc: null,
+    fallbackDoc: null,
+    mc: null
+  };
+
+  function buildHeader(no, m) {
+    if (m.header) return m.header;
+    var parts = [no + " " + (m.home || "") + (m.away ? " vs " + m.away : "")];
+    if (m.league) parts.push(m.league);
+    var rq = (m.numbers || {}).rq;
+    if (rq != null && rq !== "") {
+      var r = Number(rq), cn = { 1: "一", 2: "两", 3: "三", 4: "四" };
+      if (r === 0) parts.push("平手盘");
+      else if (r < 0) parts.push((m.home || "主队") + "让" + (cn[Math.abs(r)] || Math.abs(r)) + "球");
+      else if (r > 0) parts.push((m.home || "主队") + "受让" + (cn[r] || r) + "球");
+    }
+    return parts.join(" · ");
+  }
+
+  function formalCardHtml(f) {
+    if (!f || !f.legs || !f.legs.length) {
+      return '<div class="pk99-card formal"><div class="pk99-card-head"><span class="pk99-kicker">今日正式单</span><span class="pk99-badge">暂未出票</span></div>' +
+        '<p class="pk99-honest">今天（' + esc(store.todayIso) + '）目前没有满足锁定门槛的正式单记录。</p></div>';
+    }
+    var legsHtml = f.legs.map(function (lg, idx) {
+      var title = "腿" + (idx + 1) + " · " + lg.no + " " + (lg.home || "") + (lg.away ? " vs " + lg.away : "") +
+        (lg.league ? "（" + lg.league + "）" : "") + " · " + lg.pick + (lg.O != null ? " @" + lg.O : "");
+      var mlTag = '<span class="pk99-tag ' + (lg.matches_ml ? 'yes' : 'diff') + '">最可能：' +
+        (lg.matches_ml ? '一致（' + esc(lg.ml) + '）' : '不一致（该场最可能为「' + esc(lg.ml || '未知') + '」）') + '</span>';
+      var hvTag = '<span class="pk99-tag ' + (lg.matches_hv ? 'yes' : 'diff') + '">最划算：' +
+        (lg.matches_hv ? '一致（' + esc(lg.hv) + '）' : '不一致（该场最划算为「' + esc(lg.hv || '未知') + '」' + (lg.hv_O ? ' @' + lg.hv_O : '') + '）') + '</span>';
+      return '<div class="pk99-leg"><div class="pk99-leg-title">' + esc(title) + '</div><div class="pk99-leg-tags">' + mlTag + hvTag + '</div></div>';
+    }).join("");
+
+    var whyLine = "它是今天全部 " + esc(f.pool_n || "合法") + " 组可买二串一里按锁定规则排第一的一张，比第二名高出 " + Number(f.gap_pO || 0).toFixed(4) + "。";
+    var honestLine = "相对其他组合，它是这批里相对不差的一张，但体彩合赔仍低于平博，不能当成能稳赢的单子。";
+    var devigLine = f.proportional_rank ? ("换另一种常见的折算方式去掉平博抽水后，这张票会落到第 " + esc(f.proportional_rank) + " 位。") : "";
+
+    var mathBody =
+      "合赔：" + Number(f.combined_O || 0).toFixed(4) +
+      " ｜ 联合平博概率：" + (Number(f.joint_p || 0) * 100).toFixed(2) + "%" +
+      " ｜ 乘积：" + Number(f.pO || 0).toFixed(4) + "<br>" +
+      "候选池：" + esc(f.pool_n || "—") + " 组（排名 1/" + esc(f.pool_n || "—") + "，中位数 " + Number(f.pool_median || 0).toFixed(4) + "）<br>" +
+      "第二名：" + esc(f.rank2_text || "—") + "（" + Number(f.rank2_pO || 0).toFixed(4) + "，差值 +" + Number(f.gap_pO || 0).toFixed(4) + "）<br>" +
+      "另一折算第一：" + esc(f.proportional_rank1_text || "—") + "（" + Number(f.proportional_rank1_pO || 0).toFixed(4) + "，本票排第 " + esc(f.proportional_rank || "—") + "）<br>" +
+      "纸面注码：¥" + esc(f.paper_stake || 12) + "（实买暂停，仅展示不改出票）";
+
+    return '<div class="pk99-card formal" id="pk99-formal-card">' +
+      '<div class="pk99-card-head"><span class="pk99-kicker">今日正式单 · ' + esc(f.date || store.todayIso) + '</span>' +
+      '<span class="pk99-badge">纸面 ¥' + esc(f.paper_stake || 12) + ' · 实买暂停</span></div>' +
+      '<div class="pk99-legs">' + legsHtml + '</div>' +
+      '<p class="pk99-why">' + esc(whyLine) + '</p>' +
+      '<p class="pk99-honest">' + esc(honestLine) + '</p>' +
+      (devigLine ? '<p class="pk99-honest">' + esc(devigLine) + '</p>' : '') +
+      '<details class="pk99-math"><summary>数学</summary><div class="pk99-math-body">' + mathBody + '</div></details>' +
+    '</div>';
+  }
+
+  function mcCardHtml(f) {
+    if (!f || !f.joint_p || !f.combined_O) return "";
+    if (!store.mc) {
+      store.mc = runMonteCarlo(Number(f.joint_p), Number(f.combined_O), Number(f.paper_stake || 12), 30, 10000, Number(f.day || 20270101));
+    }
+    var m = store.mc;
+    var medTxt = (m.median >= 0 ? "+¥" : "-¥") + Math.abs(m.median).toFixed(1);
+    return '<div class="pk99-card mc" id="pk99-mc-card">' +
+      '<div class="pk99-card-head"><span class="pk99-kicker">蒙特卡洛模拟（30 张 · 每张 ¥' + esc(m.stake) + ' · ' + m.runs.toLocaleString() + ' 次）</span>' +
+      '<span class="pk99-badge obs">按平博概率模拟，仅供观察</span></div>' +
+      '<div class="pk99-mc-grid">' +
+        '<div class="pk99-mc-kpi"><div class="lb">单张落空概率</div><div class="vl warn">' + m.singleMissPct.toFixed(1) + '%</div></div>' +
+        '<div class="pk99-mc-kpi"><div class="lb">30 张中位数结果（投入 ¥' + m.totalStake + '）</div><div class="vl ' + (m.median < 0 ? 'neg' : '') + '">' + medTxt + '</div></div>' +
+        '<div class="pk99-mc-kpi"><div class="lb">30 张最终亏损概率</div><div class="vl neg">' + m.lossPct.toFixed(1) + '%</div></div>' +
+        '<div class="pk99-mc-kpi"><div class="lb">至少连续 5 次落空概率</div><div class="vl warn">' + m.streak5Pct.toFixed(1) + '%</div></div>' +
+      '</div>' +
+      '<p class="pk99-mc-note">说明：这里假设连续 30 张都和今天这张一模一样、且每次结果彼此独立，属于偏乐观的简化推演（10% 较差情况 ' + (m.p10 >= 0 ? '+¥' : '-¥') + Math.abs(m.p10).toFixed(0) + '，90% 较好情况 ' + (m.p90 >= 0 ? '+¥' : '-¥') + Math.abs(m.p90).toFixed(0) + '），仅供直观感受波动，不改出票。</p>' +
+    '</div>';
+  }
+
+  function todayMatchesHtml(plainDoc) {
+    if (!plainDoc || !plainDoc.matches || !Object.keys(plainDoc.matches).length) return "";
+    var ms = plainDoc.matches;
+    var nos = Object.keys(ms).sort();
+    var cards = nos.map(function (no) {
+      var m = ms[no];
+      var hdr = buildHeader(no, m);
+      var lines = (m.lines && m.lines.length ? m.lines : m.sentences) || [];
+      var ko = m.kickoff_bj ? String(m.kickoff_bj).slice(5, 16) : "";
+      var num = m.numbers || {};
+      var foot = [];
+      if (num.ml) foot.push("最可能：「" + num.ml + "」");
+      if (num.hv) foot.push("最划算：「" + num.hv + "」" + (num.hv_O ? " @" + num.hv_O : ""));
+      return '<article class="pk99-match-card">' +
+        '<div class="pk99-match-hdr"><strong>' + esc(hdr) + '</strong>' + (ko ? '<span class="ko">' + esc(ko) + '</span>' : '') + '</div>' +
+        lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join("") +
+        (foot.length ? '<div class="pk99-match-foot">' + foot.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(" · ") + '</div>' : '') +
+      '</article>';
+    }).join("");
+    return '<div class="pk99-sec-head"><span class="pk99-sec-title">今日比赛 · ' + esc(store.todayIso) + '（' + nos.length + ' 场）</span>' +
+      '<button class="btn btn-sm" type="button" data-jump="plain">组合点评与全部白话 ›</button></div>' +
+      '<div class="pk99-match-list" id="pk99-today-matches">' + cards + '</div>';
+  }
+
+  function renderCleanHome() {
+    var dash = $("pk88-home");
+    if (!dash) return;
+    // Update top status pills with real state (never "初始化中" / "数据源核验中")
+    var hasToday = !!(
+      (store.plainDoc && store.plainDoc.matches && Object.keys(store.plainDoc.matches).length) ||
+      (store.formalDoc && store.formalDoc.date === store.todayIso) ||
+      (store.fallbackDoc && store.fallbackDoc.date === store.todayIso && (store.fallbackDoc.matches || []).length)
+    );
+    var statusText = !store.loaded
+      ? "正在读取 " + store.todayIso + " 数据…"
+      : hasToday
+        ? ("已加载 " + store.todayIso + (store.updatedAt ? " · " + store.updatedAt.slice(11, 16) : "") + "（" + (store.srcLabel || "同源") + "）")
+        : ("今日（" + store.todayIso + "）暂无数据 / 等待开售");
+
+    var lp = $("live-pill-text"); if (lp) lp.textContent = statusText;
+    var ps = $("pill-source"); if (ps) ps.textContent = hasToday ? ("已就绪 · " + (store.srcLabel || "同源")) : "等待开售";
+
+    var html = '<div class="pk99-wrap">';
+    html += '<div class="pk99-topbar"><div class="pk99-topbar-row">' +
+      '<span class="pk99-date-badge">' + esc(store.todayIso) + ' · 今日主线</span>' +
+      '<span class="pk99-status-pill ' + (hasToday ? 'ok' : 'empty') + '">' + esc(statusText) + '</span>' +
+    '</div><div class="pk99-sub">首页仅展示今日正式单与今日比赛；历史赛前记录、旧车与复盘已移至「历史/归档」。</div></div>';
+
+    if (!store.loaded) {
+      html += '<div class="pk99-empty"><h3>正在读取今日比赛与正式单…</h3><p>北京时间 ' + esc(store.todayIso) + '</p></div>';
+    } else if (!hasToday) {
+      html += '<div class="pk99-empty"><h3>今日暂无数据 / 等待开售</h3>' +
+        '<p>北京时间 ' + esc(store.todayIso) + ' 的体彩场次与平博盘口尚未到达。<br>开售后首页会自动刷新，不会用旧日比赛冒充今天。</p>' +
+        '<button class="btn btn-gold" type="button" data-jump="archive">查看历史 / 归档 →</button></div>';
+    } else {
+      html += formalCardHtml(store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null);
+      if (store.formalDoc && store.formalDoc.date === store.todayIso) {
+        html += mcCardHtml(store.formalDoc);
+      }
+      html += todayMatchesHtml(store.plainDoc);
+    }
+
+    html += '<div class="pk99-sec-head"><span class="pk99-sec-title">功能入口</span></div>' +
+      '<div class="pk99-nav-grid">' +
+        '<button class="pk99-nav-btn" type="button" data-jump="ask"><span class="t">问一场</span><span class="d">正式单 · 蒙特卡洛</span></button>' +
+        '<button class="pk99-nav-btn" type="button" data-jump="today"><span class="t">今日盘口</span><span class="d">赔率与概率表</span></button>' +
+        '<button class="pk99-nav-btn" type="button" data-jump="curves"><span class="t">平博走势</span><span class="d">盘口与资金</span></button>' +
+        '<button class="pk99-nav-btn" type="button" data-jump="plain"><span class="t">逐场白话</span><span class="d">3–4 句 · 组合</span></button>' +
+        '<button class="pk99-nav-btn" type="button" data-jump="insight"><span class="t">对照与风险</span><span class="d">记分板 · 抽水</span></button>' +
+        '<button class="pk99-nav-btn" type="button" data-jump="archive"><span class="t">历史 / 归档</span><span class="d">往日记录 · 旧车</span></button>' +
+      '</div>';
+    html += '</div>';
+
+    if (!dash.querySelector(".pk99-wrap") || dash.dataset.pk99Sig !== html.length + ":" + statusText) {
+      dash.innerHTML = html;
+      dash.dataset.pk99Sig = html.length + ":" + statusText;
+    }
+  }
+
+  // Move old 12-30 prematch record into #view-archive so homepage & ticket stay clean
+  function organizeArchive() {
+    var arch = $("view-archive");
+    if (!arch || $("pk99-arch-past")) return;
+    var box = document.createElement("div");
+    box.id = "pk99-arch-past";
+    box.className = "card";
+    box.style.marginTop = "14px";
+    box.innerHTML = '<div class="section-kicker">HISTORICAL ARCHIVE · 往日记录与复盘</div>' +
+      '<div class="section-h2" style="margin-bottom:8px;">历史归档入口</div>' +
+      '<p style="font-size:13px;color:#9BA6B8;margin:0 0 10px;">12-28、12-30、12-31 的赛前记录、旧车对照与逐场说明已统一收归此处，不再占用首页。</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button class="btn btn-sm btn-gold" type="button" data-jump="plain">查看往日逐场白话（12-30 / 12-31）→</button>' +
+        '<button class="btn btn-sm" type="button" data-jump="racers">支线 6 车赛道 →</button>' +
+        '<button class="btn btn-sm" type="button" data-jump="insight">历史记分板与抽水 →</button>' +
+      '</div>';
+    var first = arch.querySelector(".pk88-subhead");
+    if (first && first.nextSibling) arch.insertBefore(box, first.nextSibling);
+    else arch.appendChild(box);
+  }
+
+  // Update ticket view with today's formal card + Monte Carlo as well
+  function enhanceTicketView() {
+    var tv = $("view-ticket");
+    if (!tv || !store.formalDoc || store.formalDoc.date !== store.todayIso) return;
+    var host = $("pk99-ticket-modern");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "pk99-ticket-modern";
+      host.className = "pk99-wrap";
+      host.style.marginBottom = "16px";
+      var sh = tv.querySelector(".pk88-subhead");
+      if (sh && sh.nextSibling) tv.insertBefore(host, sh.nextSibling);
+      else tv.prepend(host);
+    }
+    host.innerHTML = formalCardHtml(store.formalDoc) + mcCardHtml(store.formalDoc);
+  }
+
+  // Broadened Q&A: plain language first, then numbers; covers all 5 required topics
+  function pk99Answer(q) {
+    var t = String(q || "").trim();
+    var f = store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null;
+    var plain = store.plainDoc;
+    var ms = (plain && plain.matches) || {};
+    var nos = Object.keys(ms).sort();
+
+    function card(tag, verdict, points, math) {
+      return '<div class="card qa-turn">' +
+        '<div style="font-size:11.5px;color:#D8B476;margin-bottom:4px;">' + esc(tag) + ' · ' + esc(store.todayIso) + '</div>' +
+        '<div class="qa-verdict">' + verdict + '</div>' +
+        '<ul class="qa-points">' + points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul>' +
+        (math ? '<details class="pk99-math" style="margin-top:8px;"><summary>数学</summary><div class="pk99-math-body">' + math + '</div></details>' : '') +
+      '</div>';
+    }
+
+    // 1. Monte Carlo question
+    if (/蒙特卡洛|模拟|连黑|亏损概率|中位数/.test(t)) {
+      if (!f) return card("蒙特卡洛模拟", "今天暂时没有正式单，因此没有可模拟的正式单数据。", ["等今日正式单生成后，这里会按平博概率跑 10,000 次 30 张模拟。"], "");
+      if (!store.mc) store.mc = runMonteCarlo(Number(f.joint_p), Number(f.combined_O), Number(f.paper_stake || 12), 30, 10000, Number(f.day || 20270101));
+      var m = store.mc;
+      var medTxt = (m.median >= 0 ? "赚 " : "亏 ") + Math.abs(m.median).toFixed(1) + " 元";
+      return card("蒙特卡洛模拟",
+        "按平博概率模拟 10,000 次（每次连续打 30 张、每张 ¥" + m.stake + "），一半以上的结局是小幅亏损，中位数大约" + medTxt + "。",
+        [
+          "<b>单张落空概率：</b>今天这张二串一大约十次里有七次不中（" + m.singleMissPct.toFixed(1) + "%），属于正常波动。",
+          "<b>30 张最终亏损概率：</b>大约 " + m.lossPct.toFixed(1) + "% 的模拟路径在 30 张结束后仍为负收益。",
+          "<b>连续落空风险：</b>30 张里至少出现一次连续 5 张不中的概率高达 " + m.streak5Pct.toFixed(1) + "%（连黑 7 张约 " + m.streak7Pct.toFixed(1) + "%）。",
+          "<b>前提提醒：</b>按平博概率模拟，仅供观察；这里假设 30 张都和今天这张一样且彼此独立，属于偏乐观的简化假设。"
+        ],
+        "参数：合赔 " + Number(f.combined_O).toFixed(4) + " · 联合平博概率 " + (Number(f.joint_p) * 100).toFixed(2) + "% · 每张 ¥" + m.stake + " · 30 张总投入 ¥" + m.totalStake + " · 10%分位 " + m.p10.toFixed(1) + " 元 · 90%分位 " + m.p90.toFixed(1) + " 元"
+      );
+    }
+
+    // 2. Formal ticket legs probability
+    if (/正式单.*(每|哪|各|两).*腿|每一腿|两腿.*机会|两条腿/.test(t)) {
+      if (!f || !f.legs || !f.legs.length) return card("正式单拆解", "今天暂无正式单记录。", ["待开盘或满足门槛后会显示两腿拆解。"], "");
+      var pts = f.legs.map(function (lg, i) {
+        return "<b>第 " + (i + 1) + " 腿（" + esc(lg.no + " " + lg.home + " vs " + lg.away + " " + lg.pick) + "）：</b>体彩赔率 " + lg.O + "，平博给它的成立机会大约 " + (Number(lg.p || 0) * 100).toFixed(1) + "%。" +
+          (lg.matches_ml ? "它就是该场最容易中的一边；" : "它不是该场最容易中的一边；") +
+          (lg.matches_hv ? "同时也是最划算的一边。" : "该场价格最划算的是「" + esc(lg.hv) + "」（@" + esc(lg.hv_O) + "）。");
+      });
+      pts.push("<b>两腿合在一起：</b>两场必须全中才算赢，联合机会大约 " + (Number(f.joint_p) * 100).toFixed(1) + "%，合赔 " + Number(f.combined_O).toFixed(2) + "。");
+      return card("正式单每一腿的机会",
+        "两条腿都是各自场次最容易中的一边：第一腿机会约 " + (Number(f.legs[0].p) * 100).toFixed(0) + "%，第二腿约 " + (Number(f.legs[1].p) * 100).toFixed(0) + "%，串在一起过关机会约 " + (Number(f.joint_p) * 100).toFixed(0) + "%。",
+        pts,
+        f.legs.map(function (lg) { return esc(lg.text) + " ｜ 平博概率 " + (Number(lg.p) * 100).toFixed(2) + "% ｜ 最可能=" + esc(lg.ml) + " ｜ 最划算=" + esc(lg.hv); }).join("<br>") +
+        "<br>联合概率 " + (Number(f.joint_p) * 100).toFixed(2) + "% × 合赔 " + Number(f.combined_O).toFixed(4) + " = " + Number(f.pO).toFixed(4)
+      );
+    }
+
+    // 3. Why this formal ticket
+    if (/正式单.*为什么|为什么.*正式单|为什么.*这张|正式单.*好在哪|正式单.*优越|正式单.*排/.test(t)) {
+      if (!f) return card("今日正式单", "今天暂时没有正式单。", ["当前未产生正式单记录。"], "");
+      return card("今日正式单为什么是这张",
+        "它是今天全部 " + f.pool_n + " 组可买二串一里按锁定规则排第一的一张，比第二名高出 " + Number(f.gap_pO).toFixed(4) + "。",
+        [
+          "<b>相对位置：</b>在今天这批报价里，它是相对不差的一张；但整体合赔仍低于平博，不能读成能稳赢。",
+          "<b>两腿特点：</b>" + f.legs.map(function (lg) { return esc(lg.no + "「" + lg.pick + "」@" + lg.O) + "（该场最可能，非最划算）"; }).join("；") + "。",
+          "<b>折算敏感度：</b>必须如实说明，换另一种常见的折算方式去掉平博抽水后，这张票会落到第 " + f.proportional_rank + " 位，说明前几名咬得很紧。"
+        ],
+        "本票：" + Number(f.pO).toFixed(4) + "（合赔 " + Number(f.combined_O).toFixed(4) + "，联合概率 " + (Number(f.joint_p) * 100).toFixed(2) + "%）<br>" +
+        "第二名：" + esc(f.rank2_text) + "（" + Number(f.rank2_pO).toFixed(4) + "，差值 +" + Number(f.gap_pO).toFixed(4) + "）<br>" +
+        "合法池 " + f.pool_n + " 组中位数：" + Number(f.pool_median).toFixed(4)
+      );
+    }
+
+    // 4. 最划算 vs 最可能 gap
+    if (/最划算.*最可能|最可能.*最划算|差多少/.test(t)) {
+      if (!nos.length) return card("最划算与最可能", "今天暂未加载到逐场对照数据。", ["请稍后刷新重试。"], "");
+      // Check if user named a specific match
+      var hitNo = nos.find(function (no) {
+        var m = ms[no];
+        return t.indexOf(no) >= 0 || (m.home && t.indexOf(m.home) >= 0) || (m.away && t.indexOf(m.away) >= 0);
+      });
+      if (hitNo) {
+        var m = ms[hitNo], n = m.numbers || {};
+        var gap = (n.ml_p != null && n.hv_p != null) ? ((n.ml_p - n.hv_p) * 100) : null;
+        var verd = n.agree
+          ? (esc(buildHeader(hitNo, m)) + "：最可能和最划算重合在「" + esc(n.ml) + "」，两边没有差。")
+          : (esc(buildHeader(hitNo, m)) + "：最可能是「" + esc(n.ml) + "」，最划算是「" + esc(n.hv) + "」（@" + esc(n.hv_O) + "），把握相差约 " + (gap != null ? gap.toFixed(1) + "%" : "明显一截") + "。");
+        return card("最划算 vs 最可能", verd,
+          [
+            "<b>把握对比：</b>平博给「" + esc(n.ml) + "」约 " + (Number(n.ml_p || 0) * 100).toFixed(1) + "%，给「" + esc(n.hv) + "」约 " + (Number(n.hv_p || 0) * 100).toFixed(1) + "%。",
+            "<b>怎么读：</b>最划算只说明体彩在这一项上少扣了些价，绝不代表它更容易中。"
+          ],
+          "最可能：" + esc(n.ml) + " (" + (Number(n.ml_p || 0) * 100).toFixed(2) + "%) ｜ 最划算：" + esc(n.hv) + " @" + esc(n.hv_O) + " (" + (Number(n.hv_p || 0) * 100).toFixed(2) + "%)"
+        );
+      }
+      var rows = nos.map(function (no) {
+        var m = ms[no], n = m.numbers || {};
+        var g = (n.ml_p != null && n.hv_p != null) ? (n.ml_p - n.hv_p) * 100 : 0;
+        return { no: no, m: m, n: n, g: g };
+      }).sort(function (a, b) { return b.g - a.g; });
+      var same = rows.filter(function (r) { return r.n.agree; });
+      var top = rows[0];
+      return card("今日 9 场：最划算和最可能差多少",
+        "今天 " + nos.length + " 场里，只有 " + same.length + " 场两边重合（" + (same.map(function (r) { return r.no + " " + r.m.home; }).join("、") || "无") + "），其余都在把握和价格上分了家；差距最大的是 " + top.no + " " + top.m.home + " vs " + top.m.away + "（相差约 " + top.g.toFixed(1) + "%）。",
+        rows.slice(0, 5).map(function (r) {
+          return "<b>" + esc(r.no + " " + r.m.home + " vs " + r.m.away) + "：</b>" +
+            (r.n.agree ? "一致，都是「" + esc(r.n.ml) + "」" : "最可能「" + esc(r.n.ml) + "」（" + (r.n.ml_p * 100).toFixed(1) + "%） vs 最划算「" + esc(r.n.hv) + "」@" + r.n.hv_O + "（" + (r.n.hv_p * 100).toFixed(1) + "%），把握差 " + r.g.toFixed(1) + "%");
+        }),
+        rows.map(function (r) { return esc(r.no) + "：ml=" + esc(r.n.ml) + "(" + (Number(r.n.ml_p || 0) * 100).toFixed(1) + "%) / hv=" + esc(r.n.hv) + "(" + (Number(r.n.hv_p || 0) * 100).toFixed(1) + "%) / 差=" + r.g.toFixed(1) + "%"; }).join("<br>")
+      );
+    }
+
+    // 5. Closest match / biggest divergence
+    if (/最接近|胶着|势均力敌|分歧最大|差距最大/.test(t)) {
+      if (!nos.length) return card("场次对比", "今天暂未加载到逐场数据。", ["请稍后刷新。"], "");
+      var askDiv = /分歧最大|差距最大/.test(t);
+      if (askDiv) {
+        var byGap = nos.map(function (no) {
+          var m = ms[no], n = m.numbers || {};
+          return { no: no, m: m, n: n, g: (n.ml_p != null && n.hv_p != null) ? (n.ml_p - n.hv_p) * 100 : 0 };
+        }).sort(function (a, b) { return b.g - a.g; });
+        var b0 = byGap[0], b1 = byGap[1];
+        return card("哪场分歧最大",
+          "按「最可能」和「最划算」的把握差看，今天分歧最大的是 <b>" + esc(buildHeader(b0.no, b0.m)) + "</b>，两者相差约 " + b0.g.toFixed(1) + "%。",
+          [
+            "<b>第一名：</b>" + esc(b0.no + " " + b0.m.home + " vs " + b0.m.away) + "，最可能「" + esc(b0.n.ml) + "」（" + (b0.n.ml_p * 100).toFixed(1) + "%），最划算「" + esc(b0.n.hv) + "」@" + b0.n.hv_O + "（" + (b0.n.hv_p * 100).toFixed(1) + "%）。",
+            b1 ? ("<b>第二名：</b>" + esc(b1.no + " " + b1.m.home + " vs " + b1.m.away) + "，最可能「" + esc(b1.n.ml) + "」vs 最划算「" + esc(b1.n.hv) + "」，相差约 " + b1.g.toFixed(1) + "%。") : ""
+          ].filter(Boolean),
+          byGap.slice(0, 5).map(function (r) { return esc(r.no) + " 差 " + r.g.toFixed(1) + "%（" + esc(r.n.ml) + " vs " + esc(r.n.hv) + "）"; }).join("<br>")
+        );
+      } else {
+        var byClose = nos.map(function (no) {
+          var m = ms[no], n = m.numbers || {}, pin = (n.pinnacle || {}).ml || [];
+          var spread = 1;
+          if (pin.length === 3) {
+            var inv = pin.map(function (x) { return 1 / Number(x); });
+            var s = inv[0] + inv[1] + inv[2];
+            var ps = inv.map(function (x) { return x / s; });
+            spread = Math.max.apply(null, ps) - Math.min.apply(null, ps);
+            return { no: no, m: m, ps: ps, spread: spread };
+          }
+          return { no: no, m: m, ps: null, spread: 9 };
+        }).filter(function (x) { return x.ps; }).sort(function (a, b) { return a.spread - b.spread; });
+        var c0 = byClose[0];
+        return card("今天哪场最接近",
+          "按平博胜平负三项分布看，今天最胶着的一场是 <b>" + esc(buildHeader(c0.no, c0.m)) + "</b>，三项机会拉不开差距。",
+          byClose.slice(0, 3).map(function (x, i) {
+            return "<b>第 " + (i + 1) + " 接近（" + esc(x.no + " " + x.m.home + " vs " + x.m.away) + "）：</b>主胜 " + (x.ps[0] * 100).toFixed(1) + "% · 平局 " + (x.ps[1] * 100).toFixed(1) + "% · 客胜 " + (x.ps[2] * 100).toFixed(1) + "%。";
+          }),
+          byClose.slice(0, 5).map(function (x) { return esc(x.no) + " 极差 " + (x.spread * 100).toFixed(1) + "%"; }).join("<br>")
+        );
+      }
+    }
+    return null;
+  }
+
+  function injectAskChips() {
+    var box = document.querySelector("#view-ask .ask-chips");
+    if (!box || box.dataset.pk99Chips) return;
+    box.dataset.pk99Chips = "1";
+    var qs = [
+      "今天正式单为什么是这张？",
+      "这张票的蒙特卡洛结果",
+      "正式单每一腿的机会",
+      "最划算和最可能差多少？",
+      "哪场最接近？",
+      "哪场分歧最大？"
+    ];
+    qs.slice().reverse().forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.onclick = function () {
+        var inp = $("ask-input");
+        if (inp) inp.value = q;
+        if (typeof askSubmit === "function") askSubmit(q);
+      };
+      box.prepend(b);
+    });
+  }
+
+  // Wrap askSubmit cleanly
+  if (typeof askSubmit === "function") {
+    var _origAsk = askSubmit;
+    askSubmit = function (q, silent) {
+      var custom = null;
+      try { custom = pk99Answer(q); } catch (e) { console.warn("pk99 ask", e); }
+      if (custom) {
+        STATE.p72Thread = STATE.p72Thread || [];
+        STATE.p72Thread.unshift({ q: q, html: custom });
+        STATE.p72Thread = STATE.p72Thread.slice(0, 12);
+        if (typeof p72RenderThread === "function") p72RenderThread();
+        else { var r = $("ask-reply"); if (r) r.innerHTML = custom; }
+        STATE.lastAskQ = q;
+        return;
+      }
+      return _origAsk.apply(this, arguments);
+    };
+  }
+
+  // Hook renderAll so homepage always stays clean & today-first
+  if (typeof renderAll === "function") {
+    var _origRA = renderAll;
+    renderAll = function () {
+      var r = _origRA.apply(this, arguments);
+      renderCleanHome();
+      enhanceTicketView();
+      organizeArchive();
+      injectAskChips();
+      return r;
+    };
+  }
+
+  // Initial fast parallel fetch of today's data (0ms delay!)
+  function loadTodayFast() {
+    var day = store.todayDay;
+    Promise.all([
+      fetchJson("data/plain/" + day + ".json").catch(function () { return null; }),
+      fetchJson("data/display/formal_today.json").catch(function () { return null; }),
+      fetchJson("data/fallback/" + day + ".json").catch(function () { return null; })
+    ]).then(function (res) {
+      var pRes = res[0], fRes = res[1], fbRes = res[2];
+      store.plainDoc = pRes ? pRes.data : null;
+      store.formalDoc = fRes ? fRes.data : null;
+      store.fallbackDoc = fbRes ? fbRes.data : null;
+      store.srcLabel = (pRes && pRes.src) || (fRes && fRes.src) || (fbRes && fbRes.src) || "";
+      store.updatedAt = (store.plainDoc && store.plainDoc.generated_at_bj) || (store.formalDoc && store.formalDoc.generated_at_bj) || (store.fallbackDoc && store.fallbackDoc.generated_at_bj) || "";
+      store.loaded = true;
+      // If STATE.data is still stale (e.g., 2026-12-28 bootstrap) and we have today's fallback, upgrade STATE.data immediately!
+      if (store.fallbackDoc && store.fallbackDoc.date === store.todayIso && typeof STATE !== "undefined") {
+        if (!STATE.data || STATE.data.date !== store.todayIso) {
+          STATE.activeDate = store.todayIso;
+          STATE.data = store.fallbackDoc;
+          STATE.dataMode = "snapshot";
+          var dp = $("date-picker"); if (dp) dp.value = store.todayIso;
+        }
+      }
+      renderCleanHome();
+      enhanceTicketView();
+      organizeArchive();
+      injectAskChips();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { renderCleanHome(); organizeArchive(); injectAskChips(); loadTodayFast(); });
+  } else {
+    renderCleanHome(); organizeArchive(); injectAskChips(); loadTodayFast();
+  }
 })();
 </script>
 <script>
