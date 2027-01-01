@@ -1,0 +1,5187 @@
+{
+  "date": "2027-01-01",
+  "generated_at_bj": "2027-01-01 11:07:23",
+  "lock_day": 6,
+  "lock_total_days": 14,
+  "lock_range": "2026-12-27 ~ 2027-01-09",
+  "real_buying_paused": true,
+  "real_bankroll": 324.9,
+  "ticks_loaded": 4,
+  "ticks_valid_day": 2,
+  "latest_tick": "tick:20270101:1106",
+  "racers": [
+    {
+      "id": "yangdechang",
+      "name": "杨德昌",
+      "role": "保留标尺 1 · 早盘正期望",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "peak_leg": {
+        "no": "周五004",
+        "match": "沃特福德-女王巡游",
+        "market": "胜平负",
+        "pick": "胜",
+        "O": 2.79,
+        "p": 0.3397,
+        "pO": 0.9478
+      },
+      "note": "今日早盘全场最高单腿为 周五004 胜 @2.79（pO=0.9478 < 1.00），坚决空仓。",
+      "empty_reason": "未触发：早盘峰值 pO 0.9478 < 1.00 门槛"
+    },
+    {
+      "id": "gaspar_noe",
+      "name": "加斯帕诺",
+      "role": "保留标尺 2 · 15分钟急拉蒸汽",
+      "bankroll": 400.0,
+      "status": "监控中（暂未触发）",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "ticks_scanned": 2,
+      "scan_window_bj": "11:00–11:06",
+      "peak_obs": null,
+      "note": "暂无有效对照帧，盘中继续监控至 22:50。",
+      "empty_reason": "未触发：15m Δp 不足（峰值 +0.00pp < 2.5pp）"
+    },
+    {
+      "id": "philip_hoffman",
+      "name": "菲利普·塞莫尔·霍夫曼",
+      "role": "主假设 1 · 盘中慢漂移 2串1（只看 CLV）",
+      "bankroll": 400.0,
+      "status": "监控中（暂未触发）",
+      "n_tickets": 0,
+      "tickets": [],
+      "stake": 0,
+      "ticks_scanned": 2,
+      "scan_window_bj": "11:00–11:06",
+      "mutex_conflicts": 0,
+      "mutex_events": [],
+      "peak_leg1": {
+        "tick": "tick:20270101:1106",
+        "ts_bj": "2027-01-01 11:06:02",
+        "no": "周五004",
+        "side": "胜",
+        "O_tc": 2.79,
+        "p_pin": 0.3397,
+        "pO": 0.9478,
+        "dp_pin_pp": 0.0
+      },
+      "peak_pair": {
+        "tick": "tick:20270101:1106",
+        "ts_bj": "2027-01-01 11:06:02",
+        "leg1": "周五007 负 @2.97 (pO=0.9412)",
+        "leg2": "周五004 胜 @2.79 (pO=0.9478)",
+        "comb_O": 8.2863,
+        "comb_p": 0.1077,
+        "comb_pO": 0.8921
+      },
+      "note": "截至 11:06 已串行扫描 2 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=0.9478（周五004胜 @2.79），最优配对合 pO=0.8921（未达 1.00），继续盘中监控至 22:50。",
+      "empty_reason": "未触发：+6m 最优合 pO 0.8921 < 1.00 门槛"
+    },
+    {
+      "id": "sol_kyung_gu",
+      "name": "薛景求",
+      "role": "主假设 2 · 总进球单关（B1）",
+      "bankroll": 400.0,
+      "status": "有票",
+      "n_tickets": 1,
+      "stake": 20,
+      "tickets": [
+        {
+          "no": "周五002",
+          "match": "米尔沃尔 vs 伍尔弗汉普顿",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.1844,
+          "O_tc": 5.4,
+          "pO": 0.9959,
+          "allowed_le_6": true,
+          "lambda": 2.6741,
+          "total_line": 2.5,
+          "market": "总进球单关",
+          "pick": "1球",
+          "stake": 20,
+          "potential_return": 108.0,
+          "clv": {
+            "buy_pO": 0.9959,
+            "close_pO": 0.9959,
+            "clv_pp": 0.0,
+            "is_pos": true,
+            "note": "总进球按赛前泊松主盘"
+          }
+        }
+      ],
+      "selected_bin_log": "1球",
+      "matches_lambda": [
+        {
+          "no": "周五001",
+          "match": "西悉尼 vs 麦克阿瑟FC",
+          "total_line": 3.25,
+          "over_odds": 1.9346,
+          "under_odds": 1.9524,
+          "p_over_devig": 0.5024,
+          "lambda": 3.4276,
+          "best_allowed": {
+            "no": "周五001",
+            "match": "西悉尼 vs 麦克阿瑟FC",
+            "bin": "2球",
+            "g": 2,
+            "p_pois": 0.1907,
+            "O_tc": 4.7,
+            "pO": 0.8963,
+            "allowed_le_6": true,
+            "lambda": 3.4276,
+            "total_line": 3.25
+          },
+          "bins": {
+            "0球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0325,
+              "O_tc": 22.0,
+              "pO": 0.7143,
+              "allowed_le_6": false,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "1球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1113,
+              "O_tc": 8.25,
+              "pO": 0.9181,
+              "allowed_le_6": false,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "2球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.1907,
+              "O_tc": 4.7,
+              "pO": 0.8963,
+              "allowed_le_6": true,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "3球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2179,
+              "O_tc": 3.7,
+              "pO": 0.8062,
+              "allowed_le_6": true,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "4球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1867,
+              "O_tc": 4.35,
+              "pO": 0.8122,
+              "allowed_le_6": true,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "5球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.128,
+              "O_tc": 6.1,
+              "pO": 0.7807,
+              "allowed_le_6": false,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "6球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0731,
+              "O_tc": 9.0,
+              "pO": 0.658,
+              "allowed_le_6": false,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            },
+            "7+球": {
+              "no": "周五001",
+              "match": "西悉尼 vs 麦克阿瑟FC",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0598,
+              "O_tc": 10.0,
+              "pO": 0.5985,
+              "allowed_le_6": false,
+              "lambda": 3.4276,
+              "total_line": 3.25
+            }
+          }
+        },
+        {
+          "no": "周五002",
+          "match": "米尔沃尔 vs 伍尔弗汉普顿",
+          "total_line": 2.5,
+          "over_odds": 1.9434,
+          "under_odds": 1.9434,
+          "p_over_devig": 0.5,
+          "lambda": 2.6741,
+          "best_allowed": {
+            "no": "周五002",
+            "match": "米尔沃尔 vs 伍尔弗汉普顿",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.1844,
+            "O_tc": 5.4,
+            "pO": 0.9959,
+            "allowed_le_6": true,
+            "lambda": 2.6741,
+            "total_line": 2.5
+          },
+          "bins": {
+            "0球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.069,
+              "O_tc": 13.0,
+              "pO": 0.8966,
+              "allowed_le_6": false,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "1球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1844,
+              "O_tc": 5.4,
+              "pO": 0.9959,
+              "allowed_le_6": true,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "2球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2466,
+              "O_tc": 3.45,
+              "pO": 0.8507,
+              "allowed_le_6": true,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "3球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2198,
+              "O_tc": 3.45,
+              "pO": 0.7583,
+              "allowed_le_6": true,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "4球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1469,
+              "O_tc": 5.0,
+              "pO": 0.7347,
+              "allowed_le_6": true,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "5球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0786,
+              "O_tc": 9.2,
+              "pO": 0.723,
+              "allowed_le_6": false,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "6球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.035,
+              "O_tc": 16.0,
+              "pO": 0.5604,
+              "allowed_le_6": false,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            },
+            "7+球": {
+              "no": "周五002",
+              "match": "米尔沃尔 vs 伍尔弗汉普顿",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0196,
+              "O_tc": 24.0,
+              "pO": 0.4715,
+              "allowed_le_6": false,
+              "lambda": 2.6741,
+              "total_line": 2.5
+            }
+          }
+        },
+        {
+          "no": "周五003",
+          "match": "伯明翰 vs 朴次茅斯",
+          "total_line": 2.5,
+          "over_odds": 2.07,
+          "under_odds": 1.8197,
+          "p_over_devig": 0.4663,
+          "lambda": 2.5394,
+          "best_allowed": {
+            "no": "周五003",
+            "match": "伯明翰 vs 朴次茅斯",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.2004,
+            "O_tc": 4.7,
+            "pO": 0.9418,
+            "allowed_le_6": true,
+            "lambda": 2.5394,
+            "total_line": 2.5
+          },
+          "bins": {
+            "0球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0789,
+              "O_tc": 11.0,
+              "pO": 0.868,
+              "allowed_le_6": false,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "1球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.2004,
+              "O_tc": 4.7,
+              "pO": 0.9418,
+              "allowed_le_6": true,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "2球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2544,
+              "O_tc": 3.2,
+              "pO": 0.8142,
+              "allowed_le_6": true,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "3球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2154,
+              "O_tc": 3.65,
+              "pO": 0.7861,
+              "allowed_le_6": true,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "4球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1367,
+              "O_tc": 5.6,
+              "pO": 0.7657,
+              "allowed_le_6": true,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "5球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0694,
+              "O_tc": 10.5,
+              "pO": 0.7292,
+              "allowed_le_6": false,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "6球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0294,
+              "O_tc": 18.0,
+              "pO": 0.529,
+              "allowed_le_6": false,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            },
+            "7+球": {
+              "no": "周五003",
+              "match": "伯明翰 vs 朴次茅斯",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0153,
+              "O_tc": 29.0,
+              "pO": 0.4441,
+              "allowed_le_6": false,
+              "lambda": 2.5394,
+              "total_line": 2.5
+            }
+          }
+        },
+        {
+          "no": "周五004",
+          "match": "沃特福德 vs 女王巡游",
+          "total_line": 2.75,
+          "over_odds": 2.02,
+          "under_odds": 1.8547,
+          "p_over_devig": 0.4776,
+          "lambda": 2.822,
+          "best_allowed": {
+            "no": "周五004",
+            "match": "沃特福德 vs 女王巡游",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.1679,
+            "O_tc": 5.4,
+            "pO": 0.9065,
+            "allowed_le_6": true,
+            "lambda": 2.822,
+            "total_line": 2.75
+          },
+          "bins": {
+            "0球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0595,
+              "O_tc": 13.0,
+              "pO": 0.7733,
+              "allowed_le_6": false,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "1球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1679,
+              "O_tc": 5.4,
+              "pO": 0.9065,
+              "allowed_le_6": true,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "2球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2369,
+              "O_tc": 3.5,
+              "pO": 0.829,
+              "allowed_le_6": true,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "3球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2228,
+              "O_tc": 3.45,
+              "pO": 0.7687,
+              "allowed_le_6": true,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "4球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1572,
+              "O_tc": 5.0,
+              "pO": 0.786,
+              "allowed_le_6": true,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "5球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0887,
+              "O_tc": 9.0,
+              "pO": 0.7985,
+              "allowed_le_6": false,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "6球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0417,
+              "O_tc": 16.0,
+              "pO": 0.6677,
+              "allowed_le_6": false,
+              "lambda": 2.822,
+              "total_line": 2.75
+            },
+            "7+球": {
+              "no": "周五004",
+              "match": "沃特福德 vs 女王巡游",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0253,
+              "O_tc": 23.0,
+              "pO": 0.5823,
+              "allowed_le_6": false,
+              "lambda": 2.822,
+              "total_line": 2.75
+            }
+          }
+        },
+        {
+          "no": "周五005",
+          "match": "西布罗姆 vs 斯托克城",
+          "total_line": 2.25,
+          "over_odds": 1.9259,
+          "under_odds": 1.9434,
+          "p_over_devig": 0.5024,
+          "lambda": 2.4259,
+          "best_allowed": {
+            "no": "周五005",
+            "match": "西布罗姆 vs 斯托克城",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.2145,
+            "O_tc": 4.4,
+            "pO": 0.9436,
+            "allowed_le_6": true,
+            "lambda": 2.4259,
+            "total_line": 2.25
+          },
+          "bins": {
+            "0球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0884,
+              "O_tc": 9.0,
+              "pO": 0.7956,
+              "allowed_le_6": false,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "1球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.2145,
+              "O_tc": 4.4,
+              "pO": 0.9436,
+              "allowed_le_6": true,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "2球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2601,
+              "O_tc": 3.1,
+              "pO": 0.8064,
+              "allowed_le_6": true,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "3球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2103,
+              "O_tc": 3.7,
+              "pO": 0.7782,
+              "allowed_le_6": true,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "4球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1276,
+              "O_tc": 6.1,
+              "pO": 0.7781,
+              "allowed_le_6": false,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "5球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0619,
+              "O_tc": 12.0,
+              "pO": 0.7427,
+              "allowed_le_6": false,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "6球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.025,
+              "O_tc": 22.0,
+              "pO": 0.5505,
+              "allowed_le_6": false,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            },
+            "7+球": {
+              "no": "周五005",
+              "match": "西布罗姆 vs 斯托克城",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0122,
+              "O_tc": 33.0,
+              "pO": 0.4036,
+              "allowed_le_6": false,
+              "lambda": 2.4259,
+              "total_line": 2.25
+            }
+          }
+        },
+        {
+          "no": "周五006",
+          "match": "雷克斯 vs 博尔顿",
+          "total_line": 2.5,
+          "over_odds": 2.05,
+          "under_odds": 1.8333,
+          "p_over_devig": 0.4707,
+          "lambda": 2.557,
+          "best_allowed": {
+            "no": "周五006",
+            "match": "雷克斯 vs 博尔顿",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.1983,
+            "O_tc": 4.85,
+            "pO": 0.9616,
+            "allowed_le_6": true,
+            "lambda": 2.557,
+            "total_line": 2.5
+          },
+          "bins": {
+            "0球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0775,
+              "O_tc": 12.0,
+              "pO": 0.9305,
+              "allowed_le_6": false,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "1球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1983,
+              "O_tc": 4.85,
+              "pO": 0.9616,
+              "allowed_le_6": true,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "2球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2535,
+              "O_tc": 3.3,
+              "pO": 0.8365,
+              "allowed_le_6": true,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "3球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.216,
+              "O_tc": 3.5,
+              "pO": 0.7562,
+              "allowed_le_6": true,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "4球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1381,
+              "O_tc": 5.4,
+              "pO": 0.7458,
+              "allowed_le_6": true,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "5球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0706,
+              "O_tc": 10.0,
+              "pO": 0.7063,
+              "allowed_le_6": false,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "6球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0301,
+              "O_tc": 18.0,
+              "pO": 0.5418,
+              "allowed_le_6": false,
+              "lambda": 2.557,
+              "total_line": 2.5
+            },
+            "7+球": {
+              "no": "周五006",
+              "match": "雷克斯 vs 博尔顿",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0158,
+              "O_tc": 28.0,
+              "pO": 0.4435,
+              "allowed_le_6": false,
+              "lambda": 2.557,
+              "total_line": 2.5
+            }
+          }
+        },
+        {
+          "no": "周五007",
+          "match": "德比郡 vs 布莱克本",
+          "total_line": 2.5,
+          "over_odds": 1.9615,
+          "under_odds": 1.9091,
+          "p_over_devig": 0.4929,
+          "lambda": 2.6453,
+          "best_allowed": {
+            "no": "周五007",
+            "match": "德比郡 vs 布莱克本",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.1878,
+            "O_tc": 4.7,
+            "pO": 0.8825,
+            "allowed_le_6": true,
+            "lambda": 2.6453,
+            "total_line": 2.5
+          },
+          "bins": {
+            "0球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.071,
+              "O_tc": 10.5,
+              "pO": 0.7453,
+              "allowed_le_6": false,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "1球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1878,
+              "O_tc": 4.7,
+              "pO": 0.8825,
+              "allowed_le_6": true,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "2球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2484,
+              "O_tc": 3.1,
+              "pO": 0.7699,
+              "allowed_le_6": true,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "3球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.219,
+              "O_tc": 3.65,
+              "pO": 0.7993,
+              "allowed_le_6": true,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "4球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1448,
+              "O_tc": 5.7,
+              "pO": 0.8255,
+              "allowed_le_6": true,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "5球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0766,
+              "O_tc": 11.0,
+              "pO": 0.8429,
+              "allowed_le_6": false,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "6球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0338,
+              "O_tc": 20.0,
+              "pO": 0.6756,
+              "allowed_le_6": false,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            },
+            "7+球": {
+              "no": "周五007",
+              "match": "德比郡 vs 布莱克本",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0187,
+              "O_tc": 30.0,
+              "pO": 0.5597,
+              "allowed_le_6": false,
+              "lambda": 2.6453,
+              "total_line": 2.5
+            }
+          }
+        },
+        {
+          "no": "周五008",
+          "match": "伯恩利 vs 谢菲联",
+          "total_line": 2.5,
+          "over_odds": 1.9091,
+          "under_odds": 1.9615,
+          "p_over_devig": 0.5071,
+          "lambda": 2.703,
+          "best_allowed": {
+            "no": "周五008",
+            "match": "伯恩利 vs 谢菲联",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.1811,
+            "O_tc": 5.3,
+            "pO": 0.9599,
+            "allowed_le_6": true,
+            "lambda": 2.703,
+            "total_line": 2.5
+          },
+          "bins": {
+            "0球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.067,
+              "O_tc": 12.0,
+              "pO": 0.804,
+              "allowed_le_6": false,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "1球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.1811,
+              "O_tc": 5.3,
+              "pO": 0.9599,
+              "allowed_le_6": true,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "2球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2448,
+              "O_tc": 3.45,
+              "pO": 0.8445,
+              "allowed_le_6": true,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "3球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2205,
+              "O_tc": 3.45,
+              "pO": 0.7609,
+              "allowed_le_6": true,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "4球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.149,
+              "O_tc": 5.1,
+              "pO": 0.7601,
+              "allowed_le_6": true,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "5球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0806,
+              "O_tc": 9.15,
+              "pO": 0.7372,
+              "allowed_le_6": false,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "6球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0363,
+              "O_tc": 17.0,
+              "pO": 0.617,
+              "allowed_le_6": false,
+              "lambda": 2.703,
+              "total_line": 2.5
+            },
+            "7+球": {
+              "no": "周五008",
+              "match": "伯恩利 vs 谢菲联",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0207,
+              "O_tc": 26.0,
+              "pO": 0.5376,
+              "allowed_le_6": false,
+              "lambda": 2.703,
+              "total_line": 2.5
+            }
+          }
+        },
+        {
+          "no": "周五009",
+          "match": "利兹联 vs 埃弗顿",
+          "total_line": 2.25,
+          "over_odds": 1.8621,
+          "under_odds": 2.03,
+          "p_over_devig": 0.5225,
+          "lambda": 2.4972,
+          "best_allowed": {
+            "no": "周五009",
+            "match": "利兹联 vs 埃弗顿",
+            "bin": "1球",
+            "g": 1,
+            "p_pois": 0.2056,
+            "O_tc": 4.3,
+            "pO": 0.8839,
+            "allowed_le_6": true,
+            "lambda": 2.4972,
+            "total_line": 2.25
+          },
+          "bins": {
+            "0球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "0球",
+              "g": 0,
+              "p_pois": 0.0823,
+              "O_tc": 10.0,
+              "pO": 0.8232,
+              "allowed_le_6": false,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "1球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "1球",
+              "g": 1,
+              "p_pois": 0.2056,
+              "O_tc": 4.3,
+              "pO": 0.8839,
+              "allowed_le_6": true,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "2球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "2球",
+              "g": 2,
+              "p_pois": 0.2567,
+              "O_tc": 3.2,
+              "pO": 0.8213,
+              "allowed_le_6": true,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "3球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "3球",
+              "g": 3,
+              "p_pois": 0.2136,
+              "O_tc": 3.6,
+              "pO": 0.7691,
+              "allowed_le_6": true,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "4球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "4球",
+              "g": 4,
+              "p_pois": 0.1334,
+              "O_tc": 6.0,
+              "pO": 0.8003,
+              "allowed_le_6": true,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "5球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "5球",
+              "g": 5,
+              "p_pois": 0.0666,
+              "O_tc": 11.5,
+              "pO": 0.7661,
+              "allowed_le_6": false,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "6球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "6球",
+              "g": 6,
+              "p_pois": 0.0277,
+              "O_tc": 22.0,
+              "pO": 0.6099,
+              "allowed_le_6": false,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            },
+            "7+球": {
+              "no": "周五009",
+              "match": "利兹联 vs 埃弗顿",
+              "bin": "7+球",
+              "g": 7,
+              "p_pois": 0.0141,
+              "O_tc": 32.0,
+              "pO": 0.4515,
+              "allowed_le_6": false,
+              "lambda": 2.4972,
+              "total_line": 2.25
+            }
+          }
+        }
+      ],
+      "top5_candidates": [
+        {
+          "no": "周五002",
+          "match": "米尔沃尔 vs 伍尔弗汉普顿",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.1844,
+          "O_tc": 5.4,
+          "pO": 0.9959,
+          "allowed_le_6": true,
+          "lambda": 2.6741,
+          "total_line": 2.5
+        },
+        {
+          "no": "周五006",
+          "match": "雷克斯 vs 博尔顿",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.1983,
+          "O_tc": 4.85,
+          "pO": 0.9616,
+          "allowed_le_6": true,
+          "lambda": 2.557,
+          "total_line": 2.5
+        },
+        {
+          "no": "周五008",
+          "match": "伯恩利 vs 谢菲联",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.1811,
+          "O_tc": 5.3,
+          "pO": 0.9599,
+          "allowed_le_6": true,
+          "lambda": 2.703,
+          "total_line": 2.5
+        },
+        {
+          "no": "周五005",
+          "match": "西布罗姆 vs 斯托克城",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.2145,
+          "O_tc": 4.4,
+          "pO": 0.9436,
+          "allowed_le_6": true,
+          "lambda": 2.4259,
+          "total_line": 2.25
+        },
+        {
+          "no": "周五003",
+          "match": "伯明翰 vs 朴次茅斯",
+          "bin": "1球",
+          "g": 1,
+          "p_pois": 0.2004,
+          "O_tc": 4.7,
+          "pO": 0.9418,
+          "allowed_le_6": true,
+          "lambda": 2.5394,
+          "total_line": 2.5
+        }
+      ],
+      "note": "选中 周五002 米尔沃尔 vs 伍尔弗汉普顿 总进球「1球」@5.4（泊松 Λ=2.674，p=18.44%，pO=0.9959 ≥ 0.90），纸面下注 20 元。",
+      "empty_reason": ""
+    },
+    {
+      "id": "miki_manojlovic",
+      "name": "米基·马诺伊洛维奇",
+      "role": "对照组 3 · 纯体彩高胜率低赔",
+      "bankroll": 400.0,
+      "status": "空仓",
+      "n_tickets": 0,
+      "stake": 0,
+      "tickets": [],
+      "qualifying_legs": [
+        {
+          "no": "周五001",
+          "match": "西悉尼 vs 麦克阿瑟FC",
+          "market": "胜平负",
+          "pick": "胜",
+          "rq": 0,
+          "O_tc": 1.47,
+          "p_tc": 0.6389
+        },
+        {
+          "no": "周五004",
+          "match": "沃特福德 vs 女王巡游",
+          "market": "让球胜平负",
+          "pick": "让胜(+1)",
+          "rq": 1,
+          "O_tc": 1.52,
+          "p_tc": 0.6156
+        },
+        {
+          "no": "周五007",
+          "match": "德比郡 vs 布莱克本",
+          "market": "让球胜平负",
+          "pick": "让负(-1)",
+          "rq": -1,
+          "O_tc": 1.55,
+          "p_tc": 0.6027
+        },
+        {
+          "no": "周五008",
+          "match": "伯恩利 vs 谢菲联",
+          "market": "让球胜平负",
+          "pick": "让胜(+1)",
+          "rq": 1,
+          "O_tc": 1.55,
+          "p_tc": 0.6029
+        }
+      ],
+      "n_valid_pairs": 0,
+      "note": "今日仅 4 条纯体彩去水 p_tc≥60% 腿，无法组成合赔 [1.50, 2.10] 异场 2串1，今日空仓。",
+      "empty_reason": "未触发：当日不足 2 场可用最低赔组合"
+    },
+    {
+      "id": "jeremy_irons",
+      "name": "杰瑞米·艾恩斯",
+      "role": "对照组 4 · 旧规 20 元小注标尺",
+      "bankroll": 400.0,
+      "status": "有票",
+      "n_tickets": 1,
+      "stake": 20,
+      "tickets": [
+        {
+          "leg1": {
+            "no": "周五004",
+            "match": "沃特福德-女王巡游",
+            "market": "让球胜平负",
+            "pick": "让胜",
+            "rq": 1,
+            "O_tc": 1.52,
+            "p": 0.6089
+          },
+          "leg2": {
+            "no": "周五006",
+            "match": "雷克斯-博尔顿",
+            "market": "让球胜平负",
+            "pick": "让负",
+            "rq": -1,
+            "O_tc": 1.83,
+            "p": 0.5072
+          },
+          "leg1_label": "周五004 让胜 @1.52",
+          "leg2_label": "周五006 让负 @1.83",
+          "comb_O": 2.7816,
+          "comb_p": 0.3088,
+          "comb_pO": 0.8591,
+          "stake": 20,
+          "potential_return": 55.63,
+          "clv": {
+            "buy_pO": 0.8591,
+            "close_pO": 0.821,
+            "clv_pp": -1.24,
+            "is_pos": false
+          }
+        }
+      ],
+      "best_near_miss": {
+        "leg1": "周五004 让胜 @1.52",
+        "leg2": "周五006 让负 @1.83",
+        "comb_O": 2.7816,
+        "comb_p": 0.3088,
+        "comb_pO": 0.8591,
+        "legs": [
+          {
+            "no": "周五004",
+            "cn": "沃特福德-女王巡游",
+            "eh": "Watford",
+            "ea": "Queens Park Rangers",
+            "league": "英冠",
+            "ko_bj": "01-01 23:00",
+            "market": "让球胜平负",
+            "pick": "让胜",
+            "rq": 1,
+            "tc": 1.52,
+            "p": 0.6089,
+            "protect": "让胜+1(主不败)"
+          },
+          {
+            "no": "周五006",
+            "cn": "雷克斯-博尔顿",
+            "eh": "Wrexham",
+            "ea": "Bolton Wanderers",
+            "league": "英冠",
+            "ko_bj": "01-01 23:00",
+            "market": "让球胜平负",
+            "pick": "让负",
+            "rq": -1,
+            "tc": 1.83,
+            "p": 0.5072,
+            "protect": "让负-1(受让方)"
+          }
+        ]
+      },
+      "note": "旧规触发出票：周五004 让胜 @1.52 × 周五006 让负 @1.83，合赔 2.7816，合 pO=0.8591 ≥ 0.85（固定 20 元纸面）。",
+      "empty_reason": ""
+    }
+  ],
+  "wildcard_racers": [
+    {
+      "id": "wc_villeneuve_hc",
+      "name": "维伦纽瓦 · 让球顺流",
+      "badge": "唯一外卡车 · 14天锁规",
+      "bankroll": 400.0,
+      "primary_metric": "CLV",
+      "rule": "只打让胜/让负；顺平博 1X2 30m≥+2.0pp 或累计≥+2.5pp 且 pO≥0.94；与加斯帕诺/霍夫曼硬互斥；+6m 延迟成交；合 pO ≥ 1.00 才出票（固定 20 元）。",
+      "status": "空仓",
+      "empty_reason": "未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）",
+      "n_tickets": 0,
+      "tickets": [],
+      "triggered_legs": [],
+      "mutex_skips": [],
+      "note": "扫描 2 帧，未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）。"
+    }
+  ],
+  "matches": [
+    {
+      "no": "周五001",
+      "league": "澳超",
+      "ko_bj": "01-01 16:00",
+      "home_cn": "西悉尼",
+      "away_cn": "麦克阿瑟FC",
+      "home_en": "Western Sydney Wanderers",
+      "away_en": "Macarthur FC",
+      "rq": -1,
+      "nspf": {
+        "3": 1.47,
+        "1": 4.27,
+        "0": 4.45
+      },
+      "spf": {
+        "3": 2.4,
+        "1": 3.55,
+        "0": 2.27
+      },
+      "pin_1x2_p": [
+        0.5953,
+        0.2028,
+        0.2019
+      ],
+      "rangping_p": 0.2312,
+      "hcap": {
+        "win": 0.3623,
+        "draw": 0.2312,
+        "loss": 0.4066,
+        "p_src": "multi_ah_live",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 3.25,
+      "lambda_goals": 3.4276,
+      "jq_odds": {
+        "0": 22.0,
+        "1": 8.25,
+        "2": 4.7,
+        "3": 3.7,
+        "4": 4.35,
+        "5": 6.1,
+        "6": 9.0,
+        "7": 10.0
+      },
+      "best_prot_leg": {
+        "no": "周五001",
+        "match": "西悉尼-麦克阿瑟FC",
+        "home_en": "Western Sydney Wanderers",
+        "away_en": "Macarthur FC",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 2.27,
+        "p": 0.4066,
+        "pO": 0.9229820000000001
+      },
+      "ah_lines": {
+        "-2": [
+          4.09,
+          1.2646
+        ],
+        "-1.75": [
+          3.13,
+          1.3953
+        ],
+        "-1.5": [
+          2.63,
+          1.5348
+        ],
+        "-1.25": [
+          2.34,
+          1.6579
+        ],
+        "-1": [
+          2.06,
+          1.8547
+        ],
+        "-0.75": [
+          1.8,
+          2.11
+        ],
+        "-0.5": [
+          1.6452,
+          2.36
+        ],
+        "-0.25": [
+          1.4695,
+          2.81
+        ],
+        "0": [
+          1.3058,
+          3.7
+        ]
+      },
+      "ah_src": "multi_ah_live",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.5953,
+          "pD": 0.2028,
+          "pA": 0.2019,
+          "oH": 1.47,
+          "oD": 4.27,
+          "oA": 4.45,
+          "pO_H": 0.875,
+          "pO_D": 0.866,
+          "pO_A": 0.8985,
+          "best_pO": 0.8985,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.5953,
+          "pD": 0.2028,
+          "pA": 0.2019,
+          "oH": 1.47,
+          "oD": 4.27,
+          "oA": 4.45,
+          "pO_H": 0.875,
+          "pO_D": 0.866,
+          "pO_A": 0.8985,
+          "best_pO": 0.8985,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.5953,
+          "平": 0.2028,
+          "负": 0.2019,
+          "让胜": 0.3623,
+          "让平": 0.2312,
+          "让负": 0.4066
+        },
+        "o_close": {
+          "胜": 1.47,
+          "平": 4.27,
+          "负": 4.45,
+          "让胜": 2.4,
+          "让平": 3.55,
+          "让负": 2.27
+        },
+        "spf_close": {
+          "让胜": 2.4,
+          "让平": 3.55,
+          "让负": 2.27
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {
+        "event_id": "401892108",
+        "league_slug": "aus.1",
+        "phase": "pre",
+        "status_detail": "Scheduled",
+        "score_h": 0,
+        "score_a": 0,
+        "venue": "CommBank Stadium",
+        "city": "Sydney",
+        "home_rec": "5-2-2",
+        "away_rec": "4-3-2",
+        "home_form": "WWLWW",
+        "away_form": "DLWWW",
+        "home_formation": null,
+        "away_formation": null,
+        "home_xi": [],
+        "away_xi": [],
+        "home_bench": [],
+        "away_bench": [],
+        "injuries": [],
+        "h2h": "WSW leads series 2-1-2",
+        "fetched_at_bj": "11:07"
+      },
+      "score_v2": {
+        "total": 52,
+        "value_score": 27.9,
+        "stability_score": 24.0,
+        "base_val": 20.4,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 4.36,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "西悉尼为明显占优（平博 59.5%，主客差 39.3pp）；预期总进球 Λ=3.43（开放对攻）。",
+        "smart_money": "Pinnacle 全天资金净流入「西悉尼胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「西悉尼胜」（体彩去水比平博高 +4.36pp，赔率被压低）；反向价值洼地在「麦克阿瑟FC胜」（平博比体彩高 +2.57pp）。",
+        "sm_side": "西悉尼胜",
+        "sm_dp": 0.0,
+        "pub_side": "西悉尼胜",
+        "pub_tax": 4.36,
+        "val_side": "麦克阿瑟FC胜",
+        "val_pp": 2.57,
+        "action_tag": "逆散户吃受让"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 2.27,
+            "p": 0.4066,
+            "pO": 0.923,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.923,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 4.45,
+            "p": 0.2019,
+            "pO": 0.8985,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8985,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953,
+            "pO": 0.875,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.875,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 2.4,
+            "p": 0.3623,
+            "pO": 0.8695,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8695,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(-1)",
+          "O": 2.27,
+          "p": 0.4066,
+          "pO": 0.923,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.923,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 1.47,
+            "p_pin": 0.5953,
+            "p_tc": 0.6389,
+            "diff_pp": -4.36,
+            "pO": 0.875,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 4.27,
+            "p_pin": 0.2028,
+            "p_tc": 0.1849,
+            "diff_pp": 1.79,
+            "pO": 0.866,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 4.45,
+            "p_pin": 0.2019,
+            "p_tc": 0.1762,
+            "diff_pp": 2.57,
+            "pO": 0.8985,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 2.4,
+            "p_pin": 0.3623,
+            "p_tc": 0.3695,
+            "diff_pp": -0.72,
+            "pO": 0.8695,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.55,
+            "p_pin": 0.2312,
+            "p_tc": 0.2368,
+            "diff_pp": -0.56,
+            "pO": 0.8208,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 2.27,
+            "p_pin": 0.4066,
+            "p_tc": 0.3937,
+            "diff_pp": 1.29,
+            "pO": 0.923,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 2.57,
+          "pO": 0.8985,
+          "O_tc": 4.45
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@4.45（平博较体彩去水高 +2.57pp，平博侧 pO=0.8985）"
+      }
+    },
+    {
+      "no": "周五002",
+      "league": "英冠",
+      "ko_bj": "01-01 20:30",
+      "home_cn": "米尔沃尔",
+      "away_cn": "伍尔弗汉普顿",
+      "home_en": "Millwall",
+      "away_en": "Wolverhampton",
+      "rq": 1,
+      "nspf": {
+        "3": 3.21,
+        "1": 3.2,
+        "0": 1.94
+      },
+      "spf": {
+        "3": 1.65,
+        "1": 3.7,
+        "0": 3.8
+      },
+      "pin_1x2_p": [
+        0.2697,
+        0.2713,
+        0.459
+      ],
+      "rangping_p": 0.215,
+      "hcap": {
+        "win": 0.5456,
+        "draw": 0.215,
+        "loss": 0.2394,
+        "p_src": "平博亚盘+泊松拟合补线（缺 AH +1.5）",
+        "lines": {
+          "让胜": 0.5,
+          "让胜+让平": 1.5
+        },
+        "rq": 1,
+        "desc": {
+          "让胜": "主队不败（主队胜或平局，即客队赢不了）",
+          "让平": "客队刚好净胜 1 球",
+          "让负": "客队净胜至少 2 球"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.5,
+      "lambda_goals": 2.6741,
+      "jq_odds": {
+        "0": 13.0,
+        "1": 5.4,
+        "2": 3.45,
+        "3": 3.45,
+        "4": 5.0,
+        "5": 9.2,
+        "6": 16.0,
+        "7": 24.0
+      },
+      "best_prot_leg": {
+        "no": "周五002",
+        "match": "米尔沃尔-伍尔弗汉普顿",
+        "home_en": "Millwall",
+        "away_en": "Wolverhampton",
+        "market": "让球胜平负",
+        "pick": "让胜(+1)",
+        "O": 1.65,
+        "p": 0.5456,
+        "pO": 0.9002399999999999
+      },
+      "ah_lines": {
+        "-0.75": [
+          4.58,
+          1.2252
+        ],
+        "-0.5": [
+          3.52,
+          1.33
+        ],
+        "-0.25": [
+          3.08,
+          1.4149
+        ],
+        "0": [
+          2.61,
+          1.5495
+        ],
+        "+0.25": [
+          2.07,
+          1.8475
+        ],
+        "+0.5": [
+          1.7874,
+          2.13
+        ],
+        "+0.75": [
+          1.5882,
+          2.49
+        ],
+        "+1": [
+          1.3861,
+          3.18
+        ],
+        "+1.25": [
+          1.3175,
+          3.61
+        ]
+      },
+      "ah_src": "poisson_fallback",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.2697,
+          "pD": 0.2713,
+          "pA": 0.459,
+          "oH": 3.21,
+          "oD": 3.2,
+          "oA": 1.94,
+          "pO_H": 0.8657,
+          "pO_D": 0.868,
+          "pO_A": 0.8905,
+          "best_pO": 0.8905,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.2697,
+          "pD": 0.2713,
+          "pA": 0.459,
+          "oH": 3.21,
+          "oD": 3.2,
+          "oA": 1.94,
+          "pO_H": 0.8657,
+          "pO_D": 0.868,
+          "pO_A": 0.8905,
+          "best_pO": 0.8905,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.2697,
+          "平": 0.2713,
+          "负": 0.459,
+          "让胜": 0.5456,
+          "让平": 0.215,
+          "让负": 0.2394
+        },
+        "o_close": {
+          "胜": 3.21,
+          "平": 3.2,
+          "负": 1.94,
+          "让胜": 1.65,
+          "让平": 3.7,
+          "让负": 3.8
+        },
+        "spf_close": {
+          "让胜": 1.65,
+          "让平": 3.7,
+          "让负": 3.8
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 48,
+        "value_score": 24.0,
+        "stability_score": 24.0,
+        "base_val": 16.5,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 1.08,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "伍尔弗汉普顿为轻微热门（接近五五开）（平博 45.9%，主客差 18.9pp）；预期总进球 Λ=2.67（常规节奏）。",
+        "smart_money": "Pinnacle 全天资金净流入「米尔沃尔胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「伍尔弗汉普顿胜」（体彩去水比平博高 +1.08pp，赔率被压低）；反向价值洼地在「平局」（平博比体彩高 +0.57pp）。",
+        "sm_side": "米尔沃尔胜",
+        "sm_dp": 0.0,
+        "pub_side": "伍尔弗汉普顿胜",
+        "pub_tax": 1.08,
+        "val_side": "平局",
+        "val_pp": 0.57,
+        "action_tag": "盘面均衡 · 看赔率择优"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(+1)",
+            "O": 3.8,
+            "p": 0.2394,
+            "pO": 0.9097,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9097,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(+1)",
+            "O": 1.65,
+            "p": 0.5456,
+            "pO": 0.9002,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9002,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459,
+            "pO": 0.8905,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8905,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 3.21,
+            "p": 0.2697,
+            "pO": 0.8657,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8657,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(+1)",
+          "O": 3.8,
+          "p": 0.2394,
+          "pO": 0.9097,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9097,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 3.21,
+            "p_pin": 0.2697,
+            "p_tc": 0.2646,
+            "diff_pp": 0.51,
+            "pO": 0.8657,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.2,
+            "p_pin": 0.2713,
+            "p_tc": 0.2656,
+            "diff_pp": 0.57,
+            "pO": 0.868,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 1.94,
+            "p_pin": 0.459,
+            "p_tc": 0.4698,
+            "diff_pp": -1.08,
+            "pO": 0.8905,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(+1)",
+            "O_tc": 1.65,
+            "p_pin": 0.5456,
+            "p_tc": 0.5623,
+            "diff_pp": -1.67,
+            "pO": 0.9002,
+            "signal": false
+          },
+          {
+            "pick": "让平(+1)",
+            "O_tc": 3.7,
+            "p_pin": 0.215,
+            "p_tc": 0.2222,
+            "diff_pp": -0.72,
+            "pO": 0.7955,
+            "signal": false
+          },
+          {
+            "pick": "让负(+1)",
+            "O_tc": 3.8,
+            "p_pin": 0.2394,
+            "p_tc": 0.2155,
+            "diff_pp": 2.39,
+            "pO": 0.9097,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "让球",
+          "pick": "让负(+1)",
+          "diff_pp": 2.39,
+          "pO": 0.9097,
+          "O_tc": 3.8
+        },
+        "max_div_summary": "最大正向偏差：让球「让负(+1)」@3.8（平博较体彩去水高 +2.39pp，平博侧 pO=0.9097）"
+      }
+    },
+    {
+      "no": "周五003",
+      "league": "英冠",
+      "ko_bj": "01-01 23:00",
+      "home_cn": "伯明翰",
+      "away_cn": "朴次茅斯",
+      "home_en": "Birmingham City",
+      "away_en": "Portsmouth",
+      "rq": -1,
+      "nspf": {
+        "3": 1.6,
+        "1": 3.4,
+        "0": 4.53
+      },
+      "spf": {
+        "3": 2.95,
+        "1": 3.3,
+        "0": 2.01
+      },
+      "pin_1x2_p": [
+        0.5545,
+        0.2538,
+        0.1917
+      ],
+      "rangping_p": 0.2679,
+      "hcap": {
+        "win": 0.2849,
+        "draw": 0.2679,
+        "loss": 0.4472,
+        "p_src": "multi_ah_live",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.5,
+      "lambda_goals": 2.5394,
+      "jq_odds": {
+        "0": 11.0,
+        "1": 4.7,
+        "2": 3.2,
+        "3": 3.65,
+        "4": 5.6,
+        "5": 10.5,
+        "6": 18.0,
+        "7": 29.0
+      },
+      "best_prot_leg": {
+        "no": "周五003",
+        "match": "伯明翰-朴次茅斯",
+        "home_en": "Birmingham City",
+        "away_en": "Portsmouth",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 2.01,
+        "p": 0.4472,
+        "pO": 0.8988719999999999
+      },
+      "ah_lines": {
+        "-1.75": [
+          4.1,
+          1.2564
+        ],
+        "-1.5": [
+          3.23,
+          1.3676
+        ],
+        "-1.25": [
+          2.84,
+          1.4608
+        ],
+        "-1": [
+          2.44,
+          1.6024
+        ],
+        "-0.75": [
+          2.0,
+          1.885
+        ],
+        "-0.5": [
+          1.7576,
+          2.15
+        ],
+        "-0.25": [
+          1.5291,
+          2.61
+        ],
+        "0": [
+          1.3058,
+          3.64
+        ],
+        "+0.25": [
+          1.2445,
+          4.24
+        ]
+      },
+      "ah_src": "multi_ah_live",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.5545,
+          "pD": 0.2538,
+          "pA": 0.1917,
+          "oH": 1.6,
+          "oD": 3.4,
+          "oA": 4.53,
+          "pO_H": 0.8872,
+          "pO_D": 0.8629,
+          "pO_A": 0.8683,
+          "best_pO": 0.8872,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.5545,
+          "pD": 0.2538,
+          "pA": 0.1917,
+          "oH": 1.6,
+          "oD": 3.4,
+          "oA": 4.53,
+          "pO_H": 0.8872,
+          "pO_D": 0.8629,
+          "pO_A": 0.8683,
+          "best_pO": 0.8872,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.5545,
+          "平": 0.2538,
+          "负": 0.1917,
+          "让胜": 0.2849,
+          "让平": 0.2679,
+          "让负": 0.4472
+        },
+        "o_close": {
+          "胜": 1.6,
+          "平": 3.4,
+          "负": 4.53,
+          "让胜": 2.95,
+          "让平": 3.3,
+          "让负": 2.01
+        },
+        "spf_close": {
+          "让胜": 2.95,
+          "让平": 3.3,
+          "让负": 2.01
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 48,
+        "value_score": 23.8,
+        "stability_score": 24.0,
+        "base_val": 16.3,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 2.69,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "伯明翰为明显占优（平博 55.5%，主客差 36.3pp）；预期总进球 Λ=2.54（偏闷防守）。",
+        "smart_money": "Pinnacle 全天资金净流入「伯明翰胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「伯明翰胜」（体彩去水比平博高 +2.69pp，赔率被压低）；反向价值洼地在「朴次茅斯胜」（平博比体彩高 +1.67pp）。",
+        "sm_side": "伯明翰胜",
+        "sm_dp": 0.0,
+        "pub_side": "伯明翰胜",
+        "pub_tax": 2.69,
+        "val_side": "朴次茅斯胜",
+        "val_pp": 1.67,
+        "action_tag": "盘面均衡 · 看赔率择优"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 2.01,
+            "p": 0.4472,
+            "pO": 0.8989,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8989,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545,
+            "pO": 0.8872,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8872,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 4.53,
+            "p": 0.1917,
+            "pO": 0.8683,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8683,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 2.95,
+            "p": 0.2849,
+            "pO": 0.8405,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8405,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(-1)",
+          "O": 2.01,
+          "p": 0.4472,
+          "pO": 0.8989,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.8989,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 1.6,
+            "p_pin": 0.5545,
+            "p_tc": 0.5814,
+            "diff_pp": -2.69,
+            "pO": 0.8872,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.4,
+            "p_pin": 0.2538,
+            "p_tc": 0.2436,
+            "diff_pp": 1.02,
+            "pO": 0.8629,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 4.53,
+            "p_pin": 0.1917,
+            "p_tc": 0.175,
+            "diff_pp": 1.67,
+            "pO": 0.8683,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 2.95,
+            "p_pin": 0.2849,
+            "p_tc": 0.2917,
+            "diff_pp": -0.68,
+            "pO": 0.8405,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.3,
+            "p_pin": 0.2679,
+            "p_tc": 0.2567,
+            "diff_pp": 1.12,
+            "pO": 0.8841,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 2.01,
+            "p_pin": 0.4472,
+            "p_tc": 0.4516,
+            "diff_pp": -0.44,
+            "pO": 0.8989,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 1.67,
+          "pO": 0.8683,
+          "O_tc": 4.53
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@4.53（平博较体彩去水高 +1.67pp，平博侧 pO=0.8683）"
+      }
+    },
+    {
+      "no": "周五004",
+      "league": "英冠",
+      "ko_bj": "01-01 23:00",
+      "home_cn": "沃特福德",
+      "away_cn": "女王巡游",
+      "home_en": "Watford",
+      "away_en": "Queens Park Rangers",
+      "rq": 1,
+      "nspf": {
+        "3": 2.79,
+        "1": 3.15,
+        "0": 2.16
+      },
+      "spf": {
+        "3": 1.52,
+        "1": 3.93,
+        "0": 4.4
+      },
+      "pin_1x2_p": [
+        0.3397,
+        0.2628,
+        0.3975
+      ],
+      "rangping_p": 0.1965,
+      "hcap": {
+        "win": 0.6089,
+        "draw": 0.1965,
+        "loss": 0.1946,
+        "p_src": "平博亚盘+泊松拟合补线（缺 AH +1.5）",
+        "lines": {
+          "让胜": 0.5,
+          "让胜+让平": 1.5
+        },
+        "rq": 1,
+        "desc": {
+          "让胜": "主队不败（主队胜或平局，即客队赢不了）",
+          "让平": "客队刚好净胜 1 球",
+          "让负": "客队净胜至少 2 球"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.75,
+      "lambda_goals": 2.822,
+      "jq_odds": {
+        "0": 13.0,
+        "1": 5.4,
+        "2": 3.5,
+        "3": 3.45,
+        "4": 5.0,
+        "5": 9.0,
+        "6": 16.0,
+        "7": 23.0
+      },
+      "best_prot_leg": {
+        "no": "周五004",
+        "match": "沃特福德-女王巡游",
+        "home_en": "Watford",
+        "away_en": "Queens Park Rangers",
+        "market": "让球胜平负",
+        "pick": "让胜(+1)",
+        "O": 1.52,
+        "p": 0.6089,
+        "pO": 0.925528
+      },
+      "ah_lines": {
+        "-1": [
+          4.93,
+          1.1965
+        ],
+        "-0.75": [
+          3.49,
+          1.3268
+        ],
+        "-0.5": [
+          2.83,
+          1.4651
+        ],
+        "-0.25": [
+          2.47,
+          1.5917
+        ],
+        "0": [
+          2.1,
+          1.8065
+        ],
+        "+0.25": [
+          1.7812,
+          2.12
+        ],
+        "+0.5": [
+          1.5988,
+          2.43
+        ],
+        "+0.75": [
+          1.4367,
+          2.9
+        ],
+        "+1": [
+          1.2841,
+          3.83
+        ]
+      },
+      "ah_src": "poisson_fallback",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.3397,
+          "pD": 0.2628,
+          "pA": 0.3975,
+          "oH": 2.79,
+          "oD": 3.15,
+          "oA": 2.16,
+          "pO_H": 0.9478,
+          "pO_D": 0.8278,
+          "pO_A": 0.8585,
+          "best_pO": 0.9478,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.3397,
+          "pD": 0.2628,
+          "pA": 0.3975,
+          "oH": 2.79,
+          "oD": 3.15,
+          "oA": 2.16,
+          "pO_H": 0.9478,
+          "pO_D": 0.8278,
+          "pO_A": 0.8585,
+          "best_pO": 0.9478,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.3397,
+          "平": 0.2628,
+          "负": 0.3975,
+          "让胜": 0.6089,
+          "让平": 0.1965,
+          "让负": 0.1946
+        },
+        "o_close": {
+          "胜": 2.79,
+          "平": 3.15,
+          "负": 2.16,
+          "让胜": 1.52,
+          "让平": 3.93,
+          "让负": 4.4
+        },
+        "spf_close": {
+          "让胜": 1.52,
+          "让平": 3.93,
+          "让负": 4.4
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 52,
+        "value_score": 28.3,
+        "stability_score": 24.0,
+        "base_val": 20.8,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 1.94,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "女王巡游为无明确热门（平博 39.7%，主客差 5.8pp）；预期总进球 Λ=2.82（常规节奏）。",
+        "smart_money": "Pinnacle 全天资金净流入「沃特福德胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「女王巡游胜」（体彩去水比平博高 +1.94pp，赔率被压低）；反向价值洼地在「沃特福德胜」（平博比体彩高 +2.81pp）。",
+        "sm_side": "沃特福德胜",
+        "sm_dp": 0.0,
+        "pub_side": "女王巡游胜",
+        "pub_tax": 1.94,
+        "val_side": "沃特福德胜",
+        "val_pp": 2.81,
+        "action_tag": "谨防热门抽水坑"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 2.79,
+            "p": 0.3397,
+            "pO": 0.9478,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9478,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(+1)",
+            "O": 1.52,
+            "p": 0.6089,
+            "pO": 0.9255,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9255,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 2.16,
+            "p": 0.3975,
+            "pO": 0.8585,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8585,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让负(+1)",
+            "O": 4.4,
+            "p": 0.1946,
+            "pO": 0.8562,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8562,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "胜平负",
+          "pick": "胜",
+          "O": 2.79,
+          "p": 0.3397,
+          "pO": 0.9478,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9478,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 2.79,
+            "p_pin": 0.3397,
+            "p_tc": 0.3117,
+            "diff_pp": 2.81,
+            "pO": 0.9478,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.15,
+            "p_pin": 0.2628,
+            "p_tc": 0.2715,
+            "diff_pp": -0.87,
+            "pO": 0.8278,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 2.16,
+            "p_pin": 0.3975,
+            "p_tc": 0.4168,
+            "diff_pp": -1.94,
+            "pO": 0.8585,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(+1)",
+            "O_tc": 1.52,
+            "p_pin": 0.6089,
+            "p_tc": 0.6156,
+            "diff_pp": -0.67,
+            "pO": 0.9255,
+            "signal": false
+          },
+          {
+            "pick": "让平(+1)",
+            "O_tc": 3.93,
+            "p_pin": 0.1965,
+            "p_tc": 0.2048,
+            "diff_pp": -0.83,
+            "pO": 0.7722,
+            "signal": false
+          },
+          {
+            "pick": "让负(+1)",
+            "O_tc": 4.4,
+            "p_pin": 0.1946,
+            "p_tc": 0.1796,
+            "diff_pp": 1.5,
+            "pO": 0.8562,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "胜",
+          "diff_pp": 2.81,
+          "pO": 0.9478,
+          "O_tc": 2.79
+        },
+        "max_div_summary": "最大正向偏差：胜平负「胜」@2.79（平博较体彩去水高 +2.81pp，平博侧 pO=0.9478）"
+      }
+    },
+    {
+      "no": "周五005",
+      "league": "英冠",
+      "ko_bj": "01-01 23:00",
+      "home_cn": "西布罗姆",
+      "away_cn": "斯托克城",
+      "home_en": "West Bromwich Albion",
+      "away_en": "Stoke City",
+      "rq": -1,
+      "nspf": {
+        "3": 2.01,
+        "1": 3.0,
+        "0": 3.25
+      },
+      "spf": {
+        "3": 4.25,
+        "1": 3.6,
+        "0": 1.6
+      },
+      "pin_1x2_p": [
+        0.4323,
+        0.2856,
+        0.2821
+      ],
+      "rangping_p": 0.2193,
+      "hcap": {
+        "win": 0.2085,
+        "draw": 0.2193,
+        "loss": 0.5722,
+        "p_src": "平博亚盘+泊松拟合补线（缺 AH -1.5）",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.25,
+      "lambda_goals": 2.4259,
+      "jq_odds": {
+        "0": 9.0,
+        "1": 4.4,
+        "2": 3.1,
+        "3": 3.7,
+        "4": 6.1,
+        "5": 12.0,
+        "6": 22.0,
+        "7": 33.0
+      },
+      "best_prot_leg": {
+        "no": "周五005",
+        "match": "西布罗姆-斯托克城",
+        "home_en": "West Bromwich Albion",
+        "away_en": "Stoke City",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 1.6,
+        "p": 0.5722,
+        "pO": 0.9155200000000001
+      },
+      "ah_lines": {
+        "-1.25": [
+          3.97,
+          1.2688
+        ],
+        "-1": [
+          3.5,
+          1.3247
+        ],
+        "-0.75": [
+          2.67,
+          1.5128
+        ],
+        "-0.5": [
+          2.24,
+          1.6993
+        ],
+        "-0.25": [
+          1.9346,
+          1.9524
+        ],
+        "0": [
+          1.6024,
+          2.44
+        ],
+        "+0.25": [
+          1.4444,
+          2.91
+        ],
+        "+0.5": [
+          1.346,
+          3.36
+        ],
+        "+0.75": [
+          1.2304,
+          4.41
+        ]
+      },
+      "ah_src": "poisson_fallback",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.4323,
+          "pD": 0.2856,
+          "pA": 0.2821,
+          "oH": 2.01,
+          "oD": 3.0,
+          "oA": 3.25,
+          "pO_H": 0.869,
+          "pO_D": 0.8567,
+          "pO_A": 0.9168,
+          "best_pO": 0.9168,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.4323,
+          "pD": 0.2856,
+          "pA": 0.2821,
+          "oH": 2.01,
+          "oD": 3.0,
+          "oA": 3.25,
+          "pO_H": 0.869,
+          "pO_D": 0.8567,
+          "pO_A": 0.9168,
+          "best_pO": 0.9168,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.4323,
+          "平": 0.2856,
+          "负": 0.2821,
+          "让胜": 0.2085,
+          "让平": 0.2193,
+          "让负": 0.5722
+        },
+        "o_close": {
+          "胜": 2.01,
+          "平": 3.0,
+          "负": 3.25,
+          "让胜": 4.25,
+          "让平": 3.6,
+          "让负": 1.6
+        },
+        "spf_close": {
+          "让胜": 4.25,
+          "让平": 3.6,
+          "让负": 1.6
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 51,
+        "value_score": 26.6,
+        "stability_score": 24.0,
+        "base_val": 19.1,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 1.96,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "西布罗姆为无明确热门（平博 43.2%，主客差 15.0pp）；预期总进球 Λ=2.43（偏闷防守）。",
+        "smart_money": "Pinnacle 全天资金净流入「西布罗姆胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「西布罗姆胜」（体彩去水比平博高 +1.96pp，赔率被压低）；反向价值洼地在「斯托克城胜」（平博比体彩高 +2.05pp）。",
+        "sm_side": "西布罗姆胜",
+        "sm_dp": 0.0,
+        "pub_side": "西布罗姆胜",
+        "pub_tax": 1.96,
+        "val_side": "斯托克城胜",
+        "val_pp": 2.05,
+        "action_tag": "谨防热门抽水坑"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 3.25,
+            "p": 0.2821,
+            "pO": 0.9168,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9168,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 1.6,
+            "p": 0.5722,
+            "pO": 0.9155,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9155,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 4.25,
+            "p": 0.2085,
+            "pO": 0.8861,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8861,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 2.01,
+            "p": 0.4323,
+            "pO": 0.869,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.869,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "胜平负",
+          "pick": "负",
+          "O": 3.25,
+          "p": 0.2821,
+          "pO": 0.9168,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9168,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 2.01,
+            "p_pin": 0.4323,
+            "p_tc": 0.4519,
+            "diff_pp": -1.96,
+            "pO": 0.869,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.0,
+            "p_pin": 0.2856,
+            "p_tc": 0.2865,
+            "diff_pp": -0.09,
+            "pO": 0.8567,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 3.25,
+            "p_pin": 0.2821,
+            "p_tc": 0.2616,
+            "diff_pp": 2.05,
+            "pO": 0.9168,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 4.25,
+            "p_pin": 0.2085,
+            "p_tc": 0.189,
+            "diff_pp": 1.95,
+            "pO": 0.8861,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.6,
+            "p_pin": 0.2193,
+            "p_tc": 0.2288,
+            "diff_pp": -0.95,
+            "pO": 0.7895,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 1.6,
+            "p_pin": 0.5722,
+            "p_tc": 0.5821,
+            "diff_pp": -0.99,
+            "pO": 0.9155,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 2.05,
+          "pO": 0.9168,
+          "O_tc": 3.25
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@3.25（平博较体彩去水高 +2.05pp，平博侧 pO=0.9168）"
+      }
+    },
+    {
+      "no": "周五006",
+      "league": "英冠",
+      "ko_bj": "01-01 23:00",
+      "home_cn": "雷克斯",
+      "away_cn": "博尔顿",
+      "home_en": "Wrexham",
+      "away_en": "Bolton Wanderers",
+      "rq": -1,
+      "nspf": {
+        "3": 1.73,
+        "1": 3.35,
+        "0": 3.8
+      },
+      "spf": {
+        "3": 3.3,
+        "1": 3.45,
+        "0": 1.83
+      },
+      "pin_1x2_p": [
+        0.4951,
+        0.2683,
+        0.2366
+      ],
+      "rangping_p": 0.2476,
+      "hcap": {
+        "win": 0.2452,
+        "draw": 0.2476,
+        "loss": 0.5072,
+        "p_src": "multi_ah_live",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.5,
+      "lambda_goals": 2.557,
+      "jq_odds": {
+        "0": 12.0,
+        "1": 4.85,
+        "2": 3.3,
+        "3": 3.5,
+        "4": 5.4,
+        "5": 10.0,
+        "6": 18.0,
+        "7": 28.0
+      },
+      "best_prot_leg": {
+        "no": "周五006",
+        "match": "雷克斯-博尔顿",
+        "home_en": "Wrexham",
+        "away_en": "Bolton Wanderers",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 1.83,
+        "p": 0.5072,
+        "pO": 0.928176
+      },
+      "ah_lines": {
+        "-1.5": [
+          3.7,
+          1.2994
+        ],
+        "-1.25": [
+          3.28,
+          1.3597
+        ],
+        "-1": [
+          2.86,
+          1.4545
+        ],
+        "-0.75": [
+          2.28,
+          1.6803
+        ],
+        "-0.5": [
+          1.9709,
+          1.9174
+        ],
+        "-0.25": [
+          1.6993,
+          2.25
+        ],
+        "0": [
+          1.4348,
+          2.95
+        ],
+        "+0.25": [
+          1.3311,
+          3.46
+        ],
+        "+0.5": [
+          1.2688,
+          3.97
+        ]
+      },
+      "ah_src": "multi_ah_live",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.4951,
+          "pD": 0.2683,
+          "pA": 0.2366,
+          "oH": 1.73,
+          "oD": 3.35,
+          "oA": 3.8,
+          "pO_H": 0.8565,
+          "pO_D": 0.8989,
+          "pO_A": 0.899,
+          "best_pO": 0.899,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.4951,
+          "pD": 0.2683,
+          "pA": 0.2366,
+          "oH": 1.73,
+          "oD": 3.35,
+          "oA": 3.8,
+          "pO_H": 0.8565,
+          "pO_D": 0.8989,
+          "pO_A": 0.899,
+          "best_pO": 0.899,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.4951,
+          "平": 0.2683,
+          "负": 0.2366,
+          "让胜": 0.2452,
+          "让平": 0.2476,
+          "让负": 0.5072
+        },
+        "o_close": {
+          "胜": 1.73,
+          "平": 3.35,
+          "负": 3.8,
+          "让胜": 3.3,
+          "让平": 3.45,
+          "让负": 1.83
+        },
+        "spf_close": {
+          "让胜": 3.3,
+          "让平": 3.45,
+          "让负": 1.83
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 53,
+        "value_score": 28.8,
+        "stability_score": 24.0,
+        "base_val": 21.3,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 3.84,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "雷克斯为轻微热门（接近五五开）（平博 49.5%，主客差 25.9pp）；预期总进球 Λ=2.56（偏闷防守）。",
+        "smart_money": "Pinnacle 全天资金净流入「雷克斯胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「雷克斯胜」（体彩去水比平博高 +3.84pp，赔率被压低）；反向价值洼地在「博尔顿胜」（平博比体彩高 +2.01pp）。",
+        "sm_side": "雷克斯胜",
+        "sm_dp": 0.0,
+        "pub_side": "雷克斯胜",
+        "pub_tax": 3.84,
+        "val_side": "博尔顿胜",
+        "val_pp": 2.01,
+        "action_tag": "逆散户吃受让"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 1.83,
+            "p": 0.5072,
+            "pO": 0.9282,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9282,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 3.8,
+            "p": 0.2366,
+            "pO": 0.899,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.899,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 1.73,
+            "p": 0.4951,
+            "pO": 0.8565,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8565,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 3.3,
+            "p": 0.2452,
+            "pO": 0.8092,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8092,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(-1)",
+          "O": 1.83,
+          "p": 0.5072,
+          "pO": 0.9282,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9282,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 1.73,
+            "p_pin": 0.4951,
+            "p_tc": 0.5335,
+            "diff_pp": -3.84,
+            "pO": 0.8565,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.35,
+            "p_pin": 0.2683,
+            "p_tc": 0.2501,
+            "diff_pp": 1.82,
+            "pO": 0.8989,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 3.8,
+            "p_pin": 0.2366,
+            "p_tc": 0.2164,
+            "diff_pp": 2.01,
+            "pO": 0.899,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 3.3,
+            "p_pin": 0.2452,
+            "p_tc": 0.2556,
+            "diff_pp": -1.04,
+            "pO": 0.8092,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.45,
+            "p_pin": 0.2476,
+            "p_tc": 0.243,
+            "diff_pp": 0.46,
+            "pO": 0.8542,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 1.83,
+            "p_pin": 0.5072,
+            "p_tc": 0.5014,
+            "diff_pp": 0.58,
+            "pO": 0.9282,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 2.01,
+          "pO": 0.899,
+          "O_tc": 3.8
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@3.8（平博较体彩去水高 +2.01pp，平博侧 pO=0.8990）"
+      }
+    },
+    {
+      "no": "周五007",
+      "league": "英冠",
+      "ko_bj": "01-01 23:00",
+      "home_cn": "德比郡",
+      "away_cn": "布莱克本",
+      "home_en": "Derby County",
+      "away_en": "Blackburn Rovers",
+      "rq": -1,
+      "nspf": {
+        "3": 2.1,
+        "1": 3.06,
+        "0": 2.97
+      },
+      "spf": {
+        "3": 4.45,
+        "1": 3.72,
+        "0": 1.55
+      },
+      "pin_1x2_p": [
+        0.4099,
+        0.2732,
+        0.3169
+      ],
+      "rangping_p": 0.2059,
+      "hcap": {
+        "win": 0.1989,
+        "draw": 0.2059,
+        "loss": 0.5951,
+        "p_src": "平博亚盘+泊松拟合补线（缺 AH -1.5）",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.5,
+      "lambda_goals": 2.6453,
+      "jq_odds": {
+        "0": 10.5,
+        "1": 4.7,
+        "2": 3.1,
+        "3": 3.65,
+        "4": 5.7,
+        "5": 11.0,
+        "6": 20.0,
+        "7": 30.0
+      },
+      "best_prot_leg": {
+        "no": "周五007",
+        "match": "德比郡-布莱克本",
+        "home_en": "Derby County",
+        "away_en": "Blackburn Rovers",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 1.55,
+        "p": 0.5951,
+        "pO": 0.9224049999999999
+      },
+      "ah_lines": {
+        "-1.25": [
+          4.25,
+          1.2427
+        ],
+        "-1": [
+          3.77,
+          1.2899
+        ],
+        "-0.75": [
+          2.83,
+          1.463
+        ],
+        "-0.5": [
+          2.36,
+          1.6369
+        ],
+        "-0.25": [
+          2.05,
+          1.8475
+        ],
+        "0": [
+          1.7194,
+          2.21
+        ],
+        "+0.25": [
+          1.5263,
+          2.62
+        ],
+        "+0.5": [
+          1.4115,
+          3.01
+        ],
+        "+0.75": [
+          1.2874,
+          3.8
+        ]
+      },
+      "ah_src": "poisson_fallback",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.4099,
+          "pD": 0.2732,
+          "pA": 0.3169,
+          "oH": 2.1,
+          "oD": 3.06,
+          "oA": 2.97,
+          "pO_H": 0.8608,
+          "pO_D": 0.8359,
+          "pO_A": 0.9412,
+          "best_pO": 0.9412,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.4099,
+          "pD": 0.2732,
+          "pA": 0.3169,
+          "oH": 2.1,
+          "oD": 3.06,
+          "oA": 2.97,
+          "pO_H": 0.8608,
+          "pO_D": 0.8359,
+          "pO_A": 0.9412,
+          "best_pO": 0.9412,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.4099,
+          "平": 0.2732,
+          "负": 0.3169,
+          "让胜": 0.1989,
+          "让平": 0.2059,
+          "让负": 0.5951
+        },
+        "o_close": {
+          "胜": 2.1,
+          "平": 3.06,
+          "负": 2.97,
+          "让胜": 4.45,
+          "让平": 3.72,
+          "让负": 1.55
+        },
+        "spf_close": {
+          "让胜": 4.45,
+          "让平": 3.72,
+          "让负": 1.55
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 52,
+        "value_score": 27.8,
+        "stability_score": 24.0,
+        "base_val": 20.3,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 2.01,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "德比郡为无明确热门（平博 41.0%，主客差 9.3pp）；预期总进球 Λ=2.65（常规节奏）。",
+        "smart_money": "Pinnacle 全天资金净流入「德比郡胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「德比郡胜」（体彩去水比平博高 +2.01pp，赔率被压低）；反向价值洼地在「布莱克本胜」（平博比体彩高 +2.71pp）。",
+        "sm_side": "德比郡胜",
+        "sm_dp": 0.0,
+        "pub_side": "德比郡胜",
+        "pub_tax": 2.01,
+        "val_side": "布莱克本胜",
+        "val_pp": 2.71,
+        "action_tag": "谨防热门抽水坑"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 2.97,
+            "p": 0.3169,
+            "pO": 0.9412,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9412,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 1.55,
+            "p": 0.5951,
+            "pO": 0.9224,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9224,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 4.45,
+            "p": 0.1989,
+            "pO": 0.8851,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8851,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 2.1,
+            "p": 0.4099,
+            "pO": 0.8608,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8608,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "胜平负",
+          "pick": "负",
+          "O": 2.97,
+          "p": 0.3169,
+          "pO": 0.9412,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9412,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 2.1,
+            "p_pin": 0.4099,
+            "p_tc": 0.43,
+            "diff_pp": -2.01,
+            "pO": 0.8608,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.06,
+            "p_pin": 0.2732,
+            "p_tc": 0.2802,
+            "diff_pp": -0.7,
+            "pO": 0.8359,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 2.97,
+            "p_pin": 0.3169,
+            "p_tc": 0.2899,
+            "diff_pp": 2.71,
+            "pO": 0.9412,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 4.45,
+            "p_pin": 0.1989,
+            "p_tc": 0.1782,
+            "diff_pp": 2.07,
+            "pO": 0.8851,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.72,
+            "p_pin": 0.2059,
+            "p_tc": 0.2192,
+            "diff_pp": -1.33,
+            "pO": 0.7659,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 1.55,
+            "p_pin": 0.5951,
+            "p_tc": 0.6027,
+            "diff_pp": -0.76,
+            "pO": 0.9224,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 2.71,
+          "pO": 0.9412,
+          "O_tc": 2.97
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@2.97（平博较体彩去水高 +2.71pp，平博侧 pO=0.9412）"
+      }
+    },
+    {
+      "no": "周五008",
+      "league": "英冠",
+      "ko_bj": "01-02 01:30",
+      "home_cn": "伯恩利",
+      "away_cn": "谢菲联",
+      "home_en": "Burnley",
+      "away_en": "Sheffield United",
+      "rq": 1,
+      "nspf": {
+        "3": 2.9,
+        "1": 3.15,
+        "0": 2.1
+      },
+      "spf": {
+        "3": 1.55,
+        "1": 3.8,
+        "0": 4.35
+      },
+      "pin_1x2_p": [
+        0.2921,
+        0.2773,
+        0.4306
+      ],
+      "rangping_p": 0.2055,
+      "hcap": {
+        "win": 0.5741,
+        "draw": 0.2055,
+        "loss": 0.2204,
+        "p_src": "平博亚盘+泊松拟合补线（缺 AH +1.5）",
+        "lines": {
+          "让胜": 0.5,
+          "让胜+让平": 1.5
+        },
+        "rq": 1,
+        "desc": {
+          "让胜": "主队不败（主队胜或平局，即客队赢不了）",
+          "让平": "客队刚好净胜 1 球",
+          "让负": "客队净胜至少 2 球"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.5,
+      "lambda_goals": 2.703,
+      "jq_odds": {
+        "0": 12.0,
+        "1": 5.3,
+        "2": 3.45,
+        "3": 3.45,
+        "4": 5.1,
+        "5": 9.15,
+        "6": 17.0,
+        "7": 26.0
+      },
+      "best_prot_leg": {
+        "no": "周五008",
+        "match": "伯恩利-谢菲联",
+        "home_en": "Burnley",
+        "away_en": "Sheffield United",
+        "market": "胜平负",
+        "pick": "负",
+        "O": 2.1,
+        "p": 0.43060072087960133,
+        "pO": 0.9042615138471628
+      },
+      "ah_lines": {
+        "-0.75": [
+          4.14,
+          1.2525
+        ],
+        "-0.5": [
+          3.25,
+          1.3636
+        ],
+        "-0.25": [
+          2.83,
+          1.4651
+        ],
+        "0": [
+          2.38,
+          1.6289
+        ],
+        "+0.25": [
+          1.9346,
+          1.9524
+        ],
+        "+0.5": [
+          1.6944,
+          2.25
+        ],
+        "+0.75": [
+          1.5102,
+          2.67
+        ],
+        "+1": [
+          1.3279,
+          3.48
+        ],
+        "+1.25": [
+          1.2725,
+          3.93
+        ]
+      },
+      "ah_src": "poisson_fallback",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.2921,
+          "pD": 0.2773,
+          "pA": 0.4306,
+          "oH": 2.9,
+          "oD": 3.15,
+          "oA": 2.1,
+          "pO_H": 0.8471,
+          "pO_D": 0.8735,
+          "pO_A": 0.9043,
+          "best_pO": 0.9043,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.2921,
+          "pD": 0.2773,
+          "pA": 0.4306,
+          "oH": 2.9,
+          "oD": 3.15,
+          "oA": 2.1,
+          "pO_H": 0.8471,
+          "pO_D": 0.8735,
+          "pO_A": 0.9043,
+          "best_pO": 0.9043,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.2921,
+          "平": 0.2773,
+          "负": 0.4306,
+          "让胜": 0.5741,
+          "让平": 0.2055,
+          "让负": 0.2204
+        },
+        "o_close": {
+          "胜": 2.9,
+          "平": 3.15,
+          "负": 2.1,
+          "让胜": 1.55,
+          "让平": 3.8,
+          "让负": 4.35
+        },
+        "spf_close": {
+          "让胜": 1.55,
+          "让平": 3.8,
+          "让负": 4.35
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {},
+      "score_v2": {
+        "total": 49,
+        "value_score": 24.7,
+        "stability_score": 24.0,
+        "base_val": 17.2,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.06,
+        "tax_pp_fav": -0.03,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "偏勉强，只宜轻注娱乐",
+        "tone": "warn"
+      },
+      "market_profile": {
+        "consensus": "谢菲联为无明确热门（平博 43.1%，主客差 13.8pp）；预期总进球 Λ=2.70（常规节奏）。",
+        "smart_money": "Pinnacle 全天资金净流入「伯恩利胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「伯恩利胜」（体彩去水比平博高 +0.61pp，赔率被压低）；反向价值洼地在「平局」（平博比体彩高 +0.58pp）。",
+        "sm_side": "伯恩利胜",
+        "sm_dp": 0.0,
+        "pub_side": "伯恩利胜",
+        "pub_tax": 0.61,
+        "val_side": "平局",
+        "val_pp": 0.58,
+        "action_tag": "盘面均衡 · 看赔率择优"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(+1)",
+            "O": 4.35,
+            "p": 0.2204,
+            "pO": 0.9587,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9587,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306,
+            "pO": 0.9043,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.9043,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(+1)",
+            "O": 1.55,
+            "p": 0.5741,
+            "pO": 0.8899,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8899,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 2.9,
+            "p": 0.2921,
+            "pO": 0.8471,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8471,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(+1)",
+          "O": 4.35,
+          "p": 0.2204,
+          "pO": 0.9587,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.9587,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 2.9,
+            "p_pin": 0.2921,
+            "p_tc": 0.2982,
+            "diff_pp": -0.61,
+            "pO": 0.8471,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.15,
+            "p_pin": 0.2773,
+            "p_tc": 0.2715,
+            "diff_pp": 0.58,
+            "pO": 0.8735,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 2.1,
+            "p_pin": 0.4306,
+            "p_tc": 0.4303,
+            "diff_pp": 0.03,
+            "pO": 0.9043,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(+1)",
+            "O_tc": 1.55,
+            "p_pin": 0.5741,
+            "p_tc": 0.6029,
+            "diff_pp": -2.88,
+            "pO": 0.8899,
+            "signal": false
+          },
+          {
+            "pick": "让平(+1)",
+            "O_tc": 3.8,
+            "p_pin": 0.2055,
+            "p_tc": 0.214,
+            "diff_pp": -0.85,
+            "pO": 0.7809,
+            "signal": false
+          },
+          {
+            "pick": "让负(+1)",
+            "O_tc": 4.35,
+            "p_pin": 0.2204,
+            "p_tc": 0.1831,
+            "diff_pp": 3.73,
+            "pO": 0.9587,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "让球",
+          "pick": "让负(+1)",
+          "diff_pp": 3.73,
+          "pO": 0.9587,
+          "O_tc": 4.35
+        },
+        "max_div_summary": "最大正向偏差：让球「让负(+1)」@4.35（平博较体彩去水高 +3.73pp，平博侧 pO=0.9587）"
+      }
+    },
+    {
+      "no": "周五009",
+      "league": "英超",
+      "ko_bj": "01-02 04:00",
+      "home_cn": "利兹联",
+      "away_cn": "埃弗顿",
+      "home_en": "Leeds United",
+      "away_en": "Everton",
+      "rq": -1,
+      "nspf": {
+        "3": 1.65,
+        "1": 3.3,
+        "0": 4.35
+      },
+      "spf": {
+        "3": 3.25,
+        "1": 3.25,
+        "0": 1.91
+      },
+      "pin_1x2_p": [
+        0.537,
+        0.2628,
+        0.2002
+      ],
+      "rangping_p": 0.2668,
+      "hcap": {
+        "win": 0.2681,
+        "draw": 0.2668,
+        "loss": 0.4651,
+        "p_src": "multi_ah_live",
+        "lines": {
+          "让胜": -1.5,
+          "让胜+让平": -0.5
+        },
+        "rq": -1,
+        "desc": {
+          "让胜": "主队净胜至少 2 球",
+          "让平": "主队刚好净胜 1 球",
+          "让负": "主队不胜（平局或客队胜，即主队赢不了）"
+        }
+      },
+      "clarity": "",
+      "total_line": 2.25,
+      "lambda_goals": 2.4972,
+      "jq_odds": {
+        "0": 10.0,
+        "1": 4.3,
+        "2": 3.2,
+        "3": 3.6,
+        "4": 6.0,
+        "5": 11.5,
+        "6": 22.0,
+        "7": 32.0
+      },
+      "best_prot_leg": {
+        "no": "周五009",
+        "match": "利兹联-埃弗顿",
+        "home_en": "Leeds United",
+        "away_en": "Everton",
+        "market": "让球胜平负",
+        "pick": "让负(-1)",
+        "O": 1.91,
+        "p": 0.4651,
+        "pO": 0.8883409999999999
+      },
+      "ah_lines": {
+        "-1.5": [
+          3.45,
+          1.3413
+        ],
+        "-1.25": [
+          3.02,
+          1.4184
+        ],
+        "-1": [
+          2.59,
+          1.5464
+        ],
+        "-0.75": [
+          2.09,
+          1.8197
+        ],
+        "-0.5": [
+          1.8264,
+          2.09
+        ],
+        "-0.25": [
+          1.5814,
+          2.52
+        ],
+        "0": [
+          1.3401,
+          3.51
+        ],
+        "+0.25": [
+          1.2646,
+          4.09
+        ],
+        "+0.5": [
+          1.2183,
+          4.67
+        ]
+      },
+      "ah_src": "multi_ah_live",
+      "series": [
+        {
+          "t": "11:00",
+          "pH": 0.537,
+          "pD": 0.2628,
+          "pA": 0.2002,
+          "oH": 1.65,
+          "oD": 3.3,
+          "oA": 4.35,
+          "pO_H": 0.8861,
+          "pO_D": 0.8672,
+          "pO_A": 0.871,
+          "best_pO": 0.8861,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        },
+        {
+          "t": "11:06",
+          "pH": 0.537,
+          "pD": 0.2628,
+          "pA": 0.2002,
+          "oH": 1.65,
+          "oD": 3.3,
+          "oA": 4.35,
+          "pO_H": 0.8861,
+          "pO_D": 0.8672,
+          "pO_A": 0.871,
+          "best_pO": 0.8861,
+          "dp15_H": 0.0,
+          "dp15_D": 0.0,
+          "dp15_A": 0.0
+        }
+      ],
+      "closing": {
+        "ts_bj": "11:06",
+        "tick_key": "tick:20270101:1106",
+        "is_pre_ko": false,
+        "p_close": {
+          "胜": 0.537,
+          "平": 0.2628,
+          "负": 0.2002,
+          "让胜": 0.2681,
+          "让平": 0.2668,
+          "让负": 0.4651
+        },
+        "o_close": {
+          "胜": 1.65,
+          "平": 3.3,
+          "负": 4.35,
+          "让胜": 3.25,
+          "让平": 3.25,
+          "让负": 1.91
+        },
+        "spf_close": {
+          "让胜": 3.25,
+          "让平": 3.25,
+          "让负": 1.91
+        },
+        "max_dp15": {
+          "val": 0.0,
+          "side": "胜",
+          "t": "11:00"
+        },
+        "n_ticks": 2
+      },
+      "espn_live": {
+        "event_id": "401879182",
+        "league_slug": "eng.1",
+        "phase": "pre",
+        "status_detail": "Scheduled",
+        "score_h": 0,
+        "score_a": 0,
+        "venue": "Elland Road",
+        "city": "Leeds",
+        "home_rec": "8-6-4",
+        "away_rec": "4-7-7",
+        "home_form": "WLWDW",
+        "away_form": "DLLWL",
+        "home_formation": null,
+        "away_formation": null,
+        "home_xi": [],
+        "away_xi": [],
+        "home_bench": [],
+        "away_bench": [],
+        "injuries": [],
+        "h2h": "EVE leads series 2-1-2",
+        "fetched_at_bj": "11:07"
+      },
+      "score_v2": {
+        "total": 46,
+        "value_score": 22.1,
+        "stability_score": 24.0,
+        "base_val": 14.6,
+        "mom_score": 7.5,
+        "cl_rp_score": 15.0,
+        "cl_score": 7.5,
+        "rp_score": 7.5,
+        "tax_score": 5.0,
+        "tax_adj": 0.0,
+        "tax_pp_fav": 2.52,
+        "flex_score": 4.0,
+        "dp_total": 0.0,
+        "dp_note": "全天聪明钱同向变动 +0.00pp",
+        "verdict": "性价比偏低，建议回避",
+        "tone": "bad"
+      },
+      "market_profile": {
+        "consensus": "利兹联为明显占优（平博 53.7%，主客差 33.7pp）；预期总进球 Λ=2.50（偏闷防守）。",
+        "smart_money": "Pinnacle 全天资金净流入「利兹联胜」（+0.00pp，开盘 11:00 → 11:06）；最大 15m 异动为 11:00「胜」+0.00pp。",
+        "public_bias": "体彩人气税最重压在「利兹联胜」（体彩去水比平博高 +2.52pp，赔率被压低）；反向价值洼地在「埃弗顿胜」（平博比体彩高 +1.58pp）。",
+        "sm_side": "利兹联胜",
+        "sm_dp": 0.0,
+        "pub_side": "利兹联胜",
+        "pub_tax": 2.52,
+        "val_side": "埃弗顿胜",
+        "val_pp": 1.58,
+        "action_tag": "盘面均衡 · 看赔率择优"
+      },
+      "veto_gate": {
+        "H": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        },
+        "A": {
+          "dp_30m_max": 0.0,
+          "dp_cum": 0.0,
+          "max_t": ""
+        }
+      },
+      "mainline_4opt": {
+        "formula": "pO + 0.004 * clip(Δp_1x2_同向, -5, +5)",
+        "options": [
+          {
+            "market": "让球胜平负",
+            "pick": "让负(-1)",
+            "O": 1.91,
+            "p": 0.4651,
+            "pO": 0.8883,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8883,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537,
+            "pO": 0.8861,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8861,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "让球胜平负",
+            "pick": "让胜(-1)",
+            "O": 3.25,
+            "p": 0.2681,
+            "pO": 0.8713,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.8713,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          },
+          {
+            "market": "胜平负",
+            "pick": "负",
+            "O": 4.35,
+            "p": 0.2002,
+            "pO": 0.871,
+            "dp_same_dir": 0.0,
+            "rank_score": 0.871,
+            "vetoed": false,
+            "veto_reason": "",
+            "main_signal_ok": false
+          }
+        ],
+        "top_pick": {
+          "market": "让球胜平负",
+          "pick": "让负(-1)",
+          "O": 1.91,
+          "p": 0.4651,
+          "pO": 0.8883,
+          "dp_same_dir": 0.0,
+          "rank_score": 0.8883,
+          "vetoed": false,
+          "veto_reason": "",
+          "main_signal_ok": false
+        },
+        "n_vetoed": 0,
+        "veto_summary": "双边均通过聪明钱否决闸"
+      },
+      "divergence": {
+        "x12": [
+          {
+            "pick": "胜",
+            "O_tc": 1.65,
+            "p_pin": 0.537,
+            "p_tc": 0.5622,
+            "diff_pp": -2.52,
+            "pO": 0.8861,
+            "signal": false
+          },
+          {
+            "pick": "平",
+            "O_tc": 3.3,
+            "p_pin": 0.2628,
+            "p_tc": 0.2534,
+            "diff_pp": 0.94,
+            "pO": 0.8672,
+            "signal": false
+          },
+          {
+            "pick": "负",
+            "O_tc": 4.35,
+            "p_pin": 0.2002,
+            "p_tc": 0.1844,
+            "diff_pp": 1.58,
+            "pO": 0.871,
+            "signal": false
+          }
+        ],
+        "hcap": [
+          {
+            "pick": "让胜(-1)",
+            "O_tc": 3.25,
+            "p_pin": 0.2681,
+            "p_tc": 0.2609,
+            "diff_pp": 0.72,
+            "pO": 0.8713,
+            "signal": false
+          },
+          {
+            "pick": "让平(-1)",
+            "O_tc": 3.25,
+            "p_pin": 0.2668,
+            "p_tc": 0.2609,
+            "diff_pp": 0.59,
+            "pO": 0.8671,
+            "signal": false
+          },
+          {
+            "pick": "让负(-1)",
+            "O_tc": 1.91,
+            "p_pin": 0.4651,
+            "p_tc": 0.4782,
+            "diff_pp": -1.31,
+            "pO": 0.8883,
+            "signal": false
+          }
+        ],
+        "jq": [],
+        "jq_top2": [],
+        "max_div": {
+          "mk": "胜平负",
+          "pick": "负",
+          "diff_pp": 1.58,
+          "pO": 0.871,
+          "O_tc": 4.35
+        },
+        "max_div_summary": "最大正向偏差：胜平负「负」@4.35（平博较体彩去水高 +1.58pp，平博侧 pO=0.8710）"
+      }
+    }
+  ],
+  "parlay_lab": {
+    "disclaimer": "独立展示区 · 完全不计入 6 辆锁参赛车 14 天排名，仅基于当日真实验证赔率与平博概率计算。",
+    "avg_single_pO": 0.8812,
+    "vig_curve": [
+      {
+        "legs": 1,
+        "label": "单关",
+        "theory_088_pct": 88.0,
+        "today_avg_pO_pct": 88.1,
+        "house_edge_pct": 11.9
+      },
+      {
+        "legs": 2,
+        "label": "2串1",
+        "theory_088_pct": 77.4,
+        "today_avg_pO_pct": 77.7,
+        "house_edge_pct": 22.3
+      },
+      {
+        "legs": 3,
+        "label": "3串1",
+        "theory_088_pct": 68.1,
+        "today_avg_pO_pct": 68.4,
+        "house_edge_pct": 31.6
+      },
+      {
+        "legs": 4,
+        "label": "4串1",
+        "theory_088_pct": 60.0,
+        "today_avg_pO_pct": 60.3,
+        "house_edge_pct": 39.7
+      },
+      {
+        "legs": 5,
+        "label": "5串1",
+        "theory_088_pct": 52.8,
+        "today_avg_pO_pct": 53.1,
+        "house_edge_pct": 46.9
+      }
+    ],
+    "p3c1_top_pO": [
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          }
+        ],
+        "comb_O": 6.5184,
+        "comb_p": 0.1096,
+        "comb_pO": 0.7145,
+        "stake_20_return": 130.37
+      },
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "comb_O": 6.7221,
+        "comb_p": 0.1061,
+        "comb_pO": 0.7135,
+        "stake_20_return": 134.44
+      },
+      {
+        "legs": [
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "comb_O": 5.544,
+        "comb_p": 0.1282,
+        "comb_pO": 0.7109,
+        "stake_20_return": 110.88
+      }
+    ],
+    "p3c1_top_hit": [
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "comb_O": 3.8808,
+        "comb_p": 0.1773,
+        "comb_pO": 0.6879,
+        "stake_20_return": 77.62
+      },
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五006",
+            "match": "雷克斯-博尔顿",
+            "pick": "胜",
+            "O": 1.73,
+            "p": 0.4951
+          }
+        ],
+        "comb_O": 4.069,
+        "comb_p": 0.1634,
+        "comb_pO": 0.665,
+        "stake_20_return": 81.38
+      }
+    ],
+    "p3c2_top": [
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          }
+        ],
+        "tickets": 3,
+        "unit_stake": 20,
+        "total_cost": 60.0,
+        "p_hit3": 0.1096,
+        "ret_hit3": 210.76,
+        "p_hit2": 0.3622,
+        "ret_hit2_range": [
+          62.08,
+          81.48
+        ],
+        "p_any_return": 0.4718,
+        "ev_return": 47.95,
+        "ev_roi_pct": -20.08
+      },
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "tickets": 3,
+        "unit_stake": 20,
+        "total_cost": 60.0,
+        "p_hit3": 0.1061,
+        "ret_hit3": 214.8,
+        "p_hit2": 0.357,
+        "ret_hit2_range": [
+          64.02,
+          81.48
+        ],
+        "p_any_return": 0.4631,
+        "ev_return": 47.91,
+        "ev_roi_pct": -20.15
+      },
+      {
+        "legs": [
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "tickets": 3,
+        "unit_stake": 20,
+        "total_cost": 60.0,
+        "p_hit3": 0.1282,
+        "ret_hit3": 189.3,
+        "p_hit2": 0.3831,
+        "ret_hit2_range": [
+          52.8,
+          69.3
+        ],
+        "p_any_return": 0.5113,
+        "ev_return": 47.79,
+        "ev_roi_pct": -20.34
+      }
+    ],
+    "p4c3_top": [
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "tickets": 4,
+        "unit_stake": 20,
+        "total_cost": 80.0,
+        "p_hit4": 0.0589,
+        "ret_hit4": 478.12,
+        "p_hit3": 0.2452,
+        "ret_hit3_range": [
+          102.43,
+          134.44
+        ],
+        "p_any_return": 0.3041,
+        "ev_return": 56.78,
+        "ev_roi_pct": -29.03
+      },
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          }
+        ],
+        "tickets": 4,
+        "unit_stake": 20,
+        "total_cost": 80.0,
+        "p_hit4": 0.0652,
+        "ret_hit4": 440.19,
+        "p_hit3": 0.2599,
+        "ret_hit3_range": [
+          91.26,
+          130.37
+        ],
+        "p_any_return": 0.3252,
+        "ev_return": 56.25,
+        "ev_roi_pct": -29.69
+      },
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "tickets": 4,
+        "unit_stake": 20,
+        "total_cost": 80.0,
+        "p_hit4": 0.0632,
+        "ret_hit4": 450.2,
+        "p_hit3": 0.2554,
+        "ret_hit3_range": [
+          94.11,
+          134.44
+        ],
+        "p_any_return": 0.3186,
+        "ev_return": 56.19,
+        "ev_roi_pct": -29.76
+      }
+    ],
+    "p5c1_top": [
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "comb_O": 15.8104,
+        "comb_p": 0.035,
+        "comb_pO": 0.5539,
+        "stake_20_return": 316.21
+      },
+      {
+        "legs": [
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五005",
+            "match": "西布罗姆-斯托克城",
+            "pick": "胜",
+            "O": 2.01,
+            "p": 0.4323
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          },
+          {
+            "no": "周五009",
+            "match": "利兹联-埃弗顿",
+            "pick": "胜",
+            "O": 1.65,
+            "p": 0.537
+          }
+        ],
+        "comb_O": 21.6183,
+        "comb_p": 0.0254,
+        "comb_pO": 0.5501,
+        "stake_20_return": 432.37
+      },
+      {
+        "legs": [
+          {
+            "no": "周五001",
+            "match": "西悉尼-麦克阿瑟FC",
+            "pick": "胜",
+            "O": 1.47,
+            "p": 0.5953
+          },
+          {
+            "no": "周五002",
+            "match": "米尔沃尔-伍尔弗汉普顿",
+            "pick": "负",
+            "O": 1.94,
+            "p": 0.459
+          },
+          {
+            "no": "周五003",
+            "match": "伯明翰-朴次茅斯",
+            "pick": "胜",
+            "O": 1.6,
+            "p": 0.5545
+          },
+          {
+            "no": "周五005",
+            "match": "西布罗姆-斯托克城",
+            "pick": "胜",
+            "O": 2.01,
+            "p": 0.4323
+          },
+          {
+            "no": "周五008",
+            "match": "伯恩利-谢菲联",
+            "pick": "负",
+            "O": 2.1,
+            "p": 0.4306
+          }
+        ],
+        "comb_O": 19.2599,
+        "comb_p": 0.0282,
+        "comb_pO": 0.5433,
+        "stake_20_return": 385.2
+      }
+    ]
+  }
+}

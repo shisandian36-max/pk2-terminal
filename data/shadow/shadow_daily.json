@@ -1,7 +1,7 @@
 {
  "v": 1,
- "generated_at_bj": "2026-12-31 20:03:25",
- "latest_day": "2026-12-31",
+ "generated_at_bj": "2027-01-01 11:13:01",
+ "latest_day": "2027-01-01",
  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
  "days": {
   "2026-11-26": {
@@ -4448,6 +4448,103 @@
    "same_day_fixtures": 1,
    "delivery_day": true,
    "pending": false
+  },
+  "2027-01-01": {
+   "formal": [
+    {
+     "line": "formal",
+     "legs": [
+      "周五004 沃特福德 vs 女王巡游 让胜(+1) @1.52",
+      "周五006 雷克斯 vs 博尔顿 让负(-1) @1.83"
+     ],
+     "leg_keys": [
+      [
+       "周五004",
+       "让胜"
+      ],
+      [
+       "周五006",
+       "让负"
+      ]
+     ],
+     "O": 2.7816,
+     "joint_p": 0.3088,
+     "pO": 0.8591,
+     "issued": true,
+     "clv": [
+      {
+       "available": false,
+       "note": "事后 CLV 待雷达帧归档后补"
+      },
+      {
+       "available": false,
+       "note": "事后 CLV 待雷达帧归档后补"
+      }
+     ],
+     "scores": [
+      "—",
+      "—"
+     ],
+     "leg_hits": [
+      null,
+      null
+     ],
+     "settled": false,
+     "result": "待结算",
+     "flat_pnl": null
+    }
+   ],
+   "A": {
+    "line": "A",
+    "legs": [
+     "周五004 沃特福德 vs 女王巡游 让胜(+1) @1.52",
+     "周五007 德比郡 vs 布莱克本 让负(-1) @1.55"
+    ],
+    "leg_keys": [
+     [
+      "周五004",
+      "让胜"
+     ],
+     [
+      "周五007",
+      "让负"
+     ]
+    ],
+    "O": 2.356,
+    "joint_p": 0.3624,
+    "pO": 0.8537,
+    "issued": false,
+    "clv": [
+     {
+      "available": false,
+      "note": "事后 CLV 待雷达帧归档后补"
+     },
+     {
+      "available": false,
+      "note": "事后 CLV 待雷达帧归档后补"
+     }
+    ],
+    "scores": [
+     "—",
+     "—"
+    ],
+    "leg_hits": [
+     null,
+     null
+    ],
+    "settled": false,
+    "result": "待结算",
+    "flat_pnl": null
+   },
+   "B": {
+    "line": "B",
+    "empty": true,
+    "reason": "当日无 pO≥0.90 的合法组合",
+    "issued": false
+   },
+   "same_day_fixtures": 9,
+   "delivery_day": true,
+   "pending": false
   }
  },
  "density": {
@@ -4708,17 +4805,40 @@
   },
   "2026-12-31": {
    "has_formal": false,
-   "status": "今日无合法组合（仅 1 场）",
+   "status": "今日无合法组合（仅 1 场）"
+  },
+  "2027-01-01": {
+   "has_formal": true,
+   "status": "已计算",
+   "percentile": 1.0,
+   "rank": 1,
+   "n_legal_combos": 120,
+   "gap_to_rank2_pO": 0.0029,
+   "cross_league": [
+    {
+     "leg": "周五004",
+     "count": 25,
+     "same_league": 6,
+     "sample_status": "样本达到15场"
+    },
+    {
+     "leg": "周五006",
+     "count": 28,
+     "same_league": 2,
+     "sample_status": "样本达到15场"
+    }
+   ],
+   "joint_similar_pairs": 700,
    "data_delay": {
     "mirror_used": true,
     "heartbeat_url": "https://shisandian36-max.github.io/pk2-terminal/data/radar/heartbeat.json",
-    "latest_tick": "tick:20261231:1944",
-    "latest_ts_bj": "2026-12-31 19:44:02",
-    "heartbeat_run_at_bj": "2026-12-31 19:45:58",
-    "writer": "actions",
-    "data_delay_min": 19.4,
-    "heartbeat_age_min": 17.5,
-    "checked_at_bj": "2026-12-31 20:03:25"
+    "latest_tick": "tick:20270101:1102",
+    "latest_ts_bj": "2027-01-01 11:02:02",
+    "heartbeat_run_at_bj": "2027-01-01 11:04:05",
+    "writer": "box",
+    "data_delay_min": 11.0,
+    "heartbeat_age_min": 8.9,
+    "checked_at_bj": "2027-01-01 11:13:00"
    }
   }
  },
@@ -6094,6 +6214,49 @@
     "z": 0.23,
     "plain": "近10天 实际中 1 / 期望 0.82，P=0.816",
     "days_empty": 7
+   },
+   "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
+  },
+  "2027-01-01": {
+   "window_delivery_days": [
+    "20261220",
+    "20261221",
+    "20261222",
+    "20261226",
+    "20261227",
+    "20261228",
+    "20261229",
+    "20261230",
+    "20261231",
+    "20270101"
+   ],
+   "n_delivery_days": 10,
+   "formal": {
+    "tickets": 9,
+    "actual_hits": 2,
+    "expected_hits": 2.552,
+    "poisson_binomial_P_le_actual": 0.5069,
+    "z": -0.41,
+    "plain": "近10天 实际中 2 / 期望 2.55，P=0.507",
+    "days_empty": 3
+   },
+   "A": {
+    "tickets": 6,
+    "actual_hits": 3,
+    "expected_hits": 2.108,
+    "poisson_binomial_P_le_actual": 0.8833,
+    "z": 0.769,
+    "plain": "近10天 实际中 3 / 期望 2.11，P=0.883",
+    "days_empty": 3
+   },
+   "B": {
+    "tickets": 2,
+    "actual_hits": 0,
+    "expected_hits": 0.559,
+    "poisson_binomial_P_le_actual": 0.5182,
+    "z": -0.883,
+    "plain": "近10天 实际中 0 / 期望 0.56，P=0.518",
+    "days_empty": 8
    },
    "note": "只显示偏差，不改规则。P 是泊松二项分布下命中数不超过实际值的精确概率；票之间同日相关，P 和 z 只作参考。窗口 = 截至当日（含当日已结算票）的最近 10 个交付日。"
   }
