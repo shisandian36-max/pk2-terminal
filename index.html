@@ -9320,9 +9320,9 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     s.id = "view-" + id; s.className = "view";
     s.innerHTML = '<div class="pk88-subhead"><button class="bk" type="button" data-jump="home" aria-label="返回">‹</button><div><h2>' + NEW[id][0] + '</h2><div class="sub">' + NEW[id][1] + '</div></div></div>' +
       (id === "insight" ? '<div id="pk2-plain-cards"><details open><summary>三句说明</summary>' +
-        '<article><p>专门挑更划算的一边，实际中的概率比挑最可能中的一边低了将近15个百分点。两场都这么挑，一起中的机会大概少掉一半。</p><small>334场 55.4% vs 40.7%</small></article>' +
+        '<article><p>专门挑更划算的一边，实际中的概率比挑最可能中的一边低了大约一成半。两场都这么挑，一起中的机会少了大约一成到四成，看组合范围而定。</p><small>依据：单场 335 场，最可能 55.5% vs 最划算 40.9%。合赔2到4的合法组合 30.1% vs 26.2%（少约一成）；不限合赔 30.7% vs 18.8%（少约四成）。</small></article>' +
         '<article><p>把门槛从0.85抬到0.90，能出的票少了一半多，但这些票真正更容易中的程度只提高了一点点，不划算。</p><small>49张→22张, 0.280→0.297</small></article>' +
-        '<article><p>用平博的概率来看，现在这些正式票全部是不该下的；按公式算，最好的做法是一张都不买。</p><small>49张正式票全部 pO&lt;1, Kelly=0</small></article>' +
+        '<article><p>用平博的概率来看，现在这些正式票全部是不该下的；按公式算，最好的做法是一张都不买。</p><small>49张正式票按平博概率全部不到回本线，最好的下注比例是 0</small></article>' +
         '</details></div><section id="pk2-panels" aria-live="off"><article class="pk2p-card"><p class="muted">面板数据读取中…</p></article></section>'
         : '<section id="pk2-plain-matches"><p class="pk2m-muted">逐场说明读取中…</p></section>');
     app.appendChild(s);
@@ -9417,6 +9417,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       '<text x="' + pad + '" y="' + (h - 4) + '" fill="#A9A195" font-size="9">第0天</text>' +
       '<text x="' + (w - 46) + '" y="' + (h - 4) + '" fill="#A9A195" font-size="9">第90天</text></svg>';
   }
+  function cheng(pp) { var x = Math.abs(Number(pp) || 0) / 10; var names = ['零','一','二','三','四','五','六','七','八','九','十']; var n = Math.round(x); if (Math.abs(x - n) < 0.15 && n < names.length) return '约' + names[n] + '成'; if (x < 0.5) return '不到半成'; return '约' + (Math.round(x * 2) / 2) + '成'; }
   function fmtDay(d) { d = String(d || "").replace(/-/g, ""); return d.length === 8 ? d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6) : d; }
 
   function renderPanels(data) {
@@ -9427,20 +9428,24 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     var html = "";
 
     html += '<article class="pk2p-card" id="pk2-scoreboard"><h2>最可能 vs 最划算 · 记分板</h2>';
+    html += '<p class="muted">今天 ' + esc(fmtDay(bjDay())) + '（北京时间）</p>';
     html += '<p class="muted">最可能：四个选项里平博概率最高的一项。最划算：去掉估算项后，平博概率乘体彩赔率最高的一项。只展示，不改出票。</p>';
     html += '<div class="grid"><div class="cell"><div class="v">' + (cum.ml_hits || 0) + '/' + (cum.n || 0) + '</div><div class="l">最可能 ' + pct(cum.ml_rate) + '</div></div>';
     html += '<div class="cell"><div class="v">' + (cum.hv_hits || 0) + '/' + (cum.hv_n || 0) + '</div><div class="l">最划算 ' + pct(cum.hv_rate) + '</div></div>';
     html += '<div class="cell"><div class="v">' + (cum.agree || 0) + '/' + (cum.hv_n || 0) + '</div><div class="l">两边一致 ' + pct(cum.agree_rate) + '</div></div></div>';
     var pr = E.paired_hit_rate || {};
-    if (pr.diff_pp != null) html += '<p>历史累计：最划算命中率比最可能低 ' + Math.abs(pr.diff_pp) + ' 个百分点，95% 区间 [' + pr.ci95_pp[0] + ', ' + pr.ci95_pp[1] + ']（配对 ' + pr.n + ' 场）。</p>';
+    if (pr.diff_pp != null) html += '<p>历史累计：最划算一边的命中率比最可能一边低了大约一成半，这个差距的合理范围大约在不到一成到两成出头之间（配对 ' + pr.n + ' 场）。</p>';
     var sf = E.scoreboard_formal || {};
     html += '<h3>当前正式单两条腿与「最可能」</h3>';
     var legsShown = null, legDay = "";
-    if (sf.has_formal && (sf.tickets || []).length) { legsShown = sf.tickets; legDay = sf.display_day; }
+    var todayDash = fmtDay(bjDay());
+    var sfDay = sf.display_day ? fmtDay(sf.display_day) : "";
+    if (sf.has_formal && (sf.tickets || []).length && sfDay === todayDash) { legsShown = sf.tickets; legDay = sf.display_day; }
     if (!legsShown) {
-      html += '<p>今日无正式单' + (sf.display_day ? '（' + esc(fmtDay(sf.display_day)) + '）' : '') + '</p>';
+      html += '<p>今日无正式单</p>';
       var la = E.latest_formal_agreement;
-      if (la) { html += '<p class="muted">最近一张正式单（' + esc(fmtDay(la.day)) + ' 第' + esc(la.ticket) + '张）</p>'; legsShown = [la]; }
+      if (la && fmtDay(la.day) !== todayDash) { html += '<p class="muted">最近一张正式单（' + esc(fmtDay(la.day)) + ' 第' + esc(la.ticket) + '张）</p>'; legsShown = [la]; }
+      else if (la) { legsShown = [la]; }
     }
     (legsShown || []).forEach(function (t) {
       (t.legs || []).forEach(function (lg) {
@@ -9448,13 +9453,19 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       });
     });
     var dv = E.latest_deviation;
-    html += '<h3>最划算 vs 最可能 · 偏离幅度</h3>';
+    html += '<h3>最划算 vs 最可能 · 两条腿离最可能有多远</h3>';
     if (dv && dv.available) {
-      html += '<p class="big">最近一张正式单（' + esc(fmtDay(dv.day)) + ' 第' + esc(dv.ticket) + '张）整票偏离 ' + esc(dv.mean_leg_deviation_pp) + ' 个百分点；两腿联合概率之差 ' + esc(dv.joint_deviation_pp) + ' 个百分点。</p>';
+      function gapWord(pp) { var a = Math.abs(Number(pp) || 0); if (a < 3) return '差不多'; if (a < 12) return '差一截'; return '差得比较多'; }
+      function legWord(lg) {
+        if (lg.agrees_with_ml) return '就是该场最可能的一边';
+        return '不是该场最可能的「' + esc(lg.ml) + '」，平博看来它中的机会比「' + esc(lg.ml) + '」' + gapWord(lg.deviation_pp);
+      }
+      var diffLegs = (dv.legs || []).filter(function (lg) { return !lg.agrees_with_ml; });
+      html += '<p class="big">最近一张正式单（' + esc(fmtDay(dv.day)) + ' 第' + esc(dv.ticket) + '张）：两条腿里有 ' + diffLegs.length + ' 条不是该场最可能的一边' + (dv.joint_ticket_p != null && dv.joint_ml_p != null ? '；按平博的看法，这张票两腿一起中的机会大约' + Math.round(dv.joint_ticket_p * 100) + '%，如果两场都选最可能，大约' + Math.round(dv.joint_ml_p * 100) + '%' : '') + '。</p>';
       (dv.legs || []).forEach(function (lg) {
-        html += '<div class="row"><span>' + esc(lg.no + " " + lg.pick) + '，该场最可能是「' + esc(lg.ml) + '」</span><span>' + esc(lg.deviation_pp) + ' 个百分点</span></div>';
+        html += '<div class="row"><span>' + esc(lg.no + " " + lg.pick) + '</span><span>' + legWord(lg) + '</span></div>';
       });
-      html += '<p class="muted">偏离 = 这条腿的平博概率 − 该场最可能选项的平博概率（百分点）；整票取两条腿平均。负数表示比两场都选最可能更不像热门。</p>';
+      html += '<p class="muted">「差不多」「差一截」「差得比较多」按这条腿与该场最可能一边在平博看来的机会差距来分：差距很小、中等、较大。</p>';
     } else html += '<p>这张正式单的偏离算不出来。</p>';
     html += '</article>';
 
@@ -9478,11 +9489,11 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       html += '<h3>' + (vig.labelled_as_latest ? "最近一张正式单（" + esc(fmtDay(t.day)) + "）" : esc(fmtDay(t.day))) + ' 第' + esc(t.ticket) + '张</h3>';
       html += '<table><thead><tr><th>腿</th><th>平博概率</th><th>体彩 1/赔率</th><th>体彩多抽</th></tr></thead><tbody>';
       (t.legs || []).forEach(function (lg) {
-        html += '<tr><td>' + esc(lg.no + " " + lg.pick) + '<br><span class="muted">' + esc(lg.market || "") + '</span></td><td>' + pct(lg.pinnacle_devig_p) + '</td><td>' + pct(lg.tc_implied_p) + '</td><td>' + (lg.extra_margin_pp == null ? "—" : "+" + esc(lg.extra_margin_pp) + " 个百分点") + '</td></tr>';
+        html += '<tr><td>' + esc(lg.no + " " + lg.pick) + '<br><span class="muted">' + esc(lg.market || "") + '</span></td><td>' + pct(lg.pinnacle_devig_p) + '</td><td>' + pct(lg.tc_implied_p) + '</td><td>' + (lg.extra_margin_pp == null ? "—" : "多扣" + cheng(lg.extra_margin_pp)) + '</td></tr>';
       });
       html += '</tbody></table>';
     });
-    html += '<p class="muted">平博概率已去掉平博自己的抽水；体彩 1/赔率含体彩抽水。「体彩多抽」= 体彩该玩法返还扣掉的比例 − 平博对应市场扣掉的比例。</p></article>';
+    html += '<p class="muted">平博概率已去掉平博自己的抽水；体彩 1/赔率含体彩抽水。「体彩多抽」比较的是两边各自扣掉的比例：体彩大约扣一成二，平博大约扣三分，所以体彩多扣的部分见表中最后一列。</p></article>';
 
     html += '<article class="pk2p-card" id="pk2-quality"><h2>质量控制</h2>';
     var ft = (Q.formal_tickets || []).slice(-1)[0];
@@ -9579,6 +9590,15 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       return getPlain(want).then(function (doc) { plainShown = want; renderPlain(want, doc, days); });
     }).catch(function () { var r = $("pk2-plain-matches"); if (r) r.innerHTML = '<p class="pk2m-muted">逐场说明暂时读不到。</p>'; });
   }
+  function compareSentence(m) {
+    var n = (m && m.numbers) || {};
+    var head = '如果按最可能选，和按最划算选，长期下来差多少：';
+    var base = '过去三百多场里，按最可能选，大约十次中五到六次；按最划算选，大约十次中四次，每一百次大约少中十五次。两场串在一起时，合赔在二到四之间的合法组合，两场都按最可能选大约十次中三次，两场都按最划算选大约十次中两次半多一点，少了大约一成；不限合赔时，大约三成对不到两成，少了大约四成。';
+    var tail = '';
+    if (n.agree === true) tail = '这场两边恰好是同一个选项，所以两种选法在这场没有区别。';
+    else if (n.agree === false && n.ml && n.hv) tail = '这场两边不是同一个选项：按最可能选是「' + n.ml + '」，按最划算选是「' + n.hv + '」。';
+    return head + base + tail;
+  }
   function renderPlain(day, doc, days) {
     var root = $("pk2-plain-matches"); if (!root) return;
     var html = '<div class="pk93-days">' + days.slice().reverse().map(function (d) { return '<button type="button" data-pk93-day="' + d + '" class="' + (d === day ? "on" : "") + '">' + esc(fmtDay2(d)) + '</button>'; }).join("") + '</div>';
@@ -9588,7 +9608,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     keys.forEach(function (no) {
       var m = ms[no];
       var ss = (m.lines && m.lines.length ? m.lines : m.sentences) || [];
-      html += '<div class="m"><div class="no">' + esc(no) + ' ' + esc(m.home || "") + (m.away ? ' vs ' + esc(m.away) : '') + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + '</div>' + ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>';
+      html += '<div class="m"><div class="no">' + esc(no) + ' ' + esc(m.home || "") + (m.away ? ' vs ' + esc(m.away) : '') + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + '</div>' + ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '<p class="pk95-cmp">' + esc(compareSentence(m)) + '</p></div>';
     });
     if (!keys.length) html += '<p class="pk2m-muted">这一天还没有可说明的比赛。</p>';
     html += '</div>';
@@ -9604,6 +9624,47 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }, true);
 
   /* ---------- Q&A: plain lead ---------- */
+  function askedDay(q, lead) {
+    q = String(q || "");
+    var m = q.match(/(20\d{2})[-\/.年](\d{1,2})[-\/.月](\d{1,2})/);
+    if (m) return m[1] + String(m[2]).padStart(2, "0") + String(m[3]).padStart(2, "0");
+    m = q.match(/(^|[^\d])(\d{1,2})[-\/.月](\d{1,2})/);
+    if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[3]) >= 1 && Number(m[3]) <= 31) {
+      var y = bjDay().slice(0, 4);
+      if (Number(m[2]) > Number(bjDay().slice(4, 6))) y = String(Number(y) - 1);
+      return y + String(m[2]).padStart(2, "0") + String(m[3]).padStart(2, "0");
+    }
+    if (lead) { var d = lead.match(/（(\d{4}-\d{2}-\d{2})）/); if (d) return d[1].replace(/-/g, ""); }
+    var wd = (q.match(/周[一二三四五六日]/) || [null])[0];
+    if (wd) {
+      var days = ((plainIndex && plainIndex.days) || []).slice().sort().reverse();
+      var map = { "周一": 1, "周二": 2, "周三": 3, "周四": 4, "周五": 5, "周六": 6, "周日": 0 };
+      for (var i = 0; i < days.length; i++) {
+        var dd = days[i];
+        var dt = new Date(Date.UTC(+dd.slice(0, 4), +dd.slice(4, 6) - 1, +dd.slice(6)));
+        if (dt.getUTCDay() === map[wd]) return dd;
+      }
+    }
+    return null;
+  }
+  function pruneAskThread(q, lead) {
+    var box = $("ask-reply"); if (!box) return;
+    var thread = box.querySelector("#ask-thread");
+    var turns = thread ? Array.prototype.slice.call(thread.querySelectorAll(".qa-turn")) : [];
+    if (!turns.length) return;
+    turns.forEach(function (t, i) { if (i > 0) t.remove(); });
+    var cur = turns[0];
+    var day = askedDay(q, lead);
+    var loaded = String((STATE.data && STATE.data.date) || "").replace(/-/g, "");
+    var badge = cur.querySelector(".trigger-badge");
+    var bm = badge && badge.textContent.match(/(\d{4}-\d{2}-\d{2})/);
+    var ansDay = bm ? bm[1].replace(/-/g, "") : loaded;
+    if (day && ansDay && day !== ansDay) {
+      cur.remove();
+      if (thread && !thread.querySelector(".qa-turn")) thread.remove();
+    }
+  }
+
   function plainLead(q) {
     return getIndex().then(function (ix) {
       var days = (ix.days || []).slice().sort().reverse();
@@ -9642,11 +9703,11 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       var x = _ask.apply(this, arguments);
       var qq = String(q || "");
       plainLead(qq).then(function (lead) {
-        if (!lead) return;
         var box = $("ask-reply"); if (!box) return;
         if (($("ask-input") || {}).value && $("ask-input").value.trim() !== qq.trim()) return;
         var old = box.querySelector(".pk93-ask-plain"); if (old) old.remove();
-        box.insertAdjacentHTML("afterbegin", lead);
+        if (lead) box.insertAdjacentHTML("afterbegin", lead);
+        pruneAskThread(qq, lead);
       }).catch(function () {});
       return x;
     };
