@@ -9256,6 +9256,9 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
 #pk2-panels th { color: #A9A195; font-weight: 500; }
 #pk2-panels .pk93-delay { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid rgba(216,180,118,.4); color: #D8B476; margin-left: 4px; }
 #pk2-panels .pk93-delay.stale { background: #E5484D; color: #fff; border-color: #E5484D; }
+#pk2-panels .row.pk95-dev { flex-direction: column; gap: 2px; }
+#pk2-panels .row.pk95-dev span:last-child { text-align: left; white-space: normal; color: #D8CDBB; }
+#pk2-plain-matches .pk95-cmp, #pk93-ticket-combo .pk95-cmp { color: #D8CDBB; border-left: 2px solid rgba(216,180,118,.45); padding-left: 8px; font-size: 13.5px; }
 #pk2-panels .big { font-size: 15px; font-weight: 600; }
 
 #pk2-plain-cards { margin: 0 0 12px; }
@@ -9463,7 +9466,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       var diffLegs = (dv.legs || []).filter(function (lg) { return !lg.agrees_with_ml; });
       html += '<p class="big">最近一张正式单（' + esc(fmtDay(dv.day)) + ' 第' + esc(dv.ticket) + '张）：两条腿里有 ' + diffLegs.length + ' 条不是该场最可能的一边' + (dv.joint_ticket_p != null && dv.joint_ml_p != null ? '；按平博的看法，这张票两腿一起中的机会大约' + Math.round(dv.joint_ticket_p * 100) + '%，如果两场都选最可能，大约' + Math.round(dv.joint_ml_p * 100) + '%' : '') + '。</p>';
       (dv.legs || []).forEach(function (lg) {
-        html += '<div class="row"><span>' + esc(lg.no + " " + lg.pick) + '</span><span>' + legWord(lg) + '</span></div>';
+        html += '<div class="row pk95-dev"><span>' + esc(lg.no + " " + lg.pick) + '</span><span>' + legWord(lg) + '</span></div>';
       });
       html += '<p class="muted">「差不多」「差一截」「差得比较多」按这条腿与该场最可能一边在平博看来的机会差距来分：差距很小、中等、较大。</p>';
     } else html += '<p>这张正式单的偏离算不出来。</p>';
