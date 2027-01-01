@@ -9566,26 +9566,6 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   var plainCache = {};
   var plainIndex = null;
   function fmtDay2(d) { return fmtDay(d); }
-  function mathBlock(doc, c) {
-    var M = doc && doc.math_display;
-    if (!M || !c || (c.kind && c.kind !== 'formal')) return '';
-    var ms = (doc && doc.matches) || {};
-    var legs = ((c.numbers || {}).legs) || [];
-    var h = '<div class="pk97-math"><div class="no" style="color:#D8B476;font-size:13.5px;font-weight:600">数学对照（只展示，不改票）</div>';
-    legs.forEach(function (l) {
-      var m = ms[l.no];
-      if (m && m.entropy_label) h += '<p>' + esc(l.no + ' ' + (m.home || '') + ' vs ' + (m.away || '')) + '：平博看法' + esc(m.entropy_label) + '（分散度 ' + esc(Number(m.entropy).toFixed(2)) + '）</p>';
-    });
-    h += '<p class="muted">' + esc(M.entropy_rule || '') + '</p>';
-    var D = M.deviation || {};
-    if (D.single) h += '<p>' + esc(D.single) + '</p>';
-    if (D.two_leg) h += '<p>' + esc(D.two_leg) + '</p>';
-    if (D.formal_stack_text) h += '<p><b>' + esc(D.formal_stack_text) + '</b></p>';
-    (M.ranking || []).forEach(function (t) { h += '<p>' + esc(t) + '</p>'; });
-    (M.similar || []).forEach(function (t) { h += '<p>' + esc(t) + '</p>'; });
-    if (M.similar_rule) h += '<p class="muted">' + esc(M.similar_rule) + '</p>';
-    return h + '</div>';
-  }
   function agreeMarks(c) {
     if (!c || (c.kind && c.kind !== 'formal')) return '';
     var legs = ((c.numbers || {}).legs) || [];
