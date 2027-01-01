@@ -1,9 +1,9 @@
 {
  "v": 1,
- "writer": "box",
- "run_at_bj": "2027-01-01 16:37:33",
- "latest_tick": "tick:20270101:1636",
- "latest_ts_bj": "2027-01-01 16:36:02",
- "n_frames": 169,
- "scores_updated_at_bj": "2027-01-01 16:37:14"
+ "writer": "actions",
+ "run_at_bj": "2027-01-01 17:36:49",
+ "latest_tick": "tick:20270101:1736",
+ "latest_ts_bj": "2027-01-01 17:36:02",
+ "n_frames": 197,
+ "scores_updated_at_bj": "2027-01-01 17:36:43"
 }
