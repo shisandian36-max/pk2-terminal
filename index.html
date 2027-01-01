@@ -9832,7 +9832,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   // Fetch JSON with same-origin first, then jsDelivr fallback (China-friendly)
   var CDN = "https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/";
   function fetchJson(rel) {
-    var q = rel + "?_=" + Math.floor(Date.now() / 60000);
+    var q = rel + "?_=" + (rel === "data/display/formal_today.json" ? Date.now() : Math.floor(Date.now() / 60000));
     return fetch(q, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().then(function (j) { return { data: j, src: "同源" }; }); })
       .catch(function () {
@@ -9907,36 +9907,41 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
 
   function formalCardHtml(f) {
-    if (!f || !f.legs || !f.legs.length) {
-      return '<div class="pk99-card formal"><div class="pk99-card-head"><span class="pk99-kicker">今日正式单</span><span class="pk99-badge">暂未出票</span></div>' +
-        '<p class="pk99-honest">今天（' + esc(store.todayIso) + '）目前没有满足锁定门槛的正式单记录。</p></div>';
+    if (!f || f.date !== store.todayIso || !f.legs || !f.legs.length || f.status === "waiting" || f.status === "no_ticket") {
+      var ef = f && f.date === store.todayIso ? f : null;
+      var elabel = ef && ef.status === "no_ticket" ? "今日未出票" : "暂未出票";
+      var emsg = ef && ef.message ? ef.message : (store.todayIso + " 暂未读取到今日正式单，等待当日交付。");
+      return '<div class="pk99-card formal" id="pk99-no-ticket"><div class="pk99-card-head"><span class="pk99-kicker">今日正式单 · ' + esc(store.todayIso) + '</span><span class="pk99-badge">' + elabel + '</span></div>' +
+        '<p class="pk99-honest">' + esc(emsg) + '</p><p class="pk99-honest">没有正式单时，不显示蒙特卡洛模拟。</p></div>';
     }
     var legsHtml = f.legs.map(function (lg, idx) {
       var title = "腿" + (idx + 1) + " · " + lg.no + " " + (lg.home || "") + (lg.away ? " vs " + lg.away : "") +
         (lg.league ? "（" + lg.league + "）" : "") + " · " + lg.pick + (lg.O != null ? " @" + lg.O : "");
       var mlTag = '<span class="pk99-tag ' + (lg.matches_ml ? 'yes' : 'diff') + '">最可能：' +
-        (lg.matches_ml ? '一致（' + esc(lg.ml) + '）' : '不一致（该场最可能为「' + esc(lg.ml || '未知') + '」）') + '</span>';
+        (!lg.ml ? '暂无记录' : lg.matches_ml ? '一致（' + esc(lg.ml) + '）' : '不一致（该场最可能为「' + esc(lg.ml) + '」）') + '</span>';
       var hvTag = '<span class="pk99-tag ' + (lg.matches_hv ? 'yes' : 'diff') + '">最划算：' +
-        (lg.matches_hv ? '一致（' + esc(lg.hv) + '）' : '不一致（该场最划算为「' + esc(lg.hv || '未知') + '」' + (lg.hv_O ? ' @' + lg.hv_O : '') + '）') + '</span>';
+        (!lg.hv ? '暂无记录' : lg.matches_hv ? '一致（' + esc(lg.hv) + '）' : '不一致（该场最划算为「' + esc(lg.hv) + '」' + (lg.hv_O ? ' @' + lg.hv_O : '') + '）') + '</span>';
       return '<div class="pk99-leg"><div class="pk99-leg-title">' + esc(title) + '</div><div class="pk99-leg-tags">' + mlTag + hvTag + '</div></div>';
     }).join("");
 
-    var whyLine = "它是今天全部 " + esc(f.pool_n || "合法") + " 组可买二串一里按锁定规则排第一的一张，比第二名高出 " + Number(f.gap_pO || 0).toFixed(4) + "。";
-    var honestLine = "相对其他组合，它是这批里相对不差的一张，但体彩合赔仍低于平博，不能当成能稳赢的单子。";
-    var devigLine = f.proportional_rank ? ("换另一种常见的折算方式去掉平博抽水后，这张票会落到第 " + esc(f.proportional_rank) + " 位。") : "";
+    var whyLine = selectionText(f);
+    var honestLine = Number(f.pO) < 1
+      ? "相对其他组合，它是这批里相对不差的一张，但体彩合赔仍低于平博，不能当成能稳赢的单子。"
+      : "这是按已有规则记录的纸面正式单，排名不代表这张票一定会中。";
+    var devigLine = proportionalText(f);
 
     var mathBody =
       "合赔：" + Number(f.combined_O || 0).toFixed(4) +
       " ｜ 联合平博概率：" + (Number(f.joint_p || 0) * 100).toFixed(2) + "%" +
       " ｜ 乘积：" + Number(f.pO || 0).toFixed(4) + "<br>" +
-      "候选池：" + esc(f.pool_n || "—") + " 组（排名 1/" + esc(f.pool_n || "—") + "，中位数 " + Number(f.pool_median || 0).toFixed(4) + "）<br>" +
+      "候选池：" + esc(f.pool_n || "—") + " 组（排名 " + esc(f.rank || "—") + "/" + esc(f.pool_n || "—") + "，中位数 " + Number(f.pool_median || 0).toFixed(4) + "）<br>" +
       "第二名：" + esc(f.rank2_text || "—") + "（" + Number(f.rank2_pO || 0).toFixed(4) + "，差值 +" + Number(f.gap_pO || 0).toFixed(4) + "）<br>" +
       "另一折算第一：" + esc(f.proportional_rank1_text || "—") + "（" + Number(f.proportional_rank1_pO || 0).toFixed(4) + "，本票排第 " + esc(f.proportional_rank || "—") + "）<br>" +
-      "纸面注码：¥" + esc(f.paper_stake || 12) + "（实买暂停，仅展示不改出票）";
+      "纸面注码：" + (f.paper_stake != null ? "¥" + esc(f.paper_stake) : "未记录") + "（实买暂停，仅展示不改出票）";
 
     return '<div class="pk99-card formal" id="pk99-formal-card">' +
       '<div class="pk99-card-head"><span class="pk99-kicker">今日正式单 · ' + esc(f.date || store.todayIso) + '</span>' +
-      '<span class="pk99-badge">纸面 ¥' + esc(f.paper_stake || 12) + ' · 实买暂停</span></div>' +
+      '<span class="pk99-badge">纸面 ' + (f.paper_stake != null ? '¥' + esc(f.paper_stake) : '注码未记录') + (f.real_buying_paused === false ? '' : ' · 实买暂停') + '</span></div>' +
       '<div class="pk99-legs">' + legsHtml + '</div>' +
       '<p class="pk99-why">' + esc(whyLine) + '</p>' +
       '<p class="pk99-honest">' + esc(honestLine) + '</p>' +
@@ -9945,10 +9950,33 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     '</div>';
   }
 
+  function selectionText(f) {
+    if (!f.rank || !f.pool_n) return "这是今天已记录的正式单，候选组合的排名数据暂时不全。";
+    var lead = "它是今天全部 " + f.pool_n + " 组可买二串一里按锁定规则排第" + (f.rank === 1 ? "一" : f.rank) + "的一张";
+    if (f.gap_pO == null) return lead + "，没有第二名可比较。";
+    if (f.rank === 1) {
+      if (Number(f.gap_pO) === 0) return lead + "，与第二名并列或差距小于显示精度。";
+      return lead + "，比第二名高出 " + Number(f.gap_pO).toFixed(4) + "。";
+    }
+    return lead + "，比第二名低 " + Math.abs(Number(f.gap_pO)).toFixed(4) + "。";
+  }
+  function proportionalText(f) {
+    if (!f.proportional_rank) return "另一种折算方式的排名暂时无法计算。";
+    return "换另一种常见的折算方式去掉平博抽水后，这张票" + (f.proportional_rank === 1 ? "仍排第 1 位。" : "排第 " + f.proportional_rank + " 位。");
+  }
+
   function mcCardHtml(f) {
-    if (!f || !f.joint_p || !f.combined_O) return "";
-    if (!store.mc) {
-      store.mc = runMonteCarlo(Number(f.joint_p), Number(f.combined_O), Number(f.paper_stake || 12), 30, 10000, Number(f.day || 20270101));
+    if (!f || (f.date && f.date !== store.todayIso) || !f.legs || !f.legs.length || !f.joint_p || !f.combined_O || !f.paper_stake) return "";
+    var input = f.monte_carlo || {};
+    var mp = Number(input.joint_p != null ? input.joint_p : f.joint_p);
+    var mo = Number(input.combined_O != null ? input.combined_O : f.combined_O);
+    var ms = Number(input.paper_stake != null ? input.paper_stake : f.paper_stake);
+    var horizon = Number(input.horizon || 30), runs = Number(input.runs || 10000);
+    var seed = Number(input.seed || f.day || store.todayDay);
+    var mcKey = [f.date || store.todayIso, mp, mo, ms, horizon, runs, seed].join("|");
+    if (!store.mc || store.mcKey !== mcKey) {
+      store.mc = runMonteCarlo(mp, mo, ms, horizon, runs, seed);
+      store.mcKey = mcKey;
     }
     var m = store.mc;
     var medTxt = (m.median >= 0 ? "+¥" : "-¥") + Math.abs(m.median).toFixed(1);
@@ -9963,6 +9991,16 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       '</div>' +
       '<p class="pk99-mc-note">说明：这里假设连续 30 张都和今天这张一模一样、且每次结果彼此独立，属于偏乐观的简化推演（10% 较差情况 ' + (m.p10 >= 0 ? '+¥' : '-¥') + Math.abs(m.p10).toFixed(0) + '，90% 较好情况 ' + (m.p90 >= 0 ? '+¥' : '-¥') + Math.abs(m.p90).toFixed(0) + '），仅供直观感受波动，不改出票。</p>' +
     '</div>';
+  }
+
+  function allFormalCards(f) {
+    var h = formalCardHtml(f);
+    if (f && f.date === store.todayIso && f.additional_tickets) {
+      f.additional_tickets.forEach(function (t) {
+        h += formalCardHtml(Object.assign({}, t, {date:f.date, day:f.day})).replace(' id="pk99-formal-card"', '');
+      });
+    }
+    return h;
   }
 
   function todayMatchesHtml(plainDoc) {
@@ -9995,7 +10033,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     // Update top status pills with real state (never "初始化中" / "数据源核验中")
     var hasToday = !!(
       (store.plainDoc && store.plainDoc.matches && Object.keys(store.plainDoc.matches).length) ||
-      (store.formalDoc && store.formalDoc.date === store.todayIso) ||
+      (store.formalDoc && store.formalDoc.date === store.todayIso && store.formalDoc.status !== "waiting") ||
       (store.fallbackDoc && store.fallbackDoc.date === store.todayIso && (store.fallbackDoc.matches || []).length)
     );
     var statusText = !store.loaded
@@ -10016,11 +10054,12 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     if (!store.loaded) {
       html += '<div class="pk99-empty"><h3>正在读取今日比赛与正式单…</h3><p>北京时间 ' + esc(store.todayIso) + '</p></div>';
     } else if (!hasToday) {
+      html += formalCardHtml(store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null);
       html += '<div class="pk99-empty"><h3>今日暂无数据 / 等待开售</h3>' +
         '<p>北京时间 ' + esc(store.todayIso) + ' 的体彩场次与平博盘口尚未到达。<br>开售后首页会自动刷新，不会用旧日比赛冒充今天。</p>' +
         '<button class="btn btn-gold" type="button" data-jump="archive">查看历史 / 归档 →</button></div>';
     } else {
-      html += formalCardHtml(store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null);
+      html += allFormalCards(store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null);
       if (store.formalDoc && store.formalDoc.date === store.todayIso) {
         html += mcCardHtml(store.formalDoc);
       }
@@ -10038,8 +10077,9 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       '</div>';
     html += '</div>';
 
-    if (!dash.querySelector(".pk99-wrap") || dash.dataset.pk99Sig !== html.length + ":" + statusText) {
+    if (!dash.querySelector(".pk99-wrap") || store.lastHomeHtml !== html) {
       dash.innerHTML = html;
+      store.lastHomeHtml = html;
       dash.dataset.pk99Sig = html.length + ":" + statusText;
     }
   }
@@ -10068,7 +10108,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   // Update ticket view with today's formal card + Monte Carlo as well
   function enhanceTicketView() {
     var tv = $("view-ticket");
-    if (!tv || !store.formalDoc || store.formalDoc.date !== store.todayIso) return;
+    if (!tv || !store.loaded) return;
     var host = $("pk99-ticket-modern");
     if (!host) {
       host = document.createElement("div");
@@ -10079,13 +10119,15 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       if (sh && sh.nextSibling) tv.insertBefore(host, sh.nextSibling);
       else tv.prepend(host);
     }
-    host.innerHTML = formalCardHtml(store.formalDoc) + mcCardHtml(store.formalDoc);
+    var current = store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null;
+    var ticketHtml = allFormalCards(current) + (current ? mcCardHtml(current) : '');
+    if (host._pk99Html !== ticketHtml) { host.innerHTML = ticketHtml; host._pk99Html = ticketHtml; }
   }
 
   // Broadened Q&A: plain language first, then numbers; covers all 5 required topics
   function pk99Answer(q) {
     var t = String(q || "").trim();
-    var f = store.formalDoc && store.formalDoc.date === store.todayIso ? store.formalDoc : null;
+    var f = store.formalDoc && store.formalDoc.date === store.todayIso && store.formalDoc.legs && store.formalDoc.legs.length ? store.formalDoc : null;
     var plain = store.plainDoc;
     var ms = (plain && plain.matches) || {};
     var nos = Object.keys(ms).sort();
@@ -10102,7 +10144,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     // 1. Monte Carlo question
     if (/蒙特卡洛|模拟|连黑|亏损概率|中位数/.test(t)) {
       if (!f) return card("蒙特卡洛模拟", "今天暂时没有正式单，因此没有可模拟的正式单数据。", ["等今日正式单生成后，这里会按平博概率跑 10,000 次 30 张模拟。"], "");
-      if (!store.mc) store.mc = runMonteCarlo(Number(f.joint_p), Number(f.combined_O), Number(f.paper_stake || 12), 30, 10000, Number(f.day || 20270101));
+      if (!f.joint_p || !f.combined_O || !f.paper_stake) return card("蒙特卡洛模拟", "这张正式单缺少模拟所需的数据。", ["暂不进行模拟。"], "");
+      mcCardHtml(f);
       var m = store.mc;
       var medTxt = (m.median >= 0 ? "赚 " : "亏 ") + Math.abs(m.median).toFixed(1) + " 元";
       return card("蒙特卡洛模拟",
@@ -10138,11 +10181,11 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     if (/正式单.*为什么|为什么.*正式单|为什么.*这张|正式单.*好在哪|正式单.*优越|正式单.*排/.test(t)) {
       if (!f) return card("今日正式单", "今天暂时没有正式单。", ["当前未产生正式单记录。"], "");
       return card("今日正式单为什么是这张",
-        "它是今天全部 " + f.pool_n + " 组可买二串一里按锁定规则排第一的一张，比第二名高出 " + Number(f.gap_pO).toFixed(4) + "。",
+        esc(selectionText(f)),
         [
           "<b>相对位置：</b>在今天这批报价里，它是相对不差的一张；但整体合赔仍低于平博，不能读成能稳赢。",
           "<b>两腿特点：</b>" + f.legs.map(function (lg) { return esc(lg.no + "「" + lg.pick + "」@" + lg.O) + "（该场最可能，非最划算）"; }).join("；") + "。",
-          "<b>折算敏感度：</b>必须如实说明，换另一种常见的折算方式去掉平博抽水后，这张票会落到第 " + f.proportional_rank + " 位，说明前几名咬得很紧。"
+          "<b>折算敏感度：</b>" + esc(proportionalText(f))
         ],
         "本票：" + Number(f.pO).toFixed(4) + "（合赔 " + Number(f.combined_O).toFixed(4) + "，联合概率 " + (Number(f.joint_p) * 100).toFixed(2) + "%）<br>" +
         "第二名：" + esc(f.rank2_text) + "（" + Number(f.rank2_pO).toFixed(4) + "，差值 +" + Number(f.gap_pO).toFixed(4) + "）<br>" +
@@ -10292,19 +10335,33 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
 
   // Initial fast parallel fetch of today's data (0ms delay!)
+  var todayLoading = false;
   function loadTodayFast() {
+    if (todayLoading) return;
+    todayLoading = true;
+    if (store.todayIso !== bjDateIso()) {
+      store.todayIso = bjDateIso();
+      store.todayDay = bjCompact();
+      store.plainDoc = null; store.formalDoc = null; store.fallbackDoc = null; store.mc = null;
+      store.srcLabel = ""; store.updatedAt = "";
+      renderCleanHome();
+      enhanceTicketView();
+    }
     var day = store.todayDay;
     Promise.all([
       fetchJson("data/plain/" + day + ".json").catch(function () { return null; }),
       fetchJson("data/display/formal_today.json").catch(function () { return null; }),
       fetchJson("data/fallback/" + day + ".json").catch(function () { return null; })
     ]).then(function (res) {
+      todayLoading = false;
+      if (day !== bjCompact()) { loadTodayFast(); return; }
       var pRes = res[0], fRes = res[1], fbRes = res[2];
-      store.plainDoc = pRes ? pRes.data : null;
-      store.formalDoc = fRes ? fRes.data : null;
-      store.fallbackDoc = fbRes ? fbRes.data : null;
-      store.srcLabel = (pRes && pRes.src) || (fRes && fRes.src) || (fbRes && fbRes.src) || "";
-      store.updatedAt = (store.plainDoc && store.plainDoc.generated_at_bj) || (store.formalDoc && store.formalDoc.generated_at_bj) || (store.fallbackDoc && store.fallbackDoc.generated_at_bj) || "";
+      store.plainDoc = pRes && String(pRes.data.day || pRes.data.date || "").replace(/-/g, "") === day ? pRes.data : null;
+      store.formalDoc = fRes && fRes.data.date === store.todayIso ? fRes.data : null;
+      store.fallbackDoc = fbRes && fbRes.data.date === store.todayIso ? fbRes.data : null;
+      if (!store.formalDoc) store.mc = null;
+      store.srcLabel = (store.plainDoc && pRes.src) || (store.formalDoc && store.formalDoc.status !== "waiting" && fRes.src) || (store.fallbackDoc && fbRes.src) || "";
+      store.updatedAt = (store.plainDoc && store.plainDoc.generated_at_bj) || (store.formalDoc && store.formalDoc.status !== "waiting" && store.formalDoc.generated_at_bj) || (store.fallbackDoc && store.fallbackDoc.generated_at_bj) || "";
       store.loaded = true;
       // If STATE.data is still stale (e.g., 2026-12-28 bootstrap) and we have today's fallback, upgrade STATE.data immediately!
       if (store.fallbackDoc && store.fallbackDoc.date === store.todayIso && typeof STATE !== "undefined") {
@@ -10321,6 +10378,10 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       injectAskChips();
     });
   }
+
+  setInterval(function () { if (!document.hidden) loadTodayFast(); }, 120000);
+  setInterval(function () { if (store.todayIso !== bjDateIso()) loadTodayFast(); }, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadTodayFast(); });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { renderCleanHome(); organizeArchive(); injectAskChips(); loadTodayFast(); });
