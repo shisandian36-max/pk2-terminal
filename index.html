@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<script id="pk101-early">/* PK-101: remember requested racer hash before later routers rewrite unknown hashes to home */
+try{var _h=(location.hash||'').replace('#','');if(_h==='racerboard'||/^racer-[a-z0-9_]+$/.test(_h))window.__pk101Hash=_h;}catch(e){}
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PK2 · 竞彩实验终端 V2</title>
@@ -10720,6 +10723,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   } else {
     renderCleanHome(); organizeArchive(); injectAskChips(); loadTodayFast();
   }
+  try { window.renderCleanHome = renderCleanHome; window.organizeArchive = organizeArchive; window.enhanceTicketView = enhanceTicketView; window.injectAskChips = injectAskChips; } catch (e) {}
 })();
 </script>
 <script>
@@ -10750,6 +10754,330 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
+
 </script>
+<style id="pk101-style">
+#view-racerboard, #view-racer { color: #ECE6DA; }
+.pr-wrap { display: flex; flex-direction: column; gap: 14px; padding: 4px 0 20px; }
+.pr-head { display: flex; align-items: center; gap: 10px; }
+.pr-back { appearance: none; border: 1px solid rgba(216,180,118,.28); background: rgba(216,180,118,.06); color: #D8B476; border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit; }
+.pr-kicker { font-size: 10.5px; letter-spacing: .18em; color: #A89878; text-transform: uppercase; }
+.pr-title { font-family: "Songti SC", "Noto Serif SC", "STSong", serif; font-size: 22px; font-weight: 700; letter-spacing: .02em; margin-top: 2px; }
+.pr-sub { font-size: 12px; color: #9C9486; margin-top: 3px; line-height: 1.6; }
+.pr-card { background: linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); border: 1px solid rgba(216,180,118,.16); border-radius: 16px; padding: 14px; }
+.pr-sec { font-size: 12px; letter-spacing: .12em; color: #C9B48A; margin: 2px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+.pr-row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 11px 4px; border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; }
+.pr-row:last-child { border-bottom: 0; }
+.pr-rank { font-family: "Songti SC", "STSong", serif; font-size: 18px; color: #8E8678; text-align: center; }
+.pr-rank.top { color: #D8B476; }
+.pr-name { font-size: 15px; font-weight: 700; color: #F3EEE3; }
+.pr-name small { display: block; font-weight: 400; font-size: 11px; color: #8E8678; margin-top: 2px; }
+.pr-metrics { display: flex; gap: 6px 14px; margin-top: 6px; flex-wrap: wrap; }
+.pr-m { white-space: nowrap; }
+.pr-m { font-size: 11px; color: #8E8678; }
+.pr-m b { display: block; font-size: 13.5px; color: #ECE6DA; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 1px; }
+.pr-pnl { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.pr-pnl small { display: block; font-size: 10.5px; color: #8E8678; font-weight: 400; margin-top: 2px; }
+.pos { color: #E07A6A !important; }
+.neg { color: #6FB58A !important; }
+.pr-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+.pr-big { font-family: "Songti SC", "STSong", serif; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.pr-lbl { font-size: 11px; color: #9C9486; margin-bottom: 4px; }
+.pr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.pr-cell { background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.05); border-radius: 12px; padding: 9px 8px; }
+.pr-cell b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.pr-cell span { font-size: 10.5px; color: #9C9486; }
+.pr-chart { width: 100%; height: auto; display: block; }
+.pr-days { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-day { font-size: 11px; border-radius: 8px; padding: 5px 7px; border: 1px solid rgba(255,255,255,.08); color: #B8B0A2; background: rgba(255,255,255,.02); min-width: 54px; text-align: center; }
+.pr-day b { display: block; font-size: 11.5px; color: #ECE6DA; font-weight: 600; }
+.pr-day.issued { border-color: rgba(216,180,118,.5); background: rgba(216,180,118,.10); }
+.pr-day.partial { border-style: dashed; }
+.pr-day.missing { color: #C9A36A; }
+.pr-ticket { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.pr-ticket:last-child { border-bottom: 0; }
+.pr-t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pr-t-date { font-size: 12px; color: #C9B48A; font-variant-numeric: tabular-nums; }
+.pr-t-legs { margin-top: 5px; display: flex; flex-direction: column; gap: 3px; }
+.pr-leg { font-size: 13px; line-height: 1.5; display: flex; justify-content: space-between; gap: 8px; }
+.pr-leg .sc { color: #9C9486; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-t-bot { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 11.5px; color: #9C9486; font-variant-numeric: tabular-nums; }
+.pr-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+.pr-badge.hit { color: #F0A296; border-color: rgba(224,122,106,.45); }
+.pr-badge.miss { color: #8FCBA5; border-color: rgba(111,181,138,.4); }
+.pr-badge.pend { color: #D8B476; border-color: rgba(216,180,118,.4); }
+.pr-mathbtn { appearance: none; border: 1px solid rgba(255,255,255,.12); background: transparent; color: #B8B0A2; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; font-family: inherit; }
+.pr-math { display: none; margin-top: 10px; font-size: 12px; line-height: 1.75; color: #B8B0A2; }
+.pr-math.on { display: block; }
+.pr-note { font-size: 11.5px; line-height: 1.7; color: #8E8678; }
+.pr-entry { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pr-side { opacity: .85; }
+.pr-o6r { display: grid; grid-template-columns: 58px 1fr 62px; gap: 2px 8px; padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 11.5px; color: #B8B0A2; cursor: pointer; font-variant-numeric: tabular-nums; }
+.pr-o6r b { grid-row: span 2; align-self: center; font-size: 14px; color: #F3EEE3; }
+.pr-o6r span:nth-child(3) { text-align: right; font-weight: 700; font-size: 13px; }
+.pr-o6r span:nth-child(5) { text-align: right; }
+.pr-flag { font-size: 10.5px; color: #D8B476; border: 1px dashed rgba(216,180,118,.5); border-radius: 999px; padding: 1px 6px; margin-left: 6px; }
+.pr-rnote { font-size: 12px; line-height: 1.7; color: #C8BBA6; padding: 8px 10px; border-left: 2px solid rgba(216,180,118,.55); background: rgba(216,180,118,.05); border-radius: 0 8px 8px 0; margin-top: 8px; }
+</style>
+<script id="pk101-racers">
+/* PK-101: per-racer paper track record pages. Display only; reads data/display/racers.json. */
+(function () {
+  var DATA = null, LOADING = null, CUR = null;
+  var MINE = { racerboard: 1 };
+  function isMine(h) { return h === 'racerboard' || /^racer-[a-z0-9_]+$/.test(h || ''); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(x, sign) { if (x == null) return '—'; var v = Number(x); return (sign && v > 0 ? '+' : '') + v.toFixed(2); }
+  function pct(x) { return x == null ? '—' : (x * 100).toFixed(1) + '%'; }
+  function cls(x) { return x == null ? '' : (x > 0 ? 'pos' : (x < 0 ? 'neg' : '')); }
+  function md(d) { return d ? d.slice(5) : ''; }
+  function load() {
+    if (DATA) return Promise.resolve(DATA);
+    if (LOADING) return LOADING;
+    var urls = ['data/display/racers.json?_=' + Date.now(), 'https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/display/racers.json'];
+    LOADING = (function next(i) {
+      if (i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return next(i + 1); });
+    })(0).then(function (d) { DATA = d; LOADING = null; return d; });
+    return LOADING;
+  }
+  function ensure() {
+    var app = document.querySelector('.app') || document.body;
+    ['racerboard', 'racer'].forEach(function (id) {
+      if (!document.getElementById('view-' + id)) {
+        var s = document.createElement('section'); s.id = 'view-' + id; s.className = 'view';
+        s.innerHTML = '<div class="pr-wrap"><p class="pr-note">战绩读取中…</p></div>';
+        app.appendChild(s);
+      }
+    });
+  }
+  function show(h) {
+    ensure();
+    var view = h === 'racerboard' ? 'racerboard' : 'racer';
+    CUR = h;
+    if (window.STATE) STATE.view = view;
+    document.querySelectorAll('.view').forEach(function (el) { el.classList.toggle('active', el.id === 'view-' + view); });
+    document.querySelectorAll('.nav-tab, .bnav-btn').forEach(function (el) { el.classList.remove('active'); });
+    document.body.classList.add('subpage');
+    if (location.hash !== '#' + h) history.replaceState(null, '', '#' + h);
+    window.scrollTo({ top: 0 });
+    var host = document.querySelector('#view-' + view + ' .pr-wrap');
+    load().then(function (d) {
+      if (CUR !== h) return;
+      if (!d) { host.innerHTML = '<div class="pr-card"><p class="pr-note">战绩数据暂时读取不到，请稍后刷新。</p></div>'; return; }
+      host.innerHTML = h === 'racerboard' ? boardHtml(d) : detailHtml(d, h.slice(6));
+    });
+  }
+  function spct(x) { return x == null ? '—' : (x > 0 ? '+' : '') + pct(x); }
+  var OLD6_MAP = { 'Theo Angelopoulos': 'old_angelopoulos', 'Michel Foucault': 'old_foucault', 'Pierre Bourdieu': 'old_bourdieu', 'Cai Qi': 'old_caiqi', 'Shinzo Abe': 'old_abe', 'Gregg Popovich': 'old_popovich', '安哲': 'old_angelopoulos', '福柯': 'old_foucault', '布尔迪厄': 'old_bourdieu', '蔡奇': 'old_caiqi', '安倍晋三': 'old_abe', '波波维奇': 'old_popovich' };
+  function old6List(old) {
+    if (!old.length) return '';
+    var h = '<div class="pr-o6">';
+    old.slice().sort(function (a, b) { return b.stats.pnl - a.stats.pnl; }).forEach(function (r) {
+      var s = r.stats;
+      h += '<div class="pr-o6r" data-pr-go="racer-' + r.id + '"><b>' + esc(r.name) + '</b><span>' + s.tickets + ' 张 · 胜率 ' + (s.settled ? pct(s.hit_rate) : '—') + '</span><span class="' + cls(s.pnl) + '">' + money(s.pnl, true) + '</span><span>回报 ' + spct(s.roi) + '</span><span>起始比 ' + spct(s.bankroll_return) + '</span></div>';
+    });
+    return h + '<p class="pr-note" style="margin-top:6px">回报 = 累计盈亏 ÷ 已结算注码；起始比 = 累计盈亏 ÷ 起始资金 400。</p></div>';
+  }
+  function fixOld6(d) {
+    // archived table used ROI = P&L / starting bankroll; show ROI = P&L / settled stake, with the bankroll figure separately labelled
+    if (!d) return;
+    var tb = document.getElementById('old6-tbody'); if (!tb) return;
+    var tbl = tb.closest('table');
+    var ths = tbl ? tbl.querySelectorAll('thead th') : [];
+    if (ths.length >= 6) ths[5].innerHTML = '回报率<small style="display:block;font-weight:400;opacity:.7">相对起始资金</small>';
+    Array.prototype.forEach.call(tb.querySelectorAll('tr'), function (tr) {
+      var tds = tr.children; if (tds.length < 6) return;
+      var nm = (tds[0].textContent || '').trim();
+      var id = OLD6_MAP[nm]; var r = id && byId(d, id);
+      if (!r) return;
+      var s = r.stats;
+      if (tds[5].getAttribute('data-pk101') === '1') return;
+      tds[5].setAttribute('data-pk101', '1');
+      tds[5].innerHTML = '<span class="' + cls(s.roi) + '">' + spct(s.roi) + '</span><small style="display:block;opacity:.75" class="' + cls(s.bankroll_return) + '">' + spct(s.bankroll_return) + '</small>';
+    });
+    var card = tbl ? tbl.closest('.card') : null;
+    if (card && !card.querySelector('.pk101-old6-note')) {
+      var p = document.createElement('p'); p.className = 'pr-note pk101-old6-note'; p.style.marginTop = '8px';
+      p.textContent = '回报率 = 累计盈亏 ÷ 已结算注码；下面一行「相对起始资金」= 累计盈亏 ÷ 起始资金 400（归档时原来的 ROI 用的是这个口径）。上方「赛车历史战绩」里点车名可看逐票记录。';
+      tbl.parentNode.parentNode.insertBefore(p, tbl.parentNode.nextSibling);
+    }
+  }
+  function byId(d, id) { return (d.racers || []).find(function (r) { return r.id === id; }); }
+  function hitText(s) { return s.settled ? (s.hits + '/' + s.settled + ' · ' + pct(s.hit_rate)) : '暂无已结算票'; }
+  function boardGroup(list, title, sub) {
+    var sorted = list.slice().sort(function (a, b) { return (b.stats.pnl - a.stats.pnl) || (b.stats.tickets - a.stats.tickets); });
+    var h = '<div class="pr-card"><div class="pr-sec"><span>' + title + '</span><span style="letter-spacing:0;color:#8E8678">' + sub + '</span></div>';
+    sorted.forEach(function (r, i) {
+      var s = r.stats;
+      h += '<div class="pr-row" data-pr-go="racer-' + r.id + '">' +
+        '<div class="pr-rank' + (i === 0 && s.settled ? ' top' : '') + '">' + (i + 1) + '</div>' +
+        '<div><div class="pr-name">' + esc(r.name) + (r.id === 'wc_villeneuve_hc' ? ' <span class="pr-badge pend">外卡</span>' : '') + '<small>' + esc(r.role) + ' · ' + md(r.start_date) + ' 起' + (r.end_date ? ' · ' + md(r.end_date) + ' 归档' : '') + '</small></div>' +
+        '<div class="pr-metrics"><div class="pr-m">胜率<b>' + (s.settled ? pct(s.hit_rate) : '—') + '</b></div>' +
+        '<div class="pr-m">票数<b>' + s.tickets + (s.pending ? '（' + s.pending + ' 待开奖）' : '') + '</b></div>' +
+        '<div class="pr-m">回报率<b class="' + cls(s.roi) + '">' + spct(s.roi) + '</b></div>' +
+        '<div class="pr-m">相对起始<b class="' + cls(s.bankroll_return) + '">' + spct(s.bankroll_return) + '</b></div></div></div>' +
+        '<div class="pr-pnl ' + cls(s.pnl) + '">' + (s.settled ? money(s.pnl, true) : '—') + '<small>累计盈亏</small></div></div>';
+    });
+    return h + '</div>';
+  }
+  function boardHtml(d) {
+    var cur = d.racers.filter(function (r) { return r.group === 'current'; });
+    var old = d.racers.filter(function (r) { return r.group === 'archived'; });
+    return '<div class="pr-head"><button class="pr-back" type="button" data-jump="racers">‹ 赛车档案</button><div><div class="pr-kicker">PAPER RACERS · TRACK RECORD</div><div class="pr-title">赛车排行榜</div></div></div>' +
+      '<p class="pr-sub">按累计盈亏排序。胜率 = 已结算票中命中的比例；回报率 = 累计盈亏 ÷ 已结算注码；相对起始资金 = 累计盈亏 ÷ 起始资金 400。全部为纸面记录，点任意一辆车看它的全部历史出票。</p>' +
+      boardGroup(cur, '当前赛车 · 含外卡', '12-27 起新阵容') +
+      boardGroup(old, '已归档旧车', '12-14 至 12-26') +
+      '<p class="pr-note">更新于 ' + esc(d.generated_at_bj) + '（北京时间）。各车起始纸面资金均为 400。样本很少，排名只能说明目前记录，不能说明哪辆车更强。</p>';
+  }
+  function chart(r) {
+    var pts = r.curve || [];
+    var W = 340, H = 150, L = 38, R = 10, T = 12, B = 24;
+    var vals = pts.map(function (p) { return p.bankroll; });
+    var mn = Math.min.apply(null, vals.concat([r.stats.start_bankroll])), mx = Math.max.apply(null, vals.concat([r.stats.start_bankroll]));
+    if (mx - mn < 20) { mx += 10; mn -= 10; }
+    var pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+    var n = pts.length;
+    var x = function (i) { return n <= 1 ? L : L + (W - L - R) * i / (n - 1); };
+    var y = function (v) { return T + (H - T - B) * (1 - (v - mn) / (mx - mn)); };
+    var path = pts.map(function (p, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.bankroll).toFixed(1); }).join(' ');
+    var area = n > 1 ? path + ' L' + x(n - 1).toFixed(1) + ' ' + (H - B) + ' L' + x(0).toFixed(1) + ' ' + (H - B) + ' Z' : '';
+    var base = y(r.stats.start_bankroll);
+    var dots = pts.map(function (p, i) { return i ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.bankroll).toFixed(1) + '" r="2.6" fill="' + (p.label === '命中' ? '#E07A6A' : '#6FB58A') + '"/>' : ''; }).join('');
+    var xl = '';
+    if (n > 1) {
+      xl = '<text x="' + x(1) + '" y="' + (H - 7) + '" fill="#8E8678" font-size="10" text-anchor="start">' + md(pts[1].date) + '</text>' +
+           '<text x="' + x(n - 1) + '" y="' + (H - 7) + '" fill="#8E8678" font-size="10" text-anchor="end">' + md(pts[n - 1].date) + '</text>';
+    }
+    return '<svg class="pr-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="纸面资金曲线">' +
+      '<defs><linearGradient id="prGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8B476" stop-opacity=".28"/><stop offset="1" stop-color="#D8B476" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + base.toFixed(1) + '" y2="' + base.toFixed(1) + '" stroke="rgba(216,180,118,.35)" stroke-dasharray="3 4"/>' +
+      '<text x="' + (L - 5) + '" y="' + (base + 3).toFixed(1) + '" fill="#A89878" font-size="10" text-anchor="end">' + Math.round(r.stats.start_bankroll) + '</text>' +
+      '<text x="' + (L - 5) + '" y="' + (y(Math.max.apply(null, vals)) + 3).toFixed(1) + '" fill="#8E8678" font-size="10" text-anchor="end">' + Math.round(Math.max.apply(null, vals)) + '</text>' +
+      (Math.min.apply(null, vals) !== Math.max.apply(null, vals) ? '<text x="' + (L - 5) + '" y="' + (y(Math.min.apply(null, vals)) + 3).toFixed(1) + '" fill="#8E8678" font-size="10" text-anchor="end">' + Math.round(Math.min.apply(null, vals)) + '</text>' : '') +
+      (area ? '<path d="' + area + '" fill="url(#prGrad)"/>' : '') +
+      (n > 1 ? '<path d="' + path + '" fill="none" stroke="#D8B476" stroke-width="1.8" stroke-linejoin="round"/>' : '<circle cx="' + L + '" cy="' + base + '" r="3" fill="#D8B476"/>') +
+      dots + xl + '</svg>';
+  }
+  function legLine(l) {
+    var p = l.pick;
+    if (p.indexOf('让') === 0 && l.rq) p += '(' + (l.rq > 0 ? '+' : '') + l.rq + ')';
+    var mk = (l.market || '').indexOf('总进球') === 0 ? '总进球 ' : '';
+    var sc = l.score ? '<span class="sc">' + esc(l.score) + (l.hit === true ? ' 中' : (l.hit === false ? ' 未中' : '')) + '</span>' : '';
+    return '<div class="pr-leg"><span>' + esc(l.no + ' ' + (l.match || '') + ' ' + mk + p) + ' <span style="color:#C9B48A">@' + Number(l.odds) + '</span></span>' + sc + '</div>';
+  }
+  function ticketHtml(t, side) {
+    var b = t.result === '命中' ? 'hit' : (t.result === '未中' ? 'miss' : 'pend');
+    return '<div class="pr-ticket' + (side ? ' pr-side' : '') + '"><div class="pr-t-top"><span class="pr-t-date">' + esc(t.date) + ' · ' + esc(t.play) + (side ? ' · ' + esc(t.version) : '') + (t.flag ? '<span class="pr-flag">' + esc(t.flag) + '</span>' : '') + '</span><span class="pr-badge ' + b + '">' + esc(t.result) + '</span></div>' +
+      '<div class="pr-t-legs">' + t.legs.map(legLine).join('') + '</div>' +
+      '<div class="pr-t-bot"><span>赔率 ' + Number(t.odds).toFixed(2) + '</span><span>注码 ' + Number(t.stake) + '</span><span>回款 ' + (t.payout == null ? '—' : Number(t.payout).toFixed(2)) + '</span><span class="' + cls(t.pnl) + '">盈亏 ' + (t.pnl == null ? '—' : money(t.pnl, true)) + '</span></div></div>';
+  }
+  function streakText(s) {
+    if (!s.current_streak) return '—';
+    return (s.current_streak.kind === '命中' ? '连中 ' : '连败 ') + s.current_streak.n;
+  }
+  function detailHtml(d, id) {
+    var r = byId(d, id);
+    if (!r) return '<div class="pr-card"><p class="pr-note">没有这辆车的记录。</p><button class="pr-back" data-pr-go="racerboard">返回排行榜</button></div>';
+    var s = r.stats;
+    var back = r.group === 'archived' ? 'archive' : 'racerboard';
+    var h = '<div class="pr-head"><button class="pr-back" type="button" data-pr-go="' + (r.group === 'archived' ? 'racerboard' : 'racerboard') + '">‹ 排行榜</button><div><div class="pr-kicker">' + (r.group === 'archived' ? 'ARCHIVED RACER · 已归档' : 'PAPER RACER · 纸面战绩') + '</div><div class="pr-title">' + esc(r.name) + '</div></div></div>';
+    h += '<div class="pr-card"><div class="pr-sub" style="margin:0 0 10px">' + esc(r.role) + ' · ' + md(r.start_date) + ' 起' + (r.end_date ? '，' + md(r.end_date) + ' 结算后归档' : '') + '</div>' +
+      '<div class="pr-hero"><div><div class="pr-lbl">累计盈亏（纸面）</div><div class="pr-big ' + cls(s.pnl) + '">' + (s.settled ? money(s.pnl, true) : (s.tickets ? '待开奖' : '未出票')) + '</div></div>' +
+      '<div><div class="pr-lbl">当前纸面资金</div><div class="pr-big">' + Number(s.bankroll).toFixed(2) + '</div></div></div>' +
+      '<div class="pr-grid">' +
+      '<div class="pr-cell"><span>胜率</span><b>' + (s.settled ? pct(s.hit_rate) : '—') + '</b></div>' +
+      '<div class="pr-cell"><span>命中 / 已结算</span><b>' + s.hits + ' / ' + s.settled + '</b></div>' +
+      '<div class="pr-cell"><span>回报率</span><b class="' + cls(s.roi) + '">' + spct(s.roi) + '</b></div>' +
+      '<div class="pr-cell"><span>相对起始资金</span><b class="' + cls(s.bankroll_return) + '">' + spct(s.bankroll_return) + '</b></div>' +
+      '<div class="pr-cell"><span>出票张数</span><b>' + s.tickets + '</b></div>' +
+      '<div class="pr-cell"><span>待开奖</span><b>' + s.pending + '</b></div>' +
+      '<div class="pr-cell"><span>最长连败</span><b>' + s.longest_losing_run + ' 张</b></div>' +
+      '</div>' +
+      ((r.notes && r.notes.length) ? r.notes.map(function (n) { return '<div class="pr-rnote">' + esc(n) + '</div>'; }).join('') : '') +
+      '</div>';
+    h += '<div class="pr-card"><div class="pr-sec"><span>纸面资金曲线</span><span style="letter-spacing:0;color:#8E8678">起点 ' + Math.round(s.start_bankroll) + '</span></div>' + chart(r) +
+      (s.settled ? '' : '<p class="pr-note">还没有已结算的票，曲线停在起点。</p>') + '</div>';
+    var dayChips = (r.days || []).map(function (x) {
+      var c = x.status === '出票' ? 'issued' : ((x.status === '截至早盘未出票' || x.status === '盘中监控中') ? 'partial' : (x.status === '缺记录' ? 'missing' : ''));
+      var lab = x.status === '出票' ? ('出票 ' + (x.n || 1)) : (x.status === '截至早盘未出票' ? '早盘未出' : x.status);
+      return '<div class="pr-day ' + c + '"><b>' + md(x.date) + '</b>' + esc(lab) + '</div>';
+    }).join('');
+    h += '<div class="pr-card"><div class="pr-sec"><span>出票日与未出票日</span></div>' +
+      '<div class="pr-grid" style="margin:0 0 10px"><div class="pr-cell"><span>出票天数</span><b>' + s.issued_days + '</b></div><div class="pr-cell"><span>未出票天数</span><b>' + s.no_ticket_days + '</b></div><div class="pr-cell"><span>只记录到早盘</span><b>' + s.partial_days + '</b></div></div>' +
+      '<div class="pr-days">' + dayChips + '</div>' +
+      (s.partial_days ? '<p class="pr-note" style="margin-top:8px">盘中车会一直观察到 22:50，但部分日期只保存了早盘记录，所以标为「早盘未出」，不当作全天未出票。</p>' : '') +
+      (s.missing_days ? '<p class="pr-note">有 ' + s.missing_days + ' 天缺记录，未按 0 计算。</p>' : '') +
+      (s.no_fixture_days ? '<p class="pr-note">「当日无比赛」的日子不计入出票或未出票。</p>' : '') + '</div>';
+    h += '<div class="pr-card"><div class="pr-sec"><span>历史出票 · ' + s.tickets + ' 张</span><span style="letter-spacing:0;color:#8E8678">当前 ' + streakText(s) + '</span></div>' +
+      (r.tickets.length ? r.tickets.slice().reverse().map(function (t) { return ticketHtml(t, false); }).join('') : '<p class="pr-note">记录期内没有出票。</p>') + '</div>';
+    if (r.side_records && r.side_records.length) {
+      h += '<div class="pr-card"><div class="pr-sec"><span>另记版本 · 不计入战绩</span></div><p class="pr-note">同一天稍后或日终重算出现过的不同票，按当时复盘口径不作为交付票，单独列出。</p>' + r.side_records.map(function (t) { return ticketHtml(t, true); }).join('') + '</div>';
+    }
+    h += '<div class="pr-card"><button class="pr-mathbtn" type="button" data-pr-math>数学说明</button><div class="pr-math">' +
+      '<div>胜率 = 命中张数 ÷ 已结算张数。待开奖的票不计入。</div>' +
+      '<div>回报率 = 累计盈亏 ÷ 已结算票的注码合计' + (s.staked ? '（' + money(s.pnl, true) + ' ÷ ' + s.staked.toFixed(0) + '）' : '') + '。</div>' +
+      '<div>相对起始资金 = 累计盈亏 ÷ 起始纸面资金 ' + Math.round(s.start_bankroll) + '。两个比例分母不同，不能混着比。</div>' +
+      '<div>回款 = 命中时 注码 × 赔率；未中为 0。盈亏 = 回款 − 注码。</div>' +
+      '<div>最长连败 = 已结算票按时间排列后，连续未中最多的张数。同一天两张票按票序计。</div>' +
+      '<div>最大回撤 = 资金曲线从高点到之后低点的最大下落' + (s.max_drawdown != null ? '，本车 ' + Number(s.max_drawdown).toFixed(2) : '') + '。</div>' +
+      '<div>最长连中 ' + s.longest_winning_run + ' 张。</div></div></div>';
+    h += '<div class="pr-entry"><button class="pr-back" type="button" data-pr-go="racerboard">排行榜</button>' + (r.group === 'archived' ? '<button class="pr-back" type="button" data-jump="archive">历史 / 归档</button>' : '<button class="pr-back" type="button" data-jump="racers">赛车档案</button>') + '</div>';
+    h += '<p class="pr-note">更新于 ' + esc(d.generated_at_bj) + '（北京时间）。只统计已记录的纸面出票。</p>';
+    return h;
+  }
+  function entries(d) {
+    var rv = document.getElementById('view-racers');
+    if (rv && !document.getElementById('pk101-racers-entry')) {
+      var box = document.createElement('div'); box.id = 'pk101-racers-entry'; box.className = 'pr-card'; box.style.marginBottom = '14px';
+      var cur = d ? d.racers.filter(function (r) { return r.group === 'current'; }) : [];
+      box.innerHTML = '<div class="pr-sec"><span>赛车战绩 · 历史出票与盈亏</span></div><div class="pr-entry" style="margin-top:0"><button class="pr-back" type="button" data-pr-go="racerboard">排行榜 →</button>' +
+        cur.map(function (r) { return '<button class="pr-back" type="button" data-pr-go="racer-' + r.id + '">' + esc(r.name) + '</button>'; }).join('') + '</div>';
+      var grid = document.getElementById('racers-detail-grid');
+      if (grid && grid.parentNode === rv) rv.insertBefore(box, grid); else rv.appendChild(box);
+    }
+    fixOld6(d);
+    var av = document.getElementById('view-archive');
+    if (av && !document.getElementById('pk101-archive-entry')) {
+      var b2 = document.createElement('div'); b2.id = 'pk101-archive-entry'; b2.className = 'pr-card'; b2.style.marginBottom = '16px';
+      var old = d ? d.racers.filter(function (r) { return r.group === 'archived'; }) : [];
+      b2.innerHTML = '<div class="pr-sec"><span>赛车历史战绩 · 逐票记录</span></div><p class="pr-note">每辆车的历史出票、胜率、盈亏和资金曲线。</p>' +
+        '<div class="pr-entry"><button class="pr-back" type="button" data-pr-go="racerboard">赛车排行榜 →</button></div>' +
+        '<div class="pr-sec" style="margin-top:12px"><span>当前赛车</span></div><div class="pr-entry" style="margin-top:0">' + (d ? d.racers.filter(function (r) { return r.group === 'current'; }).map(function (r) { return '<button class="pr-back" type="button" data-pr-go="racer-' + r.id + '">' + esc(r.name) + '</button>'; }).join('') : '') + '</div>' +
+        '<div class="pr-sec" style="margin-top:12px"><span>已归档旧车</span><span style="letter-spacing:0;color:#8E8678">点车名看逐票</span></div>' + old6List(old);
+      var oldtbl = document.getElementById('old6-tbody');
+      var card = oldtbl ? oldtbl.closest('.card') : null;
+      if (card && card.parentNode === av) av.insertBefore(b2, card); else av.appendChild(b2);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-pr-go]');
+    if (g) { e.preventDefault(); e.stopPropagation(); show(g.getAttribute('data-pr-go')); return; }
+    var m = e.target.closest('[data-pr-math]');
+    if (m) { var box = m.nextElementSibling; if (box) box.classList.toggle('on'); return; }
+    var t = e.target.closest('.nav-tab, .bnav-btn, [data-jump]');
+    if (t && CUR) {
+      CUR = null;
+      document.querySelectorAll('#view-racerboard, #view-racer').forEach(function (el) { el.classList.remove('active'); });
+    }
+  }, true);
+  window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (isMine(h)) show(h); });
+  function init() {
+    ensure();
+    load().then(function (d) {
+      entries(d);
+      var h = (location.hash || '').replace('#', '');
+      if (!isMine(h) && window.__pk101Hash && (h === 'home' || h === '')) h = window.__pk101Hash;
+      window.__pk101Hash = null;
+      if (isMine(h)) show(h);
+      // entries may be rebuilt by later homepage scripts; re-attach a few times
+      var n = 0; var iv = setInterval(function () { entries(DATA); if (++n > 10) clearInterval(iv); }, 800);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); });
+  else setTimeout(init, 0);
+  window.addEventListener('load', function () { setTimeout(function () { var h = (location.hash || '').replace('#', ''); if (!isMine(h) && window.__pk101Hash && (h === 'home' || h === '')) h = window.__pk101Hash; if (isMine(h) && CUR !== h) show(h); window.__pk101Hash = null; entries(DATA); }, 300); });
+})();
+</script>
+
 </body>
 </html>
