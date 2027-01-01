@@ -800,6 +800,12 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
 #view-sim .sim-metric .l, #view-sim .sim-metric .k, #view-sim .sim-metric { word-break: keep-all; }
 #view-curves button, #view-curves .chip, #view-curves .curve-tab { white-space: nowrap; }
 </style>
+<style id="pk100-singles-css">
+.pk100-singles { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin:6px 0 10px; font-size:11.5px; line-height:1.55; font-weight:400; }
+.pk100-on { color:#D8C49D; }
+.pk100-on b { font-weight:600; margin-right:4px; }
+.pk100-off { color:#929CAA; }
+</style>
 </head>
 <body>
 <div class="bg-photo" aria-hidden="true"></div>
@@ -1556,7 +1562,7 @@ function pk87RowsToHtml(rows) {
     const no = r[0] == null ? "" : String(r[0]);
     h += '<tr class="bet-tb-tr" data-matchnum="' + no + '" data-homesxname="' + (r[1] || "") + '" data-awaysxname="' + (r[2] || "") +
       '" data-simpleleague="' + (r[3] || "") + '" data-matchdate="' + (r[4] || "") + '" data-matchtime="' + (r[5] || "") +
-      '" data-rangqiu="' + (r[6] || "") + '" data-isend="' + (r[7] ? "1" : "0") + '" data-subactive="nspfdg:' + (r[8] || "0") + '">';
+      '" data-rangqiu="' + (r[6] || "") + '" data-isend="' + (r[7] ? "1" : "0") + '" data-subactive="' + (typeof r[10] === "string" && /^[a-z0-9:,]+$/.test(r[10]) ? r[10] : ("nspfdg:" + (r[8] || ""))) + '">';
     for (const o of (r[9] || [])) h += '<p data-type="' + o[0] + '" data-value="' + o[1] + '" data-sp="' + o[2] + '"></p>';
     h += "</tr>";
   }
@@ -2035,6 +2041,7 @@ function pk76ArchiveFor(dateIso) {
   return (PK76_ISSUED_ARCHIVE && PK76_ISSUED_ARCHIVE[dateIso]) || null;
 }
 function pk76SignalKey(racerId, t) {
+  if (t && t.pk100_single) return "pk100|" + racerId;
   if (!t) return "";
   const legKey = function(l) {
     if (!l || typeof l !== "object") return String(l || "");
@@ -2116,6 +2123,7 @@ function pk76ApplyIssuedLocks(data) {
           } else if (r.id === "philip_hoffman" || r.id === "gaspar_noe") {
             let added = false;
             liveTickets.forEach(function(t) {
+              if (t.pk100_single && existing.tickets.some(function(saved){ return saved && saved.single === true; })) return;
               const key = pk76SignalKey(r.id, t);
               if (!existing.tickets.some(function(saved){ return pk76SignalKey(r.id, saved) === key; })) {
                 existing.tickets.push(structuredClone(t));
@@ -2789,7 +2797,7 @@ function pk76TicketBlockHtml(r, t, opts) {
     return '<div class="ticket-leg"><div class="muted" style="font-size:11px;">' + label + '</div><div><b>' + (leg.no || "") + '</b> ' + (leg.match || "") + '</div><div><b>' + (leg.pick || leg.bin || leg.side || "") + '</b> @' + (leg.O_tc != null ? leg.O_tc : (leg.O || "")) +
       ' <span class="mono muted">p=' + (pv != null ? pv.toFixed(4) : "—") + '</span></div><div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;">' + pk76SrcBadgeHtml(src, leg.market || "") + '</div></div>';
   };
-  if (t.leg1 || t.leg2) legs = showLeg(t.leg1, "腿1") + showLeg(t.leg2, "腿2");
+  if (t.leg1 || t.leg2) legs = showLeg(t.leg1, t.leg2 ? "腿1" : "单关") + showLeg(t.leg2, "腿2");
   else legs = showLeg(t, "单关");
   const lock = (function(){
     if (later) return '<span class="lock-badge" style="color:#FCD34D;border-color:rgba(252,211,77,0.35);">盘中后来出现的票（未覆盖交付票）</span>';
@@ -2916,7 +2924,7 @@ function renderMatches() {
     return '<tr class="' + (STATE.highlightMatch === m.no ? 'row-hl' : '') + '">' +
       '<td class="mono"><strong>' + m.no + '</strong><div class="muted" style="font-size:11px;">' + m.league + ' · ' + m.ko_bj + '</div></td>' +
       '<td><strong>' + m.home_cn + ' vs ' + m.away_cn + '</strong><div class="muted" style="font-size:11px;">' + m.home_en + ' vs ' + m.away_en + '</div>' +
-        '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + src1 + srcAh + srcTot + '</div></td>' +
+        '<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">' + src1 + srcAh + srcTot + '</div>' + pk100Badge(pk100Current(m)) + '</td>' +
       '<td class="mono">' + scoreStr + '</td>' +
       '<td class="mono">' + nspfStr + '</td>' +
       '<td class="mono">' + spfStr + '</td>' +
@@ -3654,8 +3662,8 @@ function renderAskMatch(q, m, hitLabel, hitSide) {
   const combos = askCombos(m);
   const rv = askRacerViews(m);
   const p1 = m.pin_1x2_p || [0, 0, 0];
-  const dgTxt = (sc.dg === "1" || sc.dg === 1) ? "常规胜平负可单关" : (sc.dg === "0" || sc.dg === 0 ? "仅过关（常规胜平负不可单关）" : "单关状态未确认，按仅过关保守计分");
-  const goalsDg = (m.jqdg === "1" || m.jqdg === 1) ? "总进球可单关" : "";
+  const dgTxt = (sc.dg === "1" || sc.dg === 1) ? "常规胜平负可单关" : (sc.dg === "0" || sc.dg === 0 ? "常规胜平负只能串关" : "胜平负单关状态未确认");
+  const goalsDg = "总进球、比分、半全场可单关";
   const col = toneColor(sc.tone);
 
   let cmp = "";
@@ -3894,7 +3902,13 @@ function simSave() { try { localStorage.setItem(SIM_KEY, JSON.stringify(SIM)); }
 const simMoney = x => "¥" + Number(x).toFixed(2);
 function simEsc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function simMatch(no) { return (STATE.data.matches || []).find(m => m.no === no) || null; }
-function simFlag(m, k) { const v = m ? m[k] : undefined; return v === undefined || v === null ? null : String(v) === "1"; }
+function simFlag(m, k) {
+  if (k === "jqdg" || k === "bfdg" || k === "bqdg") return true;
+  const a = pk100Current(m);
+  if (k === "nspfdg") return a["胜平负"];
+  if (k === "spfdg") return a["让球胜平负"];
+  const v = m ? m[k] : undefined; return v === undefined || v === null ? null : String(v) === "1";
+}
 
 // All selectable options of a match with Pinnacle-derived probabilities
 function simOptions(m) {
@@ -3985,6 +3999,7 @@ function simPreview(legs, play, mult) {
 function simSingleIssue(legs) {
   if (legs.length !== 1) return null;
   const l = legs[0];
+  if (["总进球", "总进球单关", "比分", "半全场"].includes(l.market)) return null;
   if (l.single === true) return null;
   if (l.single === false) return l.market + "「" + l.pick + "」本场仅过关，不能买单关；请再选一场组成过关，或改选可单关的总进球。";
   return l.market + "「" + l.pick + "」单关开售状态未知，按仅过关处理；请再选一场组成过关。";
@@ -4306,17 +4321,11 @@ function renderAskParlayGate(q, m) {
   const ms = m ? [m] : (STATE.data.matches || []);
   if (!ms.length) return '<div class="ask-empty">当前没有比赛数据。</div>';
   const rows = ms.map(x => {
-    const sale = String(x.sale_status || x.status_cn || x.dg_note || x.pass_type || "");
-    let gate = "常规胜平负的单关状态未确认";
-    if (x.nspfdg === "1" || x.nspfdg === 1) gate = "常规胜平负可单关";
-    else if (x.nspfdg === "0" || x.nspfdg === 0) gate = "仅过关，常规胜平负不可单关";
-    else if (/仅过关|不可单关/.test(sale)) gate = sale;
-    else if (x.single_allowed === false || x.can_single === false) gate = "仅过关（常规玩法不可单关）";
-    else if (x.single_allowed === true || x.can_single === true) gate = "可单关";
+    const gate = pk100Describe(pk100Current(x));
     return '<div class="leg">• <b>' + x.no + ' ' + simEsc(x.home_cn) + ' vs ' + simEsc(x.away_cn) + '</b>：' + simEsc(gate) +
       (x.rq != null ? ('；让球(' + (x.rq > 0 ? "+" : "") + x.rq + ')') : "") + '</div>';
   }).join("");
-  const note = '<p style="font-size:13.5px;line-height:1.8;margin-top:8px;">体彩「仅过关」的选项不能单独买，必须再串至少一场。主线若标了仅过关，标题里会写清楚。下面是今日场次目前能读到的限制（最终以体彩官方为准）。</p>';
+  const note = '<p style="font-size:13.5px;line-height:1.8;margin-top:8px;">总进球、比分和半全场每场都可以单关。只有胜平负和让球胜平负需要看本场标记，这两项没开单关时才必须串关。</p>';
   return '<div class="reply">' + askHead(q, "单关 / 仅过关") + '<div class="card"><div class="section-kicker">过关限制</div>' + note + '<div style="margin-top:8px;">' + rows + '</div>' + personalStakeCardHtml() + askIntentChips() + '</div></div>';
 }
 function renderAskMarketPick(q, m) {
@@ -4542,9 +4551,9 @@ function renderAskPit(q) {
   return '<div class="reply">' + askHead(q, "避坑 · 哪场最坑") +
     '<div class="card"><div class="section-kicker">风险排序（风险分 = 50% 可行性缺口 + 20% 清晰度缺口 + 20% 让平陷阱 + 10% 最优腿 pO 缺口）</div>' +
     '<div class="tbl-wrap" style="margin-top:10px;"><table><thead><tr><th>排名</th><th>场次</th><th>对阵</th><th class="num">风险分</th><th class="num">可行性</th><th class="num">清晰度</th><th class="num">让平概率</th><th>最优保护腿</th><th class="num">pO</th><th>单关</th></tr></thead><tbody>' +
-    rows.map((x, i) => '<tr><td class="mono">' + (i + 1) + '</td><td class="mono">' + x.m.no + '</td><td>' + x.m.home_cn + ' vs ' + x.m.away_cn + '</td><td class="num"><b>' + x.risk.toFixed(1) + '</b></td><td class="num">' + x.sc.total + '</td><td class="num">' + x.sc.cl.tot.toFixed(1) + '</td><td class="num">' + pct(x.rp, 2) + '</td><td>' + x.sc.best.pick + ' @' + x.sc.best.O + '</td><td class="num">' + f4(x.sc.best.pO) + '</td><td>' + ((x.m.nspfdg === "1" || x.m.nspfdg === 1) ? "可单关" : "仅过关") + '</td></tr>').join("") +
+    rows.map((x, i) => '<tr><td class="mono">' + (i + 1) + '</td><td class="mono">' + x.m.no + '</td><td>' + x.m.home_cn + ' vs ' + x.m.away_cn + '</td><td class="num"><b>' + x.risk.toFixed(1) + '</b></td><td class="num">' + x.sc.total + '</td><td class="num">' + x.sc.cl.tot.toFixed(1) + '</td><td class="num">' + pct(x.rp, 2) + '</td><td>' + x.sc.best.pick + ' @' + x.sc.best.O + '</td><td class="num">' + f4(x.sc.best.pO) + '</td><td>' + simEsc(pk100Describe(pk100Current(x.m))) + '</td></tr>').join("") +
     '</tbody></table></div>' +
-    '<ul class="reason-list" style="margin-top:10px;">' + rows.slice(0, 2).map(x => '<li><b>' + x.m.no + ' ' + x.m.home_cn + ' vs ' + x.m.away_cn + '</b>：可行性 ' + x.sc.total + ' 分（' + x.sc.verdict + '），清晰度 ' + x.sc.cl.tot.toFixed(1) + '/100，让平（刚好差一球）概率 ' + pct(x.rp, 2) + '，最优保护腿 ' + x.sc.best.pick + ' 的 pO 为 ' + f4(x.sc.best.pO) + '。' + ((x.m.nspfdg === "1" || x.m.nspfdg === 1) ? "" : "常规胜平负仅过关，不能单买。") + ' <button class="btn btn-sm" data-ask="' + x.m.no + '">看这场完整分析 →</button></li>').join("") + '</ul>' +
+    '<ul class="reason-list" style="margin-top:10px;">' + rows.slice(0, 2).map(x => '<li><b>' + x.m.no + ' ' + x.m.home_cn + ' vs ' + x.m.away_cn + '</b>：可行性 ' + x.sc.total + ' 分（' + x.sc.verdict + '），清晰度 ' + x.sc.cl.tot.toFixed(1) + '/100，让平（刚好差一球）概率 ' + pct(x.rp, 2) + '，最优保护腿 ' + x.sc.best.pick + ' 的 pO 为 ' + f4(x.sc.best.pO) + '。' + (simEsc(pk100Describe(pk100Current(x.m))) + "。") + ' <button class="btn btn-sm" data-ask="' + x.m.no + '">看这场完整分析 →</button></li>').join("") + '</ul>' +
     askIntentChips() + '</div></div>';
 }
 
@@ -4998,7 +5007,7 @@ function pk68ComputeBenchmark() {
       if (po > 0) pOList.push(po);
       const stake = Number(t.stake || 20);
       // Check if settled via STATE.scores or m.espn_live
-      const legs = t.leg1 && t.leg2 ? [t.leg1, t.leg2] : (t.no ? [t] : []);
+      const legs = t.leg1 && t.leg2 ? [t.leg1, t.leg2] : (t.no ? [t] : (t.leg1 && typeof t.leg1 === "object" ? [t.leg1] : []));
       let allFin = legs.length > 0, allHit = true;
       legs.forEach(lg => {
         const m = (STATE.data.matches || []).find(x => x.no === lg.no);
@@ -5345,7 +5354,7 @@ simAddLeg = function(leg, replaceMsg) {
 simSingleIssue = function(legs) {
   const groups = simGrouped(legs);
   if (groups.length !== 1) return null;
-  const bad = groups[0].picks.find(l => l.single !== true);
+  const bad = groups[0].picks.find(l => l.single !== true && !["总进球", "总进球单关", "比分", "半全场"].includes(l.market));
   if (!bad) return null;
   if (bad.single === false) return bad.market + "「" + bad.pick + "」本场仅过关，不能买单关；请再选一场组成过关，或改选可单关的总进球。";
   return bad.market + "「" + bad.pick + "」单关开售状态未知，按仅过关处理；请再选一场组成过关。";
@@ -5449,7 +5458,7 @@ function renderAskWhyNot(q, m) {
   if (cur.sc.dp_total !== null) {
     reasons.push("聪明钱动能：" + cur.sc.dp_note + "（动能分 " + cur.sc.mom_score + "/15），" + (cur.sc.dp_total < 0 ? "说明 Pinnacle 盘中资金并没有往这条保护腿上推。" : "聪明钱拉升幅度有限。"));
   }
-  reasons.push("体彩人气税与盘面结构：" + cur.mp.public_bias + " 本场让平（差一球断腿）概率 <b>" + pct(cur.sc.rp, 2) + "</b>，让平防坑分 " + cur.sc.rp_score + "/15；玩法状态为" + ((m.nspfdg === "1" || m.nspfdg === 1) ? "可单关（10/10）" : "仅过关（4/10，被迫搭串叠加第二层抽水）") + "。");
+  reasons.push("体彩人气税与盘面结构：" + cur.mp.public_bias + " 本场让平（差一球断腿）概率 <b>" + pct(cur.sc.rp, 2) + "</b>，让平防坑分 " + cur.sc.rp_score + "/15；" + simEsc(pk100Describe(pk100Current(m))) + "。");
   const snap = fundSnapshotFor(m);
   if (snap) {
     reasons.push("真实基本面拖累：" + snap.context);
@@ -5772,12 +5781,14 @@ function pk79SingleNote(m, tp) {
   if (!m || !tp) return "";
   const market = String(tp.market || "");
   const pick = String(tp.pick || "");
-  const is1x2 = market.indexOf("让") < 0 && pick.indexOf("让") < 0 && ["胜","平","负"].indexOf(pick) >= 0;
-  if (!is1x2) return "";
-  const dg = m.nspfdg;
-  if (dg === "1" || dg === 1) return "常规胜平负可单关";
-  if (dg === "0" || dg === 0) return "仅过关，常规胜平负不可单关";
-  return "单关状态未确认";
+  const av = pk100Current(m);
+  if (/总进球|比分|半全场/.test(market)) return (market.match(/总进球|比分|半全场/)[0]) + "可单关";
+  const play = market.indexOf("让") >= 0 || pick.indexOf("让") >= 0 ? "让球胜平负" :
+    (["胜","平","负"].indexOf(pick) >= 0 ? "胜平负" : (/^[0-9]+[+]?球$/.test(pick) ? "总进球" : ""));
+  if (!play) return "";
+  if (av[play] === true) return play + "可单关";
+  if (av[play] === false) return play + "本场只能串关，总进球、比分和半全场仍可单关";
+  return play + "单关状态未确认，总进球、比分和半全场可单关";
 }
 
 renderTopStrip = function() {
@@ -6417,10 +6428,10 @@ function p72Answer(q) {
       p72legBtn([{ no: lead.m.no, pick: lead.o.pick, market: lead.o.market }], "单关"));
   }
   if (/单关/.test(q)) {
-    const ok = ms.filter(m => m.jqdg === "1" || m.jqdg === 1 || m.nspfdg === "1" || m.nspfdg === 1);
-    return p72card(q, "单关", ok.length ? "今天有 <b>" + ok.length + " 场</b>可以买单关：" + ok.map(m => m.no).join("、") + "。" : "今天没有确认可单关的场次，多数只能串关。",
-      ["<b>风险与实操：</b>不能单关的场次必须和其他场串，串得越多抽水越重。"], "");
+    return p72card(q, "单关", ms.length ? "今天这 <b>" + ms.length + " 场</b>的总进球、比分和半全场都可以单关。" : "总进球、比分和半全场每场都可以单关，今天暂时还没有比赛数据。",
+      ms.map(m => "<b>" + simEsc(m.no) + "</b>：" + simEsc(pk100Describe(pk100Current(m)))), "");
   }
+
 
   // best / safest
   if (!hits.length && /最稳|稳|最好|推荐|值得|怎么买|买什么|买啥|首选|今天/.test(q)) {
@@ -6690,7 +6701,7 @@ function pk73ParseTcMain(html) {
     const cls = a["class"] || "";
     const sub = {}; (a["data-subactive"] || "").split(",").forEach(x => { const i = x.indexOf(":"); if (i >= 0) sub[x.slice(0, i)] = x.slice(i + 1); });
     const ended = a["data-isend"] === "1" || cls.includes("bet-tb-end");
-    if (!rows[no]) rows[no] = { key: no, no, home_cn: a["data-homesxname"] || "", away_cn: a["data-awaysxname"] || "", league_cn: a["data-simpleleague"] || "", ko_date: a["data-matchdate"] || "", ko_time: a["data-matchtime"] || "", isend: ended ? "1" : "0", hc: a["data-rangqiu"] || "", nspfdg: sub["nspfdg"] || "0", nspf: {}, spf: {} };
+    if (!rows[no]) rows[no] = { key: no, no, home_cn: a["data-homesxname"] || "", away_cn: a["data-awaysxname"] || "", league_cn: a["data-simpleleague"] || "", ko_date: a["data-matchdate"] || "", ko_time: a["data-matchtime"] || "", isend: ended ? "1" : "0", hc: a["data-rangqiu"] || "", nspfdg: sub["nspfdg"] || "0", spfdg: sub["spfdg"] || "", jqdg: "1", bfdg: "1", bqdg: "1", _single_known: Object.keys(sub).length > 0, _spf_known: !!(sub["nspfdg"] || sub["nspfdg"] === "" && Object.keys(sub).length), nspf: {}, spf: {} };
     const re = /data-type="(nspf|spf)"\s+data-value="(\d)"\s+data-sp="([\d.]*)"/g; let m;
     while ((m = re.exec(body))) { if (m[3]) { const v = Number(m[3]); if (!isNaN(v)) rows[no][m[1]][m[2]] = v; } }
   }
@@ -6823,6 +6834,266 @@ function pk73TsMs(s) { // "YYYY-MM-DD HH:MM:SS" Beijing -> epoch ms
 function pk73Combos(arr, k) { const out = []; const rec = (start, cur) => { if (cur.length === k) { out.push(cur.slice()); return; } for (let i = start; i < arr.length; i++) { cur.push(arr[i]); rec(i + 1, cur); cur.pop(); } }; rec(0, []); return out; }
 function pk73Prod(a) { return a.reduce((x, y) => x * y, 1); }
 const pk73LK = (no, side) => no + "|" + side;
+
+
+// ===== PK-100: per-play single-bet rules =====
+function pk100Sub(v) {
+  const o = {};
+  if (v && typeof v === "object") { Object.keys(v).forEach(k => { o[k] = v[k]; }); return o; }
+  String(v || "").split(",").forEach(x => { const i = x.indexOf(":"); if (i >= 0) o[x.slice(0, i).trim()] = x.slice(i + 1).trim(); });
+  return o;
+}
+function pk100Flag(v) {
+  if (v === true || v === 1 || v === "1") return true;
+  if (v === false || v === 0 || v === "0") return false;
+  return null;
+}
+function pk100Avail(m) {
+  m = m || {};
+  const s = m.single_by_play;
+  const get = (p, k) => {
+    if (s && Object.prototype.hasOwnProperty.call(s, p)) {
+      const f = pk100Flag(s[p]);
+      if (f !== null) return f;
+    }
+    return pk100Flag(m[k]);
+  };
+  return { "胜平负": get("胜平负", "nspfdg"), "让球胜平负": get("让球胜平负", "spfdg"), "总进球": true, "比分": true, "半全场": true };
+}
+const pk100Fields = function (tc) {
+  tc = tc || {};
+  const known = tc._single_known !== false;
+  const a = { "胜平负": known ? pk100Flag(tc.nspfdg) : null, "让球胜平负": known ? pk100Flag(tc.spfdg) : null, "总进球": true, "比分": true, "半全场": true };
+  const str = v => v === true ? "1" : v === false ? "0" : "";
+  return { nspfdg: str(a["胜平负"]), spfdg: str(a["让球胜平负"]), jqdg: "1", bfdg: "1", bqdg: "1", single_by_play: a };
+};
+function pk100Describe(a) {
+  const plays = ["胜平负", "让球胜平负", "总进球", "比分", "半全场"];
+  const parts = ["可单关：" + plays.filter(p => a[p] === true).join("、")];
+  ["胜平负", "让球胜平负"].forEach(p => {
+    if (a[p] === false) parts.push(p + "只能串关");
+    else if (a[p] === null || a[p] === undefined) parts.push(p + "单关状态未确认");
+  });
+  return parts.join("；");
+}
+
+window.pk100Today = null;
+function pk100Current(m, day) {
+  const a = pk100Avail(m);
+  const t = window.pk100Today;
+  const d = String(day || (typeof STATE !== "undefined" && STATE.data ? STATE.data.date : "") || "").replace(/-/g, "");
+  if (t && t.day === d && m && t.matches[m.no]) {
+    const b = t.matches[m.no];
+    ["胜平负","让球胜平负"].forEach(p => { if (typeof b[p] === "boolean") a[p] = b[p]; });
+  }
+  return a;
+}
+function pk100Badge(a) {
+  const plays = ["胜平负","让球胜平负","总进球","比分","半全场"];
+  const short = {"胜平负":"胜平负","让球胜平负":"让球","总进球":"总进球","比分":"比分","半全场":"半全场"};
+  const yes = plays.filter(p => a[p] === true).map(p => short[p]);
+  const rest = ["胜平负","让球胜平负"].filter(p => a[p] !== true).map(p => short[p] + (a[p] === false ? "仅串关" : "未确认"));
+  return '<div class="pk100-singles" title="' + pk100Describe(a) + '"><span class="pk100-on"><b>可单关</b> ' + yes.join(" · ") + '</span>' +
+    (rest.length ? '<span class="pk100-off">' + rest.join(" · ") + '</span>' : '') + '</div>';
+}
+function pk100Correct(t) {
+  t = String(t == null ? "" : t);
+  return t.split(/(?<=[。！？；])/).map(part => {
+    if (/总进球|比分|半全场/.test(part) && /(不可|不能|无法|不可以|不支持|未开|没开|没有开放)[^，。；]{0,6}单关|总进球[^，。；]{0,6}仅过关/.test(part))
+      return "总进球、比分和半全场每场都可以单关。";
+    if (/无可买单关|没有确认可单关的场次/.test(part))
+      return "总进球、比分和半全场每场都可以单关；胜平负和让球胜平负要看本场开售标记。";
+    return part;
+  }).join("");
+}
+const pk100Memo = new Map();
+function pk100Cache(k, fn) {
+  if (pk100Memo.has(k)) return pk100Memo.get(k);
+  if (pk100Memo.size > 20000) pk100Memo.clear();
+  const v = fn(); pk100Memo.set(k, v); return v;
+}
+function pk100AddSingles(c) {
+  const { dateIso, tickRecords: ticks, findTickOffset: offset, matches, racers, wildcard, hcapU, tickHcap, checkVeto } = c;
+  if (dateIso < "2027-01-01" || !ticks.length) return;
+  const byNo = {}; matches.forEach(m => byNo[m.no] = m);
+  const cache = new Map();
+  const valid = o => o !== null && o !== undefined && o !== "" && Number(o) > 1;
+  const devig = arr => pk100Cache("d" + arr.join(","), () => pk73PowerDevig(arr.map(Number)));
+  const opts = i => {
+    if (cache.has(i)) return cache.get(i);
+    const tr = ticks[i], out = new Map(), ts = String(tr.ts_bj || "").slice(0, 16);
+    for (const m of matches) {
+      const no = m.no, ko = m.ko_bj || "";
+      if (ko) {
+        let year = Number(dateIso.slice(0, 4));
+        if (dateIso.slice(5, 7) === "12" && ko.slice(0, 2) === "01") year++;
+        if (ts >= year + "-" + ko) continue;
+      }
+      const tc = (tr.tc_day || {})[no]; if (!tc) continue;
+      const match = (m.home_cn || "") + " vs " + (m.away_cn || "");
+      const put = x => out.set(no + "|" + x.base + "|" + x.pick, Object.assign({ no, match }, x));
+      const nspf = tc.nspf || {}, spf = tc.spf || {};
+      const n3 = ["3","1","0"].every(k => valid(nspf[k])) ? devig(["3","1","0"].map(k => nspf[k])) : null;
+      ["胜","平","负"].forEach((side, idx) => {
+        const l = tr.legs.get(pk73LK(no, side));
+        if (l) put({ base:"胜平负", pick:side, rq:0, O:Number(l.O_tc), p:Number(l.p_pin), p_tc:n3 ? n3[idx] : null, ok:pk100Flag(tc.nspfdg) === true && tc._single_known !== false });
+      });
+      const rq = Math.trunc(Number(m.rq || 0));
+      if (rq && Math.trunc(Number(tc.hc || 0)) === rq && ["3","1","0"].every(k => valid(spf[k])) && pk100Flag(tc.spfdg) === true) {
+        const t3 = devig(["3","1","0"].map(k => spf[k]));
+        const hc = tickHcap(tr, no) || hcapU[no] || {};
+        [["3","让胜","win"],["1","让平","draw"],["0","让负","loss"]].forEach((z, idx) => {
+          put({ base:"让球胜平负", pick:z[1] + "(" + (rq > 0 ? "+" : "") + rq + ")", rq, O:Number(spf[z[0]]), p:Number(hc[z[2]] || 0) || null, p_tc:t3[idx], ok:true });
+        });
+      } else if (rq && Math.trunc(Number(tc.hc || 0)) === rq && ["3","1","0"].every(k => valid(spf[k]))) {
+        // Keep Sporttery probabilities for the Sporttery-only racer without extra model work.
+        const t3 = devig(["3","1","0"].map(k => spf[k]));
+        [["3","让胜"],["1","让平"],["0","让负"]].forEach((z, idx) => {
+          put({ base:"让球胜平负", pick:z[1] + "(" + (rq > 0 ? "+" : "") + rq + ")", rq, O:Number(spf[z[0]]), p:null, p_tc:t3[idx], ok:false });
+        });
+      }
+      const jq = (tr.jq_rows || {})[no] || {};
+      const pObj = (tr.paired[no] || [null])[0];
+      const tot = pObj ? (tr.pin_totals || {})[pObj.id] : null;
+      const jv = {};
+      Object.keys(jq).forEach(k => { if (valid(jq[k])) jv[Number(k)] = Number(jq[k]); });
+      const gs = Object.keys(jv).map(Number).sort((a,b) => a-b);
+      const ptc = [0,1,2,3,4,5,6,7].every(g => g in jv) ? devig([0,1,2,3,4,5,6,7].map(g => jv[g])) : null;
+      let ps = null;
+      if (tot && gs.length) {
+        ps = pk100Cache("g" + tot.line + "," + tot.over_odds + "," + tot.under_odds, () => {
+          const lam = pk73SolveLambda(tot.line, pk73PowerDevig([tot.over_odds, tot.under_odds])[0]);
+          const a = [0,1,2,3,4,5,6].map(k => pk73Pois(k, lam));
+          a.push(Math.max(0, 1 - a.reduce((s,v) => s+v, 0)));
+          return a;
+        });
+      }
+      gs.forEach(g => {
+        if (g < 0 || g > 7) return;
+        put({ base:"总进球", pick:g < 7 ? g + "球" : "7+球", rq:0, g, O:jv[g], p:ps ? ps[g] : null, p_tc:ptc ? ptc[g] : null, ok:true });
+      });
+    }
+    cache.set(i, out);
+    return out;
+  };
+  const key = x => x.no + "|" + x.base + "|" + x.pick;
+  const val = x => (x.p || 0) * x.O;
+  const best = (xs, score = val) => xs.filter(x => x.ok).reduce((b,x) => (!b || score(x) > score(b)) ? x : b, null);
+  const rd = (x, n=4) => Number(Number(x).toFixed(n));
+  const hasGoals = ticks.some(t => Object.keys(t.jq_rows || {}).length > 0);
+  const goalsNote = hasGoals ? "" : "总进球无市场价，无法算价值";
+  const used = (x, rid) => racers.concat(wildcard).some(r => {
+    if (r.id === rid || !["gaspar_noe","philip_hoffman","wc_villeneuve_hc"].includes(r.id)) return false;
+    return (r.tickets || []).some(t => {
+      const ls = [t.leg1, t.leg2].filter(l => l && typeof l === "object");
+      return (ls.length ? ls : [t]).some(l => l.no === x.no);
+    });
+  });
+  const issue = (r, x, i, stake=20, miki=false) => {
+    if (!x) {
+      r.single_check = { considered:true, issued:false, note:goalsNote || "已按原门槛检查单关，暂无符合条件的可单关选项" };
+      return;
+    }
+    const p = rd(miki ? x.p_tc : (x.p != null ? x.p : (x.p_tc || 0)));
+    const t = { pk100_single:true, no:x.no, match:x.match, market:x.base === "总进球" ? "总进球单关" : x.base, mode:x.base + "单关", pick:x.pick, rq:x.rq,
+      O_tc:x.O, p, stake, potential_return:rd(stake*x.O, 2), single:true, tick:ticks[i].key, ts_bj:ticks[i].ts_bj };
+    t.pO = rd(p*x.O);
+    if (x.base === "总进球") { t.g=x.g; t.bin=x.pick; if (!miki && x.p != null) t.p_pois=p; }
+    if (x.p_tc != null) t.p_tc=rd(x.p_tc);
+    Object.assign(r, { status:"有票", n_tickets:1, tickets:[t], stake, empty_reason:"",
+      note:"单关：" + t.no + " " + t.match + " " + x.base + "「" + t.pick + "」@" + t.O_tc.toFixed(2) + "，纸面下注 " + stake + " 元。" });
+    r.single_check = { considered:true, issued:true, note:goalsNote };
+  };
+  const ids = ["yangdechang","gaspar_noe","philip_hoffman","sol_kyung_gu","miki_manojlovic","jeremy_irons","wc_villeneuve_hc"];
+  for (const r of racers.concat(wildcard)) {
+    const rid=r.id;
+    if ((r.tickets || []).length) {
+      if (rid === "sol_kyung_gu") r.single_check={considered:true,issued:false,note:"保留原有总进球单关"};
+      continue;
+    }
+    if (!ids.includes(rid)) continue;
+    let chosen=null, at=0, stake=20;
+    const first=() => Array.from(opts(0).values());
+    if (rid === "yangdechang") {
+      chosen=best(first().filter(x => x.p != null && val(x) >= 1));
+    } else if (rid === "jeremy_irons") {
+      chosen=best(first().filter(x => {
+        if (x.p == null || !(x.O >= 2 && x.O <= 4) || val(x) < .85) return false;
+        if (x.base === "胜平负" && x.p < .42) return false;
+        if (x.base === "让球胜平负" && !((x.rq < 0 && x.pick.startsWith("让负")) || (x.rq > 0 && x.pick.startsWith("让胜")))) return false;
+        return true;
+      }));
+    } else if (rid === "miki_manojlovic") {
+      const last=ticks.length-1;
+      let ji=last;
+      for (let j=last;j>=0;j--) if (Object.keys(ticks[j].jq_rows || {}).length) { ji=j; break; }
+      const cs=[];
+      for (const x of opts(last).values()) if (x.base !== "总进球" && x.p_tc != null && x.p_tc >= .6 && x.O >= 1.5 && x.O <= 2.1 && x.ok) cs.push([x,last]);
+      for (const x of opts(ji).values()) if (x.base === "总进球" && x.p_tc != null && x.p_tc >= .6 && x.O >= 1.5 && x.O <= 2.1) cs.push([x,ji]);
+      const b=cs.reduce((a,z) => (!a || z[0].p_tc > a[0].p_tc) ? z : a,null);
+      issue(r,b ? b[0] : null,b ? b[1] : 0,20,true);
+      continue;
+    } else if (rid === "sol_kyung_gu") {
+      const last=ticks.length-1, xs=Array.from(opts(last).values());
+      if (!xs.some(x => x.base === "总进球" && x.p != null && x.O <= 6 && val(x) >= .9)) {
+        chosen=best(xs.filter(x => x.base !== "总进球" && x.p != null && x.O <= 6 && val(x) >= .9)); at=last;
+      }
+    } else if (rid === "gaspar_noe" || rid === "philip_hoffman") {
+      for (let i=0;i<ticks.length && !chosen;i++) {
+        const cur=opts(i), jp=offset(i,-15,3), prev=jp !== null ? opts(jp) : new Map(), cs=[];
+        for (const [k,x] of cur) {
+          if (!x.ok || x.p == null) continue;
+          const pv=prev.get(k);
+          if (rid === "gaspar_noe") {
+            if (!pv || pv.p == null || x.p_tc == null || pv.p_tc == null) continue;
+            const dp=x.p-pv.p, flow=(x.p_tc-pv.p_tc)-dp;
+            if (!(dp >= .025 && flow <= -.025)) continue;
+            const pa=pv.p+.8*dp, je=offset(i,4,2), ei=je !== null ? je : i, ex=opts(ei).get(k);
+            if (ex && ex.ok && pa*ex.O >= 1.005 && !used(x,rid)) cs.push([Object.assign({},ex,{p:pa}),ei]);
+          } else {
+            const dp=pv && pv.p != null ? x.p-pv.p : 0;
+            if (val(x) >= 1 && dp < .025 && !used(x,rid)) {
+              const je=offset(i,6,2), ei=je !== null ? je : i, ex=opts(ei).get(k);
+              if (ex && ex.ok && ex.p != null && val(ex) >= 1) cs.push([ex,ei]);
+            }
+          }
+        }
+        if (cs.length) {
+          const b=cs.reduce((a,z) => val(z[0]) > val(a[0]) ? z : a);
+          chosen=b[0]; at=b[1];
+          if (rid === "philip_hoffman") {
+            const f=.25*(val(chosen)-1)/(chosen.O-1);
+            stake=Math.max(2,Math.floor(Math.min(400*f,8)/2)*2);
+          }
+        }
+      }
+    } else if (rid === "wc_villeneuve_hc") {
+      const opening=new Map();
+      for (let j=0;j<ticks.length;j++) for (const [k,x] of opts(j)) if (x.p != null && !opening.has(k)) opening.set(k,x.p);
+      for (let i=0;i<ticks.length && !chosen;i++) {
+        const cs=[];
+        for (const [k,x] of opts(i)) {
+          if (!x.ok || x.p == null || val(x) < .94) continue;
+          const dc=(x.p-opening.get(k))*100; let d30=0;
+          for (let j=i-1;j>=0;j--) {
+            if ((ticks[i].ts_ms-ticks[j].ts_ms)/60000 > 32) break;
+            const pv=opts(j).get(k);
+            if (pv && pv.p != null) d30=Math.max(d30,(x.p-pv.p)*100);
+          }
+          if (!(d30 >= 2 || dc >= 2.5) || used(x,rid)) continue;
+          const vi=byNo[x.no].veto_gate || {};
+          const opp=(x.pick === "胜" || x.pick.startsWith("让胜")) ? "A" : (x.pick === "负" || x.pick.startsWith("让负")) ? "H" : null;
+          if (opp && checkVeto(vi,opp)[0]) continue;
+          const je=offset(i,6,4); if (je === null) continue;
+          const ex=opts(je).get(k);
+          if (ex && ex.ok && ex.p != null && val(ex) >= 1) cs.push([ex,je]);
+        }
+        if (cs.length) { const b=cs.reduce((a,z) => val(z[0]) > val(a[0]) ? z : a); chosen=b[0]; at=b[1]; }
+      }
+    }
+    issue(r,chosen,at,stake);
+  }
+}
 
 function pk73BuildTicks(frames, dateIso) {
   const dt = new Date(dateIso + "T00:00:00Z"); const wk = PK73_WEEK[(dt.getUTCDay() + 6) % 7];
@@ -7199,12 +7470,14 @@ function pk73Compute(frames, dateIso, opts = {}) {
 
   const vetoByNo = {}; for (const no of Object.keys(matchMeta)) vetoByNo[no] = vetoGate(seriesByNo[no] || []);
   const matches = [];
+  const pk100Last = {};
+  tickRecords.forEach(tr => Object.keys(tr.tc_day || {}).forEach(no => { const x = tr.tc_day[no]; if (x._single_known) pk100Last[no] = x; }));
   for (const no of nos) {
     const meta = matchMeta[no]; const tc = tcMainRef[no] || {}; const solM = solMatches.find(x => x.no === no) || {}; const pinR = pinByNo[no] || {};
     const p1 = pinR.x12 ? pk73PowerDevig(pinR.x12) : [0, 0, 0];
     const bl = bestLegByMatch[no] || {};
     matches.push({ no, league: meta.league, ko_bj: meta.ko_bj, home_cn: meta.home_cn, away_cn: meta.away_cn, home_en: meta.home_en, away_en: meta.away_en, rq: meta.rq,
-      nspf: tc.nspf || {}, spf: tc.spf || {}, nspfdg: (tc.nspfdg === undefined || tc.nspfdg === null || tc.nspfdg === "") ? "" : String(tc.nspfdg), pin_1x2_p: p1.map(x => pk73Round(x, 4)), rangping_p: pk73Round((hcapU[no] || {}).draw || 0, 4), hcap: hcapU[no] || null,
+      nspf: tc.nspf || {}, spf: tc.spf || {}, ...pk100Fields(pk100Last[no] || tc), nspfdg: (tc.nspfdg === undefined || tc.nspfdg === null || tc.nspfdg === "") ? "" : String(tc.nspfdg), pin_1x2_p: p1.map(x => pk73Round(x, 4)), rangping_p: pk73Round((hcapU[no] || {}).draw || 0, 4), hcap: hcapU[no] || null,
       clarity: "", total_line: solM.total_line !== undefined ? solM.total_line : null, lambda_goals: solM.lambda !== undefined ? solM.lambda : null, jq_odds: jqLatest[no] || tcJqRef[no] || {},
       best_prot_leg: bl, ah_lines: ahLinesByNo[no] || {}, ah_src: ahSrcByNo[no] || "", ah_fresh: ahFreshByNo[no] || null, series: seriesByNo[no] || [], closing: closingByNo[no] || {}, espn_live: {},
       score_v2: scoreV2(bl, 0, tc.nspfdg || "0", p1, tc.nspf || {}, seriesByNo[no] || []),
@@ -7342,6 +7615,7 @@ function pk73Compute(frames, dateIso, opts = {}) {
       }
     }
   }
+  pk100AddSingles({ dateIso, tickRecords, findTickOffset, matches, racers, wildcard, hcapU, tickHcap, checkVeto });
   for (const w of wildcard) for (const t of w.tickets) if (t.leg1 && t.leg2) {
     const l1 = t.leg1, l2 = t.leg2; const p1c = closeP(l1.no, l1.market || "让球胜平负", l1.pick || ""), p2c = closeP(l2.no, l2.market || "让球胜平负", l2.pick || ""); const bp = Number(t.comb_pO || 0);
     if (p1c !== null && p1c !== undefined && p2c !== null && p2c !== undefined) { const cp = p1c * l1.O_tc * p2c * l2.O_tc; t.clv = { buy_pO: pk73Round(bp, 4), close_pO: pk73Round(cp, 4), clv_pp: pk73Round(((p1c - l1.p_pin) + (p2c - l2.p_pin)) / 2 * 100, 2), is_pos: cp >= bp }; }
@@ -8637,6 +8911,10 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       var h = pickLines(m);
       if (box.innerHTML !== h) box.innerHTML = h;
       if (lean) lean.style.display = "none";
+      var sb = card.querySelector(".pk100-rs");
+      if (!sb) { sb = document.createElement("div"); sb.className = "pk100-rs"; box.insertAdjacentElement("beforebegin", sb); }
+      var sh = pk100Badge(pk100Current(m));
+      if (sb.innerHTML !== sh) sb.innerHTML = sh;
     });
   }
 
@@ -9641,7 +9919,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       var hasCmp = ss.length && String(ss[ss.length - 1]).indexOf('这场最划算的一边和最可能的一边差得有多远') === 0;
       var feel = m.gap_feel || '';
       var hdr = m.header || (no + ' ' + (m.home || '') + (m.away ? ' vs ' + m.away : '') + (m.league ? ' · ' + m.league : ''));
-      html += '<div class="m"><div class="no pk99-match-hdr"><strong>' + esc(hdr) + '</strong>' + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + (feel ? '<span class="tag pk97-feel">最划算与最可能：' + esc(feel) + '</span>' : '') + '</div>' + ss.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join("") + '</div>';
+      html += '<div class="m"><div class="no pk99-match-hdr"><strong>' + esc(hdr) + '</strong>' + (m.kickoff_bj ? '<span class="tag">' + esc(String(m.kickoff_bj).slice(5, 16)) + '</span>' : '') + (feel ? '<span class="tag pk97-feel">最划算与最可能：' + esc(feel) + '</span>' : '') + '</div>' + pk100Badge(pk100Current(Object.assign({}, m, { no: no }), day)) + ss.map(function (s) { return '<p>' + esc(pk100Correct(s)) + '</p>'; }).join("") + '</div>';
     });
     if (!keys.length) html += '<p class="pk2m-muted">这一天还没有可说明的比赛。</p>';
     html += '</div>';
@@ -10003,6 +10281,20 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     return h;
   }
 
+  function homeSingle(no, m) {
+    var a = Object.assign({}, pk100Avail(m));
+    var sources = [];
+    if (typeof STATE !== "undefined" && STATE.data && STATE.data.date === store.todayIso) sources.push(STATE.data.matches || []);
+    if (store.fallbackDoc && store.fallbackDoc.date === store.todayIso) sources.push(store.fallbackDoc.matches || []);
+    sources.forEach(function (list) {
+      var x = list.find(function (y) { return y.no === no; });
+      if (!x) return;
+      var b = pk100Avail(x);
+      ["胜平负", "让球胜平负"].forEach(function (p) { if (a[p] === null && b[p] !== null) a[p] = b[p]; });
+    });
+    return a;
+  }
+
   function todayMatchesHtml(plainDoc) {
     if (!plainDoc || !plainDoc.matches || !Object.keys(plainDoc.matches).length) return "";
     var ms = plainDoc.matches;
@@ -10018,7 +10310,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       if (num.hv) foot.push("最划算：「" + num.hv + "」" + (num.hv_O ? " @" + num.hv_O : ""));
       return '<article class="pk99-match-card">' +
         '<div class="pk99-match-hdr"><strong>' + esc(hdr) + '</strong>' + (ko ? '<span class="ko">' + esc(ko) + '</span>' : '') + '</div>' +
-        lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join("") +
+        pk100Badge(homeSingle(no, m)) +
+        lines.map(function (l) { return '<p>' + esc(pk100Correct(l)) + '</p>'; }).join("") +
         (foot.length ? '<div class="pk99-match-foot">' + foot.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(" · ") + '</div>' : '') +
       '</article>';
     }).join("");
@@ -10027,6 +10320,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       '<div class="pk99-match-list" id="pk99-today-matches">' + cards + '</div>';
   }
 
+  window.renderCleanHome = function() { return renderCleanHome.apply(null, arguments); };
   function renderCleanHome() {
     var dash = $("pk88-home");
     if (!dash) return;
@@ -10085,6 +10379,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
 
   // Move old 12-30 prematch record into #view-archive so homepage & ticket stay clean
+  window.organizeArchive = function() { return organizeArchive.apply(null, arguments); };
   function organizeArchive() {
     var arch = $("view-archive");
     if (!arch || $("pk99-arch-past")) return;
@@ -10106,6 +10401,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
 
   // Update ticket view with today's formal card + Monte Carlo as well
+  window.enhanceTicketView = function() { return enhanceTicketView.apply(null, arguments); };
   function enhanceTicketView() {
     var tv = $("view-ticket");
     if (!tv || !store.loaded) return;
@@ -10139,6 +10435,34 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
         '<ul class="qa-points">' + points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul>' +
         (math ? '<details class="pk99-math" style="margin-top:8px;"><summary>数学</summary><div class="pk99-math-body">' + math + '</div></details>' : '') +
       '</div>';
+    }
+
+    // Single-bet availability, per play type
+    if (/单关|仅过关|单买|只能串|必须串/.test(t) && !/蒙特卡洛/.test(t)) {
+      var sm = Object.assign({}, ms);
+      [store.fallbackDoc, typeof STATE !== "undefined" ? STATE.data : null].forEach(function (d) {
+        if (d && d.date === store.todayIso) (d.matches || []).forEach(function (x) {
+          if (!sm[x.no]) sm[x.no] = { home: x.home_cn, away: x.away_cn, single_by_play: pk100Avail(x) };
+        });
+      });
+      var allNos = Object.keys(sm).sort();
+      var asked = t.match(/周[一二三四五六日][0-9]{3}/g);
+      var chosenNos = allNos.filter(function (no) {
+        var m = sm[no];
+        if (asked) return asked.indexOf(no) >= 0;
+        return (m.home && t.indexOf(m.home) >= 0) || (m.away && t.indexOf(m.away) >= 0);
+      });
+      var listNos = chosenNos.length ? chosenNos : allNos;
+      var points = listNos.map(function (no) {
+        var m = sm[no];
+        return "<b>" + esc(no + " " + (m.home || "") + " vs " + (m.away || "")) + "</b>：" + esc(pk100Describe(homeSingle(no, m))) + "。";
+      });
+      var lead = "总进球、比分和半全场每场都可以单关。胜平负和让球胜平负要分别看这场比赛有没有开单关。";
+      if (/总进球/.test(t)) lead = "总进球可以单关，今天每场都一样。不用再搭配另一场比赛。";
+      else if (/比分/.test(t)) lead = "比分可以单关，今天每场都一样。";
+      else if (/半全场/.test(t)) lead = "半全场可以单关，今天每场都一样。";
+      points.push("正式单仍按原来的二串一规则出票，这里只说明各玩法能否单独买。");
+      return card("哪些玩法可以单关", lead, points, "");
     }
 
     // 1. Monte Carlo question
@@ -10276,6 +10600,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
     return null;
   }
 
+  window.injectAskChips = function() { return injectAskChips(); };
   function injectAskChips() {
     var box = document.querySelector("#view-ask .ask-chips");
     if (!box || box.dataset.pk99Chips) return;
@@ -10363,6 +10688,13 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       store.srcLabel = (store.plainDoc && pRes.src) || (store.formalDoc && store.formalDoc.status !== "waiting" && fRes.src) || (store.fallbackDoc && fbRes.src) || "";
       store.updatedAt = (store.plainDoc && store.plainDoc.generated_at_bj) || (store.formalDoc && store.formalDoc.status !== "waiting" && store.formalDoc.generated_at_bj) || (store.fallbackDoc && store.fallbackDoc.generated_at_bj) || "";
       store.loaded = true;
+      if (store.plainDoc) {
+        var sf = {};
+        Object.keys(store.plainDoc.matches || {}).forEach(function (no) {
+          if (store.plainDoc.matches[no].single_by_play) sf[no] = store.plainDoc.matches[no].single_by_play;
+        });
+        window.pk100Today = { day: day, matches: sf };
+      } else window.pk100Today = null;
       // If STATE.data is still stale (e.g., 2026-12-28 bootstrap) and we have today's fallback, upgrade STATE.data immediately!
       if (store.fallbackDoc && store.fallbackDoc.date === store.todayIso && typeof STATE !== "undefined") {
         if (!STATE.data || STATE.data.date !== store.todayIso) {

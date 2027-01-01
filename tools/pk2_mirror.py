@@ -57,7 +57,11 @@ def slim_rows(html, types):
             r'data-type="(' + types + r')"\s+data-value="(\d)"\s+data-sp="([\d.]*)"', m.group(2))]
         out.append([a.get("data-matchnum"), a.get("data-homesxname") or "", a.get("data-awaysxname") or "",
                     a.get("data-simpleleague") or "", a.get("data-matchdate") or "", a.get("data-matchtime") or "",
-                    a.get("data-rangqiu") or "", 1 if ended else 0, sub.get("nspfdg") or "0", odds])
+                    a.get("data-rangqiu") or "", 1 if ended else 0, sub.get("nspfdg") or "0", odds,
+                    ",".join([
+                        "nspfdg:" + (sub.get("nspfdg") if sub.get("nspfdg") in ("0", "1") else ""),
+                        "spfdg:" + (sub.get("spfdg") if sub.get("spfdg") in ("0", "1") else ""),
+                        "jqdg:1", "bfdg:1", "bqdg:1"])])
     return out
 
 def slim_markets(fr):

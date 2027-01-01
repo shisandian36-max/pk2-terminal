@@ -29,7 +29,12 @@
         "pO": 0.9478
       },
       "note": "今日早盘全场最高单腿为 周五004 胜 @2.79（pO=0.9478 < 1.00），坚决空仓。",
-      "empty_reason": "未触发：早盘峰值 pO 0.9478 < 1.00 门槛"
+      "empty_reason": "未触发：早盘峰值 pO 0.9478 < 1.00 门槛",
+      "single_check": {
+        "considered": true,
+        "issued": false,
+        "note": "已按原门槛检查单关，暂无符合条件的可单关选项"
+      }
     },
     {
       "id": "gaspar_noe",
@@ -44,17 +49,44 @@
       "scan_window_bj": "11:00–11:06",
       "peak_obs": null,
       "note": "暂无有效对照帧，盘中继续监控至 22:50。",
-      "empty_reason": "未触发：15m Δp 不足（峰值 +0.00pp < 2.5pp）"
+      "empty_reason": "未触发：15m Δp 不足（峰值 +0.00pp < 2.5pp）",
+      "single_check": {
+        "considered": true,
+        "issued": false,
+        "note": "已按原门槛检查单关，暂无符合条件的可单关选项"
+      }
     },
     {
       "id": "philip_hoffman",
       "name": "菲利普·塞莫尔·霍夫曼",
       "role": "主假设 1 · 盘中慢漂移 2串1（只看 CLV）",
       "bankroll": 400.0,
-      "status": "监控中（暂未触发）",
-      "n_tickets": 0,
-      "tickets": [],
-      "stake": 0,
+      "status": "有票",
+      "n_tickets": 1,
+      "tickets": [
+        {
+          "no": "周五008",
+          "match": "伯恩利 vs 谢菲联",
+          "market": "总进球单关",
+          "mode": "总进球单关",
+          "pick": "1球",
+          "rq": 0,
+          "O_tc": 5.3,
+          "p": 0.1923,
+          "stake": 2,
+          "potential_return": 10.6,
+          "single": true,
+          "tick": "tick:20270101:1524",
+          "ts_bj": "2027-01-01 15:24:02",
+          "pO": 1.0192,
+          "g": 1,
+          "bin": "1球",
+          "p_pois": 0.1923,
+          "p_tc": 0.15,
+          "pk100_single": true
+        }
+      ],
+      "stake": 2,
       "ticks_scanned": 2,
       "scan_window_bj": "11:00–11:06",
       "mutex_conflicts": 0,
@@ -78,8 +110,13 @@
         "comb_p": 0.1077,
         "comb_pO": 0.8921
       },
-      "note": "截至 11:06 已串行扫描 2 帧（与加斯帕诺零互斥冲突），单腿峰值 pO=0.9478（周五004胜 @2.79），最优配对合 pO=0.8921（未达 1.00），继续盘中监控至 22:50。",
-      "empty_reason": "未触发：+6m 最优合 pO 0.8921 < 1.00 门槛"
+      "note": "单关：周五008 伯恩利 vs 谢菲联 总进球「1球」@5.30，纸面下注 2 元。",
+      "empty_reason": "",
+      "single_check": {
+        "considered": true,
+        "issued": true,
+        "note": ""
+      }
     },
     {
       "id": "sol_kyung_gu",
@@ -1251,7 +1288,12 @@
         }
       ],
       "note": "选中 周五002 米尔沃尔 vs 伍尔弗汉普顿 总进球「1球」@5.4（泊松 Λ=2.674，p=18.44%，pO=0.9959 ≥ 0.90），纸面下注 20 元。",
-      "empty_reason": ""
+      "empty_reason": "",
+      "single_check": {
+        "considered": true,
+        "issued": false,
+        "note": "保留原有总进球单关"
+      }
     },
     {
       "id": "miki_manojlovic",
@@ -1302,7 +1344,12 @@
       ],
       "n_valid_pairs": 0,
       "note": "今日仅 4 条纯体彩去水 p_tc≥60% 腿，无法组成合赔 [1.50, 2.10] 异场 2串1，今日空仓。",
-      "empty_reason": "未触发：当日不足 2 场可用最低赔组合"
+      "empty_reason": "未触发：当日不足 2 场可用最低赔组合",
+      "single_check": {
+        "considered": true,
+        "issued": false,
+        "note": "已按原门槛检查单关，暂无符合条件的可单关选项"
+      }
     },
     {
       "id": "jeremy_irons",
@@ -1402,7 +1449,12 @@
       "tickets": [],
       "triggered_legs": [],
       "mutex_skips": [],
-      "note": "扫描 2 帧，未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）。"
+      "note": "扫描 2 帧，未触发：Δp 不足（最大 +0.00pp < 2.0pp 门槛）。",
+      "single_check": {
+        "considered": true,
+        "issued": false,
+        "note": "已按原门槛检查单关，暂无符合条件的可单关选项"
+      }
     }
   ],
   "matches": [
@@ -1777,6 +1829,17 @@
           "O_tc": 4.45
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@4.45（平博较体彩去水高 +2.57pp，平博侧 pO=0.8985）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -2128,6 +2191,17 @@
           "O_tc": 3.8
         },
         "max_div_summary": "最大正向偏差：让球「让负(+1)」@3.8（平博较体彩去水高 +2.39pp，平博侧 pO=0.9097）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -2479,6 +2553,17 @@
           "O_tc": 4.53
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@4.53（平博较体彩去水高 +1.67pp，平博侧 pO=0.8683）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -2830,6 +2915,17 @@
           "O_tc": 2.79
         },
         "max_div_summary": "最大正向偏差：胜平负「胜」@2.79（平博较体彩去水高 +2.81pp，平博侧 pO=0.9478）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -3181,6 +3277,17 @@
           "O_tc": 3.25
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@3.25（平博较体彩去水高 +2.05pp，平博侧 pO=0.9168）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -3532,6 +3639,17 @@
           "O_tc": 3.8
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@3.8（平博较体彩去水高 +2.01pp，平博侧 pO=0.8990）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -3883,6 +4001,17 @@
           "O_tc": 2.97
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@2.97（平博较体彩去水高 +2.71pp，平博侧 pO=0.9412）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -4234,6 +4363,17 @@
           "O_tc": 4.35
         },
         "max_div_summary": "最大正向偏差：让球「让负(+1)」@4.35（平博较体彩去水高 +3.73pp，平博侧 pO=0.9587）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     },
     {
@@ -4607,6 +4747,17 @@
           "O_tc": 4.35
         },
         "max_div_summary": "最大正向偏差：胜平负「负」@4.35（平博较体彩去水高 +1.58pp，平博侧 pO=0.8710）"
+      },
+      "spfdg": "0",
+      "jqdg": "1",
+      "bfdg": "1",
+      "bqdg": "1",
+      "single_by_play": {
+        "胜平负": false,
+        "让球胜平负": false,
+        "总进球": true,
+        "比分": true,
+        "半全场": true
       }
     }
   ],

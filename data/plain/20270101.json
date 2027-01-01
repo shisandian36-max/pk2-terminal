@@ -1,9 +1,20 @@
 {
  "v": 1,
  "day": "20270101",
- "generated_at_bj": "2027-01-01 16:17:36",
- "note": "20270101 监视：体彩来源 500.com，列出 8 场。雷达 tick:20270101:1556，时间 2027-01-01 15:56:02。本轮更新 5 场，补缺 0 场，未变 3 场。",
+ "generated_at_bj": "2027-01-01 16:24:14",
+ "note": "20270101 监视：体彩来源 500.com，列出 8 场。雷达 tick:20270101:1556，时间 2027-01-01 15:56:02。本轮更新 0 场，补缺 0 场，未变 8 场。",
  "n": 8,
+ "single_rules": {
+  "always": [
+   "总进球",
+   "比分",
+   "半全场"
+  ],
+  "per_match": [
+   "胜平负",
+   "让球胜平负"
+  ]
+ },
  "matches": {
   "周五002": {
    "no": "周五002",
@@ -74,7 +85,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.969,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五003": {
    "no": "周五003",
@@ -152,7 +170,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.898,
-   "entropy_label": "偏一边"
+   "entropy_label": "偏一边",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五004": {
    "no": "周五004",
@@ -225,7 +250,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.986,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五005": {
    "no": "周五005",
@@ -296,7 +328,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.983,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五006": {
    "no": "周五006",
@@ -374,7 +413,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.95,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五007": {
    "no": "周五007",
@@ -445,7 +491,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.987,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五008": {
    "no": "周五008",
@@ -516,7 +569,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.982,
-   "entropy_label": "接近"
+   "entropy_label": "接近",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   },
   "周五009": {
    "no": "周五009",
@@ -594,7 +654,14 @@
    "forbidden_hits": [],
    "opening_version": "opening-v4",
    "entropy": 0.923,
-   "entropy_label": "偏一边"
+   "entropy_label": "偏一边",
+   "single_by_play": {
+    "胜平负": false,
+    "让球胜平负": false,
+    "总进球": true,
+    "比分": true,
+    "半全场": true
+   }
   }
  },
  "display_only": true,
@@ -895,7 +962,7 @@
   }
  ],
  "quality_check": {
-  "checked_at_bj": "2027-01-01 16:17:46",
+  "checked_at_bj": "2027-01-01 16:24:17",
   "retries": 1,
   "passed": true,
   "issues": []
