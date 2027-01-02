@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated_at_bj": "2027-01-02 11:35:10",
+ "generated_at_bj": "2027-01-02 19:59:46",
  "latest_day": "2027-01-02",
  "note": "影子线只记录不下注；不改锁死规则、正式出票或 RankScore。",
  "days": {
@@ -5028,8 +5028,6 @@
    "has_formal": true,
    "status": "已计算",
    "percentile": 1.0,
-   "rank": 1,
-   "n_legal_combos": 120,
    "gap_to_rank2_pO": 0.0029,
    "cross_league": [
     {
@@ -5057,13 +5055,13 @@
    "data_delay": {
     "mirror_used": true,
     "heartbeat_url": "https://shisandian36-max.github.io/pk2-terminal/data/radar/heartbeat.json",
-    "latest_tick": "tick:20270102:1124",
-    "latest_ts_bj": "2027-01-02 11:24:02",
-    "heartbeat_run_at_bj": "2027-01-02 11:26:12",
-    "writer": "box",
-    "data_delay_min": 11.1,
-    "heartbeat_age_min": 9.0,
-    "checked_at_bj": "2027-01-02 11:35:10"
+    "latest_tick": "tick:20270102:1956",
+    "latest_ts_bj": "2027-01-02 19:56:02",
+    "heartbeat_run_at_bj": "2027-01-02 19:56:38",
+    "writer": "actions",
+    "data_delay_min": 3.7,
+    "heartbeat_age_min": 3.1,
+    "checked_at_bj": "2027-01-02 19:59:46"
    }
   }
  },
