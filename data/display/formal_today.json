@@ -3,7 +3,7 @@
   "display_only": true,
   "date": "2027-01-02",
   "day": "20270102",
-  "generated_at_bj": "2027-01-02 11:54:26",
+  "generated_at_bj": "2027-01-02 12:21:58",
   "status": "issued",
   "status_label": "已出票（纸面）",
   "label": "正式单1（纸面）",
@@ -181,7 +181,7 @@
           "ml_p": 0.5242,
           "hv": "让胜",
           "hv_p": 0.2658,
-          "hv_O": 3.65,
+          "hv_O": 3.48,
           "matches_ml": true,
           "matches_hv": false,
           "ml_equals_hv": false
