@@ -1,7 +1,7 @@
 {
  "v": 1,
  "display_only": true,
- "generated_at_bj": "2027-01-02 11:07:54",
+ "generated_at_bj": "2027-01-02 11:11:36",
  "today": "2027-01-02",
  "note": "纸面赛车战绩，只展示已记录的出票与已核对的完场比分；未开奖的票标为待开奖，没有记录的日期标为缺记录。不改任何出票规则。",
  "racers": [
@@ -30,11 +30,11 @@
     "current_streak": null,
     "max_drawdown": 0.0,
     "issued_days": 0,
-    "no_ticket_days": 9,
+    "no_ticket_days": 10,
     "partial_days": 0,
     "missing_days": 0,
     "no_fixture_days": 3,
-    "recorded_days": 12
+    "recorded_days": 13
    },
    "curve": [
     {
@@ -101,6 +101,11 @@
      "date": "2027-01-01",
      "status": "未出票",
      "reason": "未触发：早盘峰值 价格与概率的比值 0.9478 < 1.00 门槛"
+    },
+    {
+     "date": "2027-01-02",
+     "status": "未出票",
+     "reason": "未触发：早盘峰值 价格与概率的比值 0.9604 < 1.00 门槛"
     }
    ],
    "side_records": [],
@@ -134,10 +139,10 @@
     "max_drawdown": 0.0,
     "issued_days": 0,
     "no_ticket_days": 2,
-    "partial_days": 5,
+    "partial_days": 6,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 7
+    "recorded_days": 8
    },
    "curve": [
     {
@@ -182,11 +187,16 @@
      "date": "2027-01-01",
      "status": "截至早盘未出票",
      "reason": "未触发：15m 概率变化 不足（峰值 +0.00个百分点 < 2.5个百分点）"
+    },
+    {
+     "date": "2027-01-02",
+     "status": "盘中监控中",
+     "reason": "未触发：15m 概率变化 不足（峰值 +0.00个百分点 < 2.5个百分点）"
     }
    ],
    "side_records": [],
    "notes": [
-    "记录中没有这辆车的出票。其中 2 天确认未出票，另有 5 天只保存了早盘或仍在盘中观察；这辆车会观察到 22:50，这些天不能算全天确认未出票，但也没有发现出票记录。"
+    "记录中没有这辆车的出票。其中 2 天确认未出票，另有 6 天只保存了早盘或仍在盘中观察；这辆车会观察到 22:50，这些天不能算全天确认未出票，但也没有发现出票记录。"
    ]
   },
   {
@@ -215,10 +225,10 @@
     "max_drawdown": 0.0,
     "issued_days": 1,
     "no_ticket_days": 1,
-    "partial_days": 4,
+    "partial_days": 5,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 6
+    "recorded_days": 7
    },
    "curve": [
     {
@@ -284,11 +294,16 @@
      "date": "2027-01-01",
      "status": "出票",
      "n": 1
+    },
+    {
+     "date": "2027-01-02",
+     "status": "盘中监控中",
+     "reason": "未触发：+6m 最优合 价格与概率的比值 0.9186 < 1.00 门槛"
     }
    ],
    "side_records": [],
    "notes": [
-    "另有 4 天只保存了早盘或仍在盘中观察，不能算全天确认未出票。"
+    "另有 5 天只保存了早盘或仍在盘中观察，不能算全天确认未出票。"
    ]
   },
   {
@@ -300,9 +315,9 @@
    "end_date": null,
    "intraday": false,
    "stats": {
-    "tickets": 5,
+    "tickets": 6,
     "settled": 5,
-    "pending": 0,
+    "pending": 1,
     "hits": 1,
     "hit_rate": 0.2,
     "staked": 100.0,
@@ -318,12 +333,12 @@
      "n": 2
     },
     "max_drawdown": 40.0,
-    "issued_days": 5,
+    "issued_days": 6,
     "no_ticket_days": 1,
     "partial_days": 0,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 6
+    "recorded_days": 7
    },
    "curve": [
     {
@@ -483,6 +498,31 @@
      "result": "未中",
      "payout": 0.0,
      "pnl": -20.0
+    },
+    {
+     "date": "2027-01-02",
+     "racer": "sol_kyung_gu",
+     "play": "总进球单关",
+     "legs": [
+      {
+       "no": "周六008",
+       "match": "桑德兰 vs 赫尔城",
+       "market": "总进球单关",
+       "pick": "1球",
+       "rq": 0,
+       "odds": 3.95,
+       "score": null,
+       "hit": null
+      }
+     ],
+     "odds": 3.95,
+     "stake": 20.0,
+     "source": "当日赛车记录 2027-01-02 11:08:14",
+     "version": "交付锁定",
+     "text": "周六008 桑德兰 vs 赫尔城 总进球 1球 @3.95",
+     "result": "待开奖",
+     "payout": null,
+     "pnl": null
     }
    ],
    "days": [
@@ -513,6 +553,11 @@
     },
     {
      "date": "2027-01-01",
+     "status": "出票",
+     "n": 1
+    },
+    {
+     "date": "2027-01-02",
      "status": "出票",
      "n": 1
     }
@@ -557,9 +602,9 @@
    "end_date": null,
    "intraday": false,
    "stats": {
-    "tickets": 3,
+    "tickets": 4,
     "settled": 3,
-    "pending": 0,
+    "pending": 1,
     "hits": 2,
     "hit_rate": 0.6667,
     "staked": 60.0,
@@ -575,12 +620,12 @@
      "n": 2
     },
     "max_drawdown": 20.0,
-    "issued_days": 3,
+    "issued_days": 4,
     "no_ticket_days": 3,
     "partial_days": 0,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 6
+    "recorded_days": 7
    },
    "curve": [
     {
@@ -709,6 +754,41 @@
      "result": "命中",
      "payout": 37.79,
      "pnl": 17.79
+    },
+    {
+     "date": "2027-01-02",
+     "racer": "miki_manojlovic",
+     "play": "2串1",
+     "legs": [
+      {
+       "no": "周六018",
+       "match": "图卢兹 vs 昂热",
+       "market": "胜平负",
+       "pick": "胜",
+       "rq": 0,
+       "odds": 1.29,
+       "score": null,
+       "hit": null
+      },
+      {
+       "no": "周六022",
+       "match": "里斯本 vs 圣克拉拉",
+       "market": "胜平负",
+       "pick": "胜",
+       "rq": 0,
+       "odds": 1.19,
+       "score": null,
+       "hit": null
+      }
+     ],
+     "odds": 1.5351,
+     "stake": 20.0,
+     "source": "当日赛车记录 2027-01-02 11:08:14",
+     "version": "交付锁定",
+     "text": "周六018 图卢兹 vs 昂热 胜 @1.29 × 周六022 里斯本 vs 圣克拉拉 胜 @1.19",
+     "result": "待开奖",
+     "payout": null,
+     "pnl": null
     }
    ],
    "days": [
@@ -741,6 +821,11 @@
      "date": "2027-01-01",
      "status": "未出票",
      "reason": "未触发：当日不足 2 场可用最低赔组合"
+    },
+    {
+     "date": "2027-01-02",
+     "status": "出票",
+     "n": 1
     }
    ],
    "side_records": []
@@ -754,9 +839,9 @@
    "end_date": null,
    "intraday": false,
    "stats": {
-    "tickets": 4,
+    "tickets": 5,
     "settled": 3,
-    "pending": 1,
+    "pending": 2,
     "hits": 1,
     "hit_rate": 0.3333,
     "staked": 60.0,
@@ -772,12 +857,12 @@
      "n": 1
     },
     "max_drawdown": 20.0,
-    "issued_days": 4,
+    "issued_days": 5,
     "no_ticket_days": 2,
     "partial_days": 0,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 6
+    "recorded_days": 7
    },
    "curve": [
     {
@@ -941,6 +1026,41 @@
      "result": "待开奖",
      "payout": null,
      "pnl": null
+    },
+    {
+     "date": "2027-01-02",
+     "racer": "jeremy_irons",
+     "play": "2串1",
+     "legs": [
+      {
+       "no": "周六020",
+       "match": "洛里昂 vs 欧塞尔",
+       "market": "胜平负",
+       "pick": "胜",
+       "rq": 0,
+       "odds": 1.56,
+       "score": null,
+       "hit": null
+      },
+      {
+       "no": "周六016",
+       "match": "蒙扎 vs AC米兰",
+       "market": "让球胜平负",
+       "pick": "让胜",
+       "rq": 1,
+       "odds": 2.03,
+       "score": null,
+       "hit": null
+      }
+     ],
+     "odds": 3.1668,
+     "stake": 20.0,
+     "source": "当日赛车记录 2027-01-02 11:08:14",
+     "version": "交付锁定",
+     "text": "周六020 洛里昂 vs 欧塞尔 胜 @1.56 × 周六016 蒙扎 vs AC米兰 让胜(+1) @2.03",
+     "result": "待开奖",
+     "payout": null,
+     "pnl": null
     }
    ],
    "days": [
@@ -971,6 +1091,11 @@
     },
     {
      "date": "2027-01-01",
+     "status": "出票",
+     "n": 1
+    },
+    {
+     "date": "2027-01-02",
      "status": "出票",
      "n": 1
     }
@@ -1042,10 +1167,10 @@
     "max_drawdown": 20.0,
     "issued_days": 2,
     "no_ticket_days": 0,
-    "partial_days": 4,
+    "partial_days": 5,
     "missing_days": 0,
     "no_fixture_days": 0,
-    "recorded_days": 6
+    "recorded_days": 7
    },
    "curve": [
     {
@@ -1165,6 +1290,11 @@
     {
      "date": "2027-01-01",
      "status": "截至早盘未出票",
+     "reason": "未触发：概率变化 不足（最大 +0.00个百分点 < 2.0个百分点 门槛）"
+    },
+    {
+     "date": "2027-01-02",
+     "status": "盘中监控中",
      "reason": "未触发：概率变化 不足（最大 +0.00个百分点 < 2.0个百分点 门槛）"
     }
    ],
