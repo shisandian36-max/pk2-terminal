@@ -4,9 +4,9 @@
  "days": {
   "20270102": {
    "file": "data/radar/20270102.json",
-   "latest_key": "tick:20270102:2312",
-   "latest_ts_bj": "2027-01-02 23:12:02",
-   "n_frames": 366
+   "latest_key": "tick:20270102:2346",
+   "latest_ts_bj": "2027-01-02 23:46:02",
+   "n_frames": 383
   },
   "20270101": {
    "file": "data/radar/20270101.json",
@@ -15,5 +15,5 @@
    "n_frames": 354
   }
  },
- "updated_at_bj": "2027-01-02 23:12:28"
+ "updated_at_bj": "2027-01-02 23:47:11"
 }
