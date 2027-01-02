@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script id="pk101-early">/* PK-101: remember requested racer hash before later routers rewrite unknown hashes to home */
-try{var _h=(location.hash||'').replace('#','');if(_h==='racerboard'||/^racer-[a-z0-9_]+$/.test(_h))window.__pk101Hash=_h;}catch(e){}
+try{var _h=(location.hash||'').replace('#','');if(_h==='nov-replay')window.__pk103Hash=1;if(_h==='racerboard'||/^racer-[a-z0-9_]+$/.test(_h))window.__pk101Hash=_h;}catch(e){}
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -592,6 +592,12 @@ try{var _h=(location.hash||'').replace('#','');if(_h==='racerboard'||/^racer-[a-
   .pm-pane h5 { font-size: 12px; letter-spacing: .04em; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
   .pm-mini { margin: 6px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; }
   @media (prefers-reduced-motion: reduce) { .pk-num { transition: none; } .pk-num:hover, .pk-num.on { transform: none; } }
+#nov-replay .nr-day { border-top:1px solid rgba(255,255,255,.07); padding:9px 0; }
+#nov-replay .nr-dh { display:flex; gap:8px; align-items:baseline; margin-bottom:4px; font-size:13px; }
+#nov-replay .nr-tag { margin-left:auto; font-size:11px; color:#9BA6B8; }
+#nov-replay .nr-tag.diff { color:#d4b46a; }
+#nov-replay .nr-lab { font-size:11px; color:#9BA6B8; margin-top:3px; }
+#nov-replay .nr-day.nr-diff { background:rgba(212,180,106,.05); padding-left:6px; padding-right:6px; border-radius:8px; }
 </style>
 <style id="pk87-delay-style">
 .pk87-delay-badge{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11.5px;line-height:1.5;font-weight:600;color:#1a1408;background:#F2C14E;white-space:normal;vertical-align:middle;}
@@ -808,6 +814,14 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
 .pk100-on { color:#D8C49D; }
 .pk100-on b { font-weight:600; margin-right:4px; }
 .pk100-off { color:#929CAA; }
+</style>
+<style id="pk103-nr-css">
+#nov-replay .nr-table { width:100%; border-collapse:collapse; font-size:12px; }
+#nov-replay .nr-table th, #nov-replay .nr-table td { text-align:left; vertical-align:top; padding:6px 5px; border-bottom:1px solid rgba(255,255,255,.07); word-break:break-word; }
+#nov-replay .nr-table th { color:#9BA6B8; font-weight:500; }
+#nov-replay .nr-tk { margin:0 0 4px; line-height:1.45; }
+#nov-replay tr.nr-diff td { background:rgba(212,180,106,.06); }
+#nov-replay .tbl-wrap { overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -1137,6 +1151,73 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
       <div class="dropzone" id="dropzone">
         把以后任意日期生成的 <code>daily/YYYYMMDD.json</code> 或 <code>v2_summary_YYYYMMDD.json</code> 拖到这里（或点击选择文件），页面会立即切换到该日数据并持久化到浏览器本地账本。
         <input type="file" id="file-load-day" accept=".json" hidden />
+      </div>
+    </div>
+
+    <div class="card" id="nov-replay" style="margin-top:16px;scroll-margin-top:96px;">
+      <div class="card-title-row">
+        <div>
+          <div class="section-kicker">NOVEMBER METHOD REPLAY · 只做对照，不改出票</div>
+          <div class="section-h2" style="font-size:16px;">11 月底那套选法，放到 12-07 之后重跑</div>
+        </div>
+      </div>
+      <p style="font-size:14px;line-height:1.7;margin:8px 0;"><b>结论：</b>11 月底那套和现在的正式单，选腿、合赔范围、排序都是同一套。差别只在每天最多出几张。把它原样放到 12-07 至 01-01，它出 25 张、中 8 张，每投 1 元亏 0.05 元；现在的正式单出 29 张、同样中 8 张，每投 1 元亏 0.18 元。多出来的 4 张全没中，所以旧张数规则这段少亏 4 元（按每张 1 元）。但这 4 张按平博只该少赚约 0.4 元，四张全不中的机会约 29%，样本太小，不能说明旧的张数规则更好。</p>
+      <p style="font-size:14px;line-height:1.7;margin:8px 0;">11-24 至 12-06 按当时交付的正式单算：24 张中 10 张，每投 1 元赚 0.37 元，12 个出票日里 9 天赚。平博给这批票的平均中奖机会约 27%，按这个机会大约该中 6.5 张，实际中了 10 张。这个差距的双侧检验 p≈0.11，还不能排除是运气。之后同一套选法回到了平博给出的水平附近：旧张数 25 张中 8 张，平博预期约 7.1 张。</p>
+      <p class="muted" style="font-size:12.5px;line-height:1.65;">之前说的「25 张、中 11 张、每元 +0.42」来自网站记分板。记分板和当时交付的表有几处不一致：11-27 第二张不同，11-28、11-29 各多一张第三张，12-01 记的是只含周二的那张。按交付表是 24 张、中 10 张、每元 +0.37。两种算法下，12 个出票日里都是 9 天赚。</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;">
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;"><div class="muted" style="font-size:12px;">11 月底张数规则 · 12-07 至 01-01</div><div style="font-size:15px;margin-top:4px;">25 张 · 中 8 张</div><div class="muted" style="font-size:12px;">每元 −0.05 · 19 个出票日赚 8 天</div></div>
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;"><div class="muted" style="font-size:12px;">现在的正式单 · 12-07 至 01-01</div><div style="font-size:15px;margin-top:4px;">29 张 · 中 8 张</div><div class="muted" style="font-size:12px;">每元 −0.18 · 19 个出票日赚 8 天</div></div>
+      </div>
+
+      <div class="section-h2" style="font-size:14px;margin:14px 0 6px;">累计盈亏（每张按 1 元）</div>
+      <div style="font-size:12px;margin-bottom:4px;"><span style="color:#d4b46a">━ 11 月底张数规则</span>　<span style="color:#7aa2d4">┅ 现在的正式单</span></div>
+      <svg viewBox="0 0 360 210" width="100%" role="img" aria-label="两套选法的累计盈亏曲线" style="display:block;max-width:520px">
+<line x1="36" x2="350" y1="182.0" y2="182.0" stroke="rgba(255,255,255,.08)"/><text x="34" y="185.0" text-anchor="end" font-size="9" fill="#9BA6B8">-6</text><line x1="36" x2="350" y1="153.7" y2="153.7" stroke="rgba(255,255,255,.08)"/><text x="34" y="156.7" text-anchor="end" font-size="9" fill="#9BA6B8">-4</text><line x1="36" x2="350" y1="125.3" y2="125.3" stroke="rgba(255,255,255,.08)"/><text x="34" y="128.3" text-anchor="end" font-size="9" fill="#9BA6B8">-2</text><line x1="36" x2="350" y1="97.0" y2="97.0" stroke="rgba(255,255,255,.08)"/><text x="34" y="100.0" text-anchor="end" font-size="9" fill="#9BA6B8">0</text><line x1="36" x2="350" y1="68.7" y2="68.7" stroke="rgba(255,255,255,.08)"/><text x="34" y="71.7" text-anchor="end" font-size="9" fill="#9BA6B8">2</text><line x1="36" x2="350" y1="40.3" y2="40.3" stroke="rgba(255,255,255,.08)"/><text x="34" y="43.3" text-anchor="end" font-size="9" fill="#9BA6B8">4</text><line x1="36" x2="350" y1="12.0" y2="12.0" stroke="rgba(255,255,255,.08)"/><text x="34" y="15.0" text-anchor="end" font-size="9" fill="#9BA6B8">6</text>
+<line x1="36" x2="350" y1="97.0" y2="97.0" stroke="rgba(255,255,255,.28)"/>
+<path d="M36.0,111.2 L48.6,82.8 L61.1,56.0 L73.7,33.0 L86.2,47.2 L98.8,26.8 L111.4,55.1 L123.9,30.5 L136.5,30.5 L149.0,44.6 L161.6,58.8 L174.2,73.0 L186.7,49.6 L199.3,78.0 L211.8,47.4 L224.4,47.4 L237.0,47.4 L249.5,47.4 L262.1,47.4 L274.6,75.7 L287.2,75.7 L299.8,89.9 L312.3,85.7 L324.9,99.9 L337.4,99.9 L350.0,114.0" fill="none" stroke="#d4b46a" stroke-width="2"/>
+<path d="M36.0,111.2 L48.6,97.0 L61.1,84.3 L73.7,75.5 L86.2,89.7 L98.8,83.4 L111.4,111.8 L123.9,87.1 L136.5,87.1 L149.0,101.3 L161.6,115.5 L174.2,129.6 L186.7,106.3 L199.3,134.6 L211.8,104.0 L224.4,104.0 L237.0,104.0 L249.5,104.0 L262.1,104.0 L274.6,132.4 L287.2,132.4 L299.8,146.5 L312.3,142.4 L324.9,156.5 L337.4,156.5 L350.0,170.7" fill="none" stroke="#7aa2d4" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="36.0" y="200" text-anchor="middle" font-size="9" fill="#9BA6B8">12-7</text><text x="123.9" y="200" text-anchor="middle" font-size="9" fill="#9BA6B8">12-14</text><text x="211.8" y="200" text-anchor="middle" font-size="9" fill="#9BA6B8">12-21</text><text x="299.8" y="200" text-anchor="middle" font-size="9" fill="#9BA6B8">12-28</text><text x="350.0" y="200" text-anchor="middle" font-size="9" fill="#9BA6B8">1-1</text>
+</svg>
+      <p class="muted" style="font-size:12px;line-height:1.6;">两条线只在 12-08、12-09、12-10、12-12 分开，之后一直平行。分开的原因是这四天现在的规则多出了一张，而这四张都没中。</p>
+
+      <div class="section-h2" style="font-size:14px;margin:14px 0 6px;">逐日对照</div>
+      <div class="nr-days">
+<div class="nr-day "><div class="nr-dh"><b>12-7</b><span class="muted">当日 5 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周一002 佛罗伦萨 vs 卡利亚里 让负(-1) @2.18 × 周一003 罗德兹 vs 兰斯 让胜(+1) @1.53 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day nr-diff"><div class="nr-dh"><b>12-8</b><span class="muted">当日 10 场</span><span class="nr-tag diff">不同</span></div><div class="nr-lab">11 月底张数规则</div><div class="nr-tk">周二008 维拉 vs 巴黎圣曼 让胜(+1) @1.95 × 周二009 雅典AEK vs 加拉塔萨 让胜(+1) @1.54 · <b style="color:#7dcea0">中</b></div><div class="nr-lab">现在的正式单</div><div class="nr-tk">周二008 维拉 vs 巴黎圣曼 让胜(+1) @1.95 × 周二009 雅典AEK vs 加拉塔萨 让胜(+1) @1.54 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周二002 维京 vs 费耶诺德 让胜(+1) @1.42 × 周二007 那不勒斯 vs 布鲁日 让负(-1) @2.00 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day nr-diff"><div class="nr-dh"><b>12-9</b><span class="muted">当日 10 场</span><span class="nr-tag diff">不同</span></div><div class="nr-lab">11 月底张数规则</div><div class="nr-tk">周三007 斯图加特 vs 里尔 让负(-1) @1.94 × 周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49 · <b style="color:#7dcea0">中</b></div><div class="nr-lab">现在的正式单</div><div class="nr-tk">周三007 斯图加特 vs 里尔 让负(-1) @1.94 × 周三009 多特蒙德 vs 国际米兰 让胜(+1) @1.49 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周三002 贝蒂斯 vs 科莫 胜 @2.48 × 周三005 LASK林茨 vs 费内巴切 让胜(+1) @1.59 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day nr-diff"><div class="nr-dh"><b>12-10</b><span class="muted">当日 10 场</span><span class="nr-tag diff">不同</span></div><div class="nr-lab">11 月底张数规则</div><div class="nr-tk">周四001 马赛 vs 塞尔塔 让负(-1) @1.63 × 周四007 里昂 vs 圣吉联合 让负(-1) @1.61 · <b style="color:#7dcea0">中</b></div><div class="nr-lab">现在的正式单</div><div class="nr-tk">周四001 马赛 vs 塞尔塔 让负(-1) @1.63 × 周四007 里昂 vs 圣吉联合 让负(-1) @1.61 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周四003 安德莱 vs 霍芬海姆 让胜(+1) @1.49 × 周四006 AC米兰 vs 桑德兰 让负(-1) @2.08 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-11</b><span class="muted">当日 8 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周五003 马格德堡 vs 纽伦堡 胜 @1.78 × 周五006 欧塞尔 vs 图卢兹 让胜(+1) @1.91 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day nr-diff"><div class="nr-dh"><b>12-12</b><span class="muted">当日 20 场</span><span class="nr-tag diff">不同</span></div><div class="nr-lab">11 月底张数规则</div><div class="nr-tk">周六001 清水鼓动 vs 神户胜利 让胜(+1) @1.81 × 周六012 利物浦 vs 利兹联 让负(-1) @1.90 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周六007 卡利亚里 vs 威尼斯 让负(-1) @1.38 × 周六008 多特蒙德 vs 奥格斯堡 让负(-1) @2.65 · <span style="color:#d98880">不中</span></div><div class="nr-lab">现在的正式单</div><div class="nr-tk">周六001 清水鼓动 vs 神户胜利 让胜(+1) @1.81 × 周六012 利物浦 vs 利兹联 让负(-1) @1.90 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周六007 卡利亚里 vs 威尼斯 让负(-1) @1.38 × 周六008 多特蒙德 vs 奥格斯堡 让负(-1) @2.65 · <span style="color:#d98880">不中</span></div><div class="nr-tk">周六004 墨胜利 vs 纽喷气机 让负(-1) @1.72 × 周六019 吉维森特 vs 里斯本 让胜(+1) @2.16 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-13</b><span class="muted">当日 20 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周日014 利勒斯特 vs 特罗姆瑟 让胜(+1) @1.50 × 周日016 霍芬海姆 vs 拜仁 让胜(+1) @2.00 · <span style="color:#d98880">不中</span></div><div class="nr-tk">周日008 阿森纳 vs 伯恩茅斯 让负(-1) @2.30 × 周日020 里昂 vs 马赛 让负(-1) @1.68 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-14</b><span class="muted">当日 6 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周一004 赫尔城 vs 托特纳姆热刺 让胜(+1) @2.00 × 周一005 西班牙人 vs 维戈塞尔塔 让胜(+1) @1.37 · <b style="color:#7dcea0">中</b></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-15</b><span class="muted">当日 1 场</span><span class="nr-tag same">相同</span></div><div class="muted">未出票</div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-16</b><span class="muted">当日 7 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周三001 大阪钢巴 vs 柏太阳神 让胜(+1) @1.91 × 周三005 利物浦 vs 伯恩茅斯 让负(-1) @1.87 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-17</b><span class="muted">当日 8 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周四003 中日德兰 vs 斯海杜克 胜 @1.50 × 周四004 亚特兰大 vs 米亚尔比 让负(-2) @2.63 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-18</b><span class="muted">当日 8 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周五005 格拉夫 vs 赫拉克勒 让胜(+1) @2.17 × 周五007 西布罗姆 vs 谢菲联 让负(-1) @1.79 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-19</b><span class="muted">当日 19 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周六009 美因茨 vs 科隆 让负(-1) @1.87 × 周六017 莱红牛 vs 多特蒙德 胜 @1.95 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周六005 墨尔本城 vs 墨胜利 让胜(+1) @1.42 × 周六007 伯明翰 vs 西汉姆联 让胜(+1) @1.52 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-20</b><span class="muted">当日 15 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周日007 诺丁汉 vs 埃弗顿 让负(-1) @1.67 × 周日011 塞尔塔 vs 马竞 让胜(+1) @1.79 · <span style="color:#d98880">不中</span></div><div class="nr-tk">周日008 威尼斯 vs 蒙扎 让负(-1) @1.56 × 周日010 弗赖堡 vs 斯图加特 让负(-1) @1.77 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-21</b><span class="muted">当日 5 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周一003 切尔西 vs 维拉 让负(-1) @1.69 × 周一004 毕尔巴鄂 vs 贝蒂斯 胜 @1.87 · <b style="color:#7dcea0">中</b></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-22</b><span class="muted">当日 3 场</span><span class="nr-tag same">相同</span></div><div class="muted">未出票</div></div>
+<div class="nr-day"><div class="nr-dh"><b>12-23</b><span class="muted">当日 0 场</span></div><div class="muted">当天没有当日编号的比赛，两套都不出票</div></div>
+<div class="nr-day"><div class="nr-dh"><b>12-24</b><span class="muted">当日 0 场</span></div><div class="muted">当天没有当日编号的比赛，两套都不出票</div></div>
+<div class="nr-day"><div class="nr-dh"><b>12-25</b><span class="muted">当日 0 场</span></div><div class="muted">当天没有当日编号的比赛，两套都不出票</div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-26</b><span class="muted">当日 17 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周六005 埃弗顿 vs 桑德兰 让负(-1) @1.95 × 周六014 林肯城 vs 西布罗姆 负 @1.93 · <span style="color:#d98880">不中</span></div><div class="nr-tk">周六009 斯托克城 vs 雷克斯 让负(-1) @1.62 × 周六017 纽卡斯尔 vs 曼城 让胜(+1) @1.92 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-27</b><span class="muted">当日 6 场</span><span class="nr-tag same">相同</span></div><div class="muted">未出票</div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-28</b><span class="muted">当日 4 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周一002 马里迪莫 vs 布拉加 让胜(+1) @2.14 × 周一003 吉维森特 vs 阿罗卡 让负(-1) @1.68 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-29</b><span class="muted">当日 16 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周二003 卡萨皮亚 vs 法马利康 让胜(+1) @1.48 × 周二016 本菲卡 vs 里斯本 胜 @1.55 · <b style="color:#7dcea0">中</b></div><div class="nr-tk">周二008 斯旺西 vs 女王巡游 胜 @2.00 × 周二011 米尔沃尔 vs 朴次茅斯 胜 @1.93 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-30</b><span class="muted">当日 9 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周三008 伊普斯 vs 切尔西 让胜(+1) @2.33 × 周三009 埃斯托里 vs 阿尔维卡 让胜(+1) @1.42 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day "><div class="nr-dh"><b>12-31</b><span class="muted">当日 1 场</span><span class="nr-tag same">相同</span></div><div class="muted">未出票</div></div>
+<div class="nr-day "><div class="nr-dh"><b>1-1</b><span class="muted">当日 9 场</span><span class="nr-tag same">相同</span></div><div class="nr-tk">周五004 沃特福德 vs 女王巡游 让胜(+1) @1.52 × 周五006 雷克斯 vs 博尔顿 让负(-1) @1.83 · <span style="color:#d98880">不中</span></div></div>
+<div class="nr-day"><div class="nr-dh"><b>1-02</b><span class="muted">当日 22 场</span></div><div class="muted">比赛尚未开赛，未结算，不计入</div></div>
+      </div>
+
+      <button class="btn btn-sm" type="button" id="nr-math-btn" style="margin-top:12px;">数学</button>
+      <div id="nr-math" hidden style="margin-top:10px;font-size:12.5px;line-height:1.7;color:#c5cedb;">
+        <p><b>两套现在差在哪。</b>相同的部分：腿的概率都用平博的 power 算法去掉抽水；只用保护腿（主队受让时的让胜、主队让球时的让负，以及胜平负里平博看好的一方）；两场合赔在 2 到 4 之间；平博联合机会乘合赔不低于 0.85；按这个乘积从高到低排，再看联合机会、开球时间；各张不共场、不共队；只用当天编号。不同的部分只有张数上限。11 月底：当天超过 10 场最多 2 张，10 场及以下 1 张。12-04 14:02 改为 10 场及以上最多 2 张。12-05 11:41 起是现在的规则：20 场及以上最多 3 张，10 到 19 场最多 2 张，9 场及以下 1 张。注码也不同：11 月底前后多为每张 20 或 22 元，12-07 起改为日初本金的 10%。注码不改变中与不中，所以上面一律按每张 1 元算。快照都取当天上午 11 点前后的体彩价和平博价；12-10 用的是当天补齐让球线后的重出版。</p>
+        <p><b>命中和预期。</b>11-24 至 12-06 交付单：24 张中 10 张（42%），平博预期 6.53 张（27%）；命中率的 95% 区间约 22%–63%；按各张平博机会做的双侧检验 p≈0.11。12-07 至 01-01 旧张数：25 张中 8 张（32%），预期 7.13 张（29%），区间约 15%–54%，p≈0.66。同期现在的正式单：29 张中 8 张（28%），预期 8.20 张（28%），区间约 13%–47%，p≈1.00。区间用的是精确二项区间。</p>
+        <p><b>规则和运气怎么拆。</b>两套在这段时间选出的共同票完全一样，差别就是多出的 4 张：12-08 周二002 让胜 × 周二007 让负，12-09 周三002 胜 × 周三005 让胜，12-10 周四003 让胜 × 周四006 让负，12-12 周六004 让负 × 周六019 让胜。4 张全不中，实际 −4 元。按平博，这 4 张的预期合计约 −0.42 元，四张全不中的机会约 29%。所以规则变化带来的预期差距不到半元，实际多出的 3.6 元左右来自这 4 张的结果。11 月底那段比平博预期多中约 3.5 张，之后旧张数只比预期多中约 0.9 张。前后落差主要是那段的命中高于平博给出的机会，而不是选法被改掉。</p>
+        <p><b>口径。</b>12-23 没有比赛。12-24、12-25 没有当日编号，按只用当天编号的规则两套都不出票；当时页面上已有周六、周日的场次，但没有纳入。01-02 尚未开赛，不计入。没有用任何补出来的赔率或比分。赛果按 90 分钟，来自已有结算记录。</p>
       </div>
     </div>
   </section>
@@ -10406,6 +10487,7 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
         '<button class="btn btn-sm btn-gold" type="button" data-jump="plain">查看往日逐场白话（12-30 / 12-31）→</button>' +
         '<button class="btn btn-sm" type="button" data-jump="racers">支线 6 车赛道 →</button>' +
+        '<a class="btn btn-sm" href="#nov-replay">11 月底选法重跑对照 →</a>' +
         '<button class="btn btn-sm" type="button" data-jump="insight">历史记分板与抽水 →</button>' +
       '</div>';
     var first = arch.querySelector(".pk88-subhead");
@@ -11321,6 +11403,28 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(load, 800); });
   else setTimeout(load, 800);
+})();
+</script>
+
+<script id="pk103-nov-replay">
+(function(){
+  function openReplay(){
+    if (!window.__pk103Hash && (location.hash||'').replace('#','')!=='nov-replay') return;
+    window.__pk103Hash = 0;
+    if (typeof goView === 'function') goView('archive');
+    var el = document.getElementById('nov-replay');
+    if (el) setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#nr-math-btn');
+    if (!b) return;
+    var m = document.getElementById('nr-math');
+    if (!m) return;
+    m.hidden = !m.hidden;
+    b.textContent = m.hidden ? '数学' : '收起数学';
+  });
+  window.addEventListener('load', function(){ setTimeout(openReplay, 400); });
+  window.addEventListener('hashchange', function(){ if ((location.hash||'').replace('#','')==='nov-replay') { window.__pk103Hash=1; openReplay(); } });
 })();
 </script>
 </body>
