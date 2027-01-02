@@ -816,6 +816,12 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
 .pk100-off { color:#929CAA; }
 </style>
 <style id="pk103-nr-css">
+#nov-replay .nr-one-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:12px; }
+#nov-replay .nr-one-table th, #nov-replay .nr-one-table td { padding:6px 3px; text-align:center; vertical-align:top; border-bottom:1px solid rgba(255,255,255,.08); word-break:normal; overflow-wrap:break-word; }
+#nov-replay .nr-one-table th { color:#9BA6B8; font-weight:500; }
+#nov-replay .nr-one-table th:first-child, #nov-replay .nr-one-table td:first-child { text-align:left; }
+#nov-replay .nr-one-table th:nth-child(3) { width:25%; }
+
 #nov-replay .nr-table { width:100%; border-collapse:collapse; font-size:12px; }
 #nov-replay .nr-table th, #nov-replay .nr-table td { text-align:left; vertical-align:top; padding:6px 5px; border-bottom:1px solid rgba(255,255,255,.07); word-break:break-word; }
 #nov-replay .nr-table th { color:#9BA6B8; font-weight:500; }
@@ -1219,6 +1225,30 @@ details.pk91-fold > .card, details.pk91-fold > .pm-card, details.pk91-fold > .ra
         <p><b>规则和运气怎么拆。</b>两套在这段时间选出的共同票完全一样，差别就是多出的 4 张：12-08 周二002 让胜 × 周二007 让负，12-09 周三002 胜 × 周三005 让胜，12-10 周四003 让胜 × 周四006 让负，12-12 周六004 让负 × 周六019 让胜。4 张全不中，实际 −4 元。按平博，这 4 张的预期合计约 −0.42 元，四张全不中的机会约 29%。所以规则变化带来的预期差距不到半元，实际多出的 3.6 元左右来自这 4 张的结果。11 月底那段比平博预期多中约 3.5 张，之后旧张数只比预期多中约 0.9 张。前后落差主要是那段的命中高于平博给出的机会，而不是选法被改掉。</p>
         <p><b>口径。</b>12-23 没有比赛。12-24、12-25 没有当日编号，按只用当天编号的规则两套都不出票；当时页面上已有周六、周日的场次，但没有纳入。01-02 尚未开赛，不计入。没有用任何补出来的赔率或比分。赛果按 90 分钟，来自已有结算记录。</p>
       </div>
+      <div id="nov-replay-single" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);">
+        <div class="section-h2" style="font-size:15px;margin-bottom:8px;">只出一张的日子，要不要去掉</div>
+        <p style="font-size:14px;line-height:1.7;margin:8px 0;"><b>结论：</b>还不足以据此去掉只出一张的日子。按实际正式单，这类日子命中确实低一些，11-24 至 01-01 合并后 11 张中 2 张（18%），但差距没有达到统计上能确定的程度。换成 11 月底的张数规则重跑，结果正好反过来：只出一张的日子中 5/13，多张日中 3/12。不过，只出一张的日子在出票时，票的价格也确实略差一些，所以这一点不全是噪声。</p>
+        <div style="margin:12px 0 4px;font-size:13px;font-weight:600;">11-24 至 12-06 · 当时交付</div>
+<table class="nr-one-table"><thead><tr><th>当天</th><th>出票</th><th>命中</th><th>每元</th><th>赚钱天数</th></tr></thead><tbody><tr><td>只出一张</td><td>1 张<br>中 0 张</td><td>0%<br><span class='muted'>预计 0.2</span></td><td>−1.00</td><td>0/1</td></tr><tr><td>出多张</td><td>23 张<br>中 10 张</td><td>43%<br><span class='muted'>预计 6.3</span></td><td>+0.43</td><td>9/11</td></tr></tbody></table>
+<p class="muted" style="font-size:12px;line-height:1.6;margin:4px 0 0;">去掉只出一张的日子后，就是上面「出多张」这一行：总盈亏从 +8.90 元变为 +9.90 元（每张 1 元），出票日从 12 天减到 11 天。</p><div style="margin:12px 0 4px;font-size:13px;font-weight:600;">12-07 至 01-01 · 实际正式单</div>
+<table class="nr-one-table"><thead><tr><th>当天</th><th>出票</th><th>命中</th><th>每元</th><th>赚钱天数</th></tr></thead><tbody><tr><td>只出一张</td><td>10 张<br>中 2 张</td><td>20%<br><span class='muted'>预计 2.6</span></td><td>−0.41</td><td>2/10</td></tr><tr><td>出多张</td><td>19 张<br>中 6 张</td><td>32%<br><span class='muted'>预计 5.6</span></td><td>−0.06</td><td>6/9</td></tr></tbody></table>
+<p class="muted" style="font-size:12px;line-height:1.6;margin:4px 0 0;">去掉只出一张的日子后，就是上面「出多张」这一行：总盈亏从 −5.20 元变为 −1.10 元（每张 1 元），出票日从 19 天减到 9 天。</p><div style="margin:12px 0 4px;font-size:13px;font-weight:600;">12-07 至 01-01 · 11 月底张数规则</div>
+<table class="nr-one-table"><thead><tr><th>当天</th><th>出票</th><th>命中</th><th>每元</th><th>赚钱天数</th></tr></thead><tbody><tr><td>只出一张</td><td>13 张<br>中 5 张</td><td>38%<br><span class='muted'>预计 3.6</span></td><td>+0.11</td><td>5/13</td></tr><tr><td>出多张</td><td>12 张<br>中 3 张</td><td>25%<br><span class='muted'>预计 3.5</span></td><td>−0.22</td><td>3/6</td></tr></tbody></table>
+<p class="muted" style="font-size:12px;line-height:1.6;margin:4px 0 0;">去掉只出一张的日子后，就是上面「出多张」这一行：总盈亏从 −1.20 元变为 −2.62 元（每张 1 元），出票日从 19 天减到 6 天。</p>
+        <p style="font-size:13px;line-height:1.7;margin:12px 0 0;"><b>比赛场数的影响。</b>12-07 至 01-01，实际正式单只出一张的 10 天，全部是 9 场及以下的日子；出多张的 9 天全部是 10 场及以上。所以去掉只出一张的日子，等于去掉比赛少的日子。11-24 至 12-06 只有 11-30 这一个只出一张的日子，当天 6 场，那张没中。按 11 月底的规则，12-08、12-09、12-10 各有 10 场，只能出一张，而这三张第一张都中了。</p>
+        <p style="font-size:13px;line-height:1.7;margin:8px 0 0;"><b>出票时能不能看出区别。</b>12-07 至 01-01 的实际正式单里，只出一张的票平均中奖机会 26.2%，多张日 29.3%，差别不大，且还不能确定。把中奖机会乘上合赔来看，只出一张的票平均 0.874，多张日 0.910，多张日的第一张是 0.931，这个差别比较明显。比赛越多，能挑的组合越多，排在最前面的那张通常越划算。但这只相当于每投 1 元的预期亏损从约 0.126 元变成约 0.091 元，两组按平博算都是亏的；实际每元差了约 0.35 元（−0.41 对 −0.06），剩下的大部分是赛果的波动。11 月底那段只有一个这样的日子，那张票乘合赔后是 0.907，和多张日的 0.898 差不多。</p>
+        <p style="font-size:13px;line-height:1.7;margin:8px 0 0;">如果以后要调整，按每张票出票时的价格筛选，比按当天出了几张筛选更直接。多张日里的票也不是每张都好：12-07 至 01-01 多张日的第一张中了 6/9，同一批日子的第二、第三张 0/10。这里只做观察，没有改出票规则。</p>
+        <details style="margin-top:10px;font-size:12.5px;line-height:1.7;color:#c5cedb;">
+          <summary class="btn btn-sm" style="display:inline-block;cursor:pointer;">数学</summary>
+          <div style="margin-top:8px;">
+            <p><b>11-24 至 12-06 · 当时交付。</b>两组命中差异的 Fisher 检验 p=1.00。按平博概率模拟，命中差异 p=0.29，每元盈亏差异 p=0.27。出票时，只出一张的票平均中奖机会 23.2%，多张日全部票 27.4%；乘合赔后分别为 0.907 和 0.898。只和多张日的第一张比：中奖机会 23.2% 对 28.6%，乘合赔后 0.907 对 0.919。</p><p><b>12-07 至 01-01 · 实际正式单。</b>两组命中差异的 Fisher 检验 p=0.67。按平博概率模拟，命中差异 p=0.64，每元盈亏差异 p=0.59。出票时，只出一张的票平均中奖机会 26.2%，多张日全部票 29.3%；乘合赔后分别为 0.874 和 0.909。只和多张日的第一张比：中奖机会 26.2% 对 30.9%，乘合赔后 0.874 对 0.931。</p><p><b>12-07 至 01-01 · 11 月底张数规则。</b>两组命中差异的 Fisher 检验 p=0.67。按平博概率模拟，命中差异 p=0.48，每元盈亏差异 p=0.55。出票时，只出一张的票平均中奖机会 27.9%，多张日全部票 29.2%；乘合赔后分别为 0.889 和 0.907。只和多张日的第一张比：中奖机会 27.9% 对 29.8%，乘合赔后 0.889 对 0.927。</p>
+            <p><b>合并两段不重复的记录。</b>11-24 至 12-06 交付单加上 12-07 至 01-01 实际正式单：只出一张 11 张中 2 张，平博预期 2.86 张；多张日 42 张中 16 张，平博预期 11.87 张。Fisher 检验 p=0.30。两组本身与平博预期的差距也不显著：实际正式单只出一张的 10 张中 2 张，预期 2.62 张，p≈1.00。「11 月底张数规则」用的是同一批 12-07 至 01-01 的比赛，不能当成另一份独立证据。</p>
+            <p>12-07 至 01-01 按天重新抽样，两组命中率的差距很不确定：95% 范围内，只出一张的命中率可能比多张日低很多，也可能反而更高。出票时价格的差别不是完全独立于场数的：同一时期，当天场数越多，第一张票的中奖机会乘合赔越高，两者的秩相关为 0.76。按天随机打乱分组，出票时这个乘积的差异 p≈0.0004；中奖机会的差异 p≈0.036，而逐张比较的同样指标 p≈0.19。因此中奖机会只能说略低，不能说已经确定。</p>
+            <p>这些分组是在看到结果之后提出的，比较的次数也不少，所以即使某一项看起来明显，也应当先在以后的比赛里验证。</p>
+          </div>
+        </details>
+      </div>
+
     </div>
   </section>
   <!-- ==================== VIEW: PRE-MATCH RECORD (PK-84, display only) ==================== -->
