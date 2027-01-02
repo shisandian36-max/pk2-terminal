@@ -10233,6 +10233,10 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
 
   function selectionText(f) {
     if (!f.rank || !f.pool_n) return "这是今天已记录的正式单，候选组合的排名数据暂时不全。";
+    var tno = parseInt(String(f.label || "").replace(/\D/g, ""), 10) || 1;
+    if (tno > 1) {
+      return "这是今天第 " + tno + " 张正式单：按锁定规则从高到低依次取，并去掉与前面正式单同场或同队的组合后选出。它在全部 " + f.pool_n + " 组可买二串一里排第 " + f.rank + "。";
+    }
     var lead = "它是今天全部 " + f.pool_n + " 组可买二串一里按锁定规则排第" + (f.rank === 1 ? "一" : f.rank) + "的一张";
     if (f.gap_pO == null) return lead + "，没有第二名可比较。";
     if (f.rank === 1) {
@@ -11156,5 +11160,71 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
 })();
 </script>
 
+
+<script>
+/* PK2 daily review + 让平风险观察 (display only). Reads data/display/reviews.json. */
+(function () {
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function pct(x) { return (Number(x) * 100).toFixed(1) + "%"; }
+  function money(x) { x = Number(x || 0); return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2); }
+  function renderReview(d) {
+    var arch = document.getElementById("view-archive");
+    if (!arch || document.getElementById("pk102-review")) return;
+    var h = "";
+    (d.reviews || []).forEach(function (r) {
+      h += '<div class="card" style="margin-bottom:16px;">';
+      h += '<div class="section-kicker">DAILY REVIEW · 每日复盘</div><div class="section-h2" style="font-size:16px;margin-bottom:8px;">' + esc(r.title) + '</div>';
+      h += '<p style="font-size:13.5px;line-height:1.7;margin:0 0 10px;"><b>结论：</b>' + esc(r.conclusion) + '</p>';
+      h += '<div class="tbl-wrap" style="margin-bottom:10px;"><table><thead><tr><th>归属</th><th>选票</th><th>赛果</th><th>结果</th><th class="num">盈亏</th></tr></thead><tbody>';
+      (r.settlements || []).forEach(function (t) {
+        h += '<tr><td>' + esc(t.who) + '</td><td>' + esc(t.ticket) + '</td><td>' + esc(t.detail) + '</td><td>' + esc(t.result) + '</td><td class="num">' + money(t.pnl) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+      h += '<p style="font-size:13px;line-height:1.7;margin:0 0 10px;">' + esc(r.bankroll) + '</p>';
+      (r.sections || []).forEach(function (s) {
+        h += '<div style="margin:10px 0;"><b style="font-size:13.5px;">' + esc(s.h) + '</b>';
+        (s.p || []).forEach(function (p) { h += '<p style="font-size:13px;line-height:1.7;margin:4px 0;color:#C9D1DC;">' + esc(p) + '</p>'; });
+        h += '</div>';
+      });
+      h += '<div class="tbl-wrap" style="margin:10px 0;"><table><thead><tr><th>编号</th><th>对阵</th><th>完场比分</th></tr></thead><tbody>';
+      (r.scores || []).forEach(function (x) { h += '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>'; });
+      h += '</tbody></table></div><p class="muted" style="font-size:12px;">比分来源：' + esc(r.scores_source) + '</p>';
+      if (r.improvement) {
+        h += '<div style="margin-top:10px;padding:10px;border:1px dashed #3A4556;border-radius:8px;"><b style="font-size:13.5px;">' + esc(r.improvement.title) + '</b>';
+        (r.improvement.p || []).forEach(function (p) { h += '<p style="font-size:13px;line-height:1.7;margin:4px 0;">' + esc(p) + '</p>'; });
+        h += '</div>';
+      }
+      h += '</div>';
+    });
+    var obs = d.observation;
+    if (obs) {
+      h += '<div class="card" style="margin-bottom:16px;" id="pk102-draw-obs"><div class="section-kicker">OBSERVATION ONLY · 仅观察</div>';
+      h += '<div class="section-h2" style="font-size:16px;margin-bottom:8px;">' + esc(obs.title) + '</div>';
+      h += '<p style="font-size:13px;line-height:1.7;margin:0 0 10px;">' + esc(obs.intro) + '</p>';
+      h += '<div class="tbl-wrap"><table><thead><tr><th>票</th><th>腿</th><th class="num">这条腿的赛前机会</th><th class="num">让平机会</th><th class="num">让平占不中机会</th><th>结果</th></tr></thead><tbody>';
+      (obs.rows || []).forEach(function (row) {
+        (row.legs || []).forEach(function (l, i) {
+          h += '<tr><td>' + (i === 0 ? esc(row.label) : '') + '</td><td>' + esc(l.text) + '</td>';
+          if (l.note) h += '<td colspan="3">' + esc(l.note) + '</td>';
+          else h += '<td class="num">' + pct(l.p) + '</td><td class="num">' + pct(l.draw_p) + (l.est ? '（估算）' : '') + '</td><td class="num">' + pct(l.draw_share) + '</td>';
+          h += '<td>' + esc(l.outcome) + '</td></tr>';
+        });
+      });
+      h += '</tbody></table></div></div>';
+    }
+    var wrap = document.createElement("div");
+    wrap.id = "pk102-review";
+    wrap.innerHTML = h;
+    var head = arch.querySelector(".sub-head");
+    if (head && head.nextSibling) arch.insertBefore(wrap, head.nextSibling); else arch.appendChild(wrap);
+  }
+  function load() {
+    fetch("data/display/reviews.json?_=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d) renderReview(d); }).catch(function () {});
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(load, 800); });
+  else setTimeout(load, 800);
+})();
+</script>
 </body>
 </html>
