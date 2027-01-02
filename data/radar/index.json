@@ -2,18 +2,18 @@
  "v": 1,
  "format": "pk2-radar-mirror-index",
  "days": {
+  "20270102": {
+   "file": "data/radar/20270102.json",
+   "latest_key": "tick:20270102:1124",
+   "latest_ts_bj": "2027-01-02 11:24:02",
+   "n_frames": 13
+  },
   "20270101": {
    "file": "data/radar/20270101.json",
    "latest_key": "tick:20270101:2320",
    "latest_ts_bj": "2027-01-01 23:20:02",
    "n_frames": 354
-  },
-  "20261231": {
-   "file": "data/radar/20261231.json",
-   "latest_key": "tick:20261231:2316",
-   "latest_ts_bj": "2026-12-31 23:16:02",
-   "n_frames": 351
   }
  },
- "updated_at_bj": "2027-01-01 23:21:08"
+ "updated_at_bj": "2027-01-02 11:25:54"
 }
