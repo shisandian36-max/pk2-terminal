@@ -2728,7 +2728,7 @@ function renderTrack() {
       chip = "盘中监控中（已扫 " + (r.ticks_scanned || 0) + " 帧 · 至 22:50）";
     }
     const tierBadge = (r.role || "").includes("主假设") ? '<span class="lane-tag primary">主假设</span>' : '<span class="lane-tag">' + ((r.role || "").includes("标尺") ? "标尺" : "对照") + '</span>';
-    return '<div class="lane' + (hasT ? ' has-ticket' : '') + '">' +
+    return '<div class="lane' + (hasT ? ' has-ticket' : '') + '" data-racer-id="' + r.id + '">' +
       '<div>' +
         '<div class="lane-name"><span style="width:9px;height:9px;border-radius:50%;background:' + m.tone + ';display:inline-block;"></span>' + r.name + ' ' + tierBadge + '</div>' +
         '<div class="lane-role">' + m.short + '</div>' +
@@ -2739,7 +2739,7 @@ function renderTrack() {
         '<div class="lane-pick-chip' + (hasT ? ' active' : '') + '" title="' + chip + '">' + chip + '</div>' +
       '</div>' +
       '<div class="lane-right">' +
-        '<div class="lane-bankroll">¥' + Number(r.bankroll || 400).toFixed(2) + '</div>' +
+        '<div class="lane-bankroll" data-lane-bank="' + r.id + '">¥' + Number(r.bankroll || 400).toFixed(2) + '</div>' +
         '<div class="lane-btns">' +
           '<button class="btn btn-sm" data-jump="racers" data-car="' + r.id + '">看规则与数学 →</button>' +
           '<button class="btn btn-sm btn-ghost" data-jump="matches" data-match="' + targetMatch + '">看盘口 →</button>' +
@@ -8644,7 +8644,9 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   var SHADOW = null, shadowTried = 0;
   var EN = { "杨德昌": "Edward Yang", "加斯帕诺": "Gaspar Noé", "菲利普·塞莫尔·霍夫曼": "Philip Seymour Hoffman", "薛景求": "Sul Kyung-gu", "米基·马诺伊洛维奇": "Miki Manojlović", "杰瑞米·艾恩斯": "Jeremy Irons", "维伦纽瓦 · 让球顺流": "Denis Villeneuve · 让球顺流", "维伦纽瓦": "Denis Villeneuve" };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function en(n) { return EN[n] || n; }
+  function en(n) { return n; }
+  var NAME_CN = { yangdechang: "杨德昌", gaspar_noe: "加斯帕诺", philip_hoffman: "菲利普·塞莫尔·霍夫曼", sol_kyung_gu: "薛景求", miki_manojlovic: "米基·马诺伊洛维奇", jeremy_irons: "杰瑞米·艾恩斯", wc_villeneuve_hc: "维伦纽瓦" };
+  document.addEventListener("pk-racer-records", function () { schedule(); });
   function today() { return bjNow().dateIso; }
   function md(d) { return String(d || "").slice(5); }
   function pct(x) { return (Number(x) * 100).toFixed(1) + "%"; }
@@ -9029,9 +9031,13 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       var yes = tk !== "未出票";
       var role = String(r.role || "").replace(/^\s*/, "");
       var note = r.note || r.empty_reason || "";
-      return '<div class="pk91-rc"><div class="h"><span class="n">' + esc(en(r.name)) + '</span><span class="role">' + esc(role) + '</span></div>' +
+      var record = window.pkRacerRecords ? window.pkRacerRecords.get(r.id) : null;
+      var displayName = (record && window.pkRacerRecords.name(r.id, record)) || NAME_CN[r.id] || r.name;
+      if (r.id === "wc_villeneuve_hc") displayName += " · 让球顺流";
+      var bank = record && record.stats && record.stats.bankroll != null ? "¥" + Number(record.stats.bankroll).toFixed(2) : "—";
+      return '<div class="pk91-rc" data-racer-id="' + esc(r.id) + '"><div class="h"><span class="n">' + esc(displayName) + '</span><span class="role">' + esc(role) + '</span></div>' +
         '<div class="tk' + (yes ? " yes" : "") + '">' + (isToday ? "今日" : esc(md(d.date))) + '：' + esc(tk) + (yes && r.stake ? " · 纸面 " + esc(r.stake) + " 元" : "") + '</div>' +
-        '<div class="rec">纸面资金 ¥' + Number(r.bankroll || 0).toFixed(2) + ' · 状态 ' + esc(r.status || "") + '</div>' +
+        '<div class="rec" data-racer-bank="' + esc(r.id) + '">纸面资金 ' + bank + ' · 状态 ' + esc(r.status || "") + '</div>' +
         (note ? '<details data-r="' + i + '"' + (racerOpen[i] ? " open" : "") + '><summary>理由</summary><div class="why">' + esc(note) + '</div></details>' : '') + '</div>';
     }).join("");
     if (host.getAttribute("data-h") !== html) {
@@ -10858,15 +10864,98 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   function pct(x) { return x == null ? '—' : (x * 100).toFixed(1) + '%'; }
   function cls(x) { return x == null ? '' : (x > 0 ? 'pos' : (x < 0 ? 'neg' : '')); }
   function md(d) { return d ? d.slice(5) : ''; }
+  var LOADED_AT = 0;
   function load() {
-    if (DATA) return Promise.resolve(DATA);
+    if (DATA && Date.now() - LOADED_AT < 60000) return Promise.resolve(DATA);
     if (LOADING) return LOADING;
     var urls = ['data/display/racers.json?_=' + Date.now(), 'https://cdn.jsdelivr.net/gh/shisandian36-max/pk2-terminal@main/data/display/racers.json'];
     LOADING = (function next(i) {
       if (i >= urls.length) return Promise.resolve(null);
       return fetch(urls[i], { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return next(i + 1); });
-    })(0).then(function (d) { DATA = d; LOADING = null; return d; });
+    })(0).then(function (d) {
+      LOADED_AT = Date.now();
+      if (d || !DATA) DATA = d;
+      LOADING = null;
+      syncTrack();
+      if (CUR && DATA) {
+        var hv = document.querySelector('#view-' + (CUR === 'racerboard' ? 'racerboard' : 'racer') + ' .pr-wrap');
+        if (hv && hv.getAttribute('data-racer-loaded') === CUR) {
+          // Keep the record page on the same snapshot when it changes later.
+          var stamp = JSON.stringify(DATA.racers);
+          if (hv._racerStamp && hv._racerStamp !== stamp) {
+            hv.innerHTML = CUR === 'racerboard' ? boardHtml(DATA) : detailHtml(DATA, CUR.slice(6));
+          }
+          hv._racerStamp = stamp;
+        }
+      }
+      document.dispatchEvent(new Event('pk-racer-records'));
+      return DATA;
+    });
     return LOADING;
+  }
+
+  function syncTrack() {
+    var view = document.getElementById('view-racers');
+    if (!view) return;
+    var names = [];
+    [['Edward Yang','yangdechang'],['Gaspar Noé','gaspar_noe'],['Philip Seymour Hoffman','philip_hoffman'],
+     ['Sul Kyung-gu','sol_kyung_gu'],['Miki Manojlović','miki_manojlovic'],['Jeremy Irons','jeremy_irons'],
+     ['Denis Villeneuve','wc_villeneuve_hc']].forEach(function (p) {
+       var r = DATA && byId(DATA, p[1]);
+       names.push([p[0], racerName(p[1], r)]);
+     });
+    ['Theo Angelopoulos','Michel Foucault','Pierre Bourdieu','Cai Qi','Shinzo Abe','Gregg Popovich'].forEach(function (n) {
+      names.push([n, OLD6_CN[OLD6_MAP[n]]]);
+    });
+    function translate(t) {
+      var o = String(t);
+      names.forEach(function (p) { if (o.indexOf(p[0]) >= 0) o = o.split(p[0]).join(p[1]); });
+      return o;
+    }
+    var walker = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.parentElement && /SCRIPT|STYLE|TEXTAREA/.test(n.parentElement.tagName)) continue;
+      var t = translate(n.nodeValue);
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+    view.querySelectorAll('[title]').forEach(function (el) {
+      var old = el.getAttribute('title'), t = translate(old);
+      if (old !== t) el.setAttribute('title', t);
+    });
+    function bankText(id) {
+      var r = DATA && byId(DATA, id);
+      return r && r.stats && r.stats.bankroll != null ? '¥' + Number(r.stats.bankroll).toFixed(2) : '—';
+    }
+    function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
+    view.querySelectorAll('[data-lane-bank]').forEach(function (el) {
+      var id = el.getAttribute('data-lane-bank');
+      setText(el, bankText(id));
+      var r = DATA && byId(DATA, id);
+      var lane = el.closest('.lane');
+      var car = lane && lane.querySelector('.car-wrap');
+      if (car && r && r.stats && r.stats.bankroll != null) {
+        var left = Math.max(8, Math.min(92, ((Number(r.stats.bankroll) - 300) / 200) * 100)).toFixed(1) + '%';
+        if (car.style.left !== left) car.style.left = left;
+      }
+    });
+    view.querySelectorAll('.racer-card[id^="card-"]').forEach(function (card) {
+      var id = card.id.slice(5);
+      card.querySelectorAll('.mono > span').forEach(function (el) {
+        if (/^资金 ¥|^资金 —/.test(el.textContent)) setText(el, '资金 ' + bankText(id));
+      });
+    });
+  }
+  window.pkRacerRecords = {
+    get: function (id) { return DATA ? byId(DATA, id) : null; },
+    name: function (id, r) { return racerName(id, r); },
+    load: function () { return load(); }
+  };
+  var syncPending = false;
+  function queueSync() {
+    if (syncPending) return;
+    syncPending = true;
+    setTimeout(function () { syncPending = false; syncTrack(); }, 0);
   }
   function ensure() {
     var app = document.querySelector('.app') || document.body;
@@ -10909,6 +10998,8 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
       if (CUR !== h) return;
       if (!d) { host.innerHTML = '<div class="pr-card"><p class="pr-note">战绩数据暂时读取不到，请稍后刷新。</p></div>'; return; }
       host.innerHTML = h === 'racerboard' ? boardHtml(d) : detailHtml(d, h.slice(6));
+      host.setAttribute('data-racer-loaded', h);
+      host._racerStamp = JSON.stringify(d.racers);
       document.title = pageTitle(h) + ' · PK2';
     });
   }
@@ -11144,6 +11235,12 @@ if ((location.hash || "").replace("#", "") === "prematch" && typeof goView === "
   }, true);
   function init() {
     ensure();
+    var rv = document.getElementById('view-racers');
+    if (rv && window.MutationObserver) new MutationObserver(queueSync).observe(rv, { childList: true, subtree: true, characterData: true });
+    setInterval(function () {
+      if (!document.hidden) load();
+    }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
     load().then(function (d) {
       entries(d);
       var h = (location.hash || '').replace('#', '');
